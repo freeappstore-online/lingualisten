@@ -1,1 +1,24 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="64" fill="#2563eb"/><path d="M160 160h192v48H208v48h120v48H208v48h-48z" fill="white"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <!-- Background -->
+  <rect width="512" height="512" rx="96" fill="#2563eb"/>
+  <!-- Book shape -->
+  <rect x="100" y="130" width="140" height="180" rx="12" fill="#fff" opacity="0.95"/>
+  <rect x="272" y="130" width="140" height="180" rx="12" fill="#fff" opacity="0.85"/>
+  <!-- Book spine line -->
+  <rect x="246" y="130" width="20" height="180" rx="4" fill="#1d4ed8"/>
+  <!-- Lines on left page -->
+  <rect x="120" y="165" width="100" height="8" rx="4" fill="#bfdbfe"/>
+  <rect x="120" y="185" width="80" height="8" rx="4" fill="#bfdbfe"/>
+  <rect x="120" y="205" width="90" height="8" rx="4" fill="#bfdbfe"/>
+  <rect x="120" y="225" width="70" height="8" rx="4" fill="#bfdbfe"/>
+  <!-- Lines on right page -->
+  <rect x="292" y="165" width="100" height="8" rx="4" fill="#bfdbfe"/>
+  <rect x="292" y="185" width="80" height="8" rx="4" fill="#bfdbfe"/>
+  <rect x="292" y="205" width="90" height="8" rx="4" fill="#bfdbfe"/>
+  <rect x="292" y="225" width="70" height="8" rx="4" fill="#bfdbfe"/>
+  <!-- Sound wave arcs -->
+  <path d="M180 350 Q256 310 332 350" stroke="#93c5fd" stroke-width="10" fill="none" stroke-linecap="round"/>
+  <path d="M148 385 Q256 325 364 385" stroke="#60a5fa" stroke-width="10" fill="none" stroke-linecap="round"/>
+  <!-- Speaker dot -->
+  <circle cx="256" cy="355" r="12" fill="#fff"/>
+</svg>

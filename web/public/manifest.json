@@ -1,6 +1,7 @@
 {
   "name": "LinguaListen",
   "short_name": "LinguaListen",
+  "description": "Listen to texts in two languages — sentence by sentence. Perfect for language learners.",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#ffffff",
