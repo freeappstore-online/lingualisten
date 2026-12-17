@@ -314,7 +314,7 @@ export function PlayerScreen({
         </p>
       )}
 
-      <p className="mx-4 mb-3 text-sm text-muted">Matching voiced parts: up to {passageLimits.maxWords} words / {passageLimits.maxCharacters} characters. Change limits in Settings. Shared recordings are reused when ready; other parts use the device voice.</p>
+      <p className="mx-4 mb-3 text-sm text-muted">{effectiveMode === "learnOnly" ? "Voiced parts" : "Matching voiced parts"}: up to {passageLimits.maxWords} words / {passageLimits.maxCharacters} characters. Change limits in Settings. Shared recordings are reused when ready; other parts use the device voice.</p>
       {pinyin.loading && <p role="status" className="mx-4 mb-3 text-sm text-muted">Preparing pinyin…</p>}
       {pinyin.error && <p role="alert" className="mx-4 mb-3 text-sm text-danger">{pinyin.error}</p>}
       {/* Sentence list */}

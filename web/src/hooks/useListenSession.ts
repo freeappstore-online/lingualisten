@@ -284,10 +284,10 @@ export function useListenSession(opts: ListenSessionOptions): ListenSession {
   }, [cancel]);
 
   useEffect(() => cancel, [cancel]);
-  // Content/language changes cannot continue a sequence using the old text.
+  // A changed reading plan cannot resume a sequence built with the old content or order.
   useEffect(() => {
     stop();
-  }, [opts.sentences, opts.learnLang, opts.knownLang, opts.passageLimits?.maxWords, opts.passageLimits?.maxCharacters, stop]);
+  }, [opts.sentences, opts.learnLang, opts.knownLang, opts.mode, opts.passageLimits?.maxWords, opts.passageLimits?.maxCharacters, stop]);
 
   return {
     state,

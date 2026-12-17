@@ -414,3 +414,23 @@ it('uses a matching shared chunk without playing an over-limit original recordin
   expect(spoken.at(-1)?.rate).toBe(0.7);
   expect(session.activeChunkIndex).toBe(1);
 });
+
+ it.each(["reversed", "learnOnly"] as const)('resets a paused session when playback mode changes to %s', async mode => {
+  await action(() => session.play());
+  const stale = spoken[0];
+  await action(() => session.pause());
+  options = { ...options, mode };
+  await action(() => root.render(<Harness />));
+  expect(session.state).toBe('idle');
+  expect(session.error).toBeNull();
+  expect(session.activeSentenceIndex).toBe(0);
+  expect(session.activeHalf).toBe('learn');
+  expect(session.activeChunkIndex).toBe(0);
+  await action(() => stale.onend?.());
+  await tick(3000);
+  expect(spoken).toHaveLength(1);
+  await action(() => session.play());
+  expect(spoken.at(-1)?.text).toBe(mode === 'reversed' ? 'Hello' : 'Bonjour');
+  await end(); await tick();
+  expect(spoken.at(-1)?.text).toBe(mode === 'reversed' ? 'Bonjour' : 'Salut');
+});
