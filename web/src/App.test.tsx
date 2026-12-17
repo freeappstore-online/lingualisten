@@ -4,6 +4,7 @@ import { createRoot, type Root } from "react-dom/client";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import App from "./App";
 import { TEXT_TEMPLATES } from "./data/texts";
+import { SUPPORTED_LANGUAGES } from "./data/languages";
 import { getPreference, setPreference } from "@freeappstore/sdk/persist";
 
 let root: Root;
@@ -138,7 +139,12 @@ it("exposes both language roles in the header and preserves the player URL throu
     expect(learningGroup()).toBeDefined();
   });
   const group = learningGroup()!;
-  expect(group.querySelectorAll("button")).toHaveLength(7);
+  expect(group.querySelectorAll("button")).toHaveLength(SUPPORTED_LANGUAGES.length);
+  expect(
+    [...group.querySelectorAll<HTMLButtonElement>("button")].find(
+      (button) => button.textContent === "Русский",
+    ),
+  ).toBeDefined();
   const mandarin = [
     ...group.querySelectorAll<HTMLButtonElement>("button"),
   ].find((button) => button.textContent === "普通话（简体中文）")!;
