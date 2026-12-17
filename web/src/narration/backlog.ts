@@ -30,7 +30,7 @@ export function narrationBacklog(templates: TextTemplate[], language: string) {
       // everyone and take precedence over long legacy jobs within their tier.
       for (const chunk of chunks) {
         const normalized = narrationText(chunk);
-        const chunkPriority = priority + Number(chunks.length > 1);
+        const chunkPriority = Math.min(1000, priority + Number(chunks.length > 1));
         clips.set(normalized, Math.max(clips.get(normalized) ?? 0, chunkPriority));
       }
     }

@@ -52,6 +52,14 @@ it("splits raw source before normalizing the recording key, matching player boun
   expect(requested).toContain(narrationText(text));
 });
 
+it("keeps newly split Mandarin jobs inside the generation API's priority range", () => {
+  const text = "这是一段需要分成短句的中文。".repeat(30);
+  const template: TextTemplate = { id: "long-paired", title: "Long", author: "Test", category: "story", translations: { en: ["Aligned source."], zh: [text] } };
+  const jobs = narrationBacklog([template], "zh");
+  expect(jobs.length).toBeGreaterThan(1);
+  expect(jobs.every((job) => job.priority === 1000)).toBe(true);
+});
+
 it("promotes aligned English–Mandarin clips without duplicating existing recordings", () => {
   const templates: TextTemplate[] = [
     {

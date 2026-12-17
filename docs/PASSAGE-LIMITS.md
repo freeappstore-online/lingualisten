@@ -19,9 +19,10 @@ run, including a paused run.
 Publisher registration uses the same default splitter. Existing full-passage
 recording identities are retained; default-size parts are deduplicated by the
 same normalized text hash within each shared language/voice set. New parts
-receive a one-point priority bonus within their existing language tier so they
-are generated ahead of longer legacy jobs. Mandarin and its aligned English
-retain their higher priority. This policy does not delete accepted legacy
+receive a one-point priority bonus within their existing language tier, capped
+at the generation API's maximum1000. Where that cap allows, they are generated
+ahead of longer legacy jobs. Mandarin and its aligned English retain their
+higher priority. This policy does not delete accepted legacy
 audio, imply that a recording is ready, or change the original source text.
 
 Listener-specific limits never upload text or enqueue jobs. Playback uses an
