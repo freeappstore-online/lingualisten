@@ -8,7 +8,7 @@ import famousFairyTales from "./famousFairyTales.json" with { type: "json" };
 import shixie from "./shixie.json" with { type: "json" };
 import generatedMandarin from "./generatedMandarin.json" with { type: "json" };
 import { applyGeneratedMandarin, type GeneratedMandarinOverlay } from './generatedMandarin.ts';
-import { getAlignedPassageParts } from "./alignedPassages";
+import { getAlignedPassageParts } from "./alignedPassages.ts";
 export { SUPPORTED_LANGUAGES, LANG_TO_LOCALE } from "./languages.ts";
 
 export type TextCategory = "poem" | "story" | "proverb" | "fable";

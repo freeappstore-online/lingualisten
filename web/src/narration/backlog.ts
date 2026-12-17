@@ -27,8 +27,8 @@ export function narrationBacklog(templates: TextTemplate[], language: string) {
     // Register source-bound atomic parts and the exact default-size merged pairs.
     // Original identities below remain reusable for advanced/monolingual reading.
     if (paired && (language === "en" || language === "zh")) {
-      template.translations.en.forEach((learn, index) => {
-        const known = template.translations.zh[index];
+      template.translations.en!.forEach((learn, index) => {
+        const known = template.translations.zh![index];
         const alignedParts = getAlignedPassageParts(template.id, index, "en", "zh", learn, known);
         if (!alignedParts) return;
         const planned = planPairedPassage({ learn, known, alignedParts });

@@ -1,5 +1,5 @@
 import type { BilingualSentence } from '../data/texts';
-import { passageCharacterCount, passageWordCount, sanitizePassageLimits, splitVoicedPassage, type PassageLimits } from './passageChunks';
+import { passageCharacterCount, passageWordCount, sanitizePassageLimits, splitVoicedPassage, type PassageLimits } from './passageChunks.ts';
 
 export interface PassagePlan {
   parts: { learn: string; known: string }[];
