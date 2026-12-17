@@ -92,10 +92,25 @@ const ABOUT =
   `it, adjust speed (0.6×–1.2×) and the pause between sentences. All content and progress are ` +
   `stored on your device.`;
 
+/** Parse the template id from a /player/:id pathname, or null otherwise */
+function parsePlayerPath(pathname: string): string | null {
+  const m = pathname.match(/^\/player\/([^/]+)/);
+  return m ? decodeURIComponent(m[1]) : null;
+}
+
+/** Return the "base" nav path for a given pathname */
+function basePath(pathname: string): string {
+  if (pathname === "/progress") return "/progress";
+  return "/";
+}
+
 // ── App ───────────────────────────────────────────────────────────────────────
 export default function App() {
-  const [path, setPath] = useState<string>(window.location.pathname);
-  const [playerTemplateId, setPlayerTemplateId] = useState<string | null>(null);
+  const initialPathname = window.location.pathname;
+  const [path, setPath] = useState<string>(() => basePath(initialPathname));
+  const [playerTemplateId, setPlayerTemplateId] = useState<string | null>(
+    () => parsePlayerPath(initialPathname)
+  );
 
   const navigate = useCallback((href: string) => {
     setPath(href);
@@ -105,8 +120,15 @@ export default function App() {
 
   useEffect(() => {
     const onPop = () => {
-      setPath(window.location.pathname);
-      setPlayerTemplateId(null);
+      const pn = window.location.pathname;
+      const tid = parsePlayerPath(pn);
+      if (tid !== null) {
+        setPlayerTemplateId(tid);
+        setPath("/");
+      } else {
+        setPlayerTemplateId(null);
+        setPath(basePath(pn));
+      }
     };
     window.addEventListener("popstate", onPop);
     return () => window.removeEventListener("popstate", onPop);
@@ -114,6 +136,7 @@ export default function App() {
 
   const handleSelectText = useCallback((templateId: string) => {
     setPlayerTemplateId(templateId);
+    setPath("/");
     window.history.pushState({}, "", `/player/${templateId}`);
   }, []);
 

@@ -48,12 +48,18 @@ export function useListenSession(opts: ListenSessionOptions): ListenSession {
   const pauseRef = useRef<boolean>(false);
   const pauseResolveRef = useRef<(() => void) | null>(null);
   const timeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  // Resolves the current sleep() promise early (used by pause/stop)
+  const sleepResolveRef = useRef<(() => void) | null>(null);
 
   const clearTimer = () => {
     if (timeoutRef.current !== null) {
       clearTimeout(timeoutRef.current);
       timeoutRef.current = null;
     }
+    // Wake the sleeping promise so the sequence can proceed to waitWhilePaused
+    const sr = sleepResolveRef.current;
+    sleepResolveRef.current = null;
+    sr?.();
   };
 
   // Speak a single utterance, returns a Promise that resolves when done
@@ -79,15 +85,17 @@ export function useListenSession(opts: ListenSessionOptions): ListenSession {
     []
   );
 
-  // Sleep that can be cancelled or interrupted by pause
+  // Sleep that can be cancelled or interrupted by pause/stop
   const sleep = useCallback((ms: number): Promise<void> => {
     return new Promise<void>((resolve) => {
       if (cancelRef.current) {
         resolve();
         return;
       }
+      sleepResolveRef.current = resolve;
       timeoutRef.current = setTimeout(() => {
         timeoutRef.current = null;
+        sleepResolveRef.current = null;
         resolve();
       }, ms);
     });

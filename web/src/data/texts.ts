@@ -1,7 +1,3 @@
-import catalogue from "./catalogue.json" with { type: "json" };
-import aesop from "./aesop.json" with { type: "json" };
-export { SUPPORTED_LANGUAGES, LANG_TO_LOCALE } from "./languages.ts";
-
 export type TextCategory = "poem" | "story" | "proverb" | "fable";
 
 export interface BilingualSentence {
@@ -9,17 +5,7 @@ export interface BilingualSentence {
   known: string; // language the user knows
 }
 
-export interface TextCredit {
-  title: string;
-  author: string;
-  translator?: string;
-  url: string;
-  license: string;
-  licenseUrl: string;
-}
-
 export interface BilingualText {
-  hasKnownTranslation: boolean;
   id: string;
   title: string;
   author: string;
@@ -31,20 +17,87 @@ export interface BilingualText {
   knownLang: string;
 }
 
-// Source-owned short texts are bundled for offline reading. Translation coverage
-// is explicit; monolingual works never receive invented known-language text.
+// Built-in library — each text is stored in multiple language pairs.
+// The app lets the user pick their pair from Settings; we ship a few
+// popular pairs so the app works fully offline.
 
 export interface TextTemplate {
   id: string;
   title: string;
   author: string;
   category: TextCategory;
-  source?: { name: string; url: string; license: string; licenseUrl: string; note?: string };
-  translationCredits?: Record<string, TextCredit>;
   translations: Partial<Record<string, string[]>>; // lang-code → sentences
 }
 
-const ORIGINAL_TEMPLATES: TextTemplate[] = [
+export const TEXT_TEMPLATES: TextTemplate[] = [
+  {
+    id: "little-prince-1",
+    title: "The Little Prince — Chapter 1",
+    author: "Antoine de Saint-Exupéry",
+    category: "story",
+    translations: {
+      en: [
+        "Once when I was six years old I saw a magnificent picture in a book.",
+        "It was a picture of a boa constrictor in the act of swallowing an animal.",
+        "In the book it said: 'Boa constrictors swallow their prey whole, without chewing it.'",
+        "After some work with a colored pencil I succeeded in making my first drawing.",
+        "I showed my masterpiece to the grown-ups, and asked them whether the drawing frightened them.",
+        "But they answered: 'Frighten? Why should any one be frightened by a hat?'",
+        "My drawing was not a picture of a hat. It was a picture of a boa constrictor digesting an elephant.",
+        "I had to choose another profession, so I learned to pilot airplanes.",
+      ],
+      fr: [
+        "Lorsque j'avais six ans j'ai vu, une fois, une magnifique image.",
+        "Ça représentait un serpent boa qui avalait un fauve.",
+        "Il était écrit dans le livre : « Les serpents boas avalent leur proie tout entière, sans la mâcher. »",
+        "Après quelques essais j'avais réussi à tracer mon premier dessin.",
+        "Je montrai mon chef-d'œuvre aux grandes personnes et je leur demandai si mon dessin leur faisait peur.",
+        "Elles me répondirent : « Pourquoi un chapeau ferait-il peur ? »",
+        "Mon dessin ne représentait pas un chapeau. Il représentait un serpent boa qui digérait un éléphant.",
+        "J'ai dû choisir un autre métier et j'ai appris à piloter des avions.",
+      ],
+      es: [
+        "Cuando yo tenía seis años vi en un libro sobre la selva virgen una magnífica lámina.",
+        "Representaba una serpiente boa que se tragaba a una fiera.",
+        "En el libro se afirmaba: «Las serpientes boas se tragan su presa entera, sin masticarla.»",
+        "Después de algunas meditaciones logré trazar mi primer dibujo.",
+        "Mostré mi obra maestra a las personas mayores y les pregunté si mi dibujo les daba miedo.",
+        "Me respondieron: «¿Por qué habría de asustar un sombrero?»",
+        "Mi dibujo no representaba un sombrero, sino una serpiente boa que digería un elefante.",
+        "Tuve que elegir otra profesión y aprendí a pilotear aviones.",
+      ],
+      de: [
+        "Als ich sechs Jahre alt war, sah ich einmal ein wunderbares Bild.",
+        "Es stellte eine Riesenschlange dar, die ein Tier verschlang.",
+        "In dem Buch stand geschrieben: «Riesenschlangen verschlingen ihre Beute ganz, ohne sie zu kauen.»",
+        "Nach einigen Versuchen gelang mir meine erste Zeichnung.",
+        "Ich zeigte den Erwachsenen mein Meisterwerk und fragte sie, ob meine Zeichnung ihnen Angst mache.",
+        "Sie antworteten mir: «Warum sollte ein Hut Angst machen?»",
+        "Meine Zeichnung stellte keinen Hut dar, sondern eine Riesenschlange, die einen Elefanten verdaute.",
+        "Ich musste einen anderen Beruf wählen und lernte, Flugzeuge zu steuern.",
+      ],
+      pt: [
+        "Quando eu tinha seis anos, vi uma vez uma imagem magnífica num livro.",
+        "Era uma imagem de uma cobra jiboia engolindo um animal.",
+        "No livro dizia: «As cobras jiboias engolem a sua presa inteira, sem mastigá-la.»",
+        "Depois de algumas tentativas consegui fazer meu primeiro desenho.",
+        "Mostrei minha obra-prima às pessoas grandes e perguntei se meu desenho as assustava.",
+        "Elas responderam: «Por que um chapéu assustaria alguém?»",
+        "Meu desenho não era um chapéu. Era uma cobra jiboia digerindo um elefante.",
+        "Tive que escolher outra profissão e aprendi a pilotar aviões.",
+      ],
+      it: [
+        "Quando avevo sei anni vidi, in un libro sulla foresta vergine, una magnifica illustrazione.",
+        "Rappresentava un serpente boa che inghiottiva una belva.",
+        "Nel libro stava scritto: «I serpenti boa inghiottono la loro preda intera, senza masticarla.»",
+        "Dopo qualche tentativo riuscii a fare il mio primo disegno.",
+        "Mostrai il mio capolavoro alle persone grandi e chiesi loro se il disegno facesse paura.",
+        "Mi risposero: «Perché un cappello dovrebbe fare paura?»",
+        "Il mio disegno non rappresentava un cappello, ma un serpente boa che digeriva un elefante.",
+        "Dovetti scegliere un'altra professione e imparai a pilotare gli aerei.",
+      ],
+    },
+  },
   {
     id: "road-not-taken",
     title: "The Road Not Taken",
@@ -305,12 +358,26 @@ const ORIGINAL_TEMPLATES: TextTemplate[] = [
   },
 ];
 
-// Short standalone works only: the former book chapter stays out of the catalogue.
-export const TEXT_TEMPLATES: TextTemplate[] = [
-  ...ORIGINAL_TEMPLATES,
-  ...(catalogue as TextTemplate[]),
-  ...(aesop as TextTemplate[]),
+export const SUPPORTED_LANGUAGES: { code: string; name: string; nativeName: string }[] = [
+  { code: "en", name: "English", nativeName: "English" },
+  { code: "fr", name: "French", nativeName: "Français" },
+  { code: "es", name: "Spanish", nativeName: "Español" },
+  { code: "de", name: "German", nativeName: "Deutsch" },
+  { code: "pt", name: "Portuguese", nativeName: "Português" },
+  { code: "it", name: "Italian", nativeName: "Italiano" },
+  { code: "zh", name: "Mandarin Chinese", nativeName: "中文" },
 ];
+
+/** BCP-47 locale tags for TTS */
+export const LANG_TO_LOCALE: Record<string, string> = {
+  en: "en-US",
+  fr: "fr-FR",
+  es: "es-ES",
+  de: "de-DE",
+  pt: "pt-PT",
+  it: "it-IT",
+  zh: "zh-CN",
+};
 
 /** Build a BilingualText from a template + two language codes */
 export function buildBilingualText(
@@ -320,16 +387,15 @@ export function buildBilingualText(
 ): BilingualText | null {
   const learnSentences = template.translations[learnLang];
   const knownSentences = template.translations[knownLang];
-  if (!learnSentences) return null;
-  const hasKnownTranslation = !!knownSentences && learnSentences.length === knownSentences.length;
+  if (!learnSentences || !knownSentences) return null;
+  if (learnSentences.length !== knownSentences.length) return null;
 
   const sentences: BilingualSentence[] = learnSentences.map((learn, i) => ({
     learn,
-    known: hasKnownTranslation ? knownSentences![i] : "",
+    known: knownSentences[i] ?? "",
   }));
 
   return {
-    hasKnownTranslation,
     id: `${template.id}-${learnLang}-${knownLang}`,
     title: template.title,
     author: template.author,
