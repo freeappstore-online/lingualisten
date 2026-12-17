@@ -9,6 +9,10 @@ on:
       - '.github/workflows/community-narration.yml'
   workflow_dispatch:
     inputs:
+      status_only:
+        description: Read generation counts without changing the queue
+        type: boolean
+        default: false
       dry_run:
         description: Count clips without registering or queueing
         type: boolean
@@ -35,12 +39,13 @@ jobs:
       - name: Register voices and queue unique clips
         env:
           DRY_RUN: ${{ inputs.dry_run }}
+          STATUS_ONLY: ${{ inputs.status_only }}
         run: |
           options=()
-          if [ "$DRY_RUN" = 'true' ]; then options+=(--dry-run); fi
+          if [ "$STATUS_ONLY" = 'true' ]; then options+=(--status); elif [ "$DRY_RUN" = 'true' ]; then options+=(--dry-run); fi
           node --experimental-strip-types web/scripts/register-narration.mjs "${options[@]}"
       - name: Publish set identifiers and redeploy
-        if: always() && inputs.dry_run != true
+        if: always() && inputs.dry_run != true && inputs.status_only != true
         env:
           GH_TOKEN: ${{ github.token }}
         run: |

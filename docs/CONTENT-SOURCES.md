@@ -25,7 +25,7 @@ rewritten. A page can contain multiple sentences. Matching page counts are requi
 for bilingual playback; translations with mismatched counts are excluded.
 
 Included language versions: English 308, French 93, Spanish 36, German 35,
-Portuguese 90, Italian 30. Coverage varies by story. This is source correspondence,
+Portuguese 90, Italian 30, Simplified Mandarin 54. Coverage varies by story. This is source correspondence,
 not a claim that translations have undergone an independent linguistic review.
 
 Reproduce with Python 3 and git:
@@ -52,3 +52,26 @@ saved progress. The former Little Prince chapter is removed from the catalogue
 to keep the app focused on standalone short works; saved progress is not erased.
 
 The application's MIT license covers code, not these separately credited texts.
+
+## English–Mandarin priority
+
+The pinned Global ASP `zh` source supplies 54 Simplified Chinese translations
+for spoken Mandarin, all aligned with existing English stories. These retain
+the source translator and the individual CC BY license; no automatic
+translation or independent linguistic review is claimed. The same aligned
+pair supports learning Mandarin with English or English with Mandarin.
+
+[The ordered translation backlog](mandarin-translation-backlog.json) records
+54 available pairs separately from 568 English works awaiting Mandarin
+translation. Untranslated works are ordered shortest first, then by stable ID,
+and remain pending until real, credited, aligned translations are supplied.
+They are not queued as if Mandarin text already existed. Rebuild this inventory
+after importing content with:
+
+```sh
+node --experimental-strip-types scripts/build-mandarin-backlog.mjs
+```
+
+This is the P1 content pair before further language expansion. Existing language
+preferences remain on the listener's device; Mandarin is selected in Settings
+as **普通话（简体中文）** and uses the `zh-CN` speech locale.

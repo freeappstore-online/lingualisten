@@ -19,7 +19,7 @@ Checks: `pnpm typecheck`, `pnpm test`, `pnpm build`, `fas check`, and
 The catalogue currently contains 624 standalone short texts: 310 African
 Storybook / Global Storybooks works, 311 public-domain Aesop fables and three
 existing brief texts. There are 622 English, 96 French, 39 Spanish, 38 German,
-93 Portuguese and 33 Italian versions. Counts overlap across languages; not every
+93 Portuguese, 33 Italian and 54 Simplified Mandarin versions. Counts overlap across languages; not every
 work has every translation. New imports contain no more than 1,000 words per
 language. Search by title or author, filter by type, translation or word count,
 and use **Show more texts** to browse the entire selection.
@@ -50,7 +50,7 @@ Registration queues work for contributing devices; it does not mean every
 recording is ready. Playback reads the public accepted-audio manifests and
 prefers generated narration when available. Missing or failed audio falls back
 to the device's speech engine. FAS currently supplies generator voices for
-English, French, Spanish, Portuguese and Italian; German uses device speech.
+English, French, Spanish, Portuguese, Italian and Mandarin; German uses device speech.
 The screen shows which recordings are available. Listeners need no account,
 model download or API key.
 
@@ -58,3 +58,17 @@ Listening progress and preferences stay on the device. The app shell and bundled
 texts support offline use after the service worker finishes caching; generated
 audio is fetched online, with device speech available offline when the browser
 has an installed voice.
+
+English–Mandarin is the current P1 content pair. The 54 existing Mandarin
+translations are credited, page-aligned Simplified Chinese source texts.
+[The translation backlog](docs/mandarin-translation-backlog.json) separately
+tracks the 568 English works still awaiting Mandarin translation, shortest first.
+The language pair works in either learning direction; select Mandarin as
+**普通话（简体中文）** in Settings.
+
+Mandarin narration uses **Kokoro v1.0 / `zm_yunxi`**. Mandarin passages and
+their aligned English passages have generation priority 1000; other clips
+have priority 0. Re-registration updates priorities on existing jobs without
+replacing their accepted recordings. The workflow checks that FAS retains
+the requested priorities. Use the workflow’s `status_only` option to read
+waiting, leased, uploaded, accepted and rejected counts without changing work.

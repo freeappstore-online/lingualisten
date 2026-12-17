@@ -6,6 +6,10 @@ export const CATEGORY_LABELS: Record<TextCategory, string> = {
   poem: "Poem", story: "Short story", fable: "Fable", proverb: "Proverbs",
 };
 const PAGE_SIZE = 24;
+// Chinese text is not delimited into words by spaces; display character counts.
+const textLength = (passages: string[], language: string) => language === "zh"
+  ? Array.from(passages.join("").replace(/\s/gu, "")).length
+  : passages.join(" ").split(/\s+/u).length;
 export function LibraryScreen({ onSelect }: { onSelect: (id: string) => void }) {
   const [learnLang] = useSetting<string>("learnLang");
   const [knownLang] = useSetting<string>("knownLang");
@@ -17,7 +21,7 @@ export function LibraryScreen({ onSelect }: { onSelect: (id: string) => void }) 
   const available = useMemo(() => TEXT_TEMPLATES.filter(t => t.translations[learnLang]), [learnLang]);
   const bilingualCount = available.filter(t => t.translations[knownLang]?.length === t.translations[learnLang]?.length).length;
   const texts = useMemo(() => available.filter(t => {
-    const words = t.translations[learnLang]!.join(" ").split(/\s+/).length;
+    const words = textLength(t.translations[learnLang]!, learnLang);
     const searchable = `${t.title} ${t.author} ${t.translationCredits?.[learnLang]?.title ?? ""}`.toLocaleLowerCase();
     return searchable.includes(query.trim().toLocaleLowerCase()) &&
       (category === "all" || t.category === category) &&
@@ -26,6 +30,7 @@ export function LibraryScreen({ onSelect }: { onSelect: (id: string) => void }) 
   }), [available, category, coverage, length, query, knownLang, learnLang]);
   const learnLabel = SUPPORTED_LANGUAGES.find(l => l.code === learnLang)?.nativeName ?? learnLang;
   const knownLabel = SUPPORTED_LANGUAGES.find(l => l.code === knownLang)?.nativeName ?? knownLang;
+  const lengthUnit = learnLang === "zh" ? "characters" : "words";
   const reset = () => setLimit(PAGE_SIZE);
   const fieldClass = "min-h-11 w-full min-w-0 rounded-xl border border-line bg-paper px-3 py-2 text-ink";
   return <div className="flex min-w-0 flex-col gap-4 px-4 pb-8">
@@ -47,7 +52,7 @@ export function LibraryScreen({ onSelect }: { onSelect: (id: string) => void }) 
       </label>
       <label className="flex min-w-0 flex-col gap-1 text-sm">Length
         <select value={length} onChange={e => {setLength(e.target.value);reset();}} className={fieldClass}>
-          <option value="all">All short texts</option><option value="tiny">Up to 100 words</option><option value="brief">101–300 words</option>
+          <option value="all">All short texts</option><option value="tiny">Up to 100 {lengthUnit}</option><option value="brief">101–300 {lengthUnit}</option>
         </select>
       </label>
     </div>
@@ -56,13 +61,13 @@ export function LibraryScreen({ onSelect }: { onSelect: (id: string) => void }) 
       <ul className="flex flex-col gap-3" aria-label="Short texts">
       {texts.slice(0,limit).map(t => {
         const paired = t.translations[knownLang]?.length === t.translations[learnLang]?.length;
-        const words = t.translations[learnLang]!.join(" ").split(/\s+/).length;
+        const words = textLength(t.translations[learnLang]!, learnLang);
         return <li key={t.id} className="min-w-0 rounded-2xl border border-line bg-panel">
           <button type="button" onClick={()=>onSelect(t.id)} className="flex min-h-11 w-full min-w-0 flex-col gap-1 rounded-2xl p-4 text-left hover:bg-accent-soft focus-visible:outline-2 focus-visible:outline-accent">
             <span className="break-words font-semibold text-ink">{t.translationCredits?.[learnLang]?.title ?? t.title}</span>
             {t.translationCredits?.[learnLang]?.title && t.translationCredits[learnLang].title !== t.title && <span className="text-sm text-muted">{t.title}</span>}
             <span className="text-sm text-muted">{t.author}</span>
-            <span className="text-sm text-muted">{CATEGORY_LABELS[t.category]} · {words} words · {paired ? `${learnLabel} / ${knownLabel}` : `${learnLabel} only`}</span>
+            <span className="text-sm text-muted">{CATEGORY_LABELS[t.category]} · {words} {lengthUnit} · {paired ? `${learnLabel} / ${knownLabel}` : `${learnLabel} only`}</span>
           </button>
           {t.source && <details className="mx-4 mb-3 text-sm text-muted"><summary className="min-h-11 cursor-pointer py-3">Source & credits</summary><p className="break-words">{t.source.name} · {t.author}{t.translationCredits?.[learnLang]?.translator ? ` · Translation: ${t.translationCredits[learnLang].translator}` : ""}</p><p><a className="underline" href={t.translationCredits?.[learnLang]?.url ?? t.source.url} target="_blank" rel="noreferrer">Source text</a> · <a className="underline" href={t.translationCredits?.[learnLang]?.licenseUrl ?? t.source.licenseUrl} target="_blank" rel="noreferrer">{t.translationCredits?.[learnLang]?.license ?? t.source.license}</a></p>{t.source.note && <p>{t.source.note}</p>}</details>}
         </li>;

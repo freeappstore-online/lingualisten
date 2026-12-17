@@ -1,7 +1,32 @@
 import { describe, expect, it } from "vitest";
 import { TEXT_TEMPLATES, buildBilingualText } from "./texts";
+import { LANG_TO_LOCALE, SUPPORTED_LANGUAGES } from "./languages";
+import mandarinBacklog from "../../../docs/mandarin-translation-backlog.json";
 
 describe("short-text catalogue", () => {
+  it("offers credited aligned Mandarin stories and an honest ordered translation backlog", () => {
+    const paired = TEXT_TEMPLATES.filter(text => text.translations.zh && text.translations.en);
+    expect(paired).toHaveLength(54);
+    expect(SUPPORTED_LANGUAGES.find(language => language.code === "zh")?.name).toContain("Mandarin");
+    expect(LANG_TO_LOCALE.zh).toBe("zh-CN");
+    const tall = paired.find(text => text.id === "asp-0001")!;
+    expect(tall.translations.zh?.[0]).toBe("他的锄头太短了。");
+    expect(tall.translationCredits?.zh.license).toBe("CC BY 3.0");
+    expect(tall.translationCredits?.zh.translator).toBeTruthy();
+    expect(buildBilingualText(tall, "zh", "en")?.hasKnownTranslation).toBe(true);
+    expect(buildBilingualText(tall, "en", "zh")?.hasKnownTranslation).toBe(true);
+    expect(mandarinBacklog.readyIds).toEqual(paired.map(text => text.id).sort());
+    expect(mandarinBacklog.items).toHaveLength(568);
+    expect(mandarinBacklog.englishWorks).toBe(paired.length + mandarinBacklog.items.length);
+    mandarinBacklog.items.forEach((item, index) => {
+      const text = TEXT_TEMPLATES.find(text => text.id === item.id)!;
+      expect(text.translations.en).toBeDefined();
+      expect(text.translations.zh).toBeUndefined();
+      expect(item.status).toBe("awaiting_translation");
+      expect(item.rank).toBe(index + 1);
+      if (index) expect(item.englishWords).toBeGreaterThanOrEqual(mandarinBacklog.items[index - 1].englishWords);
+    });
+  });
   it("contains hundreds of distinct, complete short works with honest language coverage", () => {
     expect(TEXT_TEMPLATES.length).toBeGreaterThan(600);
     expect(new Set(TEXT_TEMPLATES.map(t=>t.id)).size).toBe(TEXT_TEMPLATES.length);
