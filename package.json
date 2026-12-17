@@ -9,7 +9,10 @@
     "onlyBuiltDependencies": [
       "esbuild",
       "sharp"
-    ]
+    ],
+    "patchedDependencies": {
+      "@freeappstore/sdk@0.22.18": "patches/@freeappstore__sdk@0.22.18.patch"
+    }
   },
   "scripts": {
     "dev": "pnpm --filter @lingualisten/web dev",

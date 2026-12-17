@@ -1,3 +1,4 @@
+import { usePlaybackUpdateGuard } from '../hooks/usePlaybackUpdateGuard';
 import { readingPlaybackRates } from "../hooks/readingPlaybackRates";
 import { useCallback, useEffect, useMemo, useRef } from "react";
 import { PageHeader, useSetting, useToast } from "@freeappstore/sdk/ui";
@@ -140,6 +141,7 @@ export function PlayerScreen({
     pauseMs,
     onPlaybackStarted: () => recordPlayed(templateId),
   });
+  usePlaybackUpdateGuard(session.state);
 
   useEffect(() => {
     if (!active && session.state === "playing") session.pause();

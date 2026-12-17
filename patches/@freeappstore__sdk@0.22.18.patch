@@ -1,0 +1,99 @@
+diff --git a/dist/pwa.d.ts b/dist/pwa.d.ts
+index 5ce51dcd9e98ddd7329e2c3235564d8050b28448..eb5ba8158030f5869230253cdc632df3730128ef 100644
+--- a/dist/pwa.d.ts
++++ b/dist/pwa.d.ts
+@@ -1,8 +1,10 @@
+-/** Update activation and page reload are deliberately separate user actions. */
++/** Update activation and reload are separate by default; apps may opt into one-click updates. */
+ export interface PwaOptions {
+     /** Disable initialization in development or other non-PWA contexts. Defaults to true. */
+     enabled?: boolean;
+     swUrl?: string;
++    /** Reload after this tab accepts and activates an update, if busy guards allow. */
++    reloadOnActivate?: boolean;
+     /** Describe only features which actually work without a server. */
+     offlineFeatures?: string[];
+     /** Called at the moment of each action. Throwing also blocks the action. */
+diff --git a/dist/pwa.js b/dist/pwa.js
+index f13a75b7360395baf40d144a762ad76bcd4885cd..28b91d1b0ef2f16373617a4b4ae9b4bd7149a42a 100644
+--- a/dist/pwa.js
++++ b/dist/pwa.js
+@@ -57,6 +57,8 @@ export function startPwa(options = {}) {
+     let disposed = false;
+     let activated = false;
+     let activating = false;
++    let reloadRequested = false;
++    let activationError = '';
+     const installOwner = Symbol('PWA controller');
+     let controller = navigator.serviceWorker?.controller;
+     const panel = document.createElement('aside');
+@@ -96,9 +98,11 @@ export function startPwa(options = {}) {
+         const waiting = Boolean(registration?.waiting);
+         panel.hidden =
+             dismissed ||
+-                (!waiting && !activated && (navigator.onLine || !options.offlineFeatures?.length));
++                (!waiting && !activated && !activationError && (navigator.onLine || !options.offlineFeatures?.length));
+         status.textContent = blocked
+             ? 'Save or finish what you are doing, then try again.'
++            : activationError
++                ? activationError
+             : activated
+                 ? 'Update activated. Reload when your work is saved.'
+                 : waiting
+@@ -121,11 +125,15 @@ export function startPwa(options = {}) {
+         if (disposed || activating || busy() || !worker)
+             return false;
+         activating = true;
++        reloadRequested = Boolean(options.reloadOnActivate);
++        activationError = '';
+         try {
+             worker.postMessage({ type: 'SKIP_WAITING' });
+         }
+         catch (error) {
+             activating = false;
++            reloadRequested = false;
++            activationError = 'The update could not start. Try again, or close all windows of this app and reopen it.';
+             options.onError?.(error);
+             render();
+             return false;
+@@ -139,6 +147,7 @@ export function startPwa(options = {}) {
+             activated = worker.state === 'activated';
+             activating = false;
+             changedState();
++            finishActivation();
+         };
+         worker.addEventListener('statechange', settle);
+         clearTimeout(retryTimer);
+@@ -146,11 +155,24 @@ export function startPwa(options = {}) {
+             if (!activating)
+                 return;
+             activating = false;
++            reloadRequested = false;
++            activationError = 'The update did not start. Try again, or close all windows of this app and reopen it.';
++            options.onError?.(new Error('PWA update activation timed out.'));
+             render();
+         }, 10_000);
+         render();
+         return true;
+     }
++    function finishActivation() {
++        if (!activated || !reloadRequested)
++            return;
++        reloadRequested = false;
++        activationError = '';
++        clearTimeout(retryTimer);
++        // Only the tab whose user accepted the update may reload, and guards
++        // are checked again after activation in case new work has started.
++        reload();
++    }
+     function reload() {
+         if (disposed || !activated || busy())
+             return false;
+@@ -187,6 +209,7 @@ export function startPwa(options = {}) {
+         }
+         controller = next;
+         changedState();
++        finishActivation();
+     };
+     const watched = new Set();
+     const watch = () => {
