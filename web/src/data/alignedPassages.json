@@ -30,7 +30,13 @@
             "review": "model-reviewed; not independently human-reviewed",
             "sourceSha256": "b7a2f6f730edc78edf234e6910c6f4071f0b30e249668b91d7931446a37e01eb",
             "targetSha256": "229aca6499c140011b8aed9a92fc60ee3ca19960532f8f4c1886eb520b8396aa",
-            "reason": "Correct cap (not piece of cloth), voluntary refusal (not inability), and explicit gift/fit/naming group map. Targeted issue #26 defect repair, not a bulk translation sample."
+            "reason": "Correct cap (not piece of cloth), voluntary refusal (not inability), and explicit gift/fit/naming group map. Targeted issue #26 defect repair, not a bulk translation sample.",
+            "reviewRecord": {
+              "reviewer": "GPT-6 / independent alignment_quality_docs agent",
+              "method": "Read the three exact English/Mandarin pairs and neighbouring source context; verify gift/material, cap fit and voluntary refusal, naming consequence, source/target reconstruction and SHA-256 hashes.",
+              "decision": "Accepted for this passage only; model review, no independent bilingual human or audio review.",
+              "limitations": "Does not certify other Little Red-Cap passages. Known neighbouring machine-translation quality concerns remain."
+            }
           }
         }
       },
