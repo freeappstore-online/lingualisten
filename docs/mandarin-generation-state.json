@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "checkedAt": "2026-12-17T13:01:46.661Z",
+  "checkedAt": "2026-12-17T13:08:40.262Z",
   "profileId": "opus-mt-en-zh-xenova-046f55a-q8-v1",
   "priorityBasis": "Editorial familiar-title selection; not measured reader popularity. Explicit owner request puts exact Little Red-Cap first.",
   "works": [
@@ -13,7 +13,7 @@
       "total": 70,
       "published": 70,
       "state": "published",
-      "alignedPublished": 52,
+      "alignedPublished": 54,
       "defaultOversized": 13,
       "defaultOversizedAligned": 13
     },
@@ -26,9 +26,9 @@
       "total": 5,
       "published": 5,
       "state": "published",
-      "alignedPublished": 0,
+      "alignedPublished": 3,
       "defaultOversized": 1,
-      "defaultOversizedAligned": 0
+      "defaultOversizedAligned": 1
     },
     {
       "id": "aesop-the-fox-and-the-grapes-f5ee9a14",
@@ -39,7 +39,7 @@
       "total": 3,
       "published": 3,
       "state": "published",
-      "alignedPublished": 0,
+      "alignedPublished": 2,
       "defaultOversized": 0,
       "defaultOversizedAligned": 0
     },
@@ -52,9 +52,9 @@
       "total": 5,
       "published": 5,
       "state": "published",
-      "alignedPublished": 0,
+      "alignedPublished": 3,
       "defaultOversized": 1,
-      "defaultOversizedAligned": 0
+      "defaultOversizedAligned": 1
     },
     {
       "id": "aesop-the-town-mouse-and-the-country-mouse-ca5f1d0f",
@@ -65,11 +65,11 @@
       "total": 11,
       "published": 11,
       "state": "published",
-      "alignedPublished": 0,
+      "alignedPublished": 10,
       "defaultOversized": 2,
-      "defaultOversizedAligned": 0
+      "defaultOversizedAligned": 2
     }
   ],
-  "generated": 100,
-  "reused": 194
+  "generated": 84,
+  "reused": 294
 }
