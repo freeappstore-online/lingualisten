@@ -5,6 +5,7 @@ on:
     paths:
       - 'web/src/data/**'
       - 'web/src/narration/**'
+      - 'web/src/reading/passageChunks.ts'
       - 'web/scripts/register-narration.mjs'
       - '.github/workflows/community-narration.yml'
   workflow_dispatch:
