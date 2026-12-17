@@ -169,3 +169,38 @@ input, select, textarea {
   font-size: max(16px, 1rem);
 }
 }
+
+/* Keep country search and actions reachable without covering the author list
+   on short landscape screens, including the shared Huge text preference. */
+@media (max-height: 450px) and (orientation: landscape) {
+  .authors-toolbar {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 4px 8px;
+    padding: 8px;
+  }
+
+  .authors-toolbar input {
+    grid-column: 1;
+    grid-row: 1;
+    min-height: 44px;
+    height: 44px;
+  }
+
+  .authors-toolbar-actions {
+    grid-column: 2;
+    grid-row: 1;
+    margin-top: 0;
+  }
+
+  .authors-toolbar-actions button {
+    min-height: 44px;
+    padding-block: 4px;
+  }
+
+  .authors-toolbar [role="status"] {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    margin-top: 0;
+  }
+}
