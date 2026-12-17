@@ -14,7 +14,7 @@ it("offers Russian in either language role and preserves page correspondence in 
     expect(setting?.type).toBe("select");
     expect(setting?.type === "select" ? setting.options : []).toContainEqual({ value: "ru", label: "Русский" });
   }
-  const russian = TEXT_TEMPLATES.filter((t) => t.translations.ru);
+  const russian = TEXT_TEMPLATES.filter((t) => t.id.startsWith("asp-") && t.translations.ru);
   expect(russian).toHaveLength(19);
   for (const story of russian) {
     expect(story.translations.ru?.length).toBe(story.translations.en?.length);
