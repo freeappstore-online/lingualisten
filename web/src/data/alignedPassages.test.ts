@@ -1,6 +1,6 @@
 import { createHash } from 'node:crypto';
 import { describe, expect, it } from 'vitest';
-import { ALIGNED_PASSAGES, applyMandarinPassageCorrections, getAlignedPassageParts } from './alignedPassages';
+import { ALIGNED_PASSAGES, applyMandarinPassageCorrections, getAlignedPassageParts, matchesAlignedSource } from './alignedPassages';
 import { TEXT_TEMPLATES } from './texts';
 import { narrationBacklog } from '../narration/backlog';
 
@@ -16,6 +16,9 @@ describe('source-bound bilingual subpassages', () => {
     expect(createHash('sha256').update(entry.targetText).digest('hex')).toBe(entry.provenance.targetSha256);
     expect(entry.parts.map(part => part.source).join(' ')).toBe(entry.sourceText);
     expect(entry.parts.map(part => part.target).join('')).toBe(entry.targetText);
+    expect(createHash('sha256').update(JSON.stringify(work.translations.en)).digest('hex')).toBe(ALIGNED_PASSAGES.works[id].sourceSha256);
+    expect(matchesAlignedSource(id, work.translations.en)).toBe(true);
+    expect(matchesAlignedSource(id, work.translations.en!.map((text, index) => index === 0 ? 'Changed neighbouring context.' : text))).toBe(false);
   });
   it('uses explicit semantic parts in either learning direction and rejects stale source/target', () => {
     expect(getAlignedPassageParts(id, 1, 'en', 'zh', entry.sourceText, entry.targetText)).toEqual(entry.parts.map(p => ({ learn: p.source, known: p.target })));
@@ -23,6 +26,9 @@ describe('source-bound bilingual subpassages', () => {
     expect(getAlignedPassageParts(id, 1, 'en', 'zh', `${entry.sourceText}!`, entry.targetText)).toBeUndefined();
     expect(getAlignedPassageParts(id, 1, 'en', 'zh', entry.sourceText, entry.supersededTargetText!)).toBeUndefined();
     expect(getAlignedPassageParts(id, 1, 'en', 'ru', entry.sourceText, entry.targetText)).toBeUndefined();
+    const corrupted = structuredClone(ALIGNED_PASSAGES);
+    corrupted.works[id].passages[1].parts[0].target = 'Unrelated target.';
+    expect(getAlignedPassageParts(id, 1, 'en', 'zh', entry.sourceText, entry.targetText, corrupted)).toBeUndefined();
   });
   it('does not overwrite an updated editor rendition with the targeted correction', () => {
     const original = TEXT_TEMPLATES.find(text => text.id === id)!;

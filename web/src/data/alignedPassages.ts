@@ -10,9 +10,17 @@ export interface AlignedPassage {
 }
 export interface AlignedPassageData {
   version: number;
-  works: Record<string, { sourceSha256: string; passages: Record<string, AlignedPassage> }>;
+  works: Record<string, { sourceSha256: string; sourcePassages: string[]; passages: Record<string, AlignedPassage> }>;
 }
 export const ALIGNED_PASSAGES = data as AlignedPassageData;
+export function matchesAlignedSource(id: string, source: readonly string[] | undefined): boolean {
+  return !!source && JSON.stringify(ALIGNED_PASSAGES.works[id]?.sourcePassages) === JSON.stringify(source);
+}
+const compact = (text: string) => text.replace(/\s+/gu, '');
+const validEntry = (entry: AlignedPassage) => entry.parts.length > 0 &&
+  entry.parts.every(part => part.source.trim() && part.target.trim()) &&
+  entry.parts.map(part => part.source).join(' ') === entry.sourceText &&
+  compact(entry.parts.map(part => part.target).join('')) === compact(entry.targetText);
 
 /** Explicit translations of source units, never inferred by splitting the target. */
 export function getAlignedPassageParts(id: string, index: number, learnLang: string, knownLang: string,
@@ -21,9 +29,7 @@ export function getAlignedPassageParts(id: string, index: number, learnLang: str
   const entry = records.works[id]?.passages[index];
   const source = learnLang === 'en' ? learnText : knownText;
   const target = learnLang === 'zh' ? learnText : knownText;
-  if (!entry || entry.sourceText !== source || entry.targetText !== target || !entry.parts.length ||
-    entry.parts.some(part => !part.source.trim() || !part.target.trim()) ||
-    entry.parts.map(part => part.source).join(' ') !== source) return;
+  if (!entry || entry.sourceText !== source || entry.targetText !== target || !validEntry(entry)) return;
   return entry.parts.map(part => learnLang === 'en' ? { learn: part.source, known: part.target } : { learn: part.target, known: part.source });
 }
 
@@ -31,18 +37,20 @@ export function getAlignedPassageParts(id: string, index: number, learnLang: str
 export function applyMandarinPassageCorrections(text: TextTemplate): TextTemplate {
   const entries = ALIGNED_PASSAGES.works[text.id]?.passages;
   const en = text.translations.en, zh = text.translations.zh;
-  if (!entries || !en || !zh) return text;
+  if (!entries || !en || !zh || !matchesAlignedSource(text.id, en)) return text;
   const next = [...zh];
-  let changed = false;
+  let changed = false, assistantChanged = false;
   for (const [key, entry] of Object.entries(entries)) {
     const index = Number(key);
-    if (entry.provenance.origin === 'assistant-correction' && en[index] === entry.sourceText &&
-      zh[index] === entry.supersededTargetText) { next[index] = entry.targetText; changed = true; }
+    const assistant = entry.provenance.origin === 'assistant-correction';
+    const model = entry.provenance.origin === 'model' && entry.parts.every(part => part.version?.id.startsWith('model:') && part.version.contentHash && part.version.runUrl);
+    if ((assistant || model) && validEntry(entry) && en[index] === entry.sourceText &&
+      zh[index] === entry.supersededTargetText) { next[index] = entry.targetText; changed = true; assistantChanged ||= assistant; }
   }
   if (!changed) return text;
   const credit = text.translationCredits?.zh;
   return { ...text, translations: { ...text.translations, zh: next },
     translationCredits: credit ? { ...text.translationCredits, zh: { ...credit,
-      translator: `${credit.translator}; targeted GPT-6 / OpenAI assistant correction`,
-      note: `${credit.note ?? ''} Passage 2 contains a source-bound assistant correction (CC0), recorded in alignedPassages.json; no human review or FAS version ID is claimed for that correction.` } } : text.translationCredits };
+      translator: `${credit.translator}; ${assistantChanged ? 'targeted GPT-6 / OpenAI assistant correction' : 'source-aligned OPUS-MT clause rendition'}`,
+      note: `${credit.note ?? ''} ${assistantChanged ? 'Passage 2 contains a source-bound assistant correction (CC0), recorded in alignedPassages.json; no human review or FAS version ID is claimed for that correction.' : 'Source-aligned clause renditions and their shared FAS version IDs are recorded in alignedPassages.json; machine-generated without human review.'}` } } : text.translationCredits };
 }
