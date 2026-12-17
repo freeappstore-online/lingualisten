@@ -1,4 +1,4 @@
-import { type ReactNode, useEffect, useState, useCallback } from "react";
+import { useEffect, useState, useCallback } from "react";
 import { initApp } from "@freeappstore/sdk";
 import {
   type NavItem,
@@ -77,70 +77,44 @@ const ABOUT =
   `it, adjust speed (0.6×–1.2×) and the pause between sentences. All content and progress are ` +
   `stored on your device.`;
 
-// ── App ───────────────────────────────────────────────────────────────────────
-export default function App() {
-  const [path, setPath] = useState<string>(window.location.pathname);
-  const [playerTemplateId, setPlayerTemplateId] = useState<string | null>(null);
-  const toast = useToast();
-
+// Hooks that consume Shell contexts must be rendered below Shell.
+function LanguageWarning() {
   const [learnLang] = useSetting<string>("learnLang");
   const [knownLang] = useSetting<string>("knownLang");
+  const toast = useToast();
+  useEffect(() => {
+    if (learnLang === knownLang) {
+      toast.show("Learning and known languages should be different", { variant: "error" });
+    }
+  }, [learnLang, knownLang, toast]);
+  return null;
+}
 
+export default function App() {
+  const [path, setPath] = useState(() => window.location.pathname);
   const navigate = useCallback((href: string) => {
-    setPath(href);
-    setPlayerTemplateId(null);
     window.history.pushState({}, "", href);
+    setPath(new URL(href, window.location.href).pathname);
   }, []);
 
   useEffect(() => {
-    const onPop = () => {
-      setPath(window.location.pathname);
-      setPlayerTemplateId(null);
-    };
+    const onPop = () => setPath(window.location.pathname);
     window.addEventListener("popstate", onPop);
     return () => window.removeEventListener("popstate", onPop);
   }, []);
 
-  // Warn if same language selected
-  useEffect(() => {
-    if (learnLang !== "" && learnLang === knownLang) {
-      toast.show("Learning and known languages should be different", { variant: "error" });
-    }
-  }, [learnLang, knownLang, toast]);
-
-  const handleSelectText = useCallback((templateId: string) => {
-    setPlayerTemplateId(templateId);
-    window.history.pushState({}, "", `/player/${templateId}`);
-  }, []);
-
-  const handleBack = useCallback(() => {
-    setPlayerTemplateId(null);
-    setPath("/");
-    window.history.pushState({}, "", "/");
-  }, []);
-
-  const SCREENS: Record<string, () => ReactNode> = {
-    "/": () =>
-      playerTemplateId !== null ? (
-        <PlayerScreen templateId={playerTemplateId} onBack={handleBack} />
-      ) : (
-        <LibraryScreen onSelect={handleSelectText} />
-      ),
-    "/progress": () => <ProgressScreen />,
-  };
-
-  const Screen = SCREENS[path] ?? SCREENS["/"];
-
+  const templateId = path.startsWith("/player/") ? path.slice("/player/".length) : null;
   return (
-    <Shell
-      app={fas}
-      appName="LinguaListen"
-      nav={NAV}
-      onNavigate={navigate}
-      settings={SETTINGS}
-      about={ABOUT}
-    >
-      {Screen?.() ?? null}
+    <Shell app={fas} appName="LinguaListen" nav={NAV} onNavigate={navigate}
+      settings={SETTINGS} about={ABOUT} statusBar={templateId === null}>
+      <LanguageWarning />
+      {templateId !== null ? (
+        <PlayerScreen key={templateId} templateId={templateId} onBack={() => navigate("/")} />
+      ) : path === "/progress" ? (
+        <ProgressScreen />
+      ) : (
+        <LibraryScreen onSelect={(id) => navigate(`/player/${id}`)} />
+      )}
     </Shell>
   );
 }

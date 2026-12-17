@@ -1,0 +1,113 @@
+// @vitest-environment happy-dom
+import { act } from "react";
+import { createRoot, type Root } from "react-dom/client";
+import { afterEach, beforeEach, expect, it, vi } from "vitest";
+import { useListenSession, type ListenSession, type ListenSessionOptions } from "./useListenSession";
+
+class Utterance {
+  lang = "";
+  rate = 1;
+  onend: (() => void) | null = null;
+  onerror: ((event: { error: string }) => void) | null = null;
+  constructor(public text: string) {}
+}
+let session: ListenSession;
+let options: ListenSessionOptions;
+let root: Root;
+let host: HTMLDivElement;
+let spoken: Utterance[];
+function Harness() {
+  session = useListenSession(options);
+  return null;
+}
+beforeEach(async () => {
+  vi.useFakeTimers();
+  vi.stubGlobal("IS_REACT_ACT_ENVIRONMENT", true);
+  vi.stubGlobal("SpeechSynthesisUtterance", Utterance);
+  spoken = [];
+  vi.stubGlobal("speechSynthesis", {
+    speak: vi.fn((utterance: Utterance) => spoken.push(utterance)),
+    // Deliberately does not emit onend/onerror: browsers may omit these on cancel.
+    cancel: vi.fn(), pause: vi.fn(), resume: vi.fn(),
+  });
+  options = {
+    sentences: [{ learn: "Bonjour", known: "Hello" }, { learn: "Salut", known: "Hi" }],
+    learnLang: "fr", knownLang: "en", mode: "alternating", rate: 1, pauseMs: 800,
+  };
+  host = document.createElement("div");
+  document.body.append(host);
+  root = createRoot(host);
+  await act(async () => root.render(<Harness />));
+});
+afterEach(async () => {
+  await act(async () => root.unmount());
+  host.remove();
+  vi.useRealTimers();
+  vi.unstubAllGlobals();
+});
+async function action(callback: () => void) { await act(async () => callback()); }
+async function tick(ms = 800) { await act(async () => vi.advanceTimersByTimeAsync(ms)); }
+async function end() { await action(() => spoken.at(-1)!.onend?.()); }
+
+it("pauses during the gap without hanging on resume or speaking the next half early", async () => {
+  await action(() => session.play());
+  expect(spoken.map((s) => s.text)).toEqual(["Bonjour"]);
+  await end();
+  await action(() => session.pause());
+  await tick();
+  expect(spoken).toHaveLength(1);
+  expect(session.state).toBe("paused");
+  await action(() => session.resume());
+  expect(spoken.map((s) => s.text)).toEqual(["Bonjour", "Hello"]);
+});
+
+it("ignores late speech events when stopping, restarting and replaying", async () => {
+  await action(() => session.play());
+  const old = spoken[0];
+  await action(() => session.stop());
+  await action(() => session.play());
+  await action(() => { old.onend?.(); old.onerror?.({ error: "interrupted" }); });
+  await tick(3000);
+  expect(spoken.map((s) => s.text)).toEqual(["Bonjour", "Bonjour"]);
+  expect(session.state).toBe("playing");
+  const previous = spoken.at(-1)!;
+  await action(() => session.replaySentence(1, "known"));
+  expect(spoken.at(-1)?.text).toBe("Hi");
+  await action(() => previous.onend?.());
+  await end();
+  await tick(3000);
+  expect(session.state).toBe("idle");
+  expect(spoken).toHaveLength(3);
+});
+
+it("reports synthesis failures without marking a text complete", async () => {
+  await action(() => session.play());
+  await action(() => spoken[0].onerror?.({ error: "language-unavailable" }));
+  expect(session.state).toBe("error");
+  expect(session.error).toContain("language-unavailable");
+  await tick(5000);
+  expect(spoken).toHaveLength(1);
+});
+
+it("uses updated speed and pause values for subsequent speech and completes only a full sequence", async () => {
+  options.mode = "learnOnly";
+  await action(() => root.render(<Harness />));
+  await action(() => session.play());
+  options = { ...options, rate: 0.6, pauseMs: 200 };
+  await action(() => root.render(<Harness />));
+  await end();
+  await tick(200);
+  expect(spoken.at(-1)?.text).toBe("Salut");
+  expect(spoken.at(-1)?.rate).toBe(0.6);
+  await end();
+  await tick(200);
+  expect(session.state).toBe("done");
+});
+
+it("cancels pending gaps and speech when leaving the player", async () => {
+  await action(() => session.play());
+  await end();
+  await action(() => root.render(null));
+  await tick(5000);
+  expect(spoken).toHaveLength(1);
+});

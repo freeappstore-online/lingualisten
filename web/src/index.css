@@ -92,34 +92,7 @@
   color-scheme: dark;
 }
 
-/* ── System dark mode fallback ───────────────────────────────────────────── */
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --paper: #0f172a;
-    --paper-deep: #1e293b;
-    --ink: #f1f5f9;
-    --ink-strong: #ffffff;
-    --muted: #94a3b8;
-    --line: #1e293b;
-    --line-strong: #334155;
-    --panel: #1e293b;
-    --accent: #3b82f6;
-    --accent-soft: #1e3a5f;
-    --accent-deep: #60a5fa;
-    --accent-hover: #60a5fa;
-    --mint: #34d399;
-    --mint-soft: #064e3b;
-    --mint-deep: #6ee7b7;
-    --success: #4ade80;
-    --success-soft: #14532d;
-    --warning: #fbbf24;
-    --warning-soft: #451a03;
-    --danger: #f87171;
-    --danger-soft: #450a0a;
-    color-scheme: dark;
-  }
-}
-
+@layer base {
 /* ── Base ────────────────────────────────────────────────────────────────── */
 *, *::before, *::after {
   box-sizing: border-box;
@@ -189,4 +162,10 @@ input[type="range"]:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
   border-radius: 4px;
+}
+
+
+input, select, textarea {
+  font-size: max(16px, 1rem);
+}
 }

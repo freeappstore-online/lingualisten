@@ -42,7 +42,7 @@ export function LibraryScreen({ onSelect }: LibraryScreenProps) {
       <PageHeader title="Library" />
 
       {/* Language pair badge */}
-      <div className="flex items-center gap-2 px-4">
+      <div className="flex flex-wrap items-center gap-2 px-4">
         <span className="inline-flex items-center gap-1.5 rounded-full bg-[var(--accent-soft)] text-[var(--accent-deep)] px-3 py-1 text-sm font-semibold">
           <span>{learnLabel}</span>
           <span aria-hidden="true">→</span>

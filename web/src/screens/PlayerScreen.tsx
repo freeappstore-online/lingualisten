@@ -14,11 +14,12 @@ function isStringArray(v: unknown): v is string[] {
   return Array.isArray(v) && v.every((x) => typeof x === "string");
 }
 
-function markListened(templateId: string): void {
+function markListened(templateId: string): boolean {
   const result = getPreference<string[]>("lingualisten", "listenedIds", isStringArray);
-  const current: string[] = result.ok ? (result.value ?? []) : [];
-  if (current.includes(templateId)) return;
-  setPreference("lingualisten", "listenedIds", [...current, templateId], isStringArray);
+  if (!result.ok) return false;
+  const current = result.value ?? [];
+  if (current.includes(templateId)) return true;
+  return setPreference("lingualisten", "listenedIds", [...current, templateId], isStringArray).ok;
 }
 
 // ── Sub-components ────────────────────────────────────────────────────────────
@@ -81,10 +82,12 @@ export function PlayerScreen({ templateId, onBack }: PlayerScreenProps) {
   const prevState = useRef(session.state);
   useEffect(() => {
     if (prevState.current !== "done" && session.state === "done") {
-      markListened(templateId);
+      if (!markListened(templateId)) {
+        toast.show("Finished listening, but progress could not be saved on this device.", { variant: "error" });
+      }
     }
     prevState.current = session.state;
-  }, [session.state, templateId]);
+  }, [session.state, templateId, toast]);
 
   // Auto-scroll active sentence into view
   const sentenceRefs = useRef<(HTMLLIElement | null)[]>([]);
@@ -96,7 +99,7 @@ export function PlayerScreen({ templateId, onBack }: PlayerScreenProps) {
   }, [session.activeSentenceIndex, session.state]);
 
   const ttsSupported =
-    typeof window !== "undefined" && "speechSynthesis" in window;
+    typeof window !== "undefined" && "speechSynthesis" in window && "SpeechSynthesisUtterance" in window;
 
   const handlePlay = useCallback(() => {
     if (!ttsSupported) {
@@ -143,7 +146,7 @@ export function PlayerScreen({ templateId, onBack }: PlayerScreenProps) {
   const isDone = session.state === "done";
 
   return (
-    <div className="flex flex-col gap-0 pb-28">
+    <div className="flex flex-col gap-0 pb-[calc(7rem+env(safe-area-inset-bottom,0px))]">
       {/* Header */}
       <PageHeader title={bilingualText.title} />
 
@@ -154,7 +157,7 @@ export function PlayerScreen({ templateId, onBack }: PlayerScreenProps) {
             session.stop();
             onBack();
           }}
-          className="flex items-center gap-1.5 text-sm text-[var(--accent)] font-medium hover:underline focus-visible:outline-2 focus-visible:outline-[var(--accent)] rounded"
+          className="flex min-h-11 items-center gap-1.5 text-sm text-[var(--accent)] font-medium hover:underline focus-visible:outline-2 focus-visible:outline-[var(--accent)] rounded"
           aria-label="Back to library"
         >
           <svg
@@ -187,7 +190,7 @@ export function PlayerScreen({ templateId, onBack }: PlayerScreenProps) {
                 onClick={() => setPlayMode(m)}
                 aria-pressed={playMode === m}
                 className={[
-                  "flex items-center gap-1.5 rounded-xl px-3 py-1.5 text-sm font-medium border transition-colors",
+                  "flex min-h-11 items-center gap-1.5 rounded-xl px-3 py-1.5 text-sm font-medium border transition-colors",
                   playMode === m
                     ? "bg-[var(--accent)] text-white border-[var(--accent)]"
                     : "bg-[var(--paper)] text-[var(--ink)] border-[var(--line)] hover:border-[var(--accent)]",
@@ -262,7 +265,7 @@ export function PlayerScreen({ templateId, onBack }: PlayerScreenProps) {
         </div>
 
         {/* Language legend */}
-        <div className="flex items-center gap-4 text-xs text-[var(--muted)]">
+        <div className="flex flex-wrap items-center gap-4 text-xs text-[var(--muted)]">
           <span className="flex items-center gap-1.5">
             <span
               className="inline-block w-2.5 h-2.5 rounded-full bg-[var(--accent)]"
@@ -280,6 +283,8 @@ export function PlayerScreen({ templateId, onBack }: PlayerScreenProps) {
           </span>
         </div>
       </div>
+
+      {session.error && <p role="alert" className="mx-4 mb-4 rounded-xl bg-danger-soft p-4 text-danger">{session.error}</p>}
 
       {/* Sentence list */}
       <ol className="flex flex-col gap-2 px-4" aria-label="Text sentences">
@@ -301,28 +306,28 @@ export function PlayerScreen({ templateId, onBack }: PlayerScreenProps) {
                   : "border-[var(--line)] bg-[var(--panel)]",
               ].join(" ")}
             >
-              <div className="flex items-start gap-2">
+              <div className="flex min-w-0 items-start gap-2">
                 <span
                   className="text-xs font-bold text-[var(--muted)] mt-1 w-5 shrink-0 tabular-nums"
                   aria-hidden="true"
                 >
                   {i + 1}
                 </span>
-                <div className="flex-1 flex flex-col gap-2">
+                <div className="min-w-0 flex-1 flex flex-col gap-2">
                   {/* Learning language */}
                   <button
                     onClick={() => handleSentenceClick(i, "learn")}
                     disabled={!ttsSupported}
                     aria-label={`Replay sentence ${i + 1} in ${learnLabel}. ${sentence.learn}`}
                     className={[
-                      "text-left w-full rounded-xl px-3 py-2 text-sm transition-colors",
+                      "text-left w-full min-h-11 break-words rounded-xl px-3 py-2 text-sm transition-colors",
                       learnActive
                         ? "bg-[var(--accent)] text-white font-semibold shadow-sm"
                         : "bg-[var(--paper)] text-[var(--ink)] border border-[var(--line)] hover:border-[var(--accent)] hover:bg-[var(--accent-soft)]",
                       !ttsSupported ? "cursor-default opacity-70" : "cursor-pointer",
                     ].join(" ")}
                   >
-                    <span className="flex items-start gap-2">
+                    <span className="flex min-w-0 items-start gap-2">
                       <span
                         className={[
                           "inline-block w-2 h-2 rounded-full shrink-0 mt-1",
@@ -341,14 +346,14 @@ export function PlayerScreen({ templateId, onBack }: PlayerScreenProps) {
                       disabled={!ttsSupported}
                       aria-label={`Replay sentence ${i + 1} in ${knownLabel}. ${sentence.known}`}
                       className={[
-                        "text-left w-full rounded-xl px-3 py-2 text-sm transition-colors",
+                        "text-left w-full min-h-11 break-words rounded-xl px-3 py-2 text-sm transition-colors",
                         knownActive
                           ? "bg-[var(--accent)] text-white font-semibold shadow-sm"
                           : "bg-[var(--paper)] text-[var(--muted)] border border-[var(--line)] hover:border-[var(--accent)] hover:bg-[var(--accent-soft)] hover:text-[var(--ink)]",
                         !ttsSupported ? "cursor-default opacity-70" : "cursor-pointer",
                       ].join(" ")}
                     >
-                      <span className="flex items-start gap-2">
+                      <span className="flex min-w-0 items-start gap-2">
                         <span
                           className={[
                             "inline-block w-2 h-2 rounded-full shrink-0 mt-1 opacity-50",
@@ -368,14 +373,14 @@ export function PlayerScreen({ templateId, onBack }: PlayerScreenProps) {
       </ol>
 
       {/* ── Sticky playback bar ───────────────────────────────────────────── */}
-      <div className="fixed bottom-[18px] left-0 right-0 z-30 flex justify-center pointer-events-none px-4">
+      <div className="fixed bottom-[calc(18px+env(safe-area-inset-bottom,0px))] left-0 right-0 z-30 flex justify-center pointer-events-none px-4">
         <div className="pointer-events-auto w-full max-w-lg rounded-2xl bg-[var(--paper)] border border-[var(--line)] shadow-xl px-4 py-3 flex items-center gap-3">
           {/* Stop button */}
           {(isPlaying || isPaused || isDone) && (
             <button
               onClick={session.stop}
               aria-label="Stop playback"
-              className="flex items-center justify-center w-10 h-10 rounded-xl bg-[var(--panel)] border border-[var(--line)] text-[var(--ink)] hover:opacity-80 transition-opacity shrink-0"
+              className="flex items-center justify-center w-11 h-11 rounded-xl bg-[var(--panel)] border border-[var(--line)] text-[var(--ink)] hover:opacity-80 transition-opacity shrink-0"
             >
               <svg
                 aria-hidden="true"
