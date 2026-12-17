@@ -184,6 +184,7 @@ export default function App() {
     <Shell
       app={fas}
       appName="LinguaListen"
+      pinnedHeader
       nav={templateId || path === "/settings" ? [] : NAV}
       navPlacement="bottom"
       onNavigate={(href) =>
@@ -194,7 +195,7 @@ export default function App() {
       headerActions={
         path === "/settings" ? (
           <button
-            className="grid size-11 place-items-center rounded-full text-ink"
+            className="grid size-[44px] place-items-center rounded-full text-ink"
             aria-label="Close settings"
             onClick={() => navigate(returnHref())}
           >
@@ -204,7 +205,7 @@ export default function App() {
           <>
             {(templateId || currentAuthorId) && (
               <button
-                className="grid size-11 place-items-center rounded-full text-ink"
+                className="grid size-[44px] place-items-center rounded-full text-ink"
                 aria-label={
                   currentAuthorId ? "Back to authors" : "Back to library"
                 }
@@ -285,9 +286,9 @@ export default function App() {
                     ? "history"
                     : "all"
               }
-              onSelect={(id) => {
+              onSelect={(id, language) => {
                 readerReturn.current = path;
-                navigate(`/player/${id}`);
+                navigate(`/player/${id}${language ? `?readLanguage=${encodeURIComponent(language)}` : ""}`);
               }}
               state={libraryStates[path] ?? { query: "", limit: 24 }}
               onState={(state) =>

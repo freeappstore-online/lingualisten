@@ -1,4 +1,5 @@
 import { useMemo } from "react";
+import { authorProfile } from "../data/authors";
 import { catalogueMetadata } from "../data/catalogueMetadata";
 import type { TextTemplate } from "../data/texts";
 
@@ -7,7 +8,7 @@ export type LibraryFilterKey =
 export type LibraryFilterValues = Record<LibraryFilterKey, string>;
 export const DEFAULT_LIBRARY_FILTERS: LibraryFilterValues = {
   type: "all",
-  coverage: "bilingual",
+  coverage: "catalogue",
   length: "all",
   author: "all",
   label: "all",
@@ -32,7 +33,7 @@ export function LibraryFilters({
   const metadata = useMemo(() => available.map(catalogueMetadata), [available]);
   const values = (items: string[]) =>
     [...new Set(items)].sort().map((value) => ({ value, label: value }));
-  const unit = language === "zh" ? "characters" : "words";
+  const unit = filters.coverage === "catalogue" ? "words / CJK characters" : language === "zh" ? "characters" : "words";
   const fields: {
     key: LibraryFilterKey;
     label: string;
@@ -40,10 +41,11 @@ export function LibraryFilters({
   }[] = [
     {
       key: "coverage",
-      label: "Translation",
+      label: "Catalogue view",
       options: [
-        { value: "bilingual", label: "With known-language translation" },
-        { value: "all", label: "All in learning language" },
+        { value: "catalogue", label: "Full catalogue · all languages" },
+        { value: "bilingual", label: "Translated for my language pair" },
+        { value: "all", label: "In my learning language" },
       ],
     },
     {
@@ -87,6 +89,7 @@ export function LibraryFilters({
       label: "Country / cultural origin",
       options: [
         { value: "all", label: "All origins" },
+        ...[...new Map(metadata.flatMap(m => (authorProfile(m.author).countries ?? []).map(c => [c.code, c] as const))).values()].sort((a,b)=>a.name.localeCompare(b.name)).map(c => ({value:`author-country:${c.code}`,label:`${c.name} (author connection)`})),
         ...[
           ...new Map(
             metadata.flatMap((m) =>

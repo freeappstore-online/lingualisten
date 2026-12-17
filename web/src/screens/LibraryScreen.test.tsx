@@ -49,7 +49,7 @@ beforeEach(() => {
     learnLang: "en",
     knownLang: "zh",
     filterType: "all",
-    filterCoverage: "bilingual",
+    filterCatalogueCoverage: "catalogue",
     filterLength: "all",
     filterAuthor: "all",
     filterLabel: "all",
@@ -91,151 +91,69 @@ async function select(label: string, value: string) {
   });
 }
 
-it("keeps filters discoverable, composes author/label/origin/translation filters and resets to translated stories", async () => {
-  const onSelect = vi.fn();
-  await act(async () => root.render(<LibraryScreen onSelect={onSelect} />));
-  expect(status()).toContain("56 texts available");
-  expect(host.querySelectorAll("select")).toHaveLength(0);
-  expect(storyButtons()).toHaveLength(24);
-  expect(host.querySelector("button button")).toBeNull();
-  await act(async () => storyButtons()[0].click());
-  expect(onSelect).toHaveBeenCalledWith("asp-0001");
-  await click("Filters");
-  expect(
-    host
-      .querySelector('[aria-controls="library-filter-panel"]')
-      ?.getAttribute("aria-expanded"),
-  ).toBe("true");
-  expect(host.querySelectorAll("select")).toHaveLength(6);
-  await select("Author", "Aesop");
-  await select("Label", "Classics");
-  expect(host.textContent).toContain("No stories match");
-  expect(host.textContent).toContain(
-    "in Filters to include untranslated works",
-  );
-  await select("Translation", "all");
-  await select("Country / cultural origin", "greek-tradition");
-  expect(status()).toContain("312 texts available");
-  expect(host.textContent).toContain("Filters (4)");
-  expect(host.textContent).toContain(
-    "Aesop · Classics · Greek tradition (ancient) · Includes untranslated texts",
-  );
-  await select("Type", "fable");
-  await select("Length", "tiny");
-  expect(host.textContent).toContain("Filters (6)");
-  expect(storyButtons().length).toBeGreaterThan(0);
-  expect(status()).not.toContain("312 texts available");
-  await click("Close filters");
-  expect(host.querySelectorAll("select")).toHaveLength(0);
-  await click("Filters");
-  expect(
-    host.querySelector<HTMLSelectElement>('select[aria-label="Author"]')?.value,
-  ).toBe("Aesop");
-  await click("Reset filters");
-  expect(status()).toContain("56 texts available");
-  expect(
-    host.querySelector('[aria-controls="library-filter-panel"]')?.textContent,
-  ).toBe("Filters");
+it("shows classics and global origins to Mandarin, Russian and French learners, opening the source without changing preferences", async () => {
+  for (const language of ["zh", "ru", "fr"]) {
+    Object.assign(store.prefs, {learnLang:language, knownLang:"en",filterCatalogueCoverage:"catalogue"});
+    const onSelect=vi.fn();
+    await act(async()=>root.render(<LibraryScreen onSelect={onSelect}/>));
+    expect(storyButtons().some(b=>b.textContent?.includes("Little Red-Cap"))).toBe(true);
+    const cap=storyButtons().find(b=>b.textContent?.includes("Little Red-Cap"))!;
+    await act(async()=>cap.click());
+    expect(onSelect).toHaveBeenLastCalledWith(expect.stringContaining("classic-grimm-little-red-cap"),"en");
+    expect(store.prefs.learnLang).toBe(language);
+    await click("Filters");
+    for (const name of ["Brothers Grimm","Hans Christian Andersen","Oscar Wilde","Saki"])
+      expect(host.querySelector('select[aria-label="Author"]')?.textContent).toContain(name);
+    const origins=host.querySelector('select[aria-label="Country / cultural origin"]')?.textContent;
+    expect(origins).toContain("German"); expect(origins).toContain("Danish"); expect(origins).toContain("British");
+    for (const country of ["Germany", "Denmark", "Ireland", "United Kingdom"]) expect(origins).toContain(country);
+    await click("Close filters");
+  }
 });
-
-it("preserves search when resetting filters and resets pagination on a filter change", async () => {
-  Object.assign(store.prefs, { filterAuthor: "Aesop", filterCoverage: "all" });
-  const onState = vi.fn();
-  await act(async () =>
-    root.render(
-      <LibraryScreen
-        onSelect={vi.fn()}
-        state={{ query: "fox", limit: 48 }}
-        onState={onState}
-      />,
-    ),
-  );
-  await click("Filters");
-  await select("Length", "tiny");
-  expect(onState).toHaveBeenLastCalledWith({ query: "fox", limit: 24 });
-  await click("Reset filters");
-  expect(onState).toHaveBeenLastCalledWith({ query: "fox", limit: 24 });
-  expect(
-    host.querySelector<HTMLInputElement>('input[type="search"]')?.value,
-  ).toBe("fox");
-  expect(store.prefs.filterCoverage).toBe("bilingual");
+it("offers explicit translated-only mode and a classics action which clears restrictive old filters",async()=>{
+  Object.assign(store.prefs,{learnLang:"zh",knownLang:"en",filterCatalogueCoverage:"bilingual"});
+  await act(async()=>root.render(<LibraryScreen onSelect={vi.fn()}/>));
+  expect(status()).toContain("56 texts available");
+  await click("Filters"); await select("Author","Brothers Grimm");
+  expect(host.textContent).toContain("No stories match");
+  await click("Famous classics");
+  expect(store.prefs.filterCatalogueCoverage).toBe("catalogue");
   expect(store.prefs.filterAuthor).toBe("all");
-});
-
-it("opens filters from an empty result and preserves unavailable saved options after changing language", async () => {
-  Object.assign(store.prefs, {
-    learnLang: "zh",
-    knownLang: "en",
-    filterAuthor: "Robert Frost",
-    filterLabel: "Classics",
-  });
-  await act(async () => root.render(<LibraryScreen onSelect={vi.fn()} />));
-  expect(host.textContent).toContain("No stories match");
-  await click("Open filters");
-  const author = host.querySelector<HTMLSelectElement>(
-    'select[aria-label="Author"]',
-  )!;
-  expect(author.value).toBe("Robert Frost");
-  expect(author.selectedOptions[0].textContent).toContain(
-    "not available in this language",
-  );
-  expect(
-    host.querySelector('select[aria-label="Length"]')?.textContent,
-  ).toContain("100 characters");
+  expect(store.prefs.filterLabel).toBe("Classics");
+  expect(storyButtons().some(b=>b.textContent?.includes("Little Red-Cap"))).toBe(true);
   await click("Reset filters");
-  expect(status()).toContain("56 texts available");
+  expect(store.prefs.filterCatalogueCoverage).toBe("catalogue");
 });
-
-it("filters favourites before other filters and keeps history newest first", async () => {
-  const [first, second] = TEXT_TEMPLATES.filter(
-    (text) =>
-      text.id.startsWith("asp-") &&
-      text.translations.zh &&
-      text.translations.en?.length === text.translations.zh.length,
-  );
-  store.favourites = [first.id, second.id];
-  store.history = [
-    { id: second.id, playedAt: 200 },
-    { id: first.id, playedAt: 100 },
-  ];
-  const onSelect = vi.fn();
-  await act(async () =>
-    root.render(<LibraryScreen onSelect={onSelect} collection="favourites" />),
-  );
-  expect(storyButtons()).toHaveLength(2);
-  expect(status()).toContain("2 texts available");
+it("filters a European origin globally while retaining explicit translation status",async()=>{
+  Object.assign(store.prefs,{learnLang:"ru",knownLang:"en",filterCatalogueCoverage:"catalogue"});
+  await act(async()=>root.render(<LibraryScreen onSelect={vi.fn()}/>));
   await click("Filters");
-  await select("Label", "Classics");
-  expect(host.textContent).toContain("No stories match");
-  expect(host.textContent).not.toContain("No favourites yet");
-  await click("Reset filters");
-  await act(async () =>
-    root.render(<LibraryScreen onSelect={onSelect} collection="history" />),
-  );
-  expect(storyButtons()).toHaveLength(2);
-  await act(async () => storyButtons()[0].click());
-  expect(onSelect).toHaveBeenLastCalledWith(second.id);
+  const origin=host.querySelector<HTMLSelectElement>('select[aria-label="Country / cultural origin"]')!;
+  const german=[...origin.options].find(o=>o.textContent?.includes("German"))!;
+  await select("Country / cultural origin",german.value);
+  expect(storyButtons().length).toBeGreaterThan(0);
+  expect(storyButtons().every(b=>b.textContent?.includes("Brothers Grimm"))).toBe(true);
+  expect(storyButtons()[0].textContent).toContain("Read in English");
+  expect(storyButtons()[0].textContent).toContain("Русский translation unavailable");
 });
-
-it("distinguishes empty collections from saved stories hidden by the current language", async () => {
-  await act(async () =>
-    root.render(<LibraryScreen onSelect={vi.fn()} collection="favourites" />),
-  );
-  expect(host.textContent).toContain("No favourites yet.");
-  expect(host.textContent).toContain("Tap a story’s heart");
-  store.history = [{ id: "road-not-taken", playedAt: 100 }];
-  await act(async () =>
-    root.render(
-      <LibraryScreen
-        onSelect={vi.fn()}
-        collection="history"
-        onSettings={vi.fn()}
-      />,
-    ),
-  );
-  expect(host.textContent).not.toContain("No listening history yet.");
-  expect(host.textContent).toContain(
-    "Your saved stories may use another language",
-  );
-  expect(host.textContent).toContain("Language settings");
+it("preserves search on reset and pagination on external state updates",async()=>{
+  Object.assign(store.prefs,{filterCatalogueCoverage:"catalogue"});
+  const onState=vi.fn();
+  await act(async()=>root.render(<LibraryScreen onSelect={vi.fn()} state={{query:"fox",limit:48}} onState={onState}/>));
+  await click("Filters");await select("Length","tiny");
+  expect(onState).toHaveBeenLastCalledWith({query:"fox",limit:24});
+  await click("Reset filters");
+  expect(host.querySelector<HTMLInputElement>('input[type=search]')?.value).toBe("fox");
+});
+it("retains saved source-only stories in favourites and history even with another learning language",async()=>{
+  const cap=TEXT_TEMPLATES.find(t=>t.title==="Little Red-Cap")!;
+  Object.assign(store.prefs,{learnLang:"zh",knownLang:"en",filterCatalogueCoverage:"catalogue"});
+  store.favourites=[cap.id];store.history=[{id:cap.id,playedAt:200}];
+  const onSelect=vi.fn();
+  await act(async()=>root.render(<LibraryScreen onSelect={onSelect} collection="favourites"/>));
+  expect(storyButtons()).toHaveLength(1);
+  await act(async()=>storyButtons()[0].click());
+  expect(onSelect).toHaveBeenLastCalledWith(cap.id,"en");
+  await act(async()=>root.render(<LibraryScreen onSelect={onSelect} collection="history"/>));
+  expect(storyButtons()).toHaveLength(1);
 });

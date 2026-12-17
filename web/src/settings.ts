@@ -92,7 +92,7 @@ export const PREFERENCES: SettingDefinition[] = [
 ];
 export const FILTER_KEYS = [
   "filterType",
-  "filterCoverage",
+  "filterCatalogueCoverage",
   "filterLength",
   "filterAuthor",
   "filterLabel",
@@ -104,6 +104,6 @@ export const SETTINGS: SettingDefinition[] = [
     key,
     label: key,
     type: "text" as const,
-    default: key === "filterCoverage" ? "bilingual" : "all",
+    default: key === "filterCatalogueCoverage" ? "catalogue" : "all",
   })),
 ];

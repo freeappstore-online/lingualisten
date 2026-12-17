@@ -19,6 +19,7 @@ export function CatalogueCoverage({
   onIncludeUntranslated: () => void;
   onAuthors?: () => void;
 }) {
+  if (coverage === "catalogue") return null;
   const search = query.trim().toLocaleLowerCase();
   const matchingTexts = texts.filter((text) =>
     `${text.title} ${text.author} ${text.translationCredits?.[learnLang]?.title ?? ""}`
@@ -82,9 +83,9 @@ export function CatalogueCoverage({
             <button
               type="button"
               className="min-h-11 text-accent underline"
-              onClick={onAuthors}
+              onClick={onIncludeUntranslated}
             >
-              Browse all authors
+              Browse full catalogue
             </button>
           )}
         </>

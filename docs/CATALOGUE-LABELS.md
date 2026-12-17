@@ -1,13 +1,22 @@
 # Authors, labels and origins
 
-The library has separate **Author**, **Label** and **Country / cultural origin**
-filters under the Library's visible **Filters** button. They combine with search, type,
-translation coverage and length. The selected language pair remains in force:
-for example, historical Chinese Aesop editions are distinct from the Townsend
-English versions and have no aligned English text. **Include Chinese-only texts**
-reveals them when learning Chinese. English-only classics can be included with
-**Include English-only texts** when learning English. Clearing filters returns
-to the bilingual default.
+The Library opens the **full catalogue across all source languages**, with recognizable
+classics first and a **Famous classics** shortcut. **Translated for me** explicitly
+limits results to the selected language pair; Filters also offers **In my learning
+language**. Missing target translations are labelled on each source edition. Opening
+an available original uses a reader-only language override and keeps saved preferences.
+
+Author, label and country/cultural-origin options come from the complete catalogue,
+including when learning Mandarin, Russian or French. Sourced biography connections
+appear as **Germany (author connection)**, **Ireland (author connection)** and similar
+options, alongside separately attributed story origins/traditions/publication locations.
+An author's country connection is not a claim about a story's setting or translation
+language. Unknown associations remain unknown.
+
+The new `filterCatalogueCoverage` preference defaults to `catalogue`; the earlier
+`filterCoverage` key is preserved untouched but does not silently restrict this broader
+view. Reset filters returns to the full catalogue. Favourites and history retain their
+source editions across learning-language changes.
 
 Annotations live in `web/src/data/catalogueMetadata.ts`, separate from generated
 content imports. They do not change text, translation credit, story IDs, or

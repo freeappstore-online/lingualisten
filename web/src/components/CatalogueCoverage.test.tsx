@@ -39,8 +39,8 @@ it("explains missing target translations and offers author discovery without cha
     await act(async () =>
       host.querySelector<HTMLButtonElement>("button")!.click(),
     );
-    expect(onAuthors).toHaveBeenCalledOnce();
-    expect(include).not.toHaveBeenCalled();
+    expect(include).toHaveBeenCalledOnce();
+    expect(onAuthors).not.toHaveBeenCalled();
     await act(async () =>
       root.render(
         <CatalogueCoverage

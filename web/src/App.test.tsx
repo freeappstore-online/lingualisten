@@ -3,6 +3,7 @@ import { act } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import App from "./App";
+import { storyAuthorName } from "./data/authors";
 import { TEXT_TEMPLATES } from "./data/texts";
 import { SUPPORTED_LANGUAGES } from "./data/languages";
 import { getPreference, setPreference } from "@freeappstore/sdk/persist";
@@ -71,13 +72,13 @@ it("renders the library inside the SDK providers, opens texts and survives histo
   const text = host.querySelector<HTMLButtonElement>("ul button")!;
   expect(text).not.toBeNull();
   await act(async () => text.click());
-  const playerPath = window.location.pathname;
+  const playerPath = window.location.pathname + window.location.search;
   expect(playerPath).toMatch(/^\/player\//);
   expect(host.querySelector('[aria-label="Text passages"]')).not.toBeNull();
   await click("Settings");
   expect(window.location.pathname).toBe("/settings");
   await click("Close settings");
-  expect(window.location.pathname).toBe(playerPath);
+  expect(window.location.pathname + window.location.search).toBe(playerPath);
   expect(host.querySelector('[aria-label="Text passages"]')).not.toBeNull();
   window.history.replaceState({}, "", "/progress");
   await act(async () => window.dispatchEvent(new PopStateEvent("popstate")));
@@ -173,7 +174,7 @@ it("keeps author filtering in Library and persists it across Settings", async ()
     author.value = "Aesop";
     author.dispatchEvent(new Event("change", { bubbles: true }));
   });
-  expect(host.textContent).toContain("1 texts available");
+  expect(host.textContent).toContain(`${TEXT_TEMPLATES.filter(t => storyAuthorName(t) === "Aesop").length} texts available`);
   await click("Settings");
   await vi.waitFor(() =>
     expect(host.querySelector('input[type="number"]')).not.toBeNull(),
@@ -185,7 +186,7 @@ it("keeps author filtering in Library and persists it across Settings", async ()
     host.querySelector<HTMLSelectElement>('select[aria-label="Author"]')?.value,
   ).toBe("Aesop");
   await click("Reset filters");
-  expect(host.textContent).toContain("95 texts available");
+  expect(host.textContent).toContain(`${TEXT_TEMPLATES.length} texts available`);
 });
 
 it("offers all, favourites and last-played history and returns a reader to its collection", async () => {

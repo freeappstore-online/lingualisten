@@ -1,5 +1,6 @@
 import { useMemo, useRef, useState } from "react";
 import { PageHeader, useSetting } from "@freeappstore/sdk/ui";
+import { authorProfile } from "../data/authors";
 import { catalogueMetadata } from "../data/catalogueMetadata";
 import {
   DEFAULT_LIBRARY_FILTERS,
@@ -27,6 +28,12 @@ export const CATEGORY_LABELS: Record<TextCategory, string> = {
   proverb: "Proverbs",
 };
 const PAGE_SIZE = 24;
+const famousTitles = ["Little Red-Cap", "Hansel and Gretel", "The Ugly Duckling", "The Selfish Giant", "The Nightingale and the Rose", "The Tortoise and the Hare", "The Fox and the Grapes", "The Emperor’s New Clothes", "The Emperor's New Clothes", "The Little Match Girl", "Филипок", "Лев и собачка", "Хамелеон", "Ванька", "Толстый и тонкий", "Тоска", "Красная Шапочка", "The Three Hermits", "Little Girls Wiser than Old People", "The Two Brothers and the Gold", "Ilyas"];
+const classicRank = (text: TextTemplate) => {
+  const famous = famousTitles.indexOf(text.title);
+  if (famous >= 0) return famous;
+  return catalogueMetadata(text).labels.includes("Classics") ? 100 : 1000;
+};
 // Chinese text is not delimited into words by spaces; display character counts.
 const textLength = (passages: string[], language: string) =>
   language === "zh"
@@ -40,7 +47,7 @@ export function LibraryScreen({
   onAuthors,
   collection = "all",
 }: {
-  onSelect: (id: string) => void;
+  onSelect: (id: string, language?: string) => void;
   state?: { query: string; limit: number };
   onState?: (state: { query: string; limit: number }) => void;
   onSettings?: () => void;
@@ -61,7 +68,7 @@ export function LibraryScreen({
   const setQuery = (query: string) => update({ ...view, query, limit: 24 });
   const setLimit = (next: number) => update({ ...view, limit: next });
   const [category, setCategory] = useSetting<string>("filterType");
-  const [coverage, setCoverage] = useSetting<string>("filterCoverage");
+  const [coverage, setCoverage] = useSetting<string>("filterCatalogueCoverage");
   const [length, setLength] = useSetting<string>("filterLength");
   const [author, setAuthor] = useSetting<string>("filterAuthor");
   const [label, setLabel] = useSetting<string>("filterLabel");
@@ -113,7 +120,7 @@ export function LibraryScreen({
   };
 
   const available = useMemo(
-    () => TEXT_TEMPLATES.filter((t) => t.translations[learnLang]),
+    () => TEXT_TEMPLATES,
     [learnLang],
   );
   const collectionTexts = useMemo(() => {
@@ -131,27 +138,32 @@ export function LibraryScreen({
     }
     return selected;
   }, [available, collection, collections.favourites, collections.history]);
+  const readingLanguage = (t: TextTemplate) => t.translations[learnLang] ? learnLang : t.translations[knownLang] ? knownLang : t.translations.en ? "en" : Object.keys(t.translations)[0];
   const matchesFilters = (t: TextTemplate, requireTranslation = true) => {
     const metadata = catalogueMetadata(t);
-    const words = textLength(t.translations[learnLang]!, learnLang);
+    const reading = readingLanguage(t);
+    const words = textLength(t.translations[reading]!, reading);
     const searchable =
-      `${t.title} ${t.author} ${t.translationCredits?.[learnLang]?.title ?? ""}`.toLocaleLowerCase();
+      `${t.title} ${t.author} ${Object.values(t.translationCredits ?? {}).map(c => c.title).join(" ")}`.toLocaleLowerCase();
     return (
       searchable.includes(query.trim().toLocaleLowerCase()) &&
       (category === "all" || t.category === category) &&
       (author === "all" || metadata.author === author) &&
       (label === "all" || metadata.labels.includes(label)) &&
-      (origin === "all" || (metadata.origin?.id ?? "unknown") === origin) &&
-      (!requireTranslation ||
-        coverage === "all" ||
-        t.translations[knownLang]?.length ===
-          t.translations[learnLang]?.length) &&
+      (origin === "all" || (origin.startsWith("author-country:") ? authorProfile(metadata.author).countries?.some(country => `author-country:${country.code}` === origin) : (metadata.origin?.id ?? "unknown") === origin)) &&
+      (coverage === "catalogue" ||
+        (!!t.translations[learnLang] && (!requireTranslation || coverage === "all" ||
+          t.translations[knownLang]?.length === t.translations[learnLang]?.length))) &&
       (length === "all" ||
         (length === "tiny" ? words <= 100 : words > 100 && words <= 300))
     );
   };
   const texts = useMemo(
-    () => collectionTexts.filter((t) => matchesFilters(t)),
+    () => {
+      const matched = collectionTexts.filter((t) => matchesFilters(t));
+      if (collection !== "all") return matched;
+      return matched.sort((a,b) => classicRank(a) - classicRank(b));
+    },
     [
       collectionTexts,
       category,
@@ -175,11 +187,12 @@ export function LibraryScreen({
   const knownLabel =
     SUPPORTED_LANGUAGES.find((l) => l.code === knownLang)?.nativeName ??
     knownLang;
-  const lengthUnit = learnLang === "zh" ? "characters" : "words";
+  const lengthUnit = coverage === "catalogue" ? "words / CJK characters" : learnLang === "zh" ? "characters" : "words";
   const activeCount = (Object.keys(filters) as LibraryFilterKey[]).filter(
     (key) => filters[key] !== DEFAULT_LIBRARY_FILTERS[key],
   ).length;
-  const originLabel =
+  const authorCountry = available.flatMap(t => authorProfile(catalogueMetadata(t).author).countries ?? []).find(c => `author-country:${c.code}` === origin);
+  const originLabel = authorCountry ? `${authorCountry.name} (author connection)` :
     origin === "unknown"
       ? "Origin not recorded"
       : (available
@@ -193,7 +206,8 @@ export function LibraryScreen({
     origin !== "all" && originLabel,
     length !== "all" &&
       (length === "tiny" ? `Up to 100 ${lengthUnit}` : `101–300 ${lengthUnit}`),
-    coverage === "all" && "Includes untranslated texts",
+    coverage === "all" && "In learning language",
+    coverage === "bilingual" && "Translated for my language pair",
   ]
     .filter(Boolean)
     .join(" · ");
@@ -240,9 +254,14 @@ export function LibraryScreen({
           </button>
         </div>
         <p role="status" className="mt-2 text-sm text-muted">
-          {texts.length} texts available · {learnLabel} → {knownLabel}
+          {texts.length} texts available · {coverage === "catalogue" ? "all catalogue languages" : `${learnLabel} → ${knownLabel}`}
         </p>
       </div>
+      {collection === "all" && <div className="flex flex-wrap gap-2 border-b border-line px-4 py-2" aria-label="Browse catalogue">
+        <button type="button" className="min-h-11 rounded-xl border border-line px-3" onClick={resetFilters}>All texts</button>
+        <button type="button" aria-pressed={label === "Classics" && coverage === "catalogue"} className="min-h-11 rounded-xl border border-line px-3" onClick={() => { resetFilters(); setLabel("Classics"); setQuery(""); }}>Famous classics</button>
+        <button type="button" aria-pressed={coverage === "bilingual"} className="min-h-11 rounded-xl border border-line px-3" onClick={() => { resetFilters(); setCoverage("bilingual"); }}>Translated for me</button>
+      </div>}
       <div id="library-filter-panel" ref={panel} hidden={!filtersOpen}>
         {filtersOpen && (
           <LibraryFilters
@@ -267,7 +286,7 @@ export function LibraryScreen({
           knownLang={knownLang}
           coverage={coverage}
           query={query}
-          onIncludeUntranslated={() => changeFilter("coverage", "all")}
+          onIncludeUntranslated={() => changeFilter("coverage", "catalogue")}
           onAuthors={onAuthors}
         />
       )}
@@ -294,8 +313,7 @@ export function LibraryScreen({
           ) : (
             collection !== "all" && (
               <p className="mt-2 text-sm text-muted">
-                Your saved stories may use another language. Showing{" "}
-                {learnLabel} → {knownLabel}.
+                Your saved stories are still saved. Check the active filters or choose Full catalogue to show all source languages.
               </p>
             )
           )}
@@ -326,8 +344,7 @@ export function LibraryScreen({
           )}
           {hasUntranslatedMatches && (
             <p className="mt-2 text-sm text-muted">
-              Choose “All in learning language” in Filters to include
-              untranslated works.
+              Choose “Full catalogue” in Filters to read an available source edition.
             </p>
           )}
         </div>
@@ -335,36 +352,38 @@ export function LibraryScreen({
         <ul className="divide-y divide-line" aria-label="Short texts">
           {texts.slice(0, limit).map((t) => {
             const metadata = catalogueMetadata(t);
-            const paired =
-              t.translations[knownLang]?.length ===
-              t.translations[learnLang]?.length;
-            const words = textLength(t.translations[learnLang]!, learnLang);
+            const reading = readingLanguage(t);
+            const readingLabel = SUPPORTED_LANGUAGES.find(l => l.code === reading)?.nativeName ?? reading;
+            const paired = !!t.translations[learnLang] &&
+              t.translations[knownLang]?.length === t.translations[learnLang]?.length;
+            const words = textLength(t.translations[reading]!, reading);
             return (
               <li key={t.id} className="flex min-w-0 items-start pr-2">
                 <button
                   type="button"
-                  onClick={() => onSelect(t.id)}
+                  onClick={() => onSelect(t.id, reading === learnLang ? undefined : reading)}
                   className="flex min-h-11 min-w-0 flex-1 flex-col gap-1 p-4 text-left hover:bg-accent-soft focus-visible:outline-2 focus-visible:outline-accent"
                 >
                   <span className="break-words font-semibold text-ink">
-                    {t.translationCredits?.[learnLang]?.title ?? t.title}
+                    {t.translationCredits?.[reading]?.title ?? t.title}
                   </span>
-                  {t.translationCredits?.[learnLang]?.title &&
-                    t.translationCredits[learnLang].title !== t.title && (
+                  {t.translationCredits?.[reading]?.title &&
+                    t.translationCredits[reading].title !== t.title && (
                       <span className="text-sm text-muted">{t.title}</span>
                     )}
                   <span className="text-sm text-muted">{metadata.author}</span>
                   <span className="text-sm text-muted">
-                    {CATEGORY_LABELS[t.category]} · {words} {lengthUnit} ·{" "}
+                    {CATEGORY_LABELS[t.category]} · {words} {reading === "zh" ? "characters" : "words"} ·{" "}
                     {paired
                       ? `${learnLabel} / ${knownLabel}`
-                      : `${learnLabel} only`}
+                      : `Read in ${readingLabel}`}
                   </span>
+                  {!t.translations[learnLang] && <span className="text-sm text-muted">{learnLabel} translation unavailable</span>}
                 </button>
                 <div className="pt-2">
                   <StoryFavouriteButton
                     templateId={t.id}
-                    title={t.translationCredits?.[learnLang]?.title ?? t.title}
+                    title={t.translationCredits?.[reading]?.title ?? t.title}
                   />
                 </div>
               </li>
