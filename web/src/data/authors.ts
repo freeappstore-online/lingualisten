@@ -20,6 +20,7 @@ export const AUTHOR_COUNTRIES = {
   ug: { code: "ug", name: "Uganda" },
   gb: { code: "gb", name: "United Kingdom" },
   us: { code: "us", name: "United States" },
+  ru: { code: "ru", name: "Russia" },
 } satisfies Record<string, AuthorCountry>;
 export interface AuthorProfile {
   id: string;
@@ -34,6 +35,20 @@ export interface AuthorProfile {
 const commons = "https://commons.wikimedia.org/wiki/File:";
 const pd = "https://creativecommons.org/publicdomain/mark/1.0/";
 const curated: Record<string, Omit<AuthorProfile, "id" | "name">> = {
+  "Leo Tolstoy": {
+    countries: [AUTHOR_COUNTRIES.ru],
+    countryNote: "Russian literary association; not a claim about present-day citizenship.",
+    dates: "1828–1910",
+    biography: "Leo Tolstoy was a Russian writer associated with Yasnaya Polyana. Alongside his novels, he wrote fables, children's stories and moral tales. The library includes complete short source editions, with Leo Wiener credited separately for the English translations.",
+    sources: [{ title: "Yasnaya Polyana museum: Tolstoy's home", url: "https://artsandculture.google.com/story/take-a-tour-through-tolstoy-s-home/sgUBH6aQhs50cA" }, { title: "Library of Congress: Leo Tolstoy", url: "https://www.loc.gov/item/2012647142/" }, { title: "Leo Wiener source edition", url: "https://www.gutenberg.org/ebooks/38025" }],
+  },
+  "Anton Chekhov": {
+    countries: [AUTHOR_COUNTRIES.ru],
+    countryNote: "Russian writer and physician; a historical literary association.",
+    dates: "1860–1904",
+    biography: "Anton Chekhov was a Russian short-story writer, playwright and physician. His compact stories often follow ordinary encounters, social embarrassment and difficult human relationships. The library retains complete Russian originals rather than retellings.",
+    sources: [{ title: "Brandeis University: Anton Chekhov biography", url: "https://www.people.brandeis.edu/~teuber/chekhovbio" }, { title: "Journal of Medical Biography: Chekhov as physician", url: "https://pubmed.ncbi.nlm.nih.gov/17641791/" }],
+  },
   "Cornelius Gulere": {
     countries: [AUTHOR_COUNTRIES.ug],
     countryNote:

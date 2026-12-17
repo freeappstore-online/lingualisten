@@ -51,6 +51,20 @@ const traditions: Record<
 
 /** Editorial annotations stay separate from reproducible source imports and narration input. */
 export function catalogueMetadata(text: TextTemplate): CatalogueMetadata {
+  if (text.id.startsWith("classic-russian-")) {
+    const grimm = text.author === "Brothers Grimm";
+    return {
+      author: text.author,
+      labels: ["Classics", "European classics", ...(grimm ? ["Fairy tales"] : ["Russian classics"]), ...(text.category === "fable" ? ["Folklore"] : [])],
+      origin: {
+        id: grimm ? "german-literature" : "russian-literature",
+        label: grimm ? "German literary tradition" : "Russian literary tradition",
+        kind: "culture",
+        basis: grimm ? "A German Grimm tale in a separately credited Russian translation; translation language does not determine origin." : "Russian source-author literary tradition, not the language of this edition or story setting.",
+        sourceUrl: text.source!.url,
+      },
+    };
+  }
   if (text.id.startsWith("aesop-linshu-"))
     return {
       author: "Aesop",

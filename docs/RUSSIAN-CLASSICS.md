@@ -1,0 +1,16 @@
+# Recognizable classic source editions
+
+Nineteen complete standalone source editions add literary classics to the short-text catalogue, without replacing previous story IDs, translations or narration inputs:
+
+- Seven Russian Chekhov originals: **The Death of a Government Clerk / Смерть чиновника**, **Fat and Thin / Толстый и тонкий**, **A Chameleon / Хамелеон**, **Vanka / Ванька**, **Misery / Тоска**, **A Malefactor / Злоумышленник**, **A Horsey Name / Лошадиная фамилия**.
+- Three Russian Tolstoy originals: **Filipok / Филипок**, **The Jump / Прыжок**, **The Lion and the Dog / Лев и собачка**.
+- **Little Red Riding Hood / Красная Шапочка**, the Grimm tale in P. N. Polevoy's credited Russian1895 collection. This source stops after the hunter's rescue and Red Riding Hood's promise; it is a separate edition, not aligned with Margaret Hunt's English story containing a second-wolf episode.
+- Eight complete English Tolstoy works from Leo Wiener's1904 Dana Estes edition, Gutenberg38025: **The Lion and the Mouse**, **The Fox and the Grapes**, **The Wolf and the Lamb**, **The Two Companions**, **The Three Hermits**, **Little Girls Wiser Than Old People**, **The Two Brothers and the Gold**, **Ilyás**. The four fables are Tolstoy's source-edition retellings, rather than novel plots invented by him. No novel chapters or abridgements are included; selected works range39–2606words.
+
+Russian pages are pinned at exact Wikisource revision IDs in `scripts/sources/russian-classics-wikisource.json`; full source wikitext including its edition bibliography is retained. Original narrative text is public domain; Wikisource contributor attribution and transcription CC BY-SA4.0 terms remain in each source/language credit. Modern editorial footnotes, navigation and category metadata are excluded from narration. Misery's original epigraph remains, while its modern explanatory note is removed. Source paragraph boundaries are retained; the reader's independently configurable voiced-part splitter handles long paragraphs.
+
+The English HTML source capture is `scripts/sources/tolstoy-pg38025.html.snapshot`. Gutenberg marks it public domain in the USA; original author Tolstoy died1910 and translator Wiener died1939. This does not assert universal worldwide public-domain status. All text/edition and translator credits remain separate from the application code licence.
+
+`node scripts/import-russian-classics.mjs` reproduces the data and SHA256 provenance manifest, without network access. Tests verify pinned source hashes, all generated text fingerprints, complete recognizable endings, unique IDs, source-only status and author-country metadata. Source-only editions do not acquire invented bilingual passage alignments. The English browsing titles attached to Russian editions are catalogue aids, not English translations of those passages. No Mandarin translation was manufactured for this import.
+
+Author profiles use the Yasnaya Polyana museum, Library of Congress and Gutenberg source edition for Tolstoy; Brandeis University's reference biography and Journal of Medical Biography for Chekhov. Russia denotes their historical literary association, not a modern citizenship claim. The Grimm translation retains **German literary tradition** origin rather than inheriting its translator's country or language.

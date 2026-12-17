@@ -1,0 +1,194 @@
+{
+  "sources": [
+    {
+      "file": "russian-classics-wikisource.json",
+      "sha256": "e8b427113fe4d11a527ae461f8465712401075ffa7c54f044f0c3957a58df9bf",
+      "revisions": [
+        {
+          "title": "Филипок (Толстой)",
+          "revision": 5642607
+        },
+        {
+          "title": "Смерть чиновника (Чехов)",
+          "revision": 5617610
+        },
+        {
+          "title": "Лошадиная фамилия (Чехов)",
+          "revision": 5644354
+        },
+        {
+          "title": "Злоумышленник (Чехов)",
+          "revision": 5628098
+        },
+        {
+          "title": "Прыжок (Толстой)",
+          "revision": 5644071
+        },
+        {
+          "title": "Лев и собачка (Толстой)",
+          "revision": 5641650
+        },
+        {
+          "title": "Хамелеон (Чехов)/Вариант ПСС Чехова 1974—1982",
+          "revision": 5321508
+        },
+        {
+          "title": "Тоска (Чехов)",
+          "revision": 5644347
+        },
+        {
+          "title": "Ванька (Чехов, 1886)",
+          "revision": 5792319
+        },
+        {
+          "title": "Толстый и тонкий (Чехов)/ПСС 1975",
+          "revision": 5636082
+        },
+        {
+          "title": "Красная Шапочка (Гримм; Полевой)",
+          "revision": 5675446
+        }
+      ]
+    },
+    {
+      "file": "tolstoy-pg38025.html.snapshot",
+      "sha256": "65fa8ebb49a29af1bce0b5fad068e557a1e770f871aa308c70d6172731c523cc",
+      "url": "https://www.gutenberg.org/cache/epub/38025/pg38025-images.html"
+    }
+  ],
+  "entries": [
+    {
+      "id": "classic-russian-tolstoy-e6ed8ed7",
+      "title": "Filipok",
+      "language": "ru",
+      "paragraphs": 10,
+      "sha256": "f554695a9551ad938acf0fa073cc9d224cb28355d867866f4466806a3c145cb2"
+    },
+    {
+      "id": "classic-russian-chekhov-2f8b8af1",
+      "title": "The Death of a Government Clerk",
+      "language": "ru",
+      "paragraphs": 30,
+      "sha256": "8d0c8457898bbd67d6c7245477c8af86811e1acd39eb4f4751be0dbbe18b9592"
+    },
+    {
+      "id": "classic-russian-chekhov-f0714830",
+      "title": "A Horsey Name",
+      "language": "ru",
+      "paragraphs": 54,
+      "sha256": "471a12dafb087c93e0e2173904e3c7c00165b818ce49e112c2f6eb5764d36de7"
+    },
+    {
+      "id": "classic-russian-chekhov-12ff53c3",
+      "title": "A Malefactor",
+      "language": "ru",
+      "paragraphs": 57,
+      "sha256": "98fc1b2356ad8159885aacbefd3e2451b64e9bd4ccd4ee800ab2910bf4c9b60f"
+    },
+    {
+      "id": "classic-russian-tolstoy-315f3cdb",
+      "title": "The Jump",
+      "language": "ru",
+      "paragraphs": 11,
+      "sha256": "bb46cd87abeaa438e2014ed593f1e97adce14c6c6bb0d46bcc5616c7bd35539a"
+    },
+    {
+      "id": "classic-russian-tolstoy-5d8a6af8",
+      "title": "The Lion and the Dog",
+      "language": "ru",
+      "paragraphs": 17,
+      "sha256": "d2c81656267bc1b06de7ce98d6d45c504a82a6a2fc5f39d3e7a7b201d64445f5"
+    },
+    {
+      "id": "classic-russian-chekhov-ef203413",
+      "title": "A Chameleon",
+      "language": "ru",
+      "paragraphs": 29,
+      "sha256": "c62ca6149046cb40fb6e7954ea90ccdc66a5a8bcfdb21b11307ee0a2b12e8349"
+    },
+    {
+      "id": "classic-russian-chekhov-fabd468e",
+      "title": "Misery",
+      "language": "ru",
+      "paragraphs": 62,
+      "sha256": "cf2ebe02eee497dd178db96ba995f274c8be39551205088dd61d508ec3279e0c"
+    },
+    {
+      "id": "classic-russian-chekhov-9f0d1080",
+      "title": "Vanka",
+      "language": "ru",
+      "paragraphs": 23,
+      "sha256": "6dd69b4c49d2ebaae3d213688a098e82a04a1f1bcfdba36e85a70de0547df43f"
+    },
+    {
+      "id": "classic-russian-chekhov-28513e0c",
+      "title": "Fat and Thin",
+      "language": "ru",
+      "paragraphs": 17,
+      "sha256": "bc31de2efaf7e494128b85ee0a975e3b1c0e4a0dc734a3bcc4dcfcaa59e2b86e"
+    },
+    {
+      "id": "classic-russian-grimm-5fc9c05e",
+      "title": "Little Red Riding Hood",
+      "language": "ru",
+      "paragraphs": 22,
+      "sha256": "827459e2fede80c22b496b9796c310aba392717420fe85732eeb0b9152424e22"
+    },
+    {
+      "id": "classic-russian-tolstoy-en-9814da15",
+      "title": "The Lion And The Mouse",
+      "language": "en",
+      "paragraphs": 5,
+      "sha256": "5c0ac52ff976b1e8a61f1c46eb21199f910b7d9e14634ba1c04fe8788c20cd2e"
+    },
+    {
+      "id": "classic-russian-tolstoy-en-fc5442dc",
+      "title": "The Fox And The Grapes",
+      "language": "en",
+      "paragraphs": 3,
+      "sha256": "a151a137b6f02cca99f3354e2a670187d96bac27605dec4ba066cf0155e0d330"
+    },
+    {
+      "id": "classic-russian-tolstoy-en-c7c97220",
+      "title": "The Wolf And The Lamb",
+      "language": "en",
+      "paragraphs": 10,
+      "sha256": "18fcbdceb4a67e8b6630d4f02214c64de66165be39434f3138e6d2c4c0a8301f"
+    },
+    {
+      "id": "classic-russian-tolstoy-en-78a762b0",
+      "title": "The Two Companions",
+      "language": "en",
+      "paragraphs": 5,
+      "sha256": "0b05801accb3647f7fc2d31f70680ce2ebb0d4e1a99f87b98bee5923fd39c71d"
+    },
+    {
+      "id": "classic-russian-tolstoy-en-612c19c0",
+      "title": "The Three Hermits",
+      "language": "en",
+      "paragraphs": 73,
+      "sha256": "db4d7e4aca537c8ee0bb79cdc46b4286341c8d9acf2c25b475e56686feaa9cb3"
+    },
+    {
+      "id": "classic-russian-tolstoy-en-0ef7263f",
+      "title": "Little Girls Wiser Than Old People",
+      "language": "en",
+      "paragraphs": 21,
+      "sha256": "6ac271c583b87a8c5743b5f4dac501b6454b8b41775e5d5c7fc33540e159c6b3"
+    },
+    {
+      "id": "classic-russian-tolstoy-en-2fe5d75b",
+      "title": "The Two Brothers And The Gold",
+      "language": "en",
+      "paragraphs": 18,
+      "sha256": "517974e4c7ce69d91fe6399209647e7187a8cf3cc879f5e71c1ac6e47e03ecca"
+    },
+    {
+      "id": "classic-russian-tolstoy-en-0824d70e",
+      "title": "Ilyás",
+      "language": "en",
+      "paragraphs": 44,
+      "sha256": "dce90849d1d082a27f42735b45bb9f45020a9d983ff7eab4a5efc1cf632b4467"
+    }
+  ]
+}
