@@ -74,7 +74,7 @@ it("enables pinyin from Settings, places it below target text, and retains size 
     transcript()?.previousElementSibling?.getAttribute("aria-label"),
   ).toContain(story.translations.zh![0]);
   expect(
-    transcript()?.nextElementSibling?.getAttribute("aria-label"),
+    transcript()?.parentElement?.nextElementSibling?.querySelector("button")?.getAttribute("aria-label"),
   ).toContain(story.translations.en![0]);
   expect(transcript()?.textContent).toMatch(/[āáǎàēéěèīíǐìōóǒòūúǔù]/);
   await act(async () => root.render(null));
