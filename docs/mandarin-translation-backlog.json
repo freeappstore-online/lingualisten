@@ -7,9 +7,9 @@
   },
   "priority": "P1: English–Mandarin before further language expansion",
   "order": "Shortest English works first, then stable story ID",
-  "englishWorks": 891,
+  "englishWorks": 902,
   "alignedMandarinWorks": 56,
-  "awaitingTranslation": 835,
+  "awaitingTranslation": 846,
   "readyIds": [
     "asp-0001",
     "asp-0004",
@@ -6277,6 +6277,16 @@
     },
     {
       "rank": 621,
+      "id": "classic-famous-lang-452ccb50",
+      "title": "Little Red Riding Hood",
+      "author": "Charles Perrault",
+      "englishWords": 664,
+      "passages": 35,
+      "sourceUrl": "https://www.gutenberg.org/ebooks/503",
+      "status": "awaiting_translation"
+    },
+    {
+      "rank": 622,
       "id": "classic-grimm-the-death-of-the-little-hen-297fb96d",
       "title": "The Death of the Little Hen",
       "author": "Brothers Grimm",
@@ -6286,7 +6296,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 622,
+      "rank": 623,
       "id": "classic-grimm-eve-s-various-children-109472a2",
       "title": "Eve’s Various Children",
       "author": "Brothers Grimm",
@@ -6296,7 +6306,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 623,
+      "rank": 624,
       "id": "asp-0273",
       "title": "Sizwe's Smile",
       "author": "Vianne Venter",
@@ -6306,7 +6316,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 624,
+      "rank": 625,
       "id": "asp-0228",
       "title": "Our wonderful world",
       "author": "Herminder Ohri",
@@ -6316,7 +6326,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 625,
+      "rank": 626,
       "id": "asp-0237",
       "title": "Mr Mkhize's quarters",
       "author": "Lindiwe Tshabalala, Lorato Trok",
@@ -6326,7 +6336,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 626,
+      "rank": 627,
       "id": "asp-0328",
       "title": "The tree that saved the village of Ombalantu",
       "author": "Karen von Wiese, Beryl Salt, Muhdni Grimwood, Barbara Meyerowitz",
@@ -6336,7 +6346,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 627,
+      "rank": 628,
       "id": "classic-andersen-the-dumb-book-34ced3da",
       "title": "The Dumb Book",
       "author": "Hans Christian Andersen",
@@ -6346,7 +6356,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 628,
+      "rank": 629,
       "id": "asp-0165",
       "title": "Mulongo and the ogre",
       "author": "Fabian Wakholi",
@@ -6356,7 +6366,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 629,
+      "rank": 630,
       "id": "classic-grimm-the-three-black-princesses-5c5bbcb4",
       "title": "The Three Black Princesses",
       "author": "Brothers Grimm",
@@ -6366,7 +6376,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 630,
+      "rank": 631,
       "id": "asp-0094",
       "title": "Anansi, the crows, and the crocodiles",
       "author": "Ghanaian folktale",
@@ -6376,7 +6386,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 631,
+      "rank": 632,
       "id": "asp-0263",
       "title": "Queen of Soweto: The Story of Basetsana Kumalo",
       "author": "Jessica Taylor",
@@ -6386,7 +6396,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 632,
+      "rank": 633,
       "id": "classic-russian-tolstoy-en-0ef7263f",
       "title": "Little Girls Wiser Than Old People",
       "author": "Leo Tolstoy",
@@ -6396,7 +6406,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 633,
+      "rank": 634,
       "id": "asp-0308",
       "title": "The Honeyguide's revenge",
       "author": "Zulu folktale",
@@ -6406,7 +6416,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 634,
+      "rank": 635,
       "id": "classic-grimm-the-wolf-and-the-fox-1e332ecc",
       "title": "The Wolf and the Fox",
       "author": "Brothers Grimm",
@@ -6416,7 +6426,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 635,
+      "rank": 636,
       "id": "classic-grimm-the-giant-and-the-tailor-f99c39bd",
       "title": "The Giant and the Tailor",
       "author": "Brothers Grimm",
@@ -6426,7 +6436,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 636,
+      "rank": 637,
       "id": "classic-andersen-in-a-thousand-years-de8b4f5e",
       "title": "In a Thousand Years",
       "author": "Hans Christian Andersen",
@@ -6436,7 +6446,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 637,
+      "rank": 638,
       "id": "classic-grimm-the-singing-bone-bd8cf288",
       "title": "The Singing Bone",
       "author": "Brothers Grimm",
@@ -6446,7 +6456,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 638,
+      "rank": 639,
       "id": "asp-0118",
       "title": "Tselane and the Giant",
       "author": "Lorato Trok",
@@ -6456,7 +6466,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 639,
+      "rank": 640,
       "id": "asp-0255",
       "title": "The baboons that went this way and that",
       "author": "Southern African Folktale",
@@ -6466,7 +6476,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 640,
+      "rank": 641,
       "id": "asp-0332",
       "title": "Lion and Warthog",
       "author": "South African traditional",
@@ -6476,7 +6486,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 641,
+      "rank": 642,
       "id": "classic-grimm-old-rinkrank-1d6e37a9",
       "title": "Old Rinkrank",
       "author": "Brothers Grimm",
@@ -6486,7 +6496,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 642,
+      "rank": 643,
       "id": "asp-0036",
       "title": "Miss Helen's Magical World",
       "author": "Jacqui L'ange",
@@ -6496,7 +6506,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 643,
+      "rank": 644,
       "id": "classic-grimm-the-lazy-spinner-6dadf7ce",
       "title": "The Lazy Spinner",
       "author": "Brothers Grimm",
@@ -6506,7 +6516,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 644,
+      "rank": 645,
       "id": "classic-grimm-doctor-knowall-0eb62854",
       "title": "Doctor Knowall",
       "author": "Brothers Grimm",
@@ -6516,7 +6526,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 645,
+      "rank": 646,
       "id": "asp-0236",
       "title": "King Kayanja and his daughter",
       "author": "Amana Yunus",
@@ -6526,7 +6536,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 646,
+      "rank": 647,
       "id": "classic-grimm-the-tailor-in-heaven-1c7490fb",
       "title": "The Tailor in Heaven",
       "author": "Brothers Grimm",
@@ -6536,7 +6546,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 647,
+      "rank": 648,
       "id": "asp-0251",
       "title": "Nonkungu and the imbulu",
       "author": "Alan Kenyon, Viv Kenyon",
@@ -6546,7 +6556,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 648,
+      "rank": 649,
       "id": "asp-0260",
       "title": "The boy who nobody loved",
       "author": "Phumy Zikode",
@@ -6556,7 +6566,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 649,
+      "rank": 650,
       "id": "classic-grimm-the-moon-3af6bbd4",
       "title": "The Moon",
       "author": "Brothers Grimm",
@@ -6566,7 +6576,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 650,
+      "rank": 651,
       "id": "classic-grimm-the-wedding-of-mrs-fox-6c9f0939",
       "title": "The Wedding of Mrs. Fox",
       "author": "Brothers Grimm",
@@ -6576,7 +6586,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 651,
+      "rank": 652,
       "id": "classic-grimm-the-thief-and-his-master-0a7244cd",
       "title": "The Thief and his Master",
       "author": "Brothers Grimm",
@@ -6586,7 +6596,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 652,
+      "rank": 653,
       "id": "asp-0097",
       "title": "Silly Sizwe",
       "author": "Val Morris",
@@ -6596,7 +6606,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 653,
+      "rank": 654,
       "id": "classic-grimm-the-queen-bee-ce92a649",
       "title": "The Queen Bee",
       "author": "Brothers Grimm",
@@ -6606,7 +6616,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 654,
+      "rank": 655,
       "id": "classic-grimm-the-pack-of-ragamuffins-2af9cf2b",
       "title": "The Pack of Ragamuffins",
       "author": "Brothers Grimm",
@@ -6616,7 +6626,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 655,
+      "rank": 656,
       "id": "classic-grimm-the-owl-ae81ee4c",
       "title": "The Owl",
       "author": "Brothers Grimm",
@@ -6626,7 +6636,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 656,
+      "rank": 657,
       "id": "classic-grimm-simeli-mountain-849bacad",
       "title": "Simeli Mountain",
       "author": "Brothers Grimm",
@@ -6636,7 +6646,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 657,
+      "rank": 658,
       "id": "classic-andersen-the-pen-and-inkstand-fa7804ed",
       "title": "The Pen and Inkstand",
       "author": "Hans Christian Andersen",
@@ -6646,7 +6656,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 658,
+      "rank": 659,
       "id": "classic-grimm-old-sultan-ba13909d",
       "title": "Old Sultan",
       "author": "Brothers Grimm",
@@ -6656,7 +6666,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 659,
+      "rank": 660,
       "id": "classic-andersen-the-farmyard-cock-and-the-weathercock-6b3afd2f",
       "title": "The Farmyard Cock and the Weathercock",
       "author": "Hans Christian Andersen",
@@ -6666,7 +6676,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 660,
+      "rank": 661,
       "id": "classic-andersen-in-the-uttermost-parts-of-the-sea-72217cd2",
       "title": "In the Uttermost Parts of the Sea",
       "author": "Hans Christian Andersen",
@@ -6676,7 +6686,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 661,
+      "rank": 662,
       "id": "classic-grimm-clever-hans-1d60b4b5",
       "title": "Clever Hans",
       "author": "Brothers Grimm",
@@ -6686,7 +6696,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 662,
+      "rank": 663,
       "id": "classic-grimm-the-three-spinners-91b9e2d1",
       "title": "The Three Spinners",
       "author": "Brothers Grimm",
@@ -6696,7 +6706,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 663,
+      "rank": 664,
       "id": "classic-russian-tolstoy-en-2fe5d75b",
       "title": "The Two Brothers And The Gold",
       "author": "Leo Tolstoy",
@@ -6706,7 +6716,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 664,
+      "rank": 665,
       "id": "classic-grimm-the-willow-wren-and-the-bear-3550ecc4",
       "title": "The Willow-Wren and the Bear",
       "author": "Brothers Grimm",
@@ -6716,7 +6726,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 665,
+      "rank": 666,
       "id": "classic-grimm-the-old-woman-in-the-wood-24e1fefe",
       "title": "The Old Woman in the Wood",
       "author": "Brothers Grimm",
@@ -6726,7 +6736,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 666,
+      "rank": 667,
       "id": "classic-grimm-clever-grethel-24521671",
       "title": "Clever Grethel",
       "author": "Brothers Grimm",
@@ -6736,7 +6746,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 667,
+      "rank": 668,
       "id": "classic-andersen-the-butterfly-ee4e60b5",
       "title": "The Butterfly",
       "author": "Hans Christian Andersen",
@@ -6746,7 +6756,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 668,
+      "rank": 669,
       "id": "classic-grimm-the-sparrow-and-his-four-children-8d16ae16",
       "title": "The Sparrow And His Four Children",
       "author": "Brothers Grimm",
@@ -6756,7 +6766,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 669,
+      "rank": 670,
       "id": "classic-grimm-jorinda-and-joringel-b2368968",
       "title": "Jorinda and Joringel",
       "author": "Brothers Grimm",
@@ -6766,7 +6776,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 670,
+      "rank": 671,
       "id": "classic-grimm-the-seven-ravens-aa430abe",
       "title": "The Seven Ravens",
       "author": "Brothers Grimm",
@@ -6776,7 +6786,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 671,
+      "rank": 672,
       "id": "classic-grimm-the-three-languages-3a3ca651",
       "title": "The Three Languages",
       "author": "Brothers Grimm",
@@ -6786,7 +6796,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 672,
+      "rank": 673,
       "id": "classic-grimm-fundevogel-bird-foundling-abd123c1",
       "title": "Fundevogel (Bird-foundling)",
       "author": "Brothers Grimm",
@@ -6796,7 +6806,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 673,
+      "rank": 674,
       "id": "classic-grimm-the-three-green-twigs-739cd9a0",
       "title": "The Three Green Twigs",
       "author": "Brothers Grimm",
@@ -6806,7 +6816,17 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 674,
+      "rank": 675,
+      "id": "classic-famous-andersen-10420656",
+      "title": "The Little Match Girl",
+      "author": "Hans Christian Andersen",
+      "englishWords": 969,
+      "passages": 8,
+      "sourceUrl": "https://en.wikisource.org/w/index.php?oldid=10420656",
+      "status": "awaiting_translation"
+    },
+    {
+      "rank": 676,
       "id": "classic-grimm-cat-and-mouse-in-partnership-2095e91c",
       "title": "Cat and Mouse in Partnership",
       "author": "Brothers Grimm",
@@ -6816,7 +6836,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 675,
+      "rank": 677,
       "id": "classic-grimm-gambling-hansel-b8e8123b",
       "title": "Gambling Hansel",
       "author": "Brothers Grimm",
@@ -6826,7 +6846,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 676,
+      "rank": 678,
       "id": "classic-grimm-the-little-folks-presents-e829800a",
       "title": "The Little Folks’ Presents",
       "author": "Brothers Grimm",
@@ -6836,7 +6856,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 677,
+      "rank": 679,
       "id": "classic-grimm-the-three-sons-of-fortune-90a4dcff",
       "title": "The Three Sons of Fortune",
       "author": "Brothers Grimm",
@@ -6846,7 +6866,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 678,
+      "rank": 680,
       "id": "classic-andersen-a-leaf-from-the-sky-54ec1f22",
       "title": "A Leaf From the Sky",
       "author": "Hans Christian Andersen",
@@ -6856,7 +6876,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 679,
+      "rank": 681,
       "id": "classic-grimm-lazy-harry-54c329d1",
       "title": "Lazy Harry",
       "author": "Brothers Grimm",
@@ -6866,7 +6886,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 680,
+      "rank": 682,
       "id": "classic-grimm-the-three-feathers-82dee202",
       "title": "The Three Feathers",
       "author": "Brothers Grimm",
@@ -6876,7 +6896,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 681,
+      "rank": 683,
       "id": "classic-grimm-the-seven-swabians-783d8c84",
       "title": "The Seven Swabians",
       "author": "Brothers Grimm",
@@ -6886,7 +6906,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 682,
+      "rank": 684,
       "id": "classic-saki-clovis-on-parental-responsibilities-9e7eefd4",
       "title": "Clovis on Parental Responsibilities",
       "author": "Saki",
@@ -6896,7 +6916,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 683,
+      "rank": 685,
       "id": "classic-andersen-the-pigs-dba6f8d2",
       "title": "The Pigs",
       "author": "Hans Christian Andersen",
@@ -6906,7 +6926,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 684,
+      "rank": 686,
       "id": "classic-grimm-the-wonderful-musician-5fb9ddaf",
       "title": "The Wonderful Musician",
       "author": "Brothers Grimm",
@@ -6916,7 +6936,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 685,
+      "rank": 687,
       "id": "classic-grimm-the-crystal-ball-4541bd62",
       "title": "The Crystal Ball",
       "author": "Brothers Grimm",
@@ -6926,7 +6946,17 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 686,
+      "rank": 688,
+      "id": "classic-famous-lang-36bd14fe",
+      "title": "Rumpelstiltskin",
+      "author": "Brothers Grimm",
+      "englishWords": 1080,
+      "passages": 5,
+      "sourceUrl": "https://www.gutenberg.org/ebooks/503",
+      "status": "awaiting_translation"
+    },
+    {
+      "rank": 689,
       "id": "classic-grimm-rumpelstiltskin-90ebf599",
       "title": "Rumpelstiltskin",
       "author": "Brothers Grimm",
@@ -6936,7 +6966,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 687,
+      "rank": 690,
       "id": "classic-grimm-the-twelve-huntsmen-c8d94fe1",
       "title": "The Twelve Huntsmen",
       "author": "Brothers Grimm",
@@ -6946,7 +6976,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 688,
+      "rank": 691,
       "id": "classic-grimm-the-three-army-surgeons-c3a7b419",
       "title": "The Three Army-Surgeons",
       "author": "Brothers Grimm",
@@ -6956,7 +6986,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 689,
+      "rank": 692,
       "id": "classic-grimm-the-golden-goose-038ace4d",
       "title": "The Golden Goose",
       "author": "Brothers Grimm",
@@ -6966,7 +6996,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 690,
+      "rank": 693,
       "id": "classic-grimm-the-spindle-the-shuttle-and-the-needle-65a8b174",
       "title": "The Spindle, The Shuttle, and the Needle",
       "author": "Brothers Grimm",
@@ -6976,7 +7006,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 691,
+      "rank": 694,
       "id": "classic-grimm-the-wolf-and-the-seven-little-kids-2ff64b62",
       "title": "The Wolf and the Seven Little Kids",
       "author": "Brothers Grimm",
@@ -6986,7 +7016,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 692,
+      "rank": 695,
       "id": "classic-grimm-the-twelve-idle-servants-e823dd66",
       "title": "The Twelve Idle Servants",
       "author": "Brothers Grimm",
@@ -6996,7 +7026,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 693,
+      "rank": 696,
       "id": "classic-grimm-the-willow-wren-1571b229",
       "title": "The Willow-Wren",
       "author": "Brothers Grimm",
@@ -7006,7 +7036,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 694,
+      "rank": 697,
       "id": "classic-grimm-the-riddle-b5190e17",
       "title": "The Riddle",
       "author": "Brothers Grimm",
@@ -7016,7 +7046,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 695,
+      "rank": 698,
       "id": "classic-grimm-the-turnip-09c22bc9",
       "title": "The Turnip",
       "author": "Brothers Grimm",
@@ -7026,7 +7056,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 696,
+      "rank": 699,
       "id": "classic-grimm-st-joseph-in-the-forest-39c147b2",
       "title": "St. Joseph in the Forest",
       "author": "Brothers Grimm",
@@ -7036,7 +7066,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 697,
+      "rank": 700,
       "id": "classic-grimm-the-three-apprentices-36016400",
       "title": "The Three Apprentices",
       "author": "Brothers Grimm",
@@ -7046,7 +7076,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 698,
+      "rank": 701,
       "id": "classic-grimm-the-elves-d95fd5ce",
       "title": "The Elves",
       "author": "Brothers Grimm",
@@ -7056,7 +7086,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 699,
+      "rank": 702,
       "id": "classic-grimm-mother-holle-fa1bf7dc",
       "title": "Mother Holle",
       "author": "Brothers Grimm",
@@ -7066,7 +7096,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 700,
+      "rank": 703,
       "id": "classic-grimm-the-dog-and-the-sparrow-5160ee9d",
       "title": "The Dog and the Sparrow",
       "author": "Brothers Grimm",
@@ -7076,7 +7106,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 701,
+      "rank": 704,
       "id": "classic-saki-the-open-window-3f491a3a",
       "title": "The Open Window",
       "author": "Saki",
@@ -7086,7 +7116,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 702,
+      "rank": 705,
       "id": "classic-grimm-the-cunning-little-tailor-d59f4de7",
       "title": "The Cunning Little Tailor",
       "author": "Brothers Grimm",
@@ -7096,7 +7126,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 703,
+      "rank": 706,
       "id": "classic-grimm-godfather-death-45911d5c",
       "title": "Godfather Death",
       "author": "Brothers Grimm",
@@ -7106,7 +7136,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 704,
+      "rank": 707,
       "id": "classic-grimm-the-devil-and-his-grandmother-7014504a",
       "title": "The Devil and his Grandmother",
       "author": "Brothers Grimm",
@@ -7116,7 +7146,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 705,
+      "rank": 708,
       "id": "classic-grimm-the-bremen-town-musicians-77280e8c",
       "title": "The Bremen Town-Musicians",
       "author": "Brothers Grimm",
@@ -7126,7 +7156,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 706,
+      "rank": 709,
       "id": "classic-grimm-the-devil-s-sooty-brother-12c50936",
       "title": "The Devil’s Sooty Brother",
       "author": "Brothers Grimm",
@@ -7136,7 +7166,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 707,
+      "rank": 710,
       "id": "classic-grimm-the-poor-boy-in-the-grave-432c4c9b",
       "title": "The Poor Boy in the Grave",
       "author": "Brothers Grimm",
@@ -7146,7 +7176,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 708,
+      "rank": 711,
       "id": "classic-andersen-the-old-gravestone-8deef257",
       "title": "The Old Gravestone",
       "author": "Hans Christian Andersen",
@@ -7156,7 +7186,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 709,
+      "rank": 712,
       "id": "classic-andersen-the-bell-deep-4851dc47",
       "title": "The Bell-Deep",
       "author": "Hans Christian Andersen",
@@ -7166,7 +7196,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 710,
+      "rank": 713,
       "id": "classic-grimm-the-donkey-2082231a",
       "title": "The Donkey",
       "author": "Brothers Grimm",
@@ -7176,7 +7206,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 711,
+      "rank": 714,
       "id": "classic-saki-the-treasure-ship-4aa28a34",
       "title": "The Treasure Ship",
       "author": "Saki",
@@ -7186,7 +7216,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 712,
+      "rank": 715,
       "id": "classic-grimm-the-sea-hare-6ca3e2de",
       "title": "The Sea-Hare",
       "author": "Brothers Grimm",
@@ -7196,7 +7226,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 713,
+      "rank": 716,
       "id": "classic-andersen-there-is-a-difference-7733be6b",
       "title": "\"there Is a Difference.\"",
       "author": "Hans Christian Andersen",
@@ -7206,7 +7236,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 714,
+      "rank": 717,
       "id": "classic-grimm-briar-rose-e5c6ad57",
       "title": "Briar-Rose",
       "author": "Brothers Grimm",
@@ -7216,7 +7246,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 715,
+      "rank": 718,
       "id": "classic-grimm-old-hildebrand-719f888b",
       "title": "Old Hildebrand",
       "author": "Brothers Grimm",
@@ -7226,7 +7256,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 716,
+      "rank": 719,
       "id": "classic-grimm-clever-elsie-107ff6c9",
       "title": "Clever Elsie",
       "author": "Brothers Grimm",
@@ -7236,7 +7266,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 717,
+      "rank": 720,
       "id": "classic-andersen-the-ph-nix-bird-d46cea45",
       "title": "The Phœnix Bird",
       "author": "Hans Christian Andersen",
@@ -7246,7 +7276,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 718,
+      "rank": 721,
       "id": "classic-saki-the-quince-tree-bde178de",
       "title": "The Quince Tree",
       "author": "Saki",
@@ -7256,7 +7286,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 719,
+      "rank": 722,
       "id": "classic-saki-the-romancers-92a0b811",
       "title": "The Romancers",
       "author": "Saki",
@@ -7266,7 +7296,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 720,
+      "rank": 723,
       "id": "classic-grimm-the-hare-and-the-hedgehog-39a49a5d",
       "title": "The Hare and the Hedgehog",
       "author": "Brothers Grimm",
@@ -7276,7 +7306,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 721,
+      "rank": 724,
       "id": "classic-grimm-little-red-cap-6fd57228",
       "title": "Little Red-Cap",
       "author": "Brothers Grimm",
@@ -7286,7 +7316,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 722,
+      "rank": 725,
       "id": "classic-grimm-the-robber-bridegroom-b47b0739",
       "title": "The Robber Bridegroom",
       "author": "Brothers Grimm",
@@ -7296,7 +7326,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 723,
+      "rank": 726,
       "id": "classic-grimm-the-poor-miller-s-boy-and-the-cat-b53826e9",
       "title": "The Poor Miller’s Boy and the Cat",
       "author": "Brothers Grimm",
@@ -7306,7 +7336,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 724,
+      "rank": 727,
       "id": "classic-grimm-fitcher-s-bird-339fb24d",
       "title": "Fitcher’s Bird",
       "author": "Brothers Grimm",
@@ -7316,7 +7346,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 725,
+      "rank": 728,
       "id": "classic-saki-down-pens-cc71f4d3",
       "title": "“down Pens”",
       "author": "Saki",
@@ -7326,7 +7356,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 726,
+      "rank": 729,
       "id": "classic-grimm-the-frog-king-or-iron-henry-9b6635eb",
       "title": "The Frog-King, or Iron Henry",
       "author": "Brothers Grimm",
@@ -7336,7 +7366,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 727,
+      "rank": 730,
       "id": "classic-grimm-the-peasant-s-wise-daughter-51f4e918",
       "title": "The Peasant’s Wise Daughter",
       "author": "Brothers Grimm",
@@ -7346,7 +7376,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 728,
+      "rank": 731,
       "id": "classic-grimm-rapunzel-07a1c29f",
       "title": "Rapunzel",
       "author": "Brothers Grimm",
@@ -7356,7 +7386,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 729,
+      "rank": 732,
       "id": "classic-grimm-the-three-snake-leaves-3f9bd727",
       "title": "The Three Snake-Leaves",
       "author": "Brothers Grimm",
@@ -7366,7 +7396,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 730,
+      "rank": 733,
       "id": "classic-grimm-master-pfriem-master-cobbler-s-awl-b146f732",
       "title": "Master Pfriem (Master Cobbler’s Awl)",
       "author": "Brothers Grimm",
@@ -7376,7 +7406,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 731,
+      "rank": 734,
       "id": "classic-grimm-the-three-little-birds-8904916f",
       "title": "The Three Little Birds",
       "author": "Brothers Grimm",
@@ -7386,7 +7416,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 732,
+      "rank": 735,
       "id": "classic-saki-the-stake-8f0d1350",
       "title": "The Stake",
       "author": "Saki",
@@ -7396,7 +7426,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 733,
+      "rank": 736,
       "id": "classic-grimm-the-boots-of-buffalo-leather-a6a5490d",
       "title": "The Boots of Buffalo-Leather",
       "author": "Brothers Grimm",
@@ -7406,7 +7436,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 734,
+      "rank": 737,
       "id": "classic-grimm-the-shoes-that-were-danced-to-pieces-45143a53",
       "title": "The Shoes That Were Danced to Pieces",
       "author": "Brothers Grimm",
@@ -7416,7 +7446,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 735,
+      "rank": 738,
       "id": "classic-saki-the-dreamer-6993f767",
       "title": "The Dreamer",
       "author": "Saki",
@@ -7426,7 +7456,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 736,
+      "rank": 739,
       "id": "classic-grimm-sweetheart-roland-d13bcadf",
       "title": "Sweetheart Roland",
       "author": "Brothers Grimm",
@@ -7436,7 +7466,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 737,
+      "rank": 740,
       "id": "classic-grimm-the-grave-mound-1b59d244",
       "title": "The Grave-Mound",
       "author": "Brothers Grimm",
@@ -7446,7 +7476,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 738,
+      "rank": 741,
       "id": "classic-saki-the-feast-of-nemesis-f399e8f3",
       "title": "The Feast of Nemesis",
       "author": "Saki",
@@ -7456,7 +7486,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 739,
+      "rank": 742,
       "id": "classic-saki-the-unkindest-blow-52a2b74b",
       "title": "The Unkindest Blow",
       "author": "Saki",
@@ -7466,7 +7496,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 740,
+      "rank": 743,
       "id": "classic-andersen-the-goblin-and-the-huckster-550122a7",
       "title": "The Goblin and the Huckster",
       "author": "Hans Christian Andersen",
@@ -7476,7 +7506,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 741,
+      "rank": 744,
       "id": "classic-saki-the-byzantine-omelette-7f08d9c6",
       "title": "The Byzantine Omelette",
       "author": "Saki",
@@ -7486,7 +7516,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 742,
+      "rank": 745,
       "id": "classic-saki-cousin-teresa-9885259c",
       "title": "Cousin Teresa",
       "author": "Saki",
@@ -7496,7 +7526,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 743,
+      "rank": 746,
       "id": "classic-grimm-the-white-bride-and-the-black-one-76d98c0b",
       "title": "The White Bride and the Black One",
       "author": "Brothers Grimm",
@@ -7506,7 +7536,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 744,
+      "rank": 747,
       "id": "classic-andersen-good-humour-62d64b63",
       "title": "Good Humour",
       "author": "Hans Christian Andersen",
@@ -7516,7 +7546,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 745,
+      "rank": 748,
       "id": "classic-andersen-the-thorny-road-of-honour-f24d196b",
       "title": "The Thorny Road of Honour",
       "author": "Hans Christian Andersen",
@@ -7526,7 +7556,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 746,
+      "rank": 749,
       "id": "classic-grimm-wise-folks-2c8fef0c",
       "title": "Wise Folks",
       "author": "Brothers Grimm",
@@ -7536,7 +7566,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 747,
+      "rank": 750,
       "id": "classic-saki-the-forbidden-buzzards-b5c939dd",
       "title": "The Forbidden Buzzards",
       "author": "Saki",
@@ -7546,7 +7576,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 748,
+      "rank": 751,
       "id": "classic-grimm-the-white-snake-683efc46",
       "title": "The White Snake",
       "author": "Brothers Grimm",
@@ -7556,7 +7586,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 749,
+      "rank": 752,
       "id": "classic-andersen-jack-the-dullard-055cacaf",
       "title": "Jack the Dullard",
       "author": "Hans Christian Andersen",
@@ -7566,7 +7596,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 750,
+      "rank": 753,
       "id": "classic-grimm-thumbling-as-journeyman-c2c65c38",
       "title": "Thumbling as Journeyman",
       "author": "Brothers Grimm",
@@ -7576,7 +7606,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 751,
+      "rank": 754,
       "id": "classic-andersen-the-puppet-showman-2f291d55",
       "title": "The Puppet Showman",
       "author": "Hans Christian Andersen",
@@ -7586,7 +7616,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 752,
+      "rank": 755,
       "id": "classic-saki-the-blind-spot-002aa73c",
       "title": "The Blind Spot",
       "author": "Saki",
@@ -7596,7 +7626,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 753,
+      "rank": 756,
       "id": "classic-grimm-king-thrushbeard-3a1224af",
       "title": "King Thrushbeard",
       "author": "Brothers Grimm",
@@ -7606,7 +7636,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 754,
+      "rank": 757,
       "id": "classic-wilde-the-selfish-giant-1aa35ade",
       "title": "The Selfish Giant",
       "author": "Oscar Wilde",
@@ -7616,7 +7646,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 755,
+      "rank": 758,
       "id": "classic-saki-laura-402ffbb1",
       "title": "Laura",
       "author": "Saki",
@@ -7626,7 +7656,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 756,
+      "rank": 759,
       "id": "classic-grimm-the-four-skilful-brothers-dbc046b1",
       "title": "The Four Skilful Brothers",
       "author": "Brothers Grimm",
@@ -7636,7 +7666,17 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 757,
+      "rank": 760,
+      "id": "classic-famous-andersen-10420663",
+      "title": "The Emperor's New Clothes",
+      "author": "Hans Christian Andersen",
+      "englishWords": 1680,
+      "passages": 16,
+      "sourceUrl": "https://en.wikisource.org/w/index.php?oldid=10420663",
+      "status": "awaiting_translation"
+    },
+    {
+      "rank": 761,
       "id": "classic-saki-a-defensive-diamond-1497d16c",
       "title": "A Defensive Diamond",
       "author": "Saki",
@@ -7646,7 +7686,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 758,
+      "rank": 762,
       "id": "classic-saki-dusk-8e15eb9b",
       "title": "Dusk",
       "author": "Saki",
@@ -7656,7 +7696,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 759,
+      "rank": 763,
       "id": "classic-saki-the-yarkand-manner-cc6ccedb",
       "title": "The Yarkand Manner",
       "author": "Saki",
@@ -7666,7 +7706,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 760,
+      "rank": 764,
       "id": "classic-russian-tolstoy-en-0824d70e",
       "title": "Ilyás",
       "author": "Leo Tolstoy",
@@ -7676,7 +7716,17 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 761,
+      "rank": 765,
+      "id": "classic-famous-lang-8eadb1dc",
+      "title": "Puss in Boots",
+      "author": "Charles Perrault",
+      "englishWords": 1726,
+      "passages": 39,
+      "sourceUrl": "https://www.gutenberg.org/ebooks/503",
+      "status": "awaiting_translation"
+    },
+    {
+      "rank": 766,
       "id": "classic-grimm-the-poor-man-and-the-rich-man-458659e5",
       "title": "The Poor Man and the Rich Man",
       "author": "Brothers Grimm",
@@ -7686,7 +7736,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 762,
+      "rank": 767,
       "id": "classic-saki-the-boar-pig-edc2327b",
       "title": "The Boar-Pig",
       "author": "Saki",
@@ -7696,7 +7746,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 763,
+      "rank": 768,
       "id": "classic-grimm-the-blue-light-603bcf91",
       "title": "The Blue Light",
       "author": "Brothers Grimm",
@@ -7706,7 +7756,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 764,
+      "rank": 769,
       "id": "classic-andersen-the-child-in-the-grave-96c7fe9b",
       "title": "The Child in the Grave",
       "author": "Hans Christian Andersen",
@@ -7716,7 +7766,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 765,
+      "rank": 770,
       "id": "classic-saki-fur-2f7e7e82",
       "title": "Fur",
       "author": "Saki",
@@ -7726,7 +7776,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 766,
+      "rank": 771,
       "id": "classic-saki-the-stalled-ox-e62f1982",
       "title": "The Stalled Ox",
       "author": "Saki",
@@ -7736,7 +7786,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 767,
+      "rank": 772,
       "id": "classic-saki-the-schartz-metterklume-method-dcd83982",
       "title": "The Schartz-Metterklume Method",
       "author": "Saki",
@@ -7746,7 +7796,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 768,
+      "rank": 773,
       "id": "classic-grimm-the-spirit-in-the-bottle-8d507b1f",
       "title": "The Spirit in the Bottle",
       "author": "Brothers Grimm",
@@ -7756,7 +7806,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 769,
+      "rank": 774,
       "id": "classic-grimm-the-pink-39ac9029",
       "title": "The Pink",
       "author": "Brothers Grimm",
@@ -7766,7 +7816,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 770,
+      "rank": 775,
       "id": "classic-saki-the-philanthropist-and-the-happy-cat-6162fa84",
       "title": "The Philanthropist and the Happy Cat",
       "author": "Saki",
@@ -7776,7 +7826,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 771,
+      "rank": 776,
       "id": "classic-saki-the-lull-a7dbfd31",
       "title": "The Lull",
       "author": "Saki",
@@ -7786,7 +7836,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 772,
+      "rank": 777,
       "id": "classic-saki-the-hen-b133432b",
       "title": "The Hen",
       "author": "Saki",
@@ -7796,7 +7846,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 773,
+      "rank": 778,
       "id": "classic-grimm-the-gnome-68176ef7",
       "title": "The Gnome",
       "author": "Brothers Grimm",
@@ -7806,7 +7856,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 774,
+      "rank": 779,
       "id": "classic-saki-the-elk-53c92620",
       "title": "The Elk",
       "author": "Saki",
@@ -7816,7 +7866,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 775,
+      "rank": 780,
       "id": "classic-andersen-the-jewish-girl-c1e1137d",
       "title": "The Jewish Girl",
       "author": "Hans Christian Andersen",
@@ -7826,7 +7876,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 776,
+      "rank": 781,
       "id": "classic-grimm-the-hut-in-the-forest-0c40f053",
       "title": "The Hut in the Forest",
       "author": "Brothers Grimm",
@@ -7836,7 +7886,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 777,
+      "rank": 782,
       "id": "classic-grimm-our-lady-s-child-87a517da",
       "title": "Our Lady’s Child",
       "author": "Brothers Grimm",
@@ -7846,7 +7896,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 778,
+      "rank": 783,
       "id": "classic-grimm-the-gold-children-6d637712",
       "title": "The Gold-Children",
       "author": "Brothers Grimm",
@@ -7856,7 +7906,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 779,
+      "rank": 784,
       "id": "classic-saki-a-touch-of-realism-5cea7dd7",
       "title": "A Touch of Realism",
       "author": "Saki",
@@ -7866,7 +7916,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 780,
+      "rank": 785,
       "id": "classic-andersen-the-snow-man-0354ff28",
       "title": "The Snow Man",
       "author": "Hans Christian Andersen",
@@ -7876,7 +7926,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 781,
+      "rank": 786,
       "id": "classic-saki-the-brogue-bd218ffa",
       "title": "The Brogue",
       "author": "Saki",
@@ -7886,7 +7936,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 782,
+      "rank": 787,
       "id": "classic-saki-the-story-teller-616509dd",
       "title": "The Story-Teller",
       "author": "Saki",
@@ -7896,7 +7946,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 783,
+      "rank": 788,
       "id": "classic-saki-a-holiday-task-b9684479",
       "title": "A Holiday Task",
       "author": "Saki",
@@ -7906,7 +7956,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 784,
+      "rank": 789,
       "id": "classic-grimm-the-twelve-brothers-ab03ddcf",
       "title": "The Twelve Brothers",
       "author": "Brothers Grimm",
@@ -7916,7 +7966,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 785,
+      "rank": 790,
       "id": "classic-grimm-maid-maleen-f8171e90",
       "title": "Maid Maleen",
       "author": "Brothers Grimm",
@@ -7926,7 +7976,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 786,
+      "rank": 791,
       "id": "classic-grimm-bearskin-133faa36",
       "title": "Bearskin",
       "author": "Brothers Grimm",
@@ -7936,7 +7986,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 787,
+      "rank": 792,
       "id": "classic-grimm-the-six-swans-97786b87",
       "title": "The Six Swans",
       "author": "Brothers Grimm",
@@ -7946,7 +7996,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 788,
+      "rank": 793,
       "id": "classic-grimm-ferdinand-the-faithful-a7104672",
       "title": "Ferdinand the Faithful",
       "author": "Brothers Grimm",
@@ -7956,7 +8006,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 789,
+      "rank": 794,
       "id": "classic-saki-on-approval-8cc7ddf7",
       "title": "On Approval",
       "author": "Saki",
@@ -7966,7 +8016,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 790,
+      "rank": 795,
       "id": "classic-andersen-what-the-old-man-does-is-always-right-9fd987af",
       "title": "What the Old Man Does Is Always Right",
       "author": "Hans Christian Andersen",
@@ -7976,7 +8026,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 791,
+      "rank": 796,
       "id": "classic-saki-the-name-day-660bad24",
       "title": "The Name-Day",
       "author": "Saki",
@@ -7986,7 +8036,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 792,
+      "rank": 797,
       "id": "classic-grimm-the-three-little-men-in-the-wood-ba7a9dd8",
       "title": "The Three Little Men in the Wood",
       "author": "Brothers Grimm",
@@ -7996,7 +8046,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 793,
+      "rank": 798,
       "id": "classic-grimm-hans-in-luck-5632866c",
       "title": "Hans in Luck",
       "author": "Brothers Grimm",
@@ -8006,7 +8056,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 794,
+      "rank": 799,
       "id": "classic-grimm-how-six-men-got-on-in-the-world-18842685",
       "title": "How Six Men Got on in the World",
       "author": "Brothers Grimm",
@@ -8016,7 +8066,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 795,
+      "rank": 800,
       "id": "classic-grimm-the-little-peasant-b8d764e1",
       "title": "The Little Peasant",
       "author": "Brothers Grimm",
@@ -8026,7 +8076,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 796,
+      "rank": 801,
       "id": "classic-saki-the-cobweb-08b3d22e",
       "title": "The Cobweb",
       "author": "Saki",
@@ -8036,7 +8086,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 797,
+      "rank": 802,
       "id": "classic-grimm-hans-the-hedgehog-eba5f1c5",
       "title": "Hans the Hedgehog",
       "author": "Brothers Grimm",
@@ -8046,7 +8096,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 798,
+      "rank": 803,
       "id": "classic-grimm-the-nix-of-the-mill-pond-be72f5d0",
       "title": "The Nix of the Mill-Pond",
       "author": "Brothers Grimm",
@@ -8056,7 +8106,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 799,
+      "rank": 804,
       "id": "classic-grimm-the-king-s-son-who-feared-nothing-4d6fd8f0",
       "title": "The King’s Son Who Feared Nothing",
       "author": "Brothers Grimm",
@@ -8066,7 +8116,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 800,
+      "rank": 805,
       "id": "classic-andersen-in-the-duck-yard-bb786a69",
       "title": "In the Duck-Yard",
       "author": "Hans Christian Andersen",
@@ -8076,7 +8126,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 801,
+      "rank": 806,
       "id": "classic-grimm-allerleirauh-c4f09edb",
       "title": "Allerleirauh",
       "author": "Brothers Grimm",
@@ -8086,7 +8136,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 802,
+      "rank": 807,
       "id": "classic-saki-the-lumber-room-e3721364",
       "title": "The Lumber Room",
       "author": "Saki",
@@ -8096,7 +8146,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 803,
+      "rank": 808,
       "id": "classic-grimm-the-iron-stove-cf66e77c",
       "title": "The Iron Stove",
       "author": "Brothers Grimm",
@@ -8106,7 +8156,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 804,
+      "rank": 809,
       "id": "classic-grimm-the-goose-girl-0bba0e95",
       "title": "The Goose-Girl",
       "author": "Brothers Grimm",
@@ -8116,7 +8166,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 805,
+      "rank": 810,
       "id": "classic-grimm-thumbling-4a943b93",
       "title": "Thumbling",
       "author": "Brothers Grimm",
@@ -8126,7 +8176,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 806,
+      "rank": 811,
       "id": "classic-saki-the-seventh-pullet-8197890f",
       "title": "The Seventh Pullet",
       "author": "Saki",
@@ -8136,7 +8186,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 807,
+      "rank": 812,
       "id": "classic-saki-the-she-wolf-07b6f672",
       "title": "The She-Wolf",
       "author": "Saki",
@@ -8146,7 +8196,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 808,
+      "rank": 813,
       "id": "classic-andersen-the-last-dream-of-the-old-oak-tree-61a137f5",
       "title": "The Last Dream of the Old Oak Tree",
       "author": "Hans Christian Andersen",
@@ -8156,7 +8206,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 809,
+      "rank": 814,
       "id": "classic-grimm-the-raven-e857cdf5",
       "title": "The Raven",
       "author": "Brothers Grimm",
@@ -8166,7 +8216,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 810,
+      "rank": 815,
       "id": "classic-grimm-the-water-of-life-af416b2f",
       "title": "The Water of Life",
       "author": "Brothers Grimm",
@@ -8176,7 +8226,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 811,
+      "rank": 816,
       "id": "classic-wilde-the-nightingale-and-the-rose-d33b6aa7",
       "title": "The Nightingale and the Rose",
       "author": "Oscar Wilde",
@@ -8186,7 +8236,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 812,
+      "rank": 817,
       "id": "classic-grimm-the-knapsack-the-hat-and-the-horn-5eef2846",
       "title": "The Knapsack, the Hat, and the Horn",
       "author": "Brothers Grimm",
@@ -8196,7 +8246,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 813,
+      "rank": 818,
       "id": "classic-grimm-the-girl-without-hands-a18d433c",
       "title": "The Girl Without Hands",
       "author": "Brothers Grimm",
@@ -8206,7 +8256,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 814,
+      "rank": 819,
       "id": "classic-grimm-the-singing-springing-lark-8db3447f",
       "title": "The Singing, Springing Lark",
       "author": "Brothers Grimm",
@@ -8216,7 +8266,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 815,
+      "rank": 820,
       "id": "classic-grimm-the-skilful-huntsman-a5705da1",
       "title": "The Skilful Huntsman",
       "author": "Brothers Grimm",
@@ -8226,7 +8276,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 816,
+      "rank": 821,
       "id": "classic-grimm-the-glass-coffin-aa86a8a8",
       "title": "The Glass Coffin",
       "author": "Brothers Grimm",
@@ -8236,7 +8286,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 817,
+      "rank": 822,
       "id": "classic-grimm-little-brother-and-little-sister-f5461f18",
       "title": "Little Brother and Little Sister",
       "author": "Brothers Grimm",
@@ -8246,7 +8296,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 818,
+      "rank": 823,
       "id": "classic-grimm-the-king-of-the-golden-mountain-b5ac38f4",
       "title": "The King of the Golden Mountain",
       "author": "Brothers Grimm",
@@ -8256,7 +8306,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 819,
+      "rank": 824,
       "id": "classic-grimm-snow-white-and-rose-red-9978ad69",
       "title": "Snow-White and Rose-Red",
       "author": "Brothers Grimm",
@@ -8266,7 +8316,17 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 820,
+      "rank": 825,
+      "id": "classic-famous-lang-8ae9ad6a",
+      "title": "Cinderella",
+      "author": "Charles Perrault",
+      "englishWords": 2452,
+      "passages": 54,
+      "sourceUrl": "https://www.gutenberg.org/ebooks/503",
+      "status": "awaiting_translation"
+    },
+    {
+      "rank": 826,
       "id": "classic-andersen-the-bishop-of-bo-rglum-and-his-warriors-1cb26dcb",
       "title": "The Bishop of Börglum and His Warriors",
       "author": "Hans Christian Andersen",
@@ -8276,7 +8336,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 821,
+      "rank": 827,
       "id": "classic-grimm-the-devil-with-the-three-golden-hairs-c5e43f91",
       "title": "The Devil With the Three Golden Hairs",
       "author": "Brothers Grimm",
@@ -8286,7 +8346,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 822,
+      "rank": 828,
       "id": "classic-grimm-frederick-and-catherine-a2acb5c9",
       "title": "Frederick and Catherine",
       "author": "Brothers Grimm",
@@ -8296,7 +8356,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 823,
+      "rank": 829,
       "id": "classic-russian-tolstoy-en-612c19c0",
       "title": "The Three Hermits",
       "author": "Leo Tolstoy",
@@ -8306,7 +8366,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 824,
+      "rank": 830,
       "id": "classic-andersen-charming-7a746627",
       "title": "Charming",
       "author": "Hans Christian Andersen",
@@ -8316,7 +8376,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 825,
+      "rank": 831,
       "id": "classic-grimm-cinderella-4577eac9",
       "title": "Cinderella",
       "author": "Brothers Grimm",
@@ -8326,7 +8386,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 826,
+      "rank": 832,
       "id": "classic-grimm-strong-hans-6d671403",
       "title": "Strong Hans",
       "author": "Brothers Grimm",
@@ -8336,7 +8396,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 827,
+      "rank": 833,
       "id": "classic-grimm-donkey-cabbages-a046b208",
       "title": "Donkey Cabbages",
       "author": "Brothers Grimm",
@@ -8346,7 +8406,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 828,
+      "rank": 834,
       "id": "classic-grimm-one-eye-two-eyes-and-three-eyes-d82438e4",
       "title": "One-eye, Two-eyes, and Three-eyes",
       "author": "Brothers Grimm",
@@ -8356,7 +8416,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 829,
+      "rank": 835,
       "id": "classic-grimm-the-true-sweethearts-a7df1c45",
       "title": "The True Sweethearts",
       "author": "Brothers Grimm",
@@ -8366,7 +8426,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 830,
+      "rank": 836,
       "id": "classic-grimm-the-six-servants-103a7e12",
       "title": "The Six Servants",
       "author": "Brothers Grimm",
@@ -8376,7 +8436,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 831,
+      "rank": 837,
       "id": "classic-grimm-the-griffin-808d10bf",
       "title": "The Griffin",
       "author": "Brothers Grimm",
@@ -8386,7 +8446,17 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 832,
+      "rank": 838,
+      "id": "classic-famous-lang-e220917e",
+      "title": "Hansel and Gretel",
+      "author": "Brothers Grimm",
+      "englishWords": 2818,
+      "passages": 17,
+      "sourceUrl": "https://www.gutenberg.org/ebooks/503",
+      "status": "awaiting_translation"
+    },
+    {
+      "rank": 839,
       "id": "classic-andersen-something-1b3e9ded",
       "title": "Something",
       "author": "Hans Christian Andersen",
@@ -8396,7 +8466,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 833,
+      "rank": 840,
       "id": "classic-andersen-she-was-good-for-nothing-129aa911",
       "title": "She Was Good For Nothing",
       "author": "Hans Christian Andersen",
@@ -8406,7 +8476,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 834,
+      "rank": 841,
       "id": "classic-andersen-the-beetle-37483448",
       "title": "The Beetle",
       "author": "Hans Christian Andersen",
@@ -8416,13 +8486,53 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 835,
+      "rank": 842,
       "id": "classic-grimm-hansel-and-grethel-869fe516",
       "title": "Hansel and Grethel",
       "author": "Brothers Grimm",
       "englishWords": 2946,
       "passages": 139,
       "sourceUrl": "https://www.gutenberg.org/cache/epub/5314/pg5314-images.html#chap15",
+      "status": "awaiting_translation"
+    },
+    {
+      "rank": 843,
+      "id": "classic-famous-grimm-snow-white",
+      "title": "Snow White",
+      "author": "Brothers Grimm",
+      "englishWords": 3102,
+      "passages": 63,
+      "sourceUrl": "https://www.gutenberg.org/ebooks/5314",
+      "status": "awaiting_translation"
+    },
+    {
+      "rank": 844,
+      "id": "classic-famous-lang-ea919409",
+      "title": "The Brave Little Tailor",
+      "author": "Brothers Grimm",
+      "englishWords": 3351,
+      "passages": 11,
+      "sourceUrl": "https://www.gutenberg.org/ebooks/503",
+      "status": "awaiting_translation"
+    },
+    {
+      "rank": 845,
+      "id": "classic-famous-lang-849ca247",
+      "title": "Sleeping Beauty",
+      "author": "Charles Perrault",
+      "englishWords": 3635,
+      "passages": 61,
+      "sourceUrl": "https://www.gutenberg.org/ebooks/503",
+      "status": "awaiting_translation"
+    },
+    {
+      "rank": 846,
+      "id": "classic-famous-andersen-10420642",
+      "title": "The Ugly Duckling",
+      "author": "Hans Christian Andersen",
+      "englishWords": 3838,
+      "passages": 77,
+      "sourceUrl": "https://en.wikisource.org/w/index.php?oldid=10420642",
       "status": "awaiting_translation"
     }
   ]
