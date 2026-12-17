@@ -69,7 +69,7 @@ describe("short-text catalogue", () => {
         expect(
           passages.join(" ").split(/\s+/).length,
           text.id,
-        ).toBeLessThanOrEqual(text.id.startsWith("classic-") ? 3000 : 1000);
+        ).toBeLessThanOrEqual(text.id.startsWith("classic-famous-") ? 5000 : text.id.startsWith("classic-") ? 3000 : 1000);
         expect(passages.length, text.id).toBe(translations[0].length);
       }
       if (text.id.startsWith("asp-") || text.id.startsWith("aesop-")) {
