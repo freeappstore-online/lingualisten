@@ -3,6 +3,7 @@ import { createHash } from 'node:crypto';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { TEXT_TEMPLATES } from '../../web/src/data/texts.ts';
+import { DEFAULT_PASSAGE_LIMITS, passageWordCount, passageCharacterCount } from '../../web/src/reading/passageChunks.ts';
 
 const API = 'https://api.freeappstore.online';
 const ROOT = new URL('../../', import.meta.url);
@@ -141,7 +142,11 @@ try {
     if (translations.length === en.length) {
       const alignedWork = aligned.works[spec.id] ??= { sourceSha256: spec.sourceSha256, sourcePassages: en, passages: {} };
       if (alignedWork.sourceSha256 !== spec.sourceSha256) throw new Error('Aligned source edition drift');
-      for (let index = 0; index < en.length; index++) {
+      // Unblock the default learner limits before spending the budget on already short pairs.
+      const needsParts = index => [en[index], translations[index]].some(text =>
+        passageWordCount(text) > DEFAULT_PASSAGE_LIMITS.maxWords || passageCharacterCount(text) > DEFAULT_PASSAGE_LIMITS.maxCharacters);
+      const indices = en.map((_, index) => index).sort((a, b) => Number(needsParts(b)) - Number(needsParts(a)) || a - b);
+      for (const index of indices) {
         if (alignedWork.passages[index]?.provenance.origin === 'assistant-correction') continue;
         const sources = sourceClauses(en[index]);
         if (sources.length < 2) continue;
@@ -180,6 +185,9 @@ try {
             targetSha256: digest(parts.map(part => part.target).join('')), runUrl } };
         await writeFile(alignedPath, JSON.stringify(aligned, null, 2) + '\n');
       }
+      progress.alignedPublished = Object.keys(alignedWork.passages).length;
+      progress.defaultOversized = indices.filter(needsParts).length;
+      progress.defaultOversizedAligned = indices.filter(index => needsParts(index) && alignedWork.passages[index]).length;
     }
   }
 } catch (error) { failure = error; state.error = String(error.message); }
