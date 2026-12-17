@@ -16,7 +16,8 @@ import { TaleEditions } from "../components/TaleEditions";
 import { readingLanguages } from "../data/readingLanguages";
 import { StoryFavouriteButton } from "../components/StoryFavouriteButton";
 import { useStoryCollections } from "../hooks/useStoryCollections";
-import { splitVoicedPassage, sanitizePassageLimits } from "../reading/passageChunks";
+import { sanitizePassageLimits } from "../reading/passageChunks";
+import { planPairedPassage, alignmentUnavailableMessage } from "../reading/pairedPassages";
 import { usePassagePinyin } from "../hooks/usePassagePinyin";
 import { useNarration } from "../narration/useNarration";
 import {
@@ -114,10 +115,13 @@ export function PlayerScreen({
     [bilingualText],
   );
 
-  const passageChunks = useMemo(() => sentences.map(sentence => ({
-    learn: splitVoicedPassage(sentence.learn, passageLimits),
-    known: splitVoicedPassage(sentence.known, passageLimits),
-  })), [sentences, passageLimits]);
+  const hasKnownTranslation = bilingualText?.hasKnownTranslation ?? false;
+  const effectiveMode = hasKnownTranslation ? playMode : "learnOnly";
+  const passagePlans = useMemo(() => sentences.map(sentence => planPairedPassage(sentence, passageLimits, effectiveMode === "learnOnly")), [sentences, passageLimits, effectiveMode]);
+  const passageChunks = useMemo(() => passagePlans.map(plan => ({
+    learn: plan.parts.map(part => part.learn),
+    known: plan.parts.map(part => part.known),
+  })), [passagePlans]);
   const narrationInputs = useMemo(() => passageChunks.flatMap(chunks => [
     ...chunks.learn.map(learn => ({ learn, known: "" })),
     ...chunks.known.map(known => ({ learn: "", known })),
@@ -126,8 +130,6 @@ export function PlayerScreen({
   const pinyin = usePassagePinyin(pinyinInputs, showPinyin && learnLang === "zh");
   const narration = useNarration(narrationInputs, learnLang, knownLang);
   const deviceVoices = useDeviceVoices();
-  const hasKnownTranslation = bilingualText?.hasKnownTranslation ?? false;
-  const effectiveMode = hasKnownTranslation ? playMode : "learnOnly";
   const requiredLanguages =
     effectiveMode === "learnOnly"
       ? [learnLang]
@@ -312,7 +314,7 @@ export function PlayerScreen({
         </p>
       )}
 
-      <p className="mx-4 mb-3 text-sm text-muted">Voiced parts: up to {passageLimits.maxWords} words / {passageLimits.maxCharacters} characters. Change limits in Settings. Shared recordings are reused when ready; other parts use the device voice.</p>
+      <p className="mx-4 mb-3 text-sm text-muted">Matching voiced parts: up to {passageLimits.maxWords} words / {passageLimits.maxCharacters} characters. Change limits in Settings. Shared recordings are reused when ready; other parts use the device voice.</p>
       {pinyin.loading && <p role="status" className="mx-4 mb-3 text-sm text-muted">Preparing pinyin…</p>}
       {pinyin.error && <p role="alert" className="mx-4 mb-3 text-sm text-danger">{pinyin.error}</p>}
       {/* Sentence list */}
@@ -343,28 +345,33 @@ export function PlayerScreen({
                   {i + 1}
                 </span>
                 <div className="min-w-0 flex-1 flex flex-col gap-2">
-                  {(["learn", ...(effectiveMode !== "learnOnly" ? ["known"] : [])] as ("learn" | "known")[]).map(half => {
-                    const language = half === "learn" ? learnLang : knownLang;
-                    const label = half === "learn" ? learnLabel : knownLabel;
-                    const chunks = passageChunks[i][half];
-                    return chunks.map((chunk, chunkIndex) => {
+                  {passagePlans[i].blocked && <>
+                    <p className="rounded-xl border border-line p-3 text-sm text-muted" role="note">{alignmentUnavailableMessage}</p>
+                    <p className="px-3 text-sm text-ink" lang={learnLang}>{sentence.learn}</p>
+                    <p className="px-3 text-sm text-muted" lang={knownLang}>{sentence.known}</p>
+                  </>}
+                  {passagePlans[i].parts.map((part, chunkIndex) => <div key={chunkIndex} className="flex min-w-0 flex-col gap-2 rounded-xl border border-line p-2">
+                    {passagePlans[i].parts.length > 1 && <span className="text-xs text-muted">Part {chunkIndex + 1} / {passagePlans[i].parts.length}</span>}
+                    {((effectiveMode === "learnOnly" ? ["learn"] : effectiveMode === "reversed" ? ["known", "learn"] : ["learn", "known"]) as ("learn" | "known")[]).map(half => {
+                      const language = half === "learn" ? learnLang : knownLang;
+                      const label = half === "learn" ? learnLabel : knownLabel;
+                      const chunk = part[half];
                       const active = isActive && session.activeHalf === half && session.activeChunkIndex === chunkIndex;
                       const transcript = half === "learn" ? pinyin.transcripts[chunk.normalize("NFC").trim()] : undefined;
-                      return <div key={`${half}:${chunkIndex}`} className="flex min-w-0 flex-col gap-2">
+                      return <div key={half} className="flex min-w-0 flex-col gap-2">
                         <button
                           ref={el => { chunkRefs.current[`${i}:${half}:${chunkIndex}`] = el; }}
                           onClick={() => handleSentenceClick(i, half, chunkIndex)}
                           disabled={!ttsSupported}
-                          aria-label={`Replay passage ${i + 1}${chunks.length > 1 ? `, part ${chunkIndex + 1} of ${chunks.length}` : ""} in ${label}. ${chunk}`}
+                          aria-label={`Replay passage ${i + 1}${passagePlans[i].parts.length > 1 ? `, part ${chunkIndex + 1} of ${passagePlans[i].parts.length}` : ""} in ${label}. ${chunk}`}
                           className={`w-full min-h-11 break-words rounded-xl border border-line px-3 py-2 text-left text-sm transition-colors ${active ? "bg-accent text-white font-semibold" : half === "learn" ? "bg-paper text-ink hover:bg-accent-soft" : "bg-paper text-muted hover:bg-accent-soft"}`}
                         >
-                          {chunks.length > 1 && <span className="mb-1 block text-xs" aria-hidden="true">Part {chunkIndex + 1} / {chunks.length}</span>}
                           <span lang={language}>{chunk}</span>
                         </button>
                         {transcript && <p lang="zh-Latn-pinyin" className="px-3 text-muted leading-relaxed break-words" style={{fontSize: `${Math.max(12, Math.min(32, pinyinFontSize)) / 16}rem`}}>{transcript}</p>}
                       </div>;
-                    });
-                  })}
+                    })}
+                  </div>)}
                 </div>
               </div>
             </li>

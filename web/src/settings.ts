@@ -71,13 +71,13 @@ export const PREFERENCES: SettingDefinition[] = [
   {
     key: "maxPassageWords",
     label: "Maximum words per voiced passage",
-    description: "Split long passages at natural breaks. Words are separated by spaces; Chinese also uses the character limit.",
+    description: "Choose smaller amounts while learning, or larger amounts when comfortable. Both languages use matching parts; Chinese also uses the character limit.",
     type: "number", min: 5, max: 100, step: 1, default: 35,
   },
   {
     key: "maxPassageCharacters",
     label: "Maximum characters per voiced passage",
-    description: "Both limits apply, including spaces and punctuation. Custom sizes use device speech when no matching shared recording is ready.",
+    description: "Both limits apply, including spaces and punctuation. A passage may need a larger limit until a smaller matching translation is ready.",
     type: "number", min: 40, max: 600, step: 1, default: 200,
   },
   {

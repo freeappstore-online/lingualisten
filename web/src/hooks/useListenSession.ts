@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { splitVoicedPassage, type PassageLimits } from "../reading/passageChunks";
+import { type PassageLimits } from "../reading/passageChunks";
+import { planPairedPassage, alignmentUnavailableMessage } from "../reading/pairedPassages";
 import { clipIdentity } from "../narration/useNarration";
 import type { BilingualSentence } from "../data/texts";
 import {
@@ -206,31 +207,33 @@ export function useListenSession(opts: ListenSessionOptions): ListenSession {
               : mode === "alternating"
                 ? ["learn", "known"]
                 : ["known", "learn"];
-          for (const half of halves) {
-            await waitForResume(run);
-            if (generation.current !== run) return;
-            const current = optsRef.current;
-            setActiveSentenceIndex(i);
-            setActiveHalf(half);
-            const chunks = splitVoicedPassage(sentences[i][half], current.passageLimits);
-            for (let chunkIndex = replay?.chunkIndex ?? 0; chunkIndex < chunks.length; chunkIndex++) {
-            await waitForResume(run);
-            if (generation.current !== run) return;
-            setActiveChunkIndex(chunkIndex);
-            await playPassage(
-              chunks[chunkIndex],
-              half === "learn" ? current.learnLang : current.knownLang,
-              half === "learn"
-                ? (current.learningRate ?? current.rate ?? 0.85)
-                : (current.knownRate ?? current.rate ?? 1),
-              run,
-            );
-            if (generation.current !== run) return;
-            await waitForResume(run);
-            if (generation.current !== run) return;
-            if (!replay) await delay(optsRef.current.pauseMs, run);
-            if (replay?.chunkIndex !== undefined) break;
+          const current = optsRef.current;
+          const plan = replay?.half === "known" && mode === "learnOnly"
+            ? { parts: planPairedPassage({ learn: sentences[i].known, known: "" }, current.passageLimits, true).parts.map(part => ({ learn: "", known: part.learn })), blocked: false }
+            : planPairedPassage(sentences[i], current.passageLimits, mode === "learnOnly");
+          if (plan.blocked) throw new Error(`Passage ${i + 1}: ${alignmentUnavailableMessage}`);
+          for (let chunkIndex = replay?.chunkIndex ?? 0; chunkIndex < plan.parts.length; chunkIndex++) {
+            for (const half of halves) {
+              await waitForResume(run);
+              if (generation.current !== run) return;
+              const latest = optsRef.current;
+              setActiveSentenceIndex(i);
+              setActiveHalf(half);
+              setActiveChunkIndex(chunkIndex);
+              await playPassage(
+                plan.parts[chunkIndex][half],
+                half === "learn" ? latest.learnLang : latest.knownLang,
+                half === "learn"
+                  ? (latest.learningRate ?? latest.rate ?? 0.85)
+                  : (latest.knownRate ?? latest.rate ?? 1),
+                run,
+              );
+              if (generation.current !== run) return;
+              await waitForResume(run);
+              if (generation.current !== run) return;
+              if (!replay) await delay(optsRef.current.pauseMs, run);
             }
+            if (replay?.chunkIndex !== undefined) break;
           }
           if (replay) break;
         }

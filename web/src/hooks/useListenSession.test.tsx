@@ -362,18 +362,33 @@ it.each(["alternating", "reversed", "learnOnly"] as const)(
   },
 );
 
-it('splits within original bilingual groups, keeps role order, and replays one selected chunk', async () => {
-  const long = 'First short clause; second short clause; third short clause; fourth short clause;';
-  options = { ...options, pauseMs: 0, sentences:[{learn:long,known:'The translation remains one group.'}], passageLimits:{maxWords:5,maxCharacters:40} };
+it.each(["alternating", "reversed"] as const)('plays each explicit matching pair before the next part in %s order', async mode => {
+  const parts = [
+    {learn:'First short clause;', known:'First matching translation.'},
+    {learn:'second short clause;', known:'Second matching translation.'},
+    {learn:'third short clause;', known:'Third matching translation.'},
+  ];
+  options = { ...options, mode, pauseMs:0, sentences:[{learn:parts.map(p=>p.learn).join(' '),known:parts.map(p=>p.known).join(' '), alignedParts:parts}], passageLimits:{maxWords:5,maxCharacters:40}, learningRate:0.7, knownRate:1.1 };
   await action(() => root.render(<Harness />));
   await action(() => session.play());
-  for (let i=0;i<4;i++) { await end(); await tick(0); }
-  expect(spoken.map(s=>s.text)).toEqual(['First short clause;', 'second short clause;', 'third short clause;', 'fourth short clause;', 'The translation remains one group.']);
+  for (let i=0;i<5;i++) { await end(); await tick(0); }
+  expect(spoken.map(s=>s.text)).toEqual(parts.flatMap(p=>mode==='alternating'?[p.learn,p.known]:[p.known,p.learn]));
+  expect(spoken.map(s=>s.rate)).toEqual(mode==='alternating'?[0.7,1.1,0.7,1.1,0.7,1.1]:[1.1,0.7,1.1,0.7,1.1,0.7]);
   expect(session.activeSentenceIndex).toBe(0);
-  await action(() => session.replaySentence(0,'learn',2));
-  expect(spoken.at(-1)?.text).toBe('third short clause;');
+  expect(session.activeChunkIndex).toBe(2);
+  await action(() => session.replaySentence(0,'known',1));
+  expect(spoken.at(-1)?.text).toBe(parts[1].known);
   await end();
   expect(session.state).toBe('idle');
+});
+it('does not invent matching chunks or play an oversized full translation', async () => {
+  options = { ...options, sentences:[{learn:'First short clause; second short clause; third short clause;',known:'A complete translation with no smaller meaning aligned parts available.'}], passageLimits:{maxWords:5,maxCharacters:40} };
+  await action(() => root.render(<Harness />));
+  await action(() => session.play());
+  expect(spoken).toHaveLength(0);
+  expect(session.state).toBe('error');
+  expect(session.error).toContain('Passage 1');
+  expect(session.error).toContain('matching translations');
 });
 it('stops a stale run when passage limits change, including paused playback', async () => {
   await action(() => session.play());
