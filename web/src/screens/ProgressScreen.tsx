@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { PageHeader, useSetting } from "@freeappstore/sdk/ui";
 import { getPreference } from "@freeappstore/sdk/persist";
 import { TEXT_TEMPLATES, SUPPORTED_LANGUAGES } from "../data/texts";
@@ -7,14 +7,26 @@ function isStringArray(v: unknown): v is string[] {
   return Array.isArray(v) && v.every((x) => typeof x === "string");
 }
 
+function readListenedIds(): string[] {
+  const result = getPreference<string[]>("lingualisten", "listenedIds", isStringArray);
+  return result.ok ? (result.value ?? []) : [];
+}
+
 export function ProgressScreen() {
-  const [limit, setLimit] = useState(24);
   const [learnLang] = useSetting<string>("learnLang");
   const [knownLang] = useSetting<string>("knownLang");
 
-  const listenedIds = useMemo<string[]>(() => {
-    const result = getPreference<string[]>("lingualisten", "listenedIds", isStringArray);
-    return result.ok ? (result.value ?? []) : [];
+  // Re-read storage on every mount so progress is fresh when navigating here
+  const [listenedIds, setListenedIds] = useState<string[]>(readListenedIds);
+
+  useEffect(() => {
+    setListenedIds(readListenedIds());
+
+    // Also refresh when the tab regains focus (user may have finished a text
+    // in another tab or came back from the player)
+    const onFocus = () => setListenedIds(readListenedIds());
+    window.addEventListener("focus", onFocus);
+    return () => window.removeEventListener("focus", onFocus);
   }, []);
 
   const learnLabel =
@@ -26,7 +38,8 @@ export function ProgressScreen() {
     () =>
       TEXT_TEMPLATES.filter(
         (t) =>
-          t.translations[learnLang] !== undefined
+          t.translations[learnLang] !== undefined &&
+          t.translations[knownLang] !== undefined
       ),
     [learnLang, knownLang]
   );
@@ -77,7 +90,7 @@ export function ProgressScreen() {
           </p>
         ) : (
           <ul className="flex flex-col gap-2" role="list">
-            {availableTexts.slice(0, limit).map((t) => {
+            {availableTexts.map((t) => {
               const listened = listenedIds.includes(t.id);
               return (
                 <li
@@ -111,7 +124,6 @@ export function ProgressScreen() {
         )}
       </div>
 
-      {availableTexts.length > limit && <button type="button" className="mx-4 min-h-11 rounded-xl border border-line bg-panel px-4 py-2" onClick={() => setLimit(value => value + 24)}>Show more progress</button>}
       <div className="mx-4 rounded-xl bg-[var(--panel)] border border-[var(--line)] p-4 text-sm text-[var(--muted)]">
         <p>
           Progress is saved on this device. Listen to a text all the way through to mark it as
