@@ -7,9 +7,10 @@ const API = "https://api.freeappstore.online";
 interface SetConfig { id: string }
 
 /** Read accepted public clips; never queue jobs or upload listener-entered content. */
-export function useNarration(sentences: BilingualSentence[], learnLang: string, knownLang: string) {
+export function useNarration(sentences: BilingualSentence[], learnLang: string, knownLang: string, enabled = true) {
   const [result, setResult] = useState<{ clips: Record<string, string>; loading: boolean }>({ clips: {}, loading: true });
   useEffect(() => {
+    if (!enabled) { setResult({ clips: {}, loading: false }); return; }
     const controller = new AbortController();
     setResult({ clips: {}, loading: true });
     const load = async () => {
@@ -38,6 +39,6 @@ export function useNarration(sentences: BilingualSentence[], learnLang: string, 
     };
     void load().catch(() => { if (!controller.signal.aborted) setResult({ clips: {}, loading: false }); });
     return () => controller.abort();
-  }, [sentences, learnLang, knownLang]);
+  }, [sentences, learnLang, knownLang, enabled]);
   return result;
 }

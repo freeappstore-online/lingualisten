@@ -26,6 +26,8 @@ export interface ListenSessionOptions {
   passageLimits?: PassageLimits;
   audioClips?: Record<string, string>;
   voiceChoices?: Record<string, string>;
+  /** Reject remote speech services for private, local-only text. */
+  localVoicesOnly?: boolean;
   /** Called only when audio actually starts, including a passage replay. */
   onPlaybackStarted?: () => void;
 }
@@ -115,11 +117,11 @@ export function useListenSession(opts: ListenSessionOptions): ListenSession {
           ),
         );
       const voice = selectDeviceVoice(
-        readDeviceVoices(),
+        readDeviceVoices().filter(voice => !optsRef.current.localVoicesOnly || voice.localService === true),
         lang,
         optsRef.current.voiceChoices?.[lang],
       );
-      if (!voice) return reject(new Error(voiceUnavailableMessage(lang)));
+      if (!voice) return reject(new Error(optsRef.current.localVoicesOnly ? `No local device voice is available for ${lang}. Install an offline voice to listen to private text.` : voiceUnavailableMessage(lang)));
       const current = new SpeechSynthesisUtterance(text);
       current.lang = voice.lang;
       current.voice = voice;

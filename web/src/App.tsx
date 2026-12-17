@@ -15,6 +15,9 @@ import {
 } from "@freeappstore/sdk/ui";
 import { SETTINGS } from "./settings";
 import { LanguageControl } from "./components/LanguageControl";
+const LocalTranslationsScreen = lazy(() =>
+  import("./screens/LocalTranslationsScreen").then((m) => ({ default: m.LocalTranslationsScreen })),
+);
 const LibraryScreen = lazy(() =>
   import("./screens/LibraryScreen").then((m) => ({ default: m.LibraryScreen })),
 );
@@ -59,6 +62,12 @@ function Icon({ d }: { d: string }) {
 
 // ── Navigation ────────────────────────────────────────────────────────────────
 const NAV: NavItem[] = [
+  {
+    label: "Translate",
+    href: "/translations",
+    title: "Local translations — LinguaListen",
+    icon: <Icon d="M4 5h12M10 3v2M6 5c0 6 6 10 6 10M14 5c0 6-6 10-6 10M14 21l4-10 4 10M16 17h4" />,
+  },
   {
     label: "All",
     href: "/",
@@ -267,6 +276,8 @@ export default function App() {
               );
             }}
           />
+        ) : path === "/translations" ? (
+          <LocalTranslationsScreen />
         ) : path === "/progress" ? (
           <ProgressScreen />
         ) : (

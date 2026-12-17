@@ -304,3 +304,28 @@ it("recovers an English-only edition opened directly with Mandarin selected, inc
   expect(host.querySelector('[aria-label="Text passages"] span[lang="en"]')).not.toBeNull();
   expect(getPreference("lingualisten.settings", "learnLang")).toMatchObject({ ok: true, value: "zh" });
 });
+
+it("opens a completed private translation in the reader without changing language preferences or looking up public audio", async () => {
+  setPreference("lingualisten.settings", "learnLang", "fr");
+  setPreference("lingualisten.settings", "knownLang", "en");
+  const fetch = vi.fn(async () => new Response("null", { status: 200 }));
+  vi.stubGlobal("fetch", fetch);
+  vi.stubGlobal("fasLocalTasks", {
+    request: async (method: string) => method === "list" ? [{
+      id: "private-1", appId: "lingualisten", status: "completed",
+      sentences: ["A fox ran."], result: ["狐狸跑了。"],
+      sourceLanguage: "en", targetLanguage: "zh", createdAt: 0, updatedAt: 0,
+    }] : undefined,
+  });
+  window.history.replaceState({}, "", "/translations");
+  await act(async () => { await import("./screens/LocalTranslationsScreen"); });
+  await render();
+  await click("Read and listen");
+  expect(host.textContent).toContain("Private machine translation");
+  expect(host.textContent).toContain("狐狸跑了。");
+  expect(host.textContent).toContain("A fox ran.");
+  expect(host.querySelector('[aria-label="Text passages"]')).not.toBeNull();
+  expect(fetch.mock.calls.some(call => String((call as unknown[])[0]).includes("narration.json"))).toBe(false);
+  const saved = getPreference("lingualisten.settings", "learnLang");
+  expect(saved.ok && saved.value).toBe("fr");
+});
