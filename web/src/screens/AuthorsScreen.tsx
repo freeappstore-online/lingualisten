@@ -185,7 +185,7 @@ export function AuthorsScreen({
       <div className="sr-only">
         <PageHeader title="Authors" />
       </div>
-      <div className="authors-toolbar sticky top-[49px] z-20 border-b border-line bg-paper p-4">
+      <div className="authors-toolbar sticky top-[49px] z-20 border-b border-line bg-paper">
         <label htmlFor="author-search" className="sr-only">
           Search authors or countries
         </label>
@@ -198,17 +198,17 @@ export function AuthorsScreen({
             setLimit(24);
           }}
           placeholder="Search authors or countries"
-          className="min-h-11 w-full min-w-0 rounded-xl border border-line bg-panel px-3 text-base"
+          className="w-full min-w-0 rounded-xl border border-line bg-panel px-3 text-base"
         />
-        <p role="status" className="mt-2 text-sm text-muted">
+        <p role="status" className="text-sm text-muted">
           {selectedCountry
             ? `${filtered.length} ${filtered.length === 1 ? "author" : "authors / credits"} · ${selectedCountry === "all" ? "All countries" : (activeGroup?.name ?? "Country unavailable")}`
             : `${authors.length} authors / credits · ${groups.filter((group) => group.code !== "unrecorded").length} countries`}
         </p>
-        <div className="authors-toolbar-actions mt-2 flex gap-2 text-sm">
+        <div className="authors-toolbar-actions flex gap-2 text-sm">
           <button
             type="button"
-            className="min-h-11 rounded-xl border border-line px-2 py-2"
+            className="rounded-xl border border-line px-2"
             aria-label={selectedCountry ? "All countries" : "All authors"}
             onClick={() => setCountry(selectedCountry ? undefined : "all")}
           >
@@ -217,7 +217,7 @@ export function AuthorsScreen({
           {query && (
             <button
               type="button"
-              className="min-h-11 rounded-xl border border-line px-2 py-2"
+              className="rounded-xl border border-line px-2"
               aria-label="Clear search"
               onClick={() => setQuery("")}
             >

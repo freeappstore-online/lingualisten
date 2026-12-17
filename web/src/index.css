@@ -170,37 +170,57 @@ input, select, textarea {
 }
 }
 
-/* Keep country search and actions reachable without covering the author list
-   on short landscape screens, including the shared Huge text preference. */
-@media (max-height: 450px) and (orientation: landscape) {
+@layer components {
   .authors-toolbar {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    gap: 4px 8px;
-    padding: 8px;
+    padding: 1rem;
   }
 
-  .authors-toolbar input {
-    grid-column: 1;
-    grid-row: 1;
-    min-height: 44px;
-    height: 44px;
+  .authors-toolbar input,
+  .authors-toolbar-actions button {
+    min-height: 2.75rem;
   }
 
-  .authors-toolbar-actions {
-    grid-column: 2;
-    grid-row: 1;
-    margin-top: 0;
+  .authors-toolbar-actions,
+  .authors-toolbar [role="status"] {
+    margin-top: 0.5rem;
   }
 
   .authors-toolbar-actions button {
-    min-height: 44px;
-    padding-block: 4px;
+    padding-block: 0.5rem;
   }
 
-  .authors-toolbar [role="status"] {
-    grid-column: 1 / -1;
-    grid-row: 2;
-    margin-top: 0;
+  /* Keep country search and actions reachable without covering the author list
+     on short landscape screens, including the shared Huge text preference. */
+  @media (max-height: 450px) and (orientation: landscape) {
+    .authors-toolbar {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 4px 8px;
+      padding: 8px;
+    }
+
+    .authors-toolbar input {
+      grid-column: 1;
+      grid-row: 1;
+      min-height: 44px;
+      height: 44px;
+    }
+
+    .authors-toolbar-actions {
+      grid-column: 2;
+      grid-row: 1;
+      margin-top: 0;
+    }
+
+    .authors-toolbar-actions button {
+      min-height: 44px;
+      padding-block: 4px;
+    }
+
+    .authors-toolbar [role="status"] {
+      grid-column: 1 / -1;
+      grid-row: 2;
+      margin-top: 0;
+    }
   }
 }
