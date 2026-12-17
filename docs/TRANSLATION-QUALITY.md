@@ -8,6 +8,14 @@ A listener must be able to learn the meaning of the corresponding English playba
 
 “About 75% meaning/words” expresses a useful demand for substantial correspondence, but is not an acceptance formula. English words and Chinese characters/tokens do not have a one-to-one relationship. A unit can share nearly all its vocabulary while reversing a negation; a natural idiom can preserve meaning with different words. There is no numeric industry standard being adopted here. Any future similarity score or 75% threshold must be labelled a local search/triage heuristic with its method and limitations recorded. It cannot certify a translation or waive the checks below.
 
+## Translation direction and canonical edition
+
+For English–Mandarin learning pairs based on the current English catalogue, fix the **exact English edition as the source**, then translate it into modern spoken Mandarin. For Snow White this means Hunt's 1884 English text → modern Mandarin; Grimm's original language is German, so Hunt is the chosen intermediary edition, not the original-language text. Do not translate the historical Chinese edition back into English and label the result as Hunt, or mix the Chinese ending into a Hunt-based translation.
+
+For a Chinese-authored work selected from its Chinese source edition, the direction can instead be Chinese → English. Record that choice before translation, preserve that edition's meaning and identify both source and target. A listener's choice of learning language does not reverse editorial provenance: either playback direction uses the same reviewed pair. A new canonical edition or deliberate adaptation needs its own identity and review.
+
+The owner-authorized direct-assistant translation is limited to [one sample](MANDARIN-SAMPLE-REVIEW.md). Remaining translations use the existing platform workflow; this policy does not authorize further sample generation or another source-search campaign.
+
 ## Hard rejection gates
 
 Every gate must pass for the complete work. Stop acceptance and record the affected units if any fails:
@@ -58,3 +66,7 @@ At audit baseline `bacf75d`, the story importer preserves source pages and exclu
 `applyGeneratedMandarin` checks the exact English passage array, complete nonempty Chinese output, matching version counts and a run URL. The generation runner additionally records provenance and performs model/input/output integrity checks. As [documented](mandarin-generation.md), it publishes machine translations **without required human review** and attaches complete arrays for playback. At this baseline the generated overlay contains zero works. Completeness, Han characters, output shape, model approval, hashes and successful tests do not establish meaning or natural Mandarin.
 
 The gap between this acceptance policy and automatic unreviewed publication remains tracked in [#23](https://github.com/freeappstore-online/lingualisten/issues/23), with generation in [#4](https://github.com/freeappstore-online/lingualisten/issues/4). Enforcement would need versioned review records/statuses and a publication/label decision tied to those records. This documentation does not add that mechanism, block jobs or retroactively mark any pair verified.
+
+### Later inventory observation
+
+At origin/main `1e9662c` on 2026-12-17, the generated overlay contains five complete priority works, published by `123dc42` and integrated by `e29d36a`. The zero-work observation above describes `bacf75d`, not the later deployed inventory. This count change supplies no semantic-review evidence and does not close the documented enforcement gap. The direct-assistant sample is a distinct source edition from the generated Townsend Fox and Grapes.
