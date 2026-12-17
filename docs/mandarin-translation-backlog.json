@@ -7,8 +7,8 @@
   },
   "priority": "P1: English–Mandarin before further language expansion",
   "order": "Shortest English works first, then stable story ID",
-  "englishWorks": 881,
-  "alignedMandarinWorks": 54,
+  "englishWorks": 883,
+  "alignedMandarinWorks": 56,
   "awaitingTranslation": 827,
   "readyIds": [
     "asp-0001",
@@ -64,7 +64,9 @@
     "asp-0331",
     "asp-0337",
     "asp-0342",
-    "asp-0359"
+    "asp-0359",
+    "tatoeba-proverb-2344-332923",
+    "tatoeba-proverb-2348-411636"
   ],
   "acceptance": [
     "Translate every source passage into Simplified Chinese for spoken Mandarin; preserve passage order and meaning.",

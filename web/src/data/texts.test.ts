@@ -8,7 +8,7 @@ describe("short-text catalogue", () => {
     const paired = TEXT_TEMPLATES.filter(
       (text) => text.translations.zh && text.translations.en,
     );
-    expect(paired).toHaveLength(54);
+    expect(paired).toHaveLength(56);
     expect(
       SUPPORTED_LANGUAGES.find((language) => language.code === "zh")?.name,
     ).toContain("Mandarin");

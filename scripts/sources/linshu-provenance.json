@@ -1,0 +1,37 @@
+{
+  "sourceUrl": "https://zh.wikisource.org/w/index.php?title=%E4%BC%8A%E7%B4%A2%E5%AF%93%E8%A8%80_(%E6%9E%97%E7%B4%93)&oldid=2516645",
+  "revision": 2516645,
+  "sourceNarrativeUnits": 299,
+  "imported": 298,
+  "translators": [
+    "林紓",
+    "嚴培南",
+    "嚴璩"
+  ],
+  "rights": "Wikisource separately identifies the translation as public domain in the US and life-plus-80-or-less jurisdictions; last credited author died 1942. Not a claim of worldwide public-domain status.",
+  "script": "Captured Wikisource zh-hans mechanical script conversion; original also retained",
+  "transformations": "One complete source narrative paragraph per fable; normalize whitespace and split Chinese sentences; preserve translator commentary separately in translationCredits.zh.note; editorial numbered/incipit titles; exclude missing-character lacunae. No English alignment or modern-language rewriting.",
+  "snapshots": [
+    {
+      "path": "scripts/sources/aesop-linshu-2516645-original.html.snapshot",
+      "sha256": "c5651013ed5025d42a87c978495bc06119e25e6e14c9db2d0c420954fe2bb32c",
+      "variant": "original",
+      "revision": 2516645,
+      "sourceUrl": "https://zh.wikisource.org/w/index.php?title=%E4%BC%8A%E7%B4%A2%E5%AF%93%E8%A8%80_(%E6%9E%97%E7%B4%93)&oldid=2516645"
+    },
+    {
+      "path": "scripts/sources/aesop-linshu-2516645-zh-hans.html.snapshot",
+      "sha256": "6e0a304b7b2e93e275b68c46f54aeff05e835c1b14c9f6e6b5f260ec812c1ee4",
+      "variant": "zh-hans",
+      "revision": 2516645,
+      "sourceUrl": "https://zh.wikisource.org/w/index.php?title=%E4%BC%8A%E7%B4%A2%E5%AF%93%E8%A8%80_(%E6%9E%97%E7%B4%93)&oldid=2516645&variant=zh-hans"
+    }
+  ],
+  "excluded": [
+    {
+      "number": 18,
+      "reason": "Source contains unresolved missing-character markers; not silently reconstructed",
+      "text": "□生而盲，一日告其母，自诩能视。母□欲证其不能视之实，乃取檀香之屑，陈其前，问之。□曰：“石也。”母□叹曰：“尔盲其目，且并盲其鼻。”"
+    }
+  ]
+}

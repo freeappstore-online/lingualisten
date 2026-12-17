@@ -1,0 +1,61 @@
+{
+  "endpoint": "https://api.freeappstore.online/v1/translations",
+  "checkedAt": "2026-12-17T09:45:37.109Z",
+  "matchingRule": "NFC plus surrounding whitespace only; exact source sentences already in proverbs-wisdom.",
+  "pairs": [
+    {
+      "id": "tatoeba:2348:411636",
+      "source": "tatoeba",
+      "sourceText": "The early bird catches the worm.",
+      "targetText": "早起的鸟儿有虫吃。",
+      "sourceLang": "eng",
+      "targetLang": "cmn",
+      "sourceId": "2348",
+      "targetId": "411636",
+      "review": "unreviewed",
+      "importedAt": 1797206006936,
+      "sourceUrl": "https://tatoeba.org/en/sentences/show/2348",
+      "sourceAttribution": {
+        "author": "al_ex_an_der",
+        "license": "CC BY 2.0 FR",
+        "url": "https://tatoeba.org/en/sentences/show/2348"
+      },
+      "sourceAudio": [],
+      "targetUrl": "https://tatoeba.org/en/sentences/show/411636",
+      "targetAttribution": {
+        "author": "fucongcong",
+        "license": "CC BY 2.0 FR",
+        "url": "https://tatoeba.org/en/sentences/show/411636"
+      },
+      "targetAudio": [],
+      "targetScript": "Hans"
+    },
+    {
+      "id": "tatoeba:2344:332923",
+      "source": "tatoeba",
+      "sourceText": "Better late than never.",
+      "targetText": "迟做总比不做好。",
+      "sourceLang": "eng",
+      "targetLang": "cmn",
+      "sourceId": "2344",
+      "targetId": "332923",
+      "review": "unreviewed",
+      "importedAt": 1797206006936,
+      "sourceUrl": "https://tatoeba.org/en/sentences/show/2344",
+      "sourceAttribution": {
+        "author": "CK",
+        "license": "CC BY 2.0 FR",
+        "url": "https://tatoeba.org/en/sentences/show/2344"
+      },
+      "sourceAudio": [],
+      "targetUrl": "https://tatoeba.org/en/sentences/show/332923",
+      "targetAttribution": {
+        "author": "fucongcong",
+        "license": "CC BY 2.0 FR",
+        "url": "https://tatoeba.org/en/sentences/show/332923"
+      },
+      "targetAudio": [],
+      "targetScript": "Hans"
+    }
+  ]
+}

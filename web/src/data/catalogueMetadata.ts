@@ -51,6 +51,24 @@ const traditions: Record<
 
 /** Editorial annotations stay separate from reproducible source imports and narration input. */
 export function catalogueMetadata(text: TextTemplate): CatalogueMetadata {
+  if (text.id.startsWith("aesop-linshu-"))
+    return {
+      author: "Aesop",
+      labels: [
+        "Classics",
+        "Folklore",
+        "Classical Chinese",
+        "Historical translations",
+      ],
+      origin: {
+        id: "greek-tradition",
+        label: "Greek tradition (ancient)",
+        kind: "culture",
+        basis:
+          "The historical Chinese edition attributes these fables to Aesop. This identifies the credited tradition, not the location or language of this translation.",
+        sourceUrl: text.source!.url,
+      },
+    };
   const classic = (
     classicsMetadata as Record<
       string,

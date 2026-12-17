@@ -1,6 +1,8 @@
 import catalogue from "./catalogue.json" with { type: "json" };
 import aesop from "./aesop.json" with { type: "json" };
 import classics from "./classics.json" with { type: "json" };
+import linshu from "./linshu.json" with { type: "json" };
+import publicProverbs from "./publicProverbs.json" with { type: "json" };
 export { SUPPORTED_LANGUAGES, LANG_TO_LOCALE } from "./languages.ts";
 
 export type TextCategory = "poem" | "story" | "proverb" | "fable";
@@ -11,6 +13,7 @@ export interface BilingualSentence {
 }
 
 export interface TextCredit {
+  note?: string;
   title: string;
   author: string;
   translator?: string;
@@ -313,6 +316,8 @@ export const TEXT_TEMPLATES: TextTemplate[] = [
   ...(catalogue as TextTemplate[]),
   ...(aesop as TextTemplate[]),
   ...(classics as TextTemplate[]),
+  ...(linshu as TextTemplate[]),
+  ...(publicProverbs as TextTemplate[]),
 ];
 
 /** Build a BilingualText from a template + two language codes */

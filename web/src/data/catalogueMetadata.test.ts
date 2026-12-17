@@ -6,9 +6,16 @@ it("preserves narrator input while adding evidence-backed browsing metadata", ()
   const before = JSON.stringify(TEXT_TEMPLATES);
   const metadata = TEXT_TEMPLATES.map(catalogueMetadata);
   expect(JSON.stringify(TEXT_TEMPLATES)).toBe(before);
-  expect(metadata.filter((m) => m.author === "Aesop")).toHaveLength(312);
+  const historicalChinese = TEXT_TEMPLATES.filter((t) =>
+    t.id.startsWith("aesop-linshu-"),
+  ).length;
+  expect(metadata.filter((m) => m.author === "Aesop")).toHaveLength(
+    312 + historicalChinese,
+  );
   expect(metadata.filter((m) => m.labels.includes("Classics"))).toHaveLength(
-    313 + TEXT_TEMPLATES.filter((t) => t.id.startsWith("classic-")).length,
+    313 +
+      TEXT_TEMPLATES.filter((t) => t.id.startsWith("classic-")).length +
+      historicalChinese,
   );
   expect(
     metadata.every(

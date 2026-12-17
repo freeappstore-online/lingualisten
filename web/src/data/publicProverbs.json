@@ -1,0 +1,82 @@
+[
+  {
+    "id": "tatoeba-proverb-2348-411636",
+    "title": "The early bird catches the worm.",
+    "author": "Traditional",
+    "category": "proverb",
+    "translations": {
+      "en": [
+        "The early bird catches the worm."
+      ],
+      "zh": [
+        "早起的鸟儿有虫吃。"
+      ]
+    },
+    "translationCredits": {
+      "en": {
+        "title": "The early bird catches the worm.",
+        "author": "Traditional proverb",
+        "url": "https://tatoeba.org/en/sentences/show/2348",
+        "license": "CC BY 2.0 FR",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+        "note": "Direct Tatoeba translation link, reused through the FAS public translation library. FAS review status: unreviewed; no additional human review is claimed. Contributor names are recorded sentence owners, not asserted original authors of the traditional proverb. No source audio is imported. English sentence contributor: al_ex_an_der."
+      },
+      "zh": {
+        "title": "早起的鸟儿有虫吃。",
+        "author": "Traditional proverb",
+        "translator": "Tatoeba contributor fucongcong",
+        "url": "https://tatoeba.org/en/sentences/show/411636",
+        "license": "CC BY 2.0 FR",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+        "note": "Direct Tatoeba translation link, reused through the FAS public translation library. FAS review status: unreviewed; no additional human review is claimed. Contributor names are recorded sentence owners, not asserted original authors of the traditional proverb. No source audio is imported."
+      }
+    },
+    "source": {
+      "name": "Tatoeba direct translation pair · FAS public translation library",
+      "url": "https://tatoeba.org/en/sentences/show/411636",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "note": "A complete individual proverb, also present in the original starter anthology. That anthology and its audio keys are unchanged; only these two standalone proverbs have imported Chinese translations."
+    }
+  },
+  {
+    "id": "tatoeba-proverb-2344-332923",
+    "title": "Better late than never.",
+    "author": "Traditional",
+    "category": "proverb",
+    "translations": {
+      "en": [
+        "Better late than never."
+      ],
+      "zh": [
+        "迟做总比不做好。"
+      ]
+    },
+    "translationCredits": {
+      "en": {
+        "title": "Better late than never.",
+        "author": "Traditional proverb",
+        "url": "https://tatoeba.org/en/sentences/show/2344",
+        "license": "CC BY 2.0 FR",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+        "note": "Direct Tatoeba translation link, reused through the FAS public translation library. FAS review status: unreviewed; no additional human review is claimed. Contributor names are recorded sentence owners, not asserted original authors of the traditional proverb. No source audio is imported. English sentence contributor: CK."
+      },
+      "zh": {
+        "title": "迟做总比不做好。",
+        "author": "Traditional proverb",
+        "translator": "Tatoeba contributor fucongcong",
+        "url": "https://tatoeba.org/en/sentences/show/332923",
+        "license": "CC BY 2.0 FR",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+        "note": "Direct Tatoeba translation link, reused through the FAS public translation library. FAS review status: unreviewed; no additional human review is claimed. Contributor names are recorded sentence owners, not asserted original authors of the traditional proverb. No source audio is imported."
+      }
+    },
+    "source": {
+      "name": "Tatoeba direct translation pair · FAS public translation library",
+      "url": "https://tatoeba.org/en/sentences/show/332923",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "note": "A complete individual proverb, also present in the original starter anthology. That anthology and its audio keys are unchanged; only these two standalone proverbs have imported Chinese translations."
+    }
+  }
+]

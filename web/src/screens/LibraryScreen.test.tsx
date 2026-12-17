@@ -94,7 +94,7 @@ async function select(label: string, value: string) {
 it("keeps filters discoverable, composes author/label/origin/translation filters and resets to translated stories", async () => {
   const onSelect = vi.fn();
   await act(async () => root.render(<LibraryScreen onSelect={onSelect} />));
-  expect(status()).toContain("54 texts available");
+  expect(status()).toContain("56 texts available");
   expect(host.querySelectorAll("select")).toHaveLength(0);
   expect(storyButtons()).toHaveLength(24);
   expect(host.querySelector("button button")).toBeNull();
@@ -132,7 +132,7 @@ it("keeps filters discoverable, composes author/label/origin/translation filters
     host.querySelector<HTMLSelectElement>('select[aria-label="Author"]')?.value,
   ).toBe("Aesop");
   await click("Reset filters");
-  expect(status()).toContain("54 texts available");
+  expect(status()).toContain("56 texts available");
   expect(
     host.querySelector('[aria-controls="library-filter-panel"]')?.textContent,
   ).toBe("Filters");
@@ -165,7 +165,8 @@ it("preserves search when resetting filters and resets pagination on a filter ch
 it("opens filters from an empty result and preserves unavailable saved options after changing language", async () => {
   Object.assign(store.prefs, {
     learnLang: "zh",
-    filterAuthor: "Aesop",
+    knownLang: "en",
+    filterAuthor: "Robert Frost",
     filterLabel: "Classics",
   });
   await act(async () => root.render(<LibraryScreen onSelect={vi.fn()} />));
@@ -174,7 +175,7 @@ it("opens filters from an empty result and preserves unavailable saved options a
   const author = host.querySelector<HTMLSelectElement>(
     'select[aria-label="Author"]',
   )!;
-  expect(author.value).toBe("Aesop");
+  expect(author.value).toBe("Robert Frost");
   expect(author.selectedOptions[0].textContent).toContain(
     "not available in this language",
   );
@@ -182,7 +183,7 @@ it("opens filters from an empty result and preserves unavailable saved options a
     host.querySelector('select[aria-label="Length"]')?.textContent,
   ).toContain("100 characters");
   await click("Reset filters");
-  expect(status()).toContain("54 texts available");
+  expect(status()).toContain("56 texts available");
 });
 
 it("filters favourites before other filters and keeps history newest first", async () => {
