@@ -202,25 +202,26 @@ export function AuthorsScreen({
         />
         <p role="status" className="mt-2 text-sm text-muted">
           {selectedCountry
-            ? `${filtered.length} authors and credited traditions · ${selectedCountry === "all" ? "All countries" : (activeGroup?.name ?? "Country unavailable")}`
-            : `${authors.length} authors and credited traditions · ${groups.length - 1} countries`}
-          {" · all languages"}
+            ? `${filtered.length} ${filtered.length === 1 ? "author" : "authors / credits"} · ${selectedCountry === "all" ? "All countries" : (activeGroup?.name ?? "Country unavailable")}`
+            : `${authors.length} authors / credits · ${groups.filter((group) => group.code !== "unrecorded").length} countries`}
         </p>
-        <div className="mt-2 flex flex-wrap gap-2">
+        <div className="mt-2 flex gap-2 text-sm">
           <button
             type="button"
-            className="min-h-11 rounded-xl border border-line px-3 py-2"
+            className="min-h-11 rounded-xl border border-line px-2 py-2"
+            aria-label={selectedCountry ? "All countries" : "All authors"}
             onClick={() => setCountry(selectedCountry ? undefined : "all")}
           >
-            {selectedCountry ? "All countries" : "All authors"}
+            {selectedCountry ? "Countries" : "All authors"}
           </button>
           {query && (
             <button
               type="button"
-              className="min-h-11 rounded-xl border border-line px-3 py-2"
+              className="min-h-11 rounded-xl border border-line px-2 py-2"
+              aria-label="Clear search"
               onClick={() => setQuery("")}
             >
-              Clear search
+              Clear
             </button>
           )}
         </div>
@@ -244,7 +245,10 @@ export function AuthorsScreen({
                     {group.name}
                   </span>
                   <span className="text-sm text-muted">
-                    {group.matched.length} authors and credited traditions
+                    {group.matched.length}{" "}
+                    {group.matched.length === 1
+                      ? "author"
+                      : "authors / credits"}
                   </span>
                 </button>
               </li>

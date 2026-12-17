@@ -75,8 +75,9 @@ it("browses countries, searches author names and countries, and opens their prof
   const root = createRoot(host);
   const onAuthor = vi.fn();
   const click = async (text: string) => {
-    const button = [...host.querySelectorAll("button")].find((b) =>
-      b.textContent?.includes(text),
+    const button = [...host.querySelectorAll("button")].find(
+      (b) =>
+        b.textContent?.includes(text) || b.getAttribute("aria-label") === text,
     );
     expect(button).toBeDefined();
     await act(async () => button!.click());
