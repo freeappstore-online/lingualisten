@@ -368,7 +368,7 @@ export function PlayerScreen({
       </ol>
 
       {/* ── Sticky playback bar ───────────────────────────────────────────── */}
-      <div className="fixed bottom-0 left-0 right-0 z-30 flex justify-center border-t border-line bg-paper px-4 pb-[env(safe-area-inset-bottom,0px)]">
+      <div className="fixed bottom-0 left-0 right-0 z-30 flex justify-center border-t border-line bg-paper pl-[max(1rem,env(safe-area-inset-left,0px))] pr-[max(1rem,env(safe-area-inset-right,0px))] pb-[env(safe-area-inset-bottom,0px)]">
         <div className="w-full max-w-3xl py-3 flex flex-wrap items-center gap-3">
           {/* Stop button */}
           {(isPlaying || isPaused || isDone) && (

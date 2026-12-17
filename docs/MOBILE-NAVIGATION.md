@@ -18,6 +18,8 @@ rem-sized44px utilities that grew to77px at Huge text, making the header82px.
 They now use44CSS-pixel targets, keeping the header49px at zero top inset while
 reading text still enlarges. Reduced Motion now disables animated document and
 automatic reader scrolling.
+The reader's own fixed playback bar reserves the left and right safe areas as
+well as the bottom inset, keeping controls clear of the notch in landscape.
 
 The patch is tracked upstream at
 [platform1061](https://github.com/freeappstore-online/platform/issues/1061).
