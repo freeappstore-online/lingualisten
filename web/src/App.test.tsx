@@ -267,3 +267,40 @@ it("browses countries and author profiles and preserves the country and search w
     ),
   ).toBe(true);
 });
+
+it("opens the English Snow White edition from Chinese and returns without changing saved languages", async () => {
+  setPreference("lingualisten.settings", "learnLang", "zh");
+  setPreference("lingualisten.settings", "knownLang", "en");
+  window.history.replaceState({}, "", "/player/classic-grimm-shixie-snow-white");
+  await render();
+  expect(host.textContent).toContain("No aligned English translation for this edition");
+  expect(host.textContent).toContain("Their passages are not aligned translations");
+  await click("Read English edition");
+  expect(window.location.pathname).toBe("/player/classic-famous-grimm-snow-white");
+  expect(window.location.search).toBe("?readLanguage=en");
+  expect(host.querySelector('[aria-label="Text passages"] span[lang="en"]')).not.toBeNull();
+  expect(host.querySelector('[aria-label="Text passages"] span[lang="zh"]')).toBeNull();
+  await click("Settings");
+  await click("Close settings");
+  expect(window.location.search).toBe("?readLanguage=en");
+  await click("Read 普通话（简体中文） edition");
+  expect(window.location.pathname).toBe("/player/classic-grimm-shixie-snow-white");
+  expect(host.querySelector('[aria-label="Text passages"] span[lang="zh"]')).not.toBeNull();
+  expect(getPreference("lingualisten.settings", "learnLang")).toMatchObject({ ok: true, value: "zh" });
+  expect(getPreference("lingualisten.settings", "knownLang")).toMatchObject({ ok: true, value: "en" });
+});
+
+it("recovers an English-only edition opened directly with Mandarin selected, including a query-only route change", async () => {
+  setPreference("lingualisten.settings", "learnLang", "zh");
+  setPreference("lingualisten.settings", "knownLang", "en");
+  window.history.replaceState({}, "", "/player/classic-famous-grimm-snow-white");
+  await render();
+  const section = host.querySelector('[aria-labelledby="tale-editions-heading"]')!;
+  expect(section.textContent).toContain("Choose an available edition below");
+  expect(section.textContent).not.toContain("Current: 普通话");
+  await click("Read English edition");
+  expect(window.location.pathname).toBe("/player/classic-famous-grimm-snow-white");
+  expect(window.location.search).toBe("?readLanguage=en");
+  expect(host.querySelector('[aria-label="Text passages"] span[lang="en"]')).not.toBeNull();
+  expect(getPreference("lingualisten.settings", "learnLang")).toMatchObject({ ok: true, value: "zh" });
+});

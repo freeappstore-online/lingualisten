@@ -12,6 +12,7 @@ import {
 } from "../data/texts";
 import { usePlaybackRateMigration } from "../hooks/usePlaybackRateMigration";
 import { StoryDetails } from "../components/StoryDetails";
+import { TaleEditions } from "../components/TaleEditions";
 import { readingLanguages } from "../data/readingLanguages";
 import { StoryFavouriteButton } from "../components/StoryFavouriteButton";
 import { useStoryCollections } from "../hooks/useStoryCollections";
@@ -55,6 +56,7 @@ interface PlayerScreenProps {
   active?: boolean;
   readingLanguage?: string;
   onAuthor?: (id: string) => void;
+  onEdition?: (id: string, language: string) => void;
 }
 
 export function PlayerScreen({
@@ -63,6 +65,7 @@ export function PlayerScreen({
   active = true,
   readingLanguage,
   onAuthor,
+  onEdition,
 }: PlayerScreenProps) {
   const [preferredLearn] = useSetting<string>("learnLang");
   const [preferredKnown] = useSetting<string>("knownLang");
@@ -218,6 +221,7 @@ export function PlayerScreen({
           <p className="text-[var(--muted)]">
             Text not available for this language pair.
           </p>
+          {onEdition && <TaleEditions templateId={templateId} language={learnLang} onSelect={(id, language) => { session.stop(); onEdition(id, language); }} />}
           <button
             onClick={onBack}
             className="mt-4 rounded-xl bg-[var(--accent)] text-white px-5 py-2 font-semibold text-sm hover:opacity-90 transition-opacity"
@@ -263,6 +267,7 @@ export function PlayerScreen({
           language is unchanged.
         </p>
       )}
+      {onEdition && <TaleEditions templateId={templateId} language={learnLang} onSelect={(id, language) => { session.stop(); onEdition(id, language); }} />}
       {template && (
         <StoryDetails
           template={template}
@@ -273,7 +278,7 @@ export function PlayerScreen({
       )}
       {!hasKnownTranslation && (
         <p className="mx-4 mb-3 text-sm text-muted">
-          Translation unavailable in {knownLabel}; listen in {learnLabel}.
+          No aligned {knownLabel} translation for this edition; listen in {learnLabel}.
         </p>
       )}
       {(template?.id.startsWith("aesop-linshu-") || template?.id.startsWith("classic-grimm-shixie-")) && (

@@ -130,16 +130,17 @@ export default function App() {
     Record<string, { query: string; limit: number }>
   >({});
   const readerReturn = useRef("/");
-  const [path, setPath] = useState(() => window.location.pathname);
+  const [location, setLocation] = useState(() => window.location.href);
+  const path = new URL(location).pathname;
   const navigate = useCallback((href: string) => {
     if (window.location.pathname !== "/settings")
       positions.current[window.location.pathname] = window.scrollY;
     window.history.pushState({}, "", href);
-    setPath(new URL(href, window.location.href).pathname);
+    setLocation(window.location.href);
   }, []);
 
   useEffect(() => {
-    const onPop = () => setPath(window.location.pathname);
+    const onPop = () => setLocation(window.location.href);
     window.addEventListener("popstate", onPop);
     return () => window.removeEventListener("popstate", onPop);
   }, []);
@@ -243,6 +244,7 @@ export default function App() {
               active={path !== "/settings"}
               readingLanguage={readingLanguage}
               onAuthor={(id) => navigate(`/authors/${id}`)}
+              onEdition={(id, language) => navigate(`/player/${id}?readLanguage=${encodeURIComponent(language)}`)}
               onBack={() => navigate(readerReturn.current)}
             />
           </div>
