@@ -3,6 +3,7 @@ import { SUPPORTED_LANGUAGES } from "../data/languages";
 import { authorId, authorProfile, storyAuthorName } from "../data/authors";
 import { catalogueMetadata } from "../data/catalogueMetadata";
 import { AuthorPortrait } from "./AuthorPortrait";
+import { workMetadata, readingEdition } from "../reading/workMetadata";
 import { SourceCredits } from "./SourceCredits";
 export function StoryDetails({
   template,
@@ -17,15 +18,8 @@ export function StoryDetails({
 }) {
   const author = authorProfile(storyAuthorName(template));
   const meta = catalogueMetadata(template);
-  const publication = template.publication;
-  const editionLabel =
-    publication?.editionLabel ??
-    (template.id === "road-not-taken"
-      ? "Mountain Interval"
-      : (template.source?.name ?? "Not recorded"));
-  const editionYear =
-    publication?.editionYear ??
-    (template.id === "road-not-taken" ? 1916 : undefined);
+  const work = workMetadata(template);
+  const editionLanguages = [...new Set([learnLang, knownLang])].filter(code => template.translations[code]);
   const languages = Object.keys(template.translations).map(
     (code) =>
       SUPPORTED_LANGUAGES.find((l) => l.code === code)?.nativeName ?? code,
@@ -35,20 +29,6 @@ export function StoryDetails({
     learnLang === "zh"
       ? Array.from(text.replace(/\s/g, "")).length
       : text.trim().split(/\s+/).filter(Boolean).length;
-  const translators = [
-    ...new Set(
-      Object.values(template.translationCredits ?? {})
-        .map((c) => c.translator)
-        .filter(Boolean),
-    ),
-  ];
-  if (
-    template.translations.en &&
-    template.source?.name.includes("George Fyler Townsend") &&
-    !translators.includes("George Fyler Townsend")
-  )
-    translators.push("George Fyler Townsend");
-  const englishOriginal = /^classic-(saki|wilde)-/.test(template.id);
   return (
     <details
       className="mx-4 mb-4 min-w-0 rounded-xl border border-line bg-panel px-4"
@@ -80,37 +60,35 @@ export function StoryDetails({
             )}
           </div>
         </div>
+        <section className="min-w-0 break-words" aria-label="Original work">
+          <h3 className="mb-2 font-semibold">Original work</h3>
+          <dl className="grid gap-3 text-sm">
+            <div><dt className="font-semibold">Original language</dt><dd>{work.originalLanguage}</dd></div>
+            <div><dt className="font-semibold">First published (individual work)</dt><dd>{work.firstPublished ?? "Not recorded in this catalogue"}</dd></div>
+          </dl>
+          {work.tradition && <p className="mt-2 text-sm">{work.tradition}</p>}
+          {work.languageEvidence && <a className="inline-block min-h-11 py-2 text-sm underline" href={work.languageEvidence} target="_blank" rel="noreferrer">Original language evidence</a>}
+          {work.dateEvidence && <a className="inline-block min-h-11 py-2 text-sm underline" href={work.dateEvidence} target="_blank" rel="noreferrer">First publication evidence</a>}
+        </section>
+        <section className="min-w-0 break-words" aria-label="Reading editions">
+          <h3 className="mb-2 font-semibold">Reading editions</h3>
+          {editionLanguages.map(code => {
+            const edition = readingEdition(template, code);
+            return <div key={code} className="mb-3 min-w-0">
+              <h4 className="font-semibold">{edition.language}{code === learnLang ? " · Current reading" : " · Comparison"}</h4>
+              <dl className="mt-2 grid gap-2 text-sm">
+                <div><dt className="font-semibold">Edition</dt><dd>{edition.label}</dd></div>
+                <div><dt className="font-semibold">Edition year</dt><dd>{edition.year ?? "Not recorded"}</dd></div>
+                <div><dt className="font-semibold">Translator</dt><dd>{edition.translator}</dd></div>
+                <div><dt className="font-semibold">Editor</dt><dd>{edition.editor}</dd></div>
+              </dl>
+              {edition.generated && <p className="mt-2 text-sm">AI-generated translation. Review status is recorded in the credit below.</p>}
+              {edition.note && <p className="mt-2 text-sm">{edition.note}</p>}
+              {edition.sourceUrl ? <a className="inline-block min-h-11 py-2 text-sm underline" href={edition.sourceUrl} target="_blank" rel="noreferrer">{edition.language} source / edition record</a> : <p className="text-sm">Source: Not recorded</p>}
+            </div>;
+          })}
+        </section>
         <dl className="grid min-w-0 gap-3 text-sm">
-          <div>
-            <dt className="font-semibold">First published</dt>
-            <dd>
-              {publication?.firstPublished ?? "Not recorded in this catalogue"}
-            </dd>
-          </div>
-          <div>
-            <dt className="font-semibold">Source edition</dt>
-            <dd>
-              {editionLabel}
-              {editionYear && !editionLabel.includes(String(editionYear))
-                ? ` · ${editionYear}`
-                : ""}
-            </dd>
-          </div>
-          {publication?.sourceUrl && (
-            <div>
-              <dt className="font-semibold">Publication evidence</dt>
-              <dd>
-                <a
-                  className="underline"
-                  href={publication.sourceUrl}
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  Source edition record
-                </a>
-              </dd>
-            </div>
-          )}
           <div>
             <dt className="font-semibold">Available languages</dt>
             <dd className="break-words">{languages.join(" · ")}</dd>
@@ -129,15 +107,6 @@ export function StoryDetails({
           <div>
             <dt className="font-semibold">Labels</dt>
             <dd>{meta.labels.join(" · ") || "Not recorded"}</dd>
-          </div>
-          <div>
-            <dt className="font-semibold">Translator credits</dt>
-            <dd>
-              {translators.join(" · ") ||
-                (englishOriginal
-                  ? "English original (no translator)"
-                  : "Not recorded; see each language source below")}
-            </dd>
           </div>
         </dl>
         {author.portrait && (
