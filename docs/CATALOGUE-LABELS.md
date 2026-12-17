@@ -1,11 +1,12 @@
 # Authors, labels and origins
 
 The library has separate **Author**, **Label** and **Country / cultural origin**
-filters under **Author, labels & origin**. They combine with search, type,
+filters under the Library's visible **Filters** button. They combine with search, type,
 translation coverage and length. The selected language pair remains in force:
-for example, Classics currently has no Mandarin translations, so selecting it
-in English–Mandarin produces an explicit empty result. Choosing **All in English**
-under Translation deliberately broadens the selection. Clearing filters returns
+for example, historical Chinese Aesop editions are distinct from the Townsend
+English versions and have no aligned English text. **Include Chinese-only texts**
+reveals them when learning Chinese. English-only classics can be included with
+**Include English-only texts** when learning English. Clearing filters returns
 to the bilingual default.
 
 Annotations live in `web/src/data/catalogueMetadata.ts`, separate from generated
@@ -17,10 +18,14 @@ credit remains in **Source & credits**. Collective attributions such as
 
 Labels are editorial browsing groups, not asserted upstream tags:
 
-- **Classics**: the 312 Aesop entries and the existing Robert Frost poem.
+- **Classics**: the Aesop editions, Robert Frost starter poem and imported British/European tales.
+- **British classics**: Saki's source-identified literary tradition.
+- **European classics**: the Saki, Wilde, Grimm and Andersen selection.
+- **Fairy tales**: the Grimm and Andersen source selections.
+- **Classical Chinese** and **Historical translations**: the Lin Shu / Yan Peinan / Yan Qu source edition, not a claim that its grammar is modern Mandarin.
 - **Folklore**: Aesop and works explicitly credited as folktales or traditional.
 - **African Storybook**: membership in that imported source collection.
-- **Sayings**: the existing proverb collection.
+- **Sayings**: the existing proverb collection and two separately credited bilingual proverbs.
 
 Origins have evidence and a stated basis, visible in **Source & credits**:
 
@@ -41,11 +46,11 @@ Origins have evidence and a stated basis, visible in **Source & credits**:
   [Mountain Interval title page and contents](https://www.gutenberg.org/files/29345/29345-h/29345-h.htm).
   It does not claim that the poem was composed in the United States.
 
-At implementation, 37 African Storybook entries have these explicit tradition
-credits, 312 Aesop entries have the Greek-tradition annotation, and one Frost entry
-has publication provenance. The other **274** works are **Origin not recorded**.
-That state can itself be filtered. Being part of African Storybook does not by
-itself supply a country of origin.
+The classic source records add British, German and Danish literary traditions,
+and London publication provenance for Wilde. These do not derive origin from
+the translation language or assign the Irish author a British nationality.
+Unknown origins remain **Origin not recorded**, which can itself be filtered.
+Being part of African Storybook does not by itself supply a country of origin.
 
 To extend the annotations, add an explicit sourced rule in the helper and a
 regression case. Preserve the distinction among country, region, culture, and

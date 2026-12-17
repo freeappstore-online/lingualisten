@@ -63,7 +63,7 @@ translation or independent linguistic review is claimed. The same aligned
 pair supports learning Mandarin with English or English with Mandarin.
 
 [The ordered translation backlog](mandarin-translation-backlog.json) records
-54 available pairs separately from 827 English works awaiting Mandarin
+56 available pairs (54 story pairs and two standalone proverbs) separately from 827 English works awaiting Mandarin
 translation. Untranslated works are ordered shortest first, then by stable ID,
 and remain pending until real, credited, aligned translations are supplied.
 They are not queued as if Mandarin text already existed. Rebuild this inventory
