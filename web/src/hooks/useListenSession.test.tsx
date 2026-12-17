@@ -351,7 +351,7 @@ it.each(["alternating", "reversed", "learnOnly"] as const)(
     );
     await action(() => GeneratedAudio.instances[0].onended?.());
     await tick();
-    expect(GeneratedAudio.instances[1].playbackRate).toBe(
+    expect(GeneratedAudio.instances[0].playbackRate).toBe(
       mode === "alternating" ? 1.2 : 0.7,
     );
     await action(() => session.replaySentence(0, "known"));
@@ -433,4 +433,70 @@ it('uses a matching shared chunk without playing an over-limit original recordin
   expect(spoken.at(-1)?.text).toBe(mode === 'reversed' ? 'Hello' : 'Bonjour');
   await end(); await tick();
   expect(spoken.at(-1)?.text).toBe(mode === 'reversed' ? 'Bonjour' : 'Salut');
+});
+
+it('reuses one element and ignores prior clip callbacks when the next clip is active', async () => {
+  GeneratedAudio.instances = [];
+  vi.stubGlobal('Audio', GeneratedAudio);
+  options.audioClips = {'fr\u0000Bonjour':'first.mp4','en\u0000Hello':'second.mp4'};
+  await action(() => root.render(<Harness />)); await action(() => session.play());
+  const element = GeneratedAudio.instances[0], oldEnd = element.onended;
+  await action(() => element.onended?.()); await tick();
+  expect(GeneratedAudio.instances).toHaveLength(1);
+  expect(element.src).toBe('second.mp4');
+  await action(() => oldEnd?.());
+  expect(element.onended).not.toBeNull();
+  expect(element.src).toBe('second.mp4');
+});
+
+it('advances a hidden pause from ended audio without a timer tick', async () => {
+  GeneratedAudio.instances = [];
+  vi.stubGlobal('Audio', GeneratedAudio);
+  vi.spyOn(URL, 'createObjectURL').mockReturnValue('blob:silence');
+  options.audioClips = {'fr\u0000Bonjour':'first.mp4','en\u0000Hello':'second.mp4'};
+  await action(() => root.render(<Harness />)); await action(() => session.play());
+  vi.spyOn(document, 'visibilityState', 'get').mockReturnValue('hidden');
+  const element = GeneratedAudio.instances[0];
+  await action(() => element.onended?.());
+  expect(element.src).toBe('blob:silence'); expect(element.playbackRate).toBe(1);
+  await action(() => element.onended?.());
+  expect(element.src).toBe('second.mp4'); expect(GeneratedAudio.instances).toHaveLength(1);
+  vi.restoreAllMocks();
+});
+
+it('exposes media pause/resume/stop and clears handlers on unmount', async () => {
+  const handlers = new Map<string, (()=>void)|null>();
+  const media = {setActionHandler:(action:string, run:(()=>void)|null)=>handlers.set(action,run),playbackState:'none',metadata:null};
+  vi.stubGlobal('navigator', {mediaSession:media});
+  await action(() => root.render(null)); await action(() => root.render(<Harness />));
+  await action(() => session.play()); expect(media.playbackState).toBe('playing');
+  await action(() => handlers.get('pause')?.());expect(session.state).toBe('paused');
+  await action(() => handlers.get('play')?.());expect(session.state).toBe('playing');
+  await action(() => handlers.get('stop')?.());expect(session.state).toBe('idle');
+  await action(() => root.render(null));expect(handlers.get('play')).toBeNull();expect(media.metadata).toBeNull();
+});
+
+it('stops browser speech on lock without skipping the missing recording', async () => {
+  await action(() => session.play());
+  vi.spyOn(document, 'visibilityState', 'get').mockReturnValue('hidden');
+  await action(() => document.dispatchEvent(new Event('visibilitychange')));
+  expect(session.state).toBe('error'); expect(session.error).toContain('Unlock and replay');
+  await tick(10000);expect(spoken).toHaveLength(1);vi.restoreAllMocks();
+});
+
+it('retains a recording when pausing its pending play rejects with AbortError', async () => {
+  let rejectStart: (reason: unknown) => void = () => {};
+  class LoadingAudio extends GeneratedAudio {
+    play = vi.fn(() => new Promise<void>((_, reject) => { rejectStart = reject; }));
+  }
+  GeneratedAudio.instances = [];
+  vi.stubGlobal('Audio', LoadingAudio);
+  options.audioClips = {'fr\u0000Bonjour':'first.mp4'};
+  await action(() => root.render(<Harness />)); await action(() => session.play());
+  const element = GeneratedAudio.instances[0];
+  await action(() => session.pause());
+  await action(() => rejectStart({name:'AbortError'}));
+  expect(session.state).toBe('paused'); expect(spoken).toHaveLength(0);
+  await action(() => session.resume());
+  expect(element.play).toHaveBeenCalledTimes(2);expect(element.onended).not.toBeNull();
 });

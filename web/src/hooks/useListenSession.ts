@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
+import { silenceUrl } from "../narration/silence";
 import { type PassageLimits } from "../reading/passageChunks";
 import { planPairedPassage, alignmentUnavailableMessage } from "../reading/pairedPassages";
 import { clipIdentity } from "../narration/useNarration";
@@ -11,6 +12,8 @@ import {
 
 export type PlayMode = "alternating" | "reversed" | "learnOnly";
 export interface ListenSessionOptions {
+  title?: string;
+  author?: string;
   sentences: BilingualSentence[];
   learnLang: string;
   knownLang: string;
@@ -60,9 +63,15 @@ export function useListenSession(opts: ListenSessionOptions): ListenSession {
   const releasePending = useRef<(() => void) | null>(null);
   const utterance = useRef<SpeechSynthesisUtterance | null>(null);
   const audio = useRef<HTMLAudioElement | null>(null);
+  // Safari grants playback to an element, not to every new Audio instance.
+  const mediaOperation = useRef(0);
+  const mediaElement = useRef<HTMLAudioElement | null>(null);
+  const stateRef = useRef(state); stateRef.current = state;
+  const element = () => mediaElement.current ??= new Audio();
 
   const cancel = useCallback(() => {
     generation.current++;
+    mediaOperation.current++;
     paused.current = false;
     releasePause.current?.();
     releasePause.current = null;
@@ -73,6 +82,7 @@ export function useListenSession(opts: ListenSessionOptions): ListenSession {
       audio.current.onended = null;
       audio.current.onerror = null;
       audio.current.onplaying = null;
+      audio.current.onpause = null;
       audio.current.pause();
       audio.current.removeAttribute("src");
       audio.current = null;
@@ -96,6 +106,8 @@ export function useListenSession(opts: ListenSessionOptions): ListenSession {
   const speak = (text: string, lang: string, rate: number, run: number) =>
     new Promise<void>((resolve, reject) => {
       if (generation.current !== run) return resolve();
+      if (document.visibilityState === "hidden")
+        return reject(new Error("A recording is not ready for this passage. Device speech needs the screen open; unlock and replay this passage."));
       if (!supported())
         return reject(
           new Error(
@@ -117,9 +129,16 @@ export function useListenSession(opts: ListenSessionOptions): ListenSession {
         if (utterance.current !== current) return;
         utterance.current = null;
         releasePending.current = null;
+        document.removeEventListener("visibilitychange", onVisibility);
         failure ? reject(new Error(failure)) : resolve();
       };
-      releasePending.current = resolve;
+      const onVisibility = () => {
+        if (document.visibilityState !== "hidden" || utterance.current !== current) return;
+        finish("Device speech stopped when the screen closed. Unlock and replay this passage, or use a text with ready recordings.");
+        window.speechSynthesis.cancel();
+      };
+      document.addEventListener("visibilitychange", onVisibility);
+      releasePending.current = () => { document.removeEventListener("visibilitychange", onVisibility); resolve(); };
       current.onstart = () => {
         if (generation.current === run && utterance.current === current)
           optsRef.current.onPlaybackStarted?.();
@@ -148,27 +167,41 @@ export function useListenSession(opts: ListenSessionOptions): ListenSession {
     if (!url) return speak(text, language, rate, run);
     try {
       await new Promise<void>((resolve, reject) => {
-        const current = new Audio(url);
-        current.playbackRate = rate;
+        const current = element();
+        const operation = ++mediaOperation.current;
+        current.src = url;
+        current.defaultPlaybackRate = current.playbackRate = rate;
+        current.preservesPitch = true;
         audio.current = current;
         const finish = (failure = false) => {
-          if (audio.current !== current) return;
+          if (audio.current !== current || generation.current !== run || mediaOperation.current !== operation) return;
           current.onended = null;
           current.onerror = null;
           current.onplaying = null;
+          current.onpause = null;
           current.pause();
           audio.current = null;
           releasePending.current = null;
           failure ? reject(new Error("Narration playback failed")) : resolve();
         };
         current.onplaying = () => {
-          if (generation.current === run && audio.current === current)
+          if (generation.current === run && mediaOperation.current === operation && audio.current === current)
             optsRef.current.onPlaybackStarted?.();
+        };
+        current.onpause = () => {
+          if (generation.current === run && mediaOperation.current === operation && audio.current === current && !paused.current && current.paused && !current.ended) {
+            paused.current = true;
+            setState("paused");
+          }
         };
         current.onended = () => finish();
         current.onerror = () => finish(true);
         releasePending.current = resolve;
-        void current.play().catch(() => finish(true));
+        void current.play().catch((failure) => {
+          // Pausing a loading element may reject play(); Resume must retry that
+          // recording rather than silently replacing it with browser speech.
+          if (failure?.name !== "AbortError" || !paused.current) finish(true);
+        });
       });
     } catch {
       // Offline/unavailable clips can still be heard through the device's voice.
@@ -179,15 +212,43 @@ export function useListenSession(opts: ListenSessionOptions): ListenSession {
 
   const delay = (ms: number, run: number) =>
     new Promise<void>((resolve) => {
-      if (generation.current !== run) return resolve();
-      const timer = setTimeout(() => {
+      if (generation.current !== run || ms <= 0) return resolve();
+      let silent = false, settled = false;
+      const started = Date.now();
+      const finish = () => {
+        if (settled) return;
+        settled = true;
+        clearTimeout(timer);
+        document.removeEventListener("visibilitychange", visibility);
+        if (silent && audio.current) {
+          const current = audio.current;
+          current.onended = current.onerror = current.onpause = null;
+          audio.current = null;
+          current.pause();
+        }
         releasePending.current = null;
         resolve();
-      }, ms);
-      releasePending.current = () => {
-        clearTimeout(timer);
-        resolve();
       };
+      const visibility = () => {
+        if (paused.current || settled || generation.current !== run) return;
+        if (document.visibilityState === "hidden" && !silent) {
+          const remaining = Math.max(0, ms - (Date.now() - started));
+          if (!remaining) return finish();
+          const current = element();
+          current.src = silenceUrl(remaining);
+          current.defaultPlaybackRate = current.playbackRate = 1;
+          current.onended = finish;
+          const interrupted = () => { if (generation.current === run && !settled) { paused.current = true; setState("paused"); } };
+          current.onerror = interrupted;
+          current.onpause = () => { if (!paused.current && current.paused && !current.ended) interrupted(); };
+          audio.current = current; silent = true;
+          void current.play().catch(interrupted);
+        }
+      };
+      releasePending.current = finish;
+      const timer = setTimeout(finish, ms);
+      document.addEventListener("visibilitychange", visibility);
+      visibility();
     });
 
   const start = useCallback(
@@ -282,6 +343,27 @@ export function useListenSession(opts: ListenSessionOptions): ListenSession {
     setActiveHalf("learn");
     setActiveChunkIndex(0);
   }, [cancel]);
+
+  const controls = useRef({ pause, resume, stop });
+  controls.current = { pause, resume, stop };
+  useEffect(() => {
+    if (!("mediaSession" in navigator)) return;
+    const media = navigator.mediaSession;
+    const handlers: [MediaSessionAction, () => void][] = [
+      ["play", () => { if (stateRef.current === "paused") controls.current.resume(); }],
+      ["pause", () => { if (stateRef.current === "playing") controls.current.pause(); }],
+      ["stop", () => controls.current.stop()],
+    ];
+    for (const [action, handler] of handlers) { try { media.setActionHandler(action, handler); } catch { /* Optional browser action. */ } }
+    return () => { for (const [action] of handlers) { try { media.setActionHandler(action, null); } catch { /* Optional browser action. */ } } media.metadata = null; media.playbackState = "none"; };
+  }, []);
+  useEffect(() => {
+    if (!("mediaSession" in navigator)) return;
+    const active = state === "playing" || state === "paused";
+    navigator.mediaSession.playbackState = state === "playing" ? "playing" : state === "paused" ? "paused" : "none";
+    navigator.mediaSession.metadata = active && typeof MediaMetadata !== "undefined"
+      ? new MediaMetadata({ title: opts.title ?? "LinguaListen", artist: opts.author ?? "LinguaListen", album: `Passage ${activeSentenceIndex + 1} · ${activeHalf === "learn" ? opts.learnLang : opts.knownLang}` }) : null;
+  }, [state, opts.title, opts.author, opts.learnLang, opts.knownLang, activeSentenceIndex, activeHalf]);
 
   useEffect(() => cancel, [cancel]);
   // A changed reading plan cannot resume a sequence built with the old content or order.
