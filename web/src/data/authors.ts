@@ -9,9 +9,23 @@ export interface Portrait {
   license: string;
   licenseUrl: string;
 }
+export interface AuthorCountry {
+  code: string;
+  name: string;
+}
+export const AUTHOR_COUNTRIES = {
+  dk: { code: "dk", name: "Denmark" },
+  de: { code: "de", name: "Germany" },
+  ie: { code: "ie", name: "Ireland" },
+  ug: { code: "ug", name: "Uganda" },
+  gb: { code: "gb", name: "United Kingdom" },
+  us: { code: "us", name: "United States" },
+} satisfies Record<string, AuthorCountry>;
 export interface AuthorProfile {
   id: string;
   name: string;
+  countries?: AuthorCountry[];
+  countryNote?: string;
   biography?: string;
   dates?: string;
   sources?: { title: string; url: string }[];
@@ -21,6 +35,9 @@ const commons = "https://commons.wikimedia.org/wiki/File:";
 const pd = "https://creativecommons.org/publicdomain/mark/1.0/";
 const curated: Record<string, Omit<AuthorProfile, "id" | "name">> = {
   "Cornelius Gulere": {
+    countries: [AUTHOR_COUNTRIES.ug],
+    countryNote:
+      "Professional and literary association: Uganda Christian University. This does not assert citizenship.",
     biography:
       "Cornelius Wambi Gulere is a writer and researcher whose work includes Lusoga children’s books, poetry and studies of riddling. His university publications describe his involvement in community libraries and African Storybook. The catalogue retains the shorter credit name used by the story sources.",
     sources: [
@@ -62,6 +79,9 @@ const curated: Record<string, Omit<AuthorProfile, "id" | "name">> = {
     ],
   },
   "Robert Frost": {
+    countries: [AUTHOR_COUNTRIES.us],
+    countryNote:
+      "American poet; see the Academy of American Poets biography below.",
     dates: "1874–1963",
     biography:
       "Robert Frost was an American poet whose work often explores rural New England, ordinary speech and difficult choices. He received four Pulitzer Prizes for poetry. The Road Not Taken appeared in his 1916 collection Mountain Interval.",
@@ -77,6 +97,9 @@ const curated: Record<string, Omit<AuthorProfile, "id" | "name">> = {
     ],
   },
   Saki: {
+    countries: [AUTHOR_COUNTRIES.gb],
+    countryNote:
+      "British writer. This is a literary association, not his birthplace in present-day Myanmar.",
     dates: "1870–1916",
     biography:
       "Saki was the pen name of Hector Hugh Munro, a British writer and journalist. His short fiction uses sharp wit, social satire and unexpected reversals. Beasts and Super-Beasts gathers stories about Edwardian manners, animals and the unruly forces beneath respectable appearances.",
@@ -101,6 +124,9 @@ const curated: Record<string, Omit<AuthorProfile, "id" | "name">> = {
     },
   },
   "Oscar Wilde": {
+    countries: [AUTHOR_COUNTRIES.ie],
+    countryNote:
+      "Irish writer born in Dublin; see the biographical sources below.",
     dates: "1854–1900",
     biography:
       "Oscar Wilde was an Irish writer born in Dublin who became a prominent figure in London literary life. He wrote poems, essays, fairy tales, a novel and plays. His fairy tales combine lyrical fantasy with questions about generosity, beauty and suffering. The Happy Prince and Other Tales was first collected in 1888.",
@@ -126,6 +152,9 @@ const curated: Record<string, Omit<AuthorProfile, "id" | "name">> = {
     },
   },
   "Brothers Grimm": {
+    countries: [AUTHOR_COUNTRIES.de],
+    countryNote:
+      "German scholars and tale collectors; see GRIMMWELT Kassel below.",
     dates: "Jacob 1785–1863 · Wilhelm 1786–1859",
     biography:
       "Jacob and Wilhelm Grimm were German scholars, linguists and collectors of tales. Their Children’s and Household Tales brought together stories from a range of contributors and written traditions. They also worked on the German Dictionary. Their collection changed through successive editions, and English versions have their own translators and publication histories.",
@@ -146,6 +175,8 @@ const curated: Record<string, Omit<AuthorProfile, "id" | "name">> = {
     },
   },
   "Hans Christian Andersen": {
+    countries: [AUTHOR_COUNTRIES.dk],
+    countryNote: "Danish writer; see the Royal Danish Library biography below.",
     dates: "1805–1875",
     biography:
       "Hans Christian Andersen was a Danish writer born in Odense. He moved to Copenhagen as a teenager and pursued theatre before becoming an author. Alongside the fairy tales for which he is best known, he wrote novels, poetry, drama, travel books and accounts of his own life. His stories were translated internationally during his lifetime.",
@@ -179,4 +210,30 @@ export function authorDirectory() {
   return [...new Set(TEXT_TEMPLATES.map(storyAuthorName))]
     .map(authorProfile)
     .sort((a, b) => a.name.localeCompare(b.name));
+}
+
+/** Country associations are explicit biography metadata, never inferred from a story's origin. */
+export function authorCountryGroups(authors = authorDirectory()) {
+  const groups = new Map<
+    string,
+    { code: string; name: string; authors: AuthorProfile[] }
+  >();
+  for (const author of authors) {
+    const countries = author.countries?.length
+      ? author.countries
+      : [{ code: "unrecorded", name: "Country not recorded / traditions" }];
+    for (const country of countries) {
+      const group = groups.get(country.code) ?? { ...country, authors: [] };
+      if (!group.authors.some((entry) => entry.id === author.id))
+        group.authors.push(author);
+      groups.set(country.code, group);
+    }
+  }
+  return [...groups.values()].sort((a, b) =>
+    a.code === "unrecorded"
+      ? 1
+      : b.code === "unrecorded"
+        ? -1
+        : a.name.localeCompare(b.name),
+  );
 }

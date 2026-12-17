@@ -210,7 +210,7 @@ it("offers all, favourites and last-played history and returns a reader to its c
   expect(host.textContent).toContain("No listening history yet.");
 });
 
-it("browses author profiles and preserves the directory search when returning", async () => {
+it("browses countries and author profiles and preserves the country and search when returning", async () => {
   await render();
   await click("Authors");
   expect(window.location.pathname).toBe("/authors");
@@ -224,6 +224,11 @@ it("browses author profiles and preserves the directory search when returning", 
     setter.call(input, "Robert Frost");
     input.dispatchEvent(new Event("input", { bubbles: true }));
   });
+  const countryButton = [
+    ...host.querySelectorAll<HTMLButtonElement>("li button"),
+  ].find((b) => b.textContent?.includes("United States"))!;
+  expect(countryButton).toBeDefined();
+  await act(async () => countryButton.click());
   const authorButton = [
     ...host.querySelectorAll<HTMLButtonElement>("li button"),
   ].find((b) => b.textContent?.includes("Robert Frost"))!;
@@ -237,4 +242,20 @@ it("browses author profiles and preserves the directory search when returning", 
   expect(host.querySelector<HTMLInputElement>("#author-search")?.value).toBe(
     "Robert Frost",
   );
+  expect(
+    [...host.querySelectorAll('[role="status"]')].some((node) =>
+      node.textContent?.includes("United States"),
+    ),
+  ).toBe(true);
+  expect(host.textContent).toContain("Robert Frost");
+  await click("Settings");
+  await click("Close settings");
+  expect(host.querySelector<HTMLInputElement>("#author-search")?.value).toBe(
+    "Robert Frost",
+  );
+  expect(
+    [...host.querySelectorAll('[role="status"]')].some((node) =>
+      node.textContent?.includes("United States"),
+    ),
+  ).toBe(true);
 });

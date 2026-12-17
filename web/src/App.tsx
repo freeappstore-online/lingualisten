@@ -125,6 +125,7 @@ function settingsReturn() {
 export default function App() {
   const positions = useRef<Record<string, number>>({});
   const [authorSearch, setAuthorSearch] = useState("");
+  const [authorCountry, setAuthorCountry] = useState<string>();
   const [libraryStates, setLibraryStates] = useState<
     Record<string, { query: string; limit: number }>
   >({});
@@ -251,6 +252,8 @@ export default function App() {
           <AuthorsScreen
             key={path}
             authorId={currentAuthorId}
+            country={authorCountry}
+            onCountry={setAuthorCountry}
             search={authorSearch}
             onSearch={setAuthorSearch}
             onAuthor={(id) => navigate(`/authors/${id}`)}

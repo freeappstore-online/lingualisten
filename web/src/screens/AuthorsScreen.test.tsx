@@ -68,3 +68,76 @@ it("shows unknown publication facts honestly and links the credited author from 
     vi.unstubAllGlobals();
   }
 });
+
+it("browses countries, searches author names and countries, and opens their profiles", async () => {
+  vi.stubGlobal("IS_REACT_ACT_ENVIRONMENT", true);
+  const host = document.createElement("div");
+  const root = createRoot(host);
+  const onAuthor = vi.fn();
+  const click = async (text: string) => {
+    const button = [...host.querySelectorAll("button")].find((b) =>
+      b.textContent?.includes(text),
+    );
+    expect(button).toBeDefined();
+    await act(async () => button!.click());
+  };
+  const search = async (query: string) => {
+    const input = host.querySelector("input")!;
+    await act(async () => {
+      Object.getOwnPropertyDescriptor(
+        HTMLInputElement.prototype,
+        "value",
+      )!.set!.call(input, query);
+      input.dispatchEvent(new Event("input", { bubbles: true }));
+    });
+  };
+  try {
+    await act(async () =>
+      root.render(<AuthorsScreen onAuthor={onAuthor} onSelect={() => {}} />),
+    );
+    expect(host.textContent).toContain("United Kingdom");
+    expect(host.textContent).toContain("Country not recorded / traditions");
+    await search("saki");
+    expect(host.textContent).toContain("United Kingdom");
+    expect(host.textContent).not.toContain("Germany");
+    await click("United Kingdom");
+    expect(host.textContent).toContain("Saki");
+    await click("Saki");
+    expect(onAuthor).toHaveBeenCalledWith(authorId("Saki"));
+    await click("All countries");
+    await search("Germany");
+    await click("Germany");
+    expect(host.textContent).toContain("Brothers Grimm");
+    await search("no such author 123");
+    expect(host.textContent).toContain("No authors match your search");
+  } finally {
+    await act(async () => root.unmount());
+    vi.unstubAllGlobals();
+  }
+});
+
+it("loads every author in a selected country group without the old 24-author limit", async () => {
+  vi.stubGlobal("IS_REACT_ACT_ENVIRONMENT", true);
+  const { authorCountryGroups } = await import("../data/authors");
+  const unknown = authorCountryGroups().find((g) => g.code === "unrecorded")!;
+  const host = document.createElement("div");
+  const root = createRoot(host);
+  try {
+    await act(async () =>
+      root.render(
+        <AuthorsScreen
+          country="unrecorded"
+          onAuthor={() => {}}
+          onSelect={() => {}}
+        />,
+      ),
+    );
+    expect(unknown.authors.length).toBeGreaterThan(24);
+    expect(host.querySelectorAll("li")).toHaveLength(unknown.authors.length);
+    expect(host.textContent).toContain(unknown.authors.at(-1)!.name);
+    expect(host.textContent).not.toContain("Show more authors");
+  } finally {
+    await act(async () => root.unmount());
+    vi.unstubAllGlobals();
+  }
+});

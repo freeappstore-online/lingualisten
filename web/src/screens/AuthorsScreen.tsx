@@ -1,7 +1,11 @@
 import { useMemo, useState } from "react";
 import { PageHeader, useSetting } from "@freeappstore/sdk/ui";
 import { SUPPORTED_LANGUAGES } from "../data/languages";
-import { authorDirectory, authorStories } from "../data/authors";
+import {
+  authorDirectory,
+  authorStories,
+  authorCountryGroups,
+} from "../data/authors";
 import { AuthorPortrait } from "../components/AuthorPortrait";
 export function AuthorsScreen({
   authorId,
@@ -9,13 +13,20 @@ export function AuthorsScreen({
   onSelect,
   search,
   onSearch,
+  country,
+  onCountry,
 }: {
   authorId?: string;
+  country?: string;
+  onCountry?: (code: string | undefined) => void;
   search?: string;
   onSearch?: (value: string) => void;
   onAuthor: (id: string) => void;
   onSelect: (id: string, language?: string) => void;
 }) {
+  const [localCountry, setLocalCountry] = useState<string>();
+  const selectedCountry = country ?? localCountry;
+  const setCountry = onCountry ?? setLocalCountry;
   const [localQuery, setLocalQuery] = useState("");
   const query = search ?? localQuery;
   const setQuery = onSearch ?? setLocalQuery;
@@ -46,6 +57,17 @@ export function AuthorsScreen({
           <h2 id="biography" className="mb-2 font-semibold">
             Biography
           </h2>
+          {author.countries?.length ? (
+            <p className="mb-3 text-sm text-muted">
+              Country connections:{" "}
+              {author.countries.map((c) => c.name).join(" / ")}
+              {author.countryNote && <> · {author.countryNote}</>}
+            </p>
+          ) : (
+            <p className="mb-3 text-sm text-muted">
+              Country not recorded / traditions
+            </p>
+          )}
           <p>
             {author.biography ??
               "A verified biography is not recorded for this author or credited tradition. The story sources below retain the attribution supplied by their publishers."}
@@ -136,11 +158,28 @@ export function AuthorsScreen({
       </div>
     );
   }
-  const filtered = authors.filter((a) =>
-    `${a.name} ${a.biography ?? ""}`
+  const groups = authorCountryGroups(authors);
+  const activeGroup = groups.find((group) => group.code === selectedCountry);
+  const normalized = query.trim().toLocaleLowerCase();
+  const matches = (a: (typeof authors)[number]) =>
+    `${a.name} ${a.biography ?? ""} ${a.countries?.map((c) => c.name).join(" ") ?? ""}`
       .toLocaleLowerCase()
-      .includes(query.trim().toLocaleLowerCase()),
+      .includes(normalized);
+  const filtered = (
+    selectedCountry === "all" ? authors : (activeGroup?.authors ?? [])
+  ).filter(
+    (a) =>
+      matches(a) ||
+      (activeGroup?.name.toLocaleLowerCase().includes(normalized) ?? false),
   );
+  const filteredGroups = groups
+    .map((group) => ({
+      ...group,
+      matched: group.name.toLocaleLowerCase().includes(normalized)
+        ? group.authors
+        : group.authors.filter(matches),
+    }))
+    .filter((group) => group.matched.length > 0);
   return (
     <div className="mx-auto flex w-full max-w-3xl min-w-0 flex-col pb-6">
       <div className="sr-only">
@@ -148,7 +187,7 @@ export function AuthorsScreen({
       </div>
       <div className="sticky top-[49px] z-20 border-b border-line bg-paper p-4">
         <label htmlFor="author-search" className="sr-only">
-          Search authors
+          Search authors or countries
         </label>
         <input
           id="author-search"
@@ -158,49 +197,94 @@ export function AuthorsScreen({
             setQuery(e.target.value);
             setLimit(24);
           }}
-          placeholder="Search authors"
+          placeholder="Search authors or countries"
           className="min-h-11 w-full min-w-0 rounded-xl border border-line bg-panel px-3 text-base"
         />
         <p role="status" className="mt-2 text-sm text-muted">
-          {filtered.length} authors and credited traditions · all languages
+          {selectedCountry
+            ? `${filtered.length} authors and credited traditions · ${selectedCountry === "all" ? "All countries" : (activeGroup?.name ?? "Country unavailable")}`
+            : `${authors.length} authors and credited traditions · ${groups.length - 1} countries`}
+          {" · all languages"}
         </p>
-      </div>
-      <ul className="divide-y divide-line">
-        {filtered.slice(0, limit).map((a) => (
-          <li key={a.id}>
+        <div className="mt-2 flex flex-wrap gap-2">
+          <button
+            type="button"
+            className="min-h-11 rounded-xl border border-line px-3 py-2"
+            onClick={() => setCountry(selectedCountry ? undefined : "all")}
+          >
+            {selectedCountry ? "All countries" : "All authors"}
+          </button>
+          {query && (
             <button
               type="button"
-              className="flex min-h-11 w-full min-w-0 items-center gap-4 p-4 text-left"
-              onClick={() => {
-                setLimit(24);
-                onAuthor(a.id);
-              }}
+              className="min-h-11 rounded-xl border border-line px-3 py-2"
+              onClick={() => setQuery("")}
             >
-              <AuthorPortrait author={a} />
-              <span className="min-w-0">
-                <span className="block break-words font-semibold">
-                  {a.name}
-                </span>
-                <span className="text-sm text-muted">
-                  {authorStories(a.name).length} works
-                  {a.dates ? ` · ${a.dates}` : ""}
-                </span>
-              </span>
+              Clear search
             </button>
-          </li>
-        ))}
-      </ul>
-      {filtered.length === 0 && (
-        <p className="p-4">No authors match your search.</p>
-      )}
-      {filtered.length > limit && (
-        <button
-          type="button"
-          className="min-h-11 rounded-xl border border-line px-4 py-2"
-          onClick={() => setLimit((n) => n + 24)}
-        >
-          Show more authors
-        </button>
+          )}
+        </div>
+      </div>
+      {!selectedCountry ? (
+        <>
+          <p className="px-4 pt-4 text-sm text-muted">
+            Choose a country to load all its authors in this library. Country
+            connections come from biographies; traditions and unverified
+            countries have their own group.
+          </p>
+          <ul className="divide-y divide-line">
+            {filteredGroups.map((group) => (
+              <li key={group.code}>
+                <button
+                  type="button"
+                  className="min-h-11 w-full min-w-0 p-4 text-left"
+                  onClick={() => setCountry(group.code)}
+                >
+                  <span className="block break-words font-semibold">
+                    {group.name}
+                  </span>
+                  <span className="text-sm text-muted">
+                    {group.matched.length} authors and credited traditions
+                  </span>
+                </button>
+              </li>
+            ))}
+          </ul>
+          {filteredGroups.length === 0 && (
+            <p className="p-4">No authors or countries match your search.</p>
+          )}
+        </>
+      ) : (
+        <>
+          <ul className="divide-y divide-line">
+            {filtered.map((a) => (
+              <li key={a.id}>
+                <button
+                  type="button"
+                  className="flex min-h-11 w-full min-w-0 items-center gap-4 p-4 text-left"
+                  onClick={() => {
+                    setLimit(24);
+                    onAuthor(a.id);
+                  }}
+                >
+                  <AuthorPortrait author={a} />
+                  <span className="min-w-0">
+                    <span className="block break-words font-semibold">
+                      {a.name}
+                    </span>
+                    <span className="text-sm text-muted">
+                      {authorStories(a.name).length} works
+                      {a.dates ? ` · ${a.dates}` : ""}
+                    </span>
+                  </span>
+                </button>
+              </li>
+            ))}
+          </ul>
+          {filtered.length === 0 && (
+            <p className="p-4">No authors match your search.</p>
+          )}
+        </>
       )}
     </div>
   );
