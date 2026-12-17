@@ -5,40 +5,71 @@ import mandarinBacklog from "../../../docs/mandarin-translation-backlog.json";
 
 describe("short-text catalogue", () => {
   it("offers credited aligned Mandarin stories and an honest ordered translation backlog", () => {
-    const paired = TEXT_TEMPLATES.filter(text => text.translations.zh && text.translations.en);
+    const paired = TEXT_TEMPLATES.filter(
+      (text) => text.translations.zh && text.translations.en,
+    );
     expect(paired).toHaveLength(54);
-    expect(SUPPORTED_LANGUAGES.find(language => language.code === "zh")?.name).toContain("Mandarin");
+    expect(
+      SUPPORTED_LANGUAGES.find((language) => language.code === "zh")?.name,
+    ).toContain("Mandarin");
     expect(LANG_TO_LOCALE.zh).toBe("zh-CN");
-    const tall = paired.find(text => text.id === "asp-0001")!;
+    const tall = paired.find((text) => text.id === "asp-0001")!;
     expect(tall.translations.zh?.[0]).toBe("他的锄头太短了。");
     expect(tall.translationCredits?.zh.license).toBe("CC BY 3.0");
     expect(tall.translationCredits?.zh.translator).toBeTruthy();
-    expect(buildBilingualText(tall, "zh", "en")?.hasKnownTranslation).toBe(true);
-    expect(buildBilingualText(tall, "en", "zh")?.hasKnownTranslation).toBe(true);
-    expect(mandarinBacklog.readyIds).toEqual(paired.map(text => text.id).sort());
-    expect(mandarinBacklog.items).toHaveLength(568);
-    expect(mandarinBacklog.englishWorks).toBe(paired.length + mandarinBacklog.items.length);
+    expect(buildBilingualText(tall, "zh", "en")?.hasKnownTranslation).toBe(
+      true,
+    );
+    expect(buildBilingualText(tall, "en", "zh")?.hasKnownTranslation).toBe(
+      true,
+    );
+    expect(mandarinBacklog.readyIds).toEqual(
+      paired.map((text) => text.id).sort(),
+    );
+    expect(mandarinBacklog.items).toHaveLength(
+      TEXT_TEMPLATES.filter((t) => t.translations.en && !t.translations.zh)
+        .length,
+    );
+    expect(mandarinBacklog.englishWorks).toBe(
+      paired.length + mandarinBacklog.items.length,
+    );
     mandarinBacklog.items.forEach((item, index) => {
-      const text = TEXT_TEMPLATES.find(text => text.id === item.id)!;
+      const text = TEXT_TEMPLATES.find((text) => text.id === item.id)!;
       expect(text.translations.en).toBeDefined();
       expect(text.translations.zh).toBeUndefined();
       expect(item.status).toBe("awaiting_translation");
       expect(item.rank).toBe(index + 1);
-      if (index) expect(item.englishWords).toBeGreaterThanOrEqual(mandarinBacklog.items[index - 1].englishWords);
+      if (index)
+        expect(item.englishWords).toBeGreaterThanOrEqual(
+          mandarinBacklog.items[index - 1].englishWords,
+        );
     });
   });
   it("contains hundreds of distinct, complete short works with honest language coverage", () => {
     expect(TEXT_TEMPLATES.length).toBeGreaterThan(600);
-    expect(new Set(TEXT_TEMPLATES.map(t=>t.id)).size).toBe(TEXT_TEMPLATES.length);
-    expect(TEXT_TEMPLATES.some(t=>t.id==="little-prince-1")).toBe(false);
-    expect(TEXT_TEMPLATES.filter(t=>t.translations.fr && t.translations.en).length).toBeGreaterThanOrEqual(90);
+    expect(new Set(TEXT_TEMPLATES.map((t) => t.id)).size).toBe(
+      TEXT_TEMPLATES.length,
+    );
+    expect(TEXT_TEMPLATES.some((t) => t.id === "little-prince-1")).toBe(false);
+    expect(
+      TEXT_TEMPLATES.filter((t) => t.translations.fr && t.translations.en)
+        .length,
+    ).toBeGreaterThanOrEqual(90);
     for (const text of TEXT_TEMPLATES) {
-      const translations=Object.values(text.translations).filter((value): value is string[] => !!value);
+      const translations = Object.values(text.translations).filter(
+        (value): value is string[] => !!value,
+      );
       expect(translations.length, text.id).toBeGreaterThan(0);
       for (const passages of translations) {
         expect(passages.length, text.id).toBeGreaterThan(0);
-        expect(passages.every(p=>p.trim().length>0), text.id).toBe(true);
-        expect(passages.join(" ").split(/\s+/).length, text.id).toBeLessThanOrEqual(1000);
+        expect(
+          passages.every((p) => p.trim().length > 0),
+          text.id,
+        ).toBe(true);
+        expect(
+          passages.join(" ").split(/\s+/).length,
+          text.id,
+        ).toBeLessThanOrEqual(text.id.startsWith("classic-") ? 3000 : 1000);
         expect(passages.length, text.id).toBe(translations[0].length);
       }
       if (text.id.startsWith("asp-") || text.id.startsWith("aesop-")) {
@@ -48,19 +79,32 @@ describe("short-text catalogue", () => {
     }
   });
   it("preserves per-language source license versions and excludes conflicting NC entries", () => {
-    const tall=TEXT_TEMPLATES.find(t=>t.id==="asp-0001")!;
+    const tall = TEXT_TEMPLATES.find((t) => t.id === "asp-0001")!;
     expect(tall.translationCredits?.en.license).toBe("CC BY 3.0");
-    expect(tall.translationCredits?.en.licenseUrl).toBe("https://creativecommons.org/licenses/by/3.0/");
+    expect(tall.translationCredits?.en.licenseUrl).toBe(
+      "https://creativecommons.org/licenses/by/3.0/",
+    );
     expect(tall.translationCredits?.fr.license).toBe("CC BY 4.0");
-    expect(TEXT_TEMPLATES.find(t=>t.id==="asp-0010")?.translationCredits?.en.license).toBe("CC BY 4.0");
-    expect(TEXT_TEMPLATES.find(t=>t.id==="asp-0319")?.translations.en).toBeUndefined();
-    expect(TEXT_TEMPLATES.find(t=>t.id==="asp-0360")?.translations.en).toBeUndefined();
+    expect(
+      TEXT_TEMPLATES.find((t) => t.id === "asp-0010")?.translationCredits?.en
+        .license,
+    ).toBe("CC BY 4.0");
+    expect(
+      TEXT_TEMPLATES.find((t) => t.id === "asp-0319")?.translations.en,
+    ).toBeUndefined();
+    expect(
+      TEXT_TEMPLATES.find((t) => t.id === "asp-0360")?.translations.en,
+    ).toBeUndefined();
   });
   it("never invents a translation for a monolingual story", () => {
-    const text=TEXT_TEMPLATES.find(t=>t.translations.en && !t.translations.fr)!;
-    const result=buildBilingualText(text,"en","fr");
+    const text = TEXT_TEMPLATES.find(
+      (t) => t.translations.en && !t.translations.fr,
+    )!;
+    const result = buildBilingualText(text, "en", "fr");
     expect(result?.hasKnownTranslation).toBe(false);
-    expect(result?.sentences.every(s=>s.learn.length>0 && s.known==="")).toBe(true);
-    expect(buildBilingualText(text,"fr","en")).toBeNull();
+    expect(
+      result?.sentences.every((s) => s.learn.length > 0 && s.known === ""),
+    ).toBe(true);
+    expect(buildBilingualText(text, "fr", "en")).toBeNull();
   });
 });

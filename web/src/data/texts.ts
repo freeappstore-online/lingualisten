@@ -1,5 +1,6 @@
 import catalogue from "./catalogue.json" with { type: "json" };
 import aesop from "./aesop.json" with { type: "json" };
+import classics from "./classics.json" with { type: "json" };
 export { SUPPORTED_LANGUAGES, LANG_TO_LOCALE } from "./languages.ts";
 
 export type TextCategory = "poem" | "story" | "proverb" | "fable";
@@ -41,6 +42,7 @@ export interface TextTemplate {
   category: TextCategory;
   source?: { name: string; url: string; license: string; licenseUrl: string; note?: string };
   translationCredits?: Record<string, TextCredit>;
+  publication?: { firstPublished?: number; editionYear?: number; editionLabel?: string; sourceUrl?: string };
   translations: Partial<Record<string, string[]>>; // lang-code → sentences
 }
 
@@ -310,6 +312,7 @@ export const TEXT_TEMPLATES: TextTemplate[] = [
   ...ORIGINAL_TEMPLATES,
   ...(catalogue as TextTemplate[]),
   ...(aesop as TextTemplate[]),
+  ...(classics as TextTemplate[]),
 ];
 
 /** Build a BilingualText from a template + two language codes */

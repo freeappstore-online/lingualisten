@@ -1,0 +1,248 @@
+{
+  "version": 1,
+  "maxWords": 3000,
+  "transformations": "Retain all narrative blocks including songs/verse and internal headings, normalize whitespace with block/verse separators, split sentences with Intl.Segmenter. Exclude complete tales above length limit rather than truncate.",
+  "sources": [
+    {
+      "id": 269,
+      "author": "Saki",
+      "collection": "Beasts and Super-Beasts",
+      "snapshot": "scripts/sources/classics-pg269.html",
+      "download": "https://www.gutenberg.org/cache/epub/269/pg269-images.html",
+      "sourceUrl": "https://www.gutenberg.org/ebooks/269",
+      "sha256": "5bd5fc41ac3bfc17ea40acb0f1e7bab02c1683103686f7e02d1e3593f99234bd",
+      "sourceWorks": 36,
+      "included": 36,
+      "excluded": []
+    },
+    {
+      "id": 902,
+      "author": "Oscar Wilde",
+      "collection": "The Happy Prince, and Other Tales",
+      "snapshot": "scripts/sources/classics-pg902.html",
+      "download": "https://www.gutenberg.org/cache/epub/902/pg902-images.html",
+      "sourceUrl": "https://www.gutenberg.org/ebooks/902",
+      "sha256": "8926a499152ff25a236056bb41b9ac406cde4d1fa41b6a861da7be55180aa3f2",
+      "sourceWorks": 5,
+      "included": 2,
+      "excluded": [
+        {
+          "title": "The Happy Prince",
+          "words": 3471,
+          "reason": "Complete work exceeds the 3,000-word short-reading limit; not excerpted."
+        },
+        {
+          "title": "The Devoted Friend",
+          "words": 4329,
+          "reason": "Complete work exceeds the 3,000-word short-reading limit; not excerpted."
+        },
+        {
+          "title": "The Remarkable Rocket",
+          "words": 4381,
+          "reason": "Complete work exceeds the 3,000-word short-reading limit; not excerpted."
+        }
+      ]
+    },
+    {
+      "id": 5314,
+      "author": "Brothers Grimm",
+      "collection": "Household Tales by Brothers Grimm",
+      "snapshot": "scripts/sources/classics-pg5314.html",
+      "download": "https://www.gutenberg.org/cache/epub/5314/pg5314-images.html",
+      "sourceUrl": "https://www.gutenberg.org/ebooks/5314",
+      "sha256": "3b6c703a28fcc2d7e85f39ae27765ba9a4ec1d6e35b73fe348429b3d8a4b53e2",
+      "sourceWorks": 211,
+      "included": 192,
+      "excluded": [
+        {
+          "title": "The Story of the Youth Who Went Forth to Learn What Fear Was",
+          "words": 3800,
+          "reason": "Complete work exceeds the 3,000-word short-reading limit; not excerpted."
+        },
+        {
+          "title": "Faithful John",
+          "words": 3128,
+          "reason": "Complete work exceeds the 3,000-word short-reading limit; not excerpted."
+        },
+        {
+          "title": "The Good Bargain",
+          "words": 1709,
+          "reason": "Omitted from this learning selection because of antisemitic stereotypes."
+        },
+        {
+          "title": "The Fisherman and His Wife",
+          "words": 3061,
+          "reason": "Complete work exceeds the 3,000-word short-reading limit; not excerpted."
+        },
+        {
+          "title": "The Valiant Little Tailor",
+          "words": 3345,
+          "reason": "Complete work exceeds the 3,000-word short-reading limit; not excerpted."
+        },
+        {
+          "title": "The Wishing-Table, the Gold-Ass, and the Cudgel in the Sack",
+          "words": 3815,
+          "reason": "Complete work exceeds the 3,000-word short-reading limit; not excerpted."
+        },
+        {
+          "title": "The Juniper-Tree",
+          "words": 3076,
+          "reason": "Complete work exceeds the 3,000-word short-reading limit; not excerpted."
+        },
+        {
+          "title": "Little Snow-white",
+          "words": 3102,
+          "reason": "Complete work exceeds the 3,000-word short-reading limit; not excerpted."
+        },
+        {
+          "title": "The Golden Bird",
+          "words": 3081,
+          "reason": "Complete work exceeds the 3,000-word short-reading limit; not excerpted."
+        },
+        {
+          "title": "The Two Brothers",
+          "words": 8568,
+          "reason": "Complete work exceeds the 3,000-word short-reading limit; not excerpted."
+        },
+        {
+          "title": "Brother Lustig",
+          "words": 4142,
+          "reason": "Complete work exceeds the 3,000-word short-reading limit; not excerpted."
+        },
+        {
+          "title": "The Young Giant",
+          "words": 3091,
+          "reason": "Complete work exceeds the 3,000-word short-reading limit; not excerpted."
+        },
+        {
+          "title": "The Two Travellers",
+          "words": 4176,
+          "reason": "Complete work exceeds the 3,000-word short-reading limit; not excerpted."
+        },
+        {
+          "title": "The Jew Among Thorns",
+          "words": 1792,
+          "reason": "Omitted from this learning selection because of antisemitic stereotypes."
+        },
+        {
+          "title": "The Two Kings’ Children",
+          "words": 3418,
+          "reason": "Complete work exceeds the 3,000-word short-reading limit; not excerpted."
+        },
+        {
+          "title": "Iron John",
+          "words": 3221,
+          "reason": "Complete work exceeds the 3,000-word short-reading limit; not excerpted."
+        },
+        {
+          "title": "The Goose-Girl at the Well",
+          "words": 3875,
+          "reason": "Complete work exceeds the 3,000-word short-reading limit; not excerpted."
+        },
+        {
+          "title": "The Master-Thief",
+          "words": 3069,
+          "reason": "Complete work exceeds the 3,000-word short-reading limit; not excerpted."
+        },
+        {
+          "title": "The Drummer",
+          "words": 3823,
+          "reason": "Complete work exceeds the 3,000-word short-reading limit; not excerpted."
+        }
+      ]
+    },
+    {
+      "id": 27000,
+      "author": "Hans Christian Andersen",
+      "collection": "What the Moon Saw: and Other Tales",
+      "snapshot": "scripts/sources/classics-pg27000.html",
+      "download": "https://www.gutenberg.org/cache/epub/27000/pg27000-images.html",
+      "sourceUrl": "https://www.gutenberg.org/ebooks/27000",
+      "sha256": "5a35d2ba3ed10c3aa1e049293e0fb4b19ad8146d978a73bfe532a1060db8a059",
+      "sourceWorks": 45,
+      "included": 29,
+      "excluded": [
+        {
+          "title": "What the Moon Saw",
+          "words": 13075,
+          "reason": "Complete work exceeds the 3,000-word short-reading limit; not excerpted."
+        },
+        {
+          "title": "The Story of the Year",
+          "words": 3405,
+          "reason": "Complete work exceeds the 3,000-word short-reading limit; not excerpted."
+        },
+        {
+          "title": "Everything in Its Right Place",
+          "words": 3254,
+          "reason": "Complete work exceeds the 3,000-word short-reading limit; not excerpted."
+        },
+        {
+          "title": "The Bond of Friendship",
+          "words": 3556,
+          "reason": "Complete work exceeds the 3,000-word short-reading limit; not excerpted."
+        },
+        {
+          "title": "Under the Willow Tree",
+          "words": 6146,
+          "reason": "Complete work exceeds the 3,000-word short-reading limit; not excerpted."
+        },
+        {
+          "title": "The Wind Tells About Waldemar Daa and His Daughters",
+          "words": 4438,
+          "reason": "Complete work exceeds the 3,000-word short-reading limit; not excerpted."
+        },
+        {
+          "title": "Ib and Christine",
+          "words": 4744,
+          "reason": "Complete work exceeds the 3,000-word short-reading limit; not excerpted."
+        },
+        {
+          "title": "Ole the Tower-Keeper",
+          "words": 4148,
+          "reason": "Complete work exceeds the 3,000-word short-reading limit; not excerpted."
+        },
+        {
+          "title": "The Bottle-Neck",
+          "words": 4237,
+          "reason": "Complete work exceeds the 3,000-word short-reading limit; not excerpted."
+        },
+        {
+          "title": "The Old Bachelor's Nightcap",
+          "words": 4876,
+          "reason": "Complete work exceeds the 3,000-word short-reading limit; not excerpted."
+        },
+        {
+          "title": "The Marsh King's Daughter",
+          "words": 14712,
+          "reason": "Complete work exceeds the 3,000-word short-reading limit; not excerpted."
+        },
+        {
+          "title": "Anne Lisbeth",
+          "words": 4424,
+          "reason": "Complete work exceeds the 3,000-word short-reading limit; not excerpted."
+        },
+        {
+          "title": "The Girl Who Trod on the Loaf",
+          "words": 3197,
+          "reason": "Complete work exceeds the 3,000-word short-reading limit; not excerpted."
+        },
+        {
+          "title": "A Story From the Sand-Dunes",
+          "words": 13241,
+          "reason": "Complete work exceeds the 3,000-word short-reading limit; not excerpted."
+        },
+        {
+          "title": "Soup on a Sausage-Peg",
+          "words": 5453,
+          "reason": "Complete work exceeds the 3,000-word short-reading limit; not excerpted."
+        },
+        {
+          "title": "The Stone of the Wise Men",
+          "words": 5729,
+          "reason": "Complete work exceeds the 3,000-word short-reading limit; not excerpted."
+        }
+      ]
+    }
+  ]
+}
