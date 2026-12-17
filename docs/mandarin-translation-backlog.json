@@ -6,7 +6,7 @@
     "spokenTarget": "Mandarin"
   },
   "priority": "P1: English–Mandarin before further language expansion",
-  "order": "Shortest English works first, then stable story ID",
+  "order": "Editorial familiar-title batch first (Little Red-Cap, four Aesop fables); then shortest English works and stable story ID. No measured popularity claim.",
   "englishWorks": 902,
   "alignedMandarinWorks": 56,
   "awaitingTranslation": 846,
@@ -71,12 +71,72 @@
   "acceptance": [
     "Translate every source passage into Simplified Chinese for spoken Mandarin; preserve passage order and meaning.",
     "Retain source author, translator credit and a compatible redistribution license.",
-    "Review Mandarin accuracy and alignment before publishing or requesting narration.",
+    "Publish machine-labelled results after technical checks without mandatory human review; users report issues afterward.",
     "Only actual published translations may enter the shared narration queue; pending records are not translated content."
   ],
   "items": [
     {
       "rank": 1,
+      "id": "classic-grimm-little-red-cap-6fd57228",
+      "title": "Little Red-Cap",
+      "author": "Brothers Grimm",
+      "englishWords": 1383,
+      "passages": 70,
+      "sourceUrl": "https://www.gutenberg.org/cache/epub/5314/pg5314-images.html#chap26",
+      "status": "awaiting_translation",
+      "generationPriority": 100,
+      "generationSchedule": "GitHub Actions: mandarin-translations.yml"
+    },
+    {
+      "rank": 2,
+      "id": "aesop-the-lion-and-the-mouse-6913dde9",
+      "title": "The Lion And The Mouse",
+      "author": "Aesop · translated by George Fyler Townsend",
+      "englishWords": 133,
+      "passages": 5,
+      "sourceUrl": "https://www.gutenberg.org/ebooks/21",
+      "status": "awaiting_translation",
+      "generationPriority": 99,
+      "generationSchedule": "GitHub Actions: mandarin-translations.yml"
+    },
+    {
+      "rank": 3,
+      "id": "aesop-the-fox-and-the-grapes-f5ee9a14",
+      "title": "The Fox and the Grapes",
+      "author": "Aesop · translated by George Fyler Townsend",
+      "englishWords": 56,
+      "passages": 3,
+      "sourceUrl": "https://www.gutenberg.org/ebooks/21",
+      "status": "awaiting_translation",
+      "generationPriority": 98,
+      "generationSchedule": "GitHub Actions: mandarin-translations.yml"
+    },
+    {
+      "rank": 4,
+      "id": "aesop-the-north-wind-and-the-sun-220d9885",
+      "title": "The North Wind and the Sun",
+      "author": "Aesop · translated by George Fyler Townsend",
+      "englishWords": 128,
+      "passages": 5,
+      "sourceUrl": "https://www.gutenberg.org/ebooks/21",
+      "status": "awaiting_translation",
+      "generationPriority": 97,
+      "generationSchedule": "GitHub Actions: mandarin-translations.yml"
+    },
+    {
+      "rank": 5,
+      "id": "aesop-the-town-mouse-and-the-country-mouse-ca5f1d0f",
+      "title": "The Town Mouse and the Country Mouse",
+      "author": "Aesop · translated by George Fyler Townsend",
+      "englishWords": 283,
+      "passages": 11,
+      "sourceUrl": "https://www.gutenberg.org/ebooks/21",
+      "status": "awaiting_translation",
+      "generationPriority": 96,
+      "generationSchedule": "GitHub Actions: mandarin-translations.yml"
+    },
+    {
+      "rank": 6,
       "id": "asp-0341",
       "title": "Antoni ke bo mang bale",
       "author": "Traditional song",
@@ -86,7 +146,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 2,
+      "rank": 7,
       "id": "aesop-the-hares-and-the-lions-d2e3a037",
       "title": "The Hares and the Lions",
       "author": "Aesop · translated by George Fyler Townsend",
@@ -96,7 +156,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 3,
+      "rank": 8,
       "id": "aesop-the-fox-and-the-lion-ae494376",
       "title": "The Fox and the Lion",
       "author": "Aesop · translated by George Fyler Townsend",
@@ -106,7 +166,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 4,
+      "rank": 9,
       "id": "aesop-the-wolf-and-the-shepherds-e992567f",
       "title": "The Wolf and the Shepherds",
       "author": "Aesop · translated by George Fyler Townsend",
@@ -116,7 +176,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 5,
+      "rank": 10,
       "id": "classic-russian-tolstoy-en-fc5442dc",
       "title": "The Fox And The Grapes",
       "author": "Leo Tolstoy",
@@ -126,7 +186,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 6,
+      "rank": 11,
       "id": "aesop-the-hares-and-the-foxes-d6039598",
       "title": "The Hares and the Foxes",
       "author": "Aesop · translated by George Fyler Townsend",
@@ -136,7 +196,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 7,
+      "rank": 12,
       "id": "aesop-the-swallow-and-the-crow-46b99f9e",
       "title": "The Swallow and the Crow",
       "author": "Aesop · translated by George Fyler Townsend",
@@ -146,7 +206,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 8,
+      "rank": 13,
       "id": "aesop-the-dogs-and-the-hides-36c2babf",
       "title": "The Dogs and the Hides",
       "author": "Aesop · translated by George Fyler Townsend",
@@ -156,7 +216,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 9,
+      "rank": 14,
       "id": "aesop-the-shepherd-and-the-dog-17686949",
       "title": "The Shepherd and the Dog",
       "author": "Aesop · translated by George Fyler Townsend",
@@ -166,7 +226,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 10,
+      "rank": 15,
       "id": "aesop-the-geese-and-the-cranes-f8a0b37f",
       "title": "The Geese and the Cranes",
       "author": "Aesop · translated by George Fyler Townsend",
@@ -176,7 +236,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 11,
+      "rank": 16,
       "id": "aesop-the-mountain-in-labor-84035462",
       "title": "The Mountain in Labor",
       "author": "Aesop · translated by George Fyler Townsend",
@@ -186,7 +246,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 12,
+      "rank": 17,
       "id": "aesop-the-fox-and-the-mask-9a1b176a",
       "title": "The Fox and the Mask",
       "author": "Aesop · translated by George Fyler Townsend",
@@ -196,7 +256,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 13,
+      "rank": 18,
       "id": "aesop-the-hen-and-the-swallow-048512a8",
       "title": "The Hen and the Swallow",
       "author": "Aesop · translated by George Fyler Townsend",
@@ -206,7 +266,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 14,
+      "rank": 19,
       "id": "asp-0060",
       "title": "Nakitto at school",
       "author": "Annet Ssebaggala",
@@ -216,7 +276,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 15,
+      "rank": 20,
       "id": "aesop-the-camel-and-the-arab-576f1ac3",
       "title": "The Camel and the Arab",
       "author": "Aesop · translated by George Fyler Townsend",
@@ -226,7 +286,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 16,
+      "rank": 21,
       "id": "aesop-the-pomegranate-apple-tree-and-bramble-dbcc6e6f",
       "title": "The Pomegranate, Apple-Tree, and Bramble",
       "author": "Aesop · translated by George Fyler Townsend",
@@ -236,7 +296,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 17,
+      "rank": 22,
       "id": "aesop-the-dogs-and-the-fox-8e6c99f9",
       "title": "The Dogs and the Fox",
       "author": "Aesop · translated by George Fyler Townsend",
@@ -246,7 +306,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 18,
+      "rank": 23,
       "id": "aesop-the-walnut-tree-ae092aa8",
       "title": "The Walnut-Tree",
       "author": "Aesop · translated by George Fyler Townsend",
@@ -256,7 +316,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 19,
+      "rank": 24,
       "id": "aesop-the-fox-and-the-leopard-3e79aed5",
       "title": "The Fox and the Leopard",
       "author": "Aesop · translated by George Fyler Townsend",
@@ -266,7 +326,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 20,
+      "rank": 25,
       "id": "aesop-the-dog-in-the-manger-c69a9adb",
       "title": "The Dog in the Manger",
       "author": "Aesop · translated by George Fyler Townsend",
@@ -276,7 +336,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 21,
+      "rank": 26,
       "id": "aesop-the-horse-and-groom-f6d71559",
       "title": "The Horse and Groom",
       "author": "Aesop · translated by George Fyler Townsend",
@@ -286,7 +346,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 22,
+      "rank": 27,
       "id": "aesop-the-boys-and-the-frogs-a14c8efa",
       "title": "The Boys and the Frogs",
       "author": "Aesop · translated by George Fyler Townsend",
@@ -296,7 +356,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 23,
+      "rank": 28,
       "id": "asp-0316",
       "title": "I enjoy doing",
       "author": "Ursula Nafula",
@@ -306,7 +366,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 24,
+      "rank": 29,
       "id": "aesop-the-boy-hunting-locusts-c5c42b2d",
       "title": "The Boy Hunting Locusts",
       "author": "Aesop · translated by George Fyler Townsend",
@@ -316,7 +376,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 25,
+      "rank": 30,
       "id": "aesop-the-dove-and-the-crow-38f58eb5",
       "title": "The Dove and the Crow",
       "author": "Aesop · translated by George Fyler Townsend",
@@ -326,7 +386,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 26,
+      "rank": 31,
       "id": "aesop-the-ass-and-the-grasshopper-9a5b61f2",
       "title": "The Ass And The Grasshopper",
       "author": "Aesop · translated by George Fyler Townsend",
@@ -336,17 +396,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 27,
-      "id": "aesop-the-fox-and-the-grapes-f5ee9a14",
-      "title": "The Fox and the Grapes",
-      "author": "Aesop · translated by George Fyler Townsend",
-      "englishWords": 56,
-      "passages": 3,
-      "sourceUrl": "https://www.gutenberg.org/ebooks/21",
-      "status": "awaiting_translation"
-    },
-    {
-      "rank": 28,
+      "rank": 32,
       "id": "aesop-the-lamb-and-the-wolf-9dfc2ffb",
       "title": "The Lamb and the Wolf",
       "author": "Aesop · translated by George Fyler Townsend",
@@ -356,7 +406,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 29,
+      "rank": 33,
       "id": "aesop-the-woman-and-her-hen-1f9210a5",
       "title": "The Woman and Her Hen",
       "author": "Aesop · translated by George Fyler Townsend",
@@ -366,7 +416,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 30,
+      "rank": 34,
       "id": "aesop-the-bull-and-the-calf-7a551483",
       "title": "The Bull and the Calf",
       "author": "Aesop · translated by George Fyler Townsend",
@@ -376,7 +426,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 31,
+      "rank": 35,
       "id": "aesop-the-flea-and-the-wrestler-9614b168",
       "title": "The Flea and the Wrestler",
       "author": "Aesop · translated by George Fyler Townsend",
@@ -386,7 +436,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 32,
+      "rank": 36,
       "id": "aesop-the-hare-and-the-hound-a43e74ec",
       "title": "The Hare and the Hound",
       "author": "Aesop · translated by George Fyler Townsend",
@@ -396,7 +446,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 33,
+      "rank": 37,
       "id": "aesop-the-kites-and-the-swans-2be71a1c",
       "title": "The Kites and the Swans",
       "author": "Aesop · translated by George Fyler Townsend",
@@ -406,7 +456,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 34,
+      "rank": 38,
       "id": "aesop-the-seagull-and-the-kite-32860613",
       "title": "The Seagull and the Kite",
       "author": "Aesop · translated by George Fyler Townsend",
@@ -416,7 +466,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 35,
+      "rank": 39,
       "id": "asp-0240",
       "title": "Pendo our cow",
       "author": "Ruth Odondi",
@@ -426,7 +476,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 36,
+      "rank": 40,
       "id": "aesop-the-boy-bathing-efca9be6",
       "title": "The Boy Bathing",
       "author": "Aesop · translated by George Fyler Townsend",
@@ -436,7 +486,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 37,
+      "rank": 41,
       "id": "aesop-the-crow-and-the-serpent-1c23f0b0",
       "title": "The Crow and the Serpent",
       "author": "Aesop · translated by George Fyler Townsend",
@@ -446,7 +496,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 38,
+      "rank": 42,
       "id": "asp-0113",
       "title": "New pussy cat",
       "author": "Ritah Katetemera",
@@ -456,7 +506,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 39,
+      "rank": 43,
       "id": "proverbs-wisdom",
       "title": "Proverbs of the World",
       "author": "Traditional",
@@ -466,7 +516,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 40,
+      "rank": 44,
       "id": "aesop-the-cock-and-the-jewel-5dabb675",
       "title": "The Cock and the Jewel",
       "author": "Aesop · translated by George Fyler Townsend",
@@ -476,7 +526,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 41,
+      "rank": 45,
       "id": "aesop-the-fisherman-and-his-nets-1d1d9d22",
       "title": "The Fisherman and His Nets",
       "author": "Aesop · translated by George Fyler Townsend",
@@ -486,7 +536,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 42,
+      "rank": 46,
       "id": "aesop-the-oxen-and-the-axle-trees-c1940040",
       "title": "The Oxen and the Axle-Trees",
       "author": "Aesop · translated by George Fyler Townsend",
@@ -496,7 +546,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 43,
+      "rank": 47,
       "id": "aesop-the-shepherd-and-the-wolf-eee3e0ad",
       "title": "The Shepherd and the Wolf",
       "author": "Aesop · translated by George Fyler Townsend",
@@ -506,7 +556,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 44,
+      "rank": 48,
       "id": "aesop-the-two-bags-5645242c",
       "title": "The Two Bags",
       "author": "Aesop · translated by George Fyler Townsend",
@@ -516,7 +566,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 45,
+      "rank": 49,
       "id": "asp-0157",
       "title": "Children like to play",
       "author": "Annet Ssebaggala",
@@ -526,7 +576,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 46,
+      "rank": 50,
       "id": "asp-0284",
       "title": "Come back, cat",
       "author": "Nicola Rijsdijk",
@@ -536,7 +586,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 47,
+      "rank": 51,
       "id": "asp-0295",
       "title": "The rainbow",
       "author": "Jane Tsharane, Mmapule Nkuna",
@@ -546,7 +596,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 48,
+      "rank": 52,
       "id": "aesop-the-ass-and-his-driver-e57cc2f8",
       "title": "The Ass and His Driver",
       "author": "Aesop · translated by George Fyler Townsend",
@@ -556,7 +606,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 49,
+      "rank": 53,
       "id": "aesop-the-bear-and-the-fox-df5dacd5",
       "title": "The Bear and the Fox",
       "author": "Aesop · translated by George Fyler Townsend",
@@ -566,7 +616,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 50,
+      "rank": 54,
       "id": "aesop-the-lamp-8b8b324f",
       "title": "The Lamp",
       "author": "Aesop · translated by George Fyler Townsend",
@@ -576,7 +626,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 51,
+      "rank": 55,
       "id": "asp-0043",
       "title": "Fire's story",
       "author": "Deborah Namugosa, Beatrice Nabune, Alison Tukei, Rose Sabano",
@@ -586,7 +636,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 52,
+      "rank": 56,
       "id": "aesop-the-bull-the-lioness-and-the-wild-boar-hunter-b21d053a",
       "title": "The Bull, the Lioness, and the Wild-Boar Hunter",
       "author": "Aesop · translated by George Fyler Townsend",
@@ -596,7 +646,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 53,
+      "rank": 57,
       "id": "aesop-the-playful-ass-6b485d91",
       "title": "The Playful Ass",
       "author": "Aesop · translated by George Fyler Townsend",
@@ -606,7 +656,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 54,
+      "rank": 58,
       "id": "aesop-the-quack-frog-ca39e042",
       "title": "The Quack Frog",
       "author": "Aesop · translated by George Fyler Townsend",
@@ -616,7 +666,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 55,
+      "rank": 59,
       "id": "aesop-truth-and-the-traveler-876fc548",
       "title": "Truth and the Traveler",
       "author": "Aesop · translated by George Fyler Townsend",
@@ -626,7 +676,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 56,
+      "rank": 60,
       "id": "asp-0025",
       "title": "Stealing",
       "author": "Deborah",
@@ -636,7 +686,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 57,
+      "rank": 61,
       "id": "asp-0163",
       "title": "A dog",
       "author": "Ritah Katetemera",
@@ -646,7 +696,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 58,
+      "rank": 62,
       "id": "aesop-the-hawk-the-kite-and-the-pigeons-97c6f371",
       "title": "The Hawk, the Kite, and the Pigeons",
       "author": "Aesop · translated by George Fyler Townsend",
@@ -656,7 +706,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 59,
+      "rank": 63,
       "id": "aesop-the-kid-and-the-wolf-a332d56e",
       "title": "The Kid and the Wolf",
       "author": "Aesop · translated by George Fyler Townsend",
@@ -666,7 +716,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 60,
+      "rank": 64,
       "id": "aesop-the-lion-and-the-three-bulls-2fc91754",
       "title": "The Lion and the Three Bulls",
       "author": "Aesop · translated by George Fyler Townsend",
@@ -676,7 +726,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 61,
+      "rank": 65,
       "id": "aesop-the-wasp-and-the-snake-8783c125",
       "title": "The Wasp and the Snake",
       "author": "Aesop · translated by George Fyler Townsend",
@@ -686,7 +736,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 62,
+      "rank": 66,
       "id": "asp-0229",
       "title": "The busy big mango tree",
       "author": "Rose Alungho",
@@ -696,7 +746,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 63,
+      "rank": 67,
       "id": "asp-0265",
       "title": "Tell me...now! Happy and sad",
       "author": "Madhav Chavan",
@@ -706,7 +756,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 64,
+      "rank": 68,
       "id": "aesop-the-sick-stag-9e2b7a04",
       "title": "The Sick Stag",
       "author": "Aesop · translated by George Fyler Townsend",
@@ -716,7 +766,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 65,
+      "rank": 69,
       "id": "aesop-the-thirsty-pigeon-25e0faf5",
       "title": "The Thirsty Pigeon",
       "author": "Aesop · translated by George Fyler Townsend",
@@ -726,7 +776,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 66,
+      "rank": 70,
       "id": "aesop-the-wolf-and-the-lion-233cb031",
       "title": "The Wolf and the Lion",
       "author": "Aesop · translated by George Fyler Townsend",
@@ -736,7 +786,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 67,
+      "rank": 71,
       "id": "asp-0050",
       "title": "What type of teeth?",
       "author": "Zanele Buthelezi, Thembani Dladla, Clare Verbeek, Abu Enock, Dudu Mary, Ajuru Florence",
@@ -746,7 +796,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 68,
+      "rank": 72,
       "id": "asp-0355",
       "title": "Tell me...now! Colours",
       "author": "Madhav Chavan",
@@ -756,7 +806,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 69,
+      "rank": 73,
       "id": "aesop-the-lion-and-the-eagle-1d6b2669",
       "title": "The Lion and the Eagle",
       "author": "Aesop · translated by George Fyler Townsend",
@@ -766,7 +816,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 70,
+      "rank": 74,
       "id": "aesop-the-rivers-and-the-sea-d3ae3876",
       "title": "The Rivers and the Sea",
       "author": "Aesop · translated by George Fyler Townsend",
@@ -776,7 +826,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 71,
+      "rank": 75,
       "id": "asp-0330",
       "title": "A greedy boy",
       "author": "Tukei A Cathy",
@@ -786,7 +836,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 72,
+      "rank": 76,
       "id": "aesop-the-ass-in-the-lion-s-skin-5ba5c727",
       "title": "The Ass in the Lion’s Skin",
       "author": "Aesop · translated by George Fyler Townsend",
@@ -796,7 +846,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 73,
+      "rank": 77,
       "id": "aesop-the-thrush-and-the-fowler-127abc24",
       "title": "The Thrush and the Fowler",
       "author": "Aesop · translated by George Fyler Townsend",
@@ -806,7 +856,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 74,
+      "rank": 78,
       "id": "aesop-the-two-pots-7974b1a4",
       "title": "The Two Pots",
       "author": "Aesop · translated by George Fyler Townsend",
@@ -816,7 +866,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 75,
+      "rank": 79,
       "id": "asp-0058",
       "title": "Soccer game",
       "author": "Letta Machoga",
@@ -826,7 +876,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 76,
+      "rank": 80,
       "id": "asp-0109",
       "title": "Lekishon and the cows",
       "author": "Paul Maseri",
@@ -836,7 +886,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 77,
+      "rank": 81,
       "id": "aesop-the-crab-and-its-mother-5ae9a488",
       "title": "The Crab and Its Mother",
       "author": "Aesop · translated by George Fyler Townsend",
@@ -846,7 +896,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 78,
+      "rank": 82,
       "id": "aesop-the-oak-and-the-woodcutters-68894e67",
       "title": "The Oak and the Woodcutters",
       "author": "Aesop · translated by George Fyler Townsend",
@@ -856,7 +906,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 79,
+      "rank": 83,
       "id": "aesop-the-traveler-and-his-dog-d0ef1a6a",
       "title": "The Traveler and His Dog",
       "author": "Aesop · translated by George Fyler Townsend",
@@ -866,7 +916,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 80,
+      "rank": 84,
       "id": "aesop-the-wolf-and-the-housedog-e20d10b4",
       "title": "The Wolf and the Housedog",
       "author": "Aesop · translated by George Fyler Townsend",
@@ -876,7 +926,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 81,
+      "rank": 85,
       "id": "asp-0160",
       "title": "Disability is Not Inability",
       "author": "Agnes Mabururu",
@@ -886,7 +936,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 82,
+      "rank": 86,
       "id": "aesop-the-dog-and-the-oyster-2c0311d8",
       "title": "The Dog and the Oyster",
       "author": "Aesop · translated by George Fyler Townsend",
@@ -896,7 +946,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 83,
+      "rank": 87,
       "id": "aesop-the-dolphins-the-whales-and-the-sprat-1b9bd769",
       "title": "The Dolphins, the Whales, and the Sprat",
       "author": "Aesop · translated by George Fyler Townsend",
@@ -906,7 +956,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 84,
+      "rank": 88,
       "id": "aesop-the-wolf-the-fox-and-the-ape-154314a2",
       "title": "The Wolf, the Fox, and the Ape",
       "author": "Aesop · translated by George Fyler Townsend",
@@ -916,7 +966,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 85,
+      "rank": 89,
       "id": "aesop-the-belly-and-the-members-c40d66fe",
       "title": "The Belly and the Members",
       "author": "Aesop · translated by George Fyler Townsend",
@@ -926,7 +976,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 86,
+      "rank": 90,
       "id": "aesop-the-fir-tree-and-the-bramble-946474e1",
       "title": "The Fir-Tree and the Bramble",
       "author": "Aesop · translated by George Fyler Townsend",
@@ -936,7 +986,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 87,
+      "rank": 91,
       "id": "aesop-the-jackdaw-and-the-fox-55d4150d",
       "title": "The Jackdaw and the Fox",
       "author": "Aesop · translated by George Fyler Townsend",
@@ -946,7 +996,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 88,
+      "rank": 92,
       "id": "aesop-the-partridge-and-the-fowler-ec855e17",
       "title": "The Partridge and the Fowler",
       "author": "Aesop · translated by George Fyler Townsend",
@@ -956,7 +1006,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 89,
+      "rank": 93,
       "id": "asp-0245",
       "title": "Our day at the zoo",
       "author": "Zimbili Dlamini, Hlengiwe Zondi",
@@ -966,7 +1016,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 90,
+      "rank": 94,
       "id": "aesop-the-boy-and-the-nettles-5bec8be6",
       "title": "The Boy and the Nettles",
       "author": "Aesop · translated by George Fyler Townsend",
@@ -976,7 +1026,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 91,
+      "rank": 95,
       "id": "aesop-the-camel-and-jupiter-36f5e0f1",
       "title": "The Camel and Jupiter",
       "author": "Aesop · translated by George Fyler Townsend",
@@ -986,7 +1036,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 92,
+      "rank": 96,
       "id": "aesop-the-rich-man-and-the-tanner-6247789d",
       "title": "The Rich Man and the Tanner",
       "author": "Aesop · translated by George Fyler Townsend",
@@ -996,7 +1046,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 93,
+      "rank": 97,
       "id": "asp-0079",
       "title": "Jojo And Cow",
       "author": "Isiira Patrick",
@@ -1006,7 +1056,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 94,
+      "rank": 98,
       "id": "asp-0208",
       "title": "Inyang and the Bird",
       "author": "Simon Ipoo",
@@ -1016,7 +1066,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 95,
+      "rank": 99,
       "id": "aesop-the-farmer-and-the-snake-5ec2b7dd",
       "title": "The Farmer and the Snake",
       "author": "Aesop · translated by George Fyler Townsend",
@@ -1026,7 +1076,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 96,
+      "rank": 100,
       "id": "aesop-the-viper-and-the-file-6613d64e",
       "title": "The Viper and the File",
       "author": "Aesop · translated by George Fyler Townsend",
@@ -1036,7 +1086,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 97,
+      "rank": 101,
       "id": "asp-0143",
       "title": "My red ball",
       "author": "Marion Drew",
@@ -1046,7 +1096,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 98,
+      "rank": 102,
       "id": "asp-0293",
       "title": "I enjoy",
       "author": "Ursula Nafula",
@@ -1056,7 +1106,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 99,
+      "rank": 103,
       "id": "aesop-the-camel-f74b9d8c",
       "title": "The Camel",
       "author": "Aesop · translated by George Fyler Townsend",
@@ -1066,7 +1116,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 100,
+      "rank": 104,
       "id": "aesop-the-charcoal-burner-and-the-fuller-572a10da",
       "title": "The Charcoal-Burner And The Fuller",
       "author": "Aesop · translated by George Fyler Townsend",
@@ -1076,7 +1126,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 101,
+      "rank": 105,
       "id": "aesop-the-dog-s-house-6fe388f5",
       "title": "The Dog’s House",
       "author": "Aesop · translated by George Fyler Townsend",
@@ -1086,7 +1136,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 102,
+      "rank": 106,
       "id": "aesop-the-goat-and-the-goatherd-d2011f06",
       "title": "The Goat and the Goatherd",
       "author": "Aesop · translated by George Fyler Townsend",
@@ -1096,7 +1146,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 103,
+      "rank": 107,
       "id": "asp-0117",
       "title": "Friendship between Hyena and Hare",
       "author": "Adapted Aesop's Fable",
@@ -1106,7 +1156,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 104,
+      "rank": 108,
       "id": "asp-0217",
       "title": "My teacher",
       "author": "Zimbili Dlamini, Hlengiwe Zondi",
@@ -1116,7 +1166,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 105,
+      "rank": 109,
       "id": "asp-0356",
       "title": "Where is my bat?",
       "author": "Meera Tendolkar, Madhav Chavan",
@@ -1126,7 +1176,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 106,
+      "rank": 110,
       "id": "aesop-the-bald-knight-780ac52d",
       "title": "The Bald Knight",
       "author": "Aesop · translated by George Fyler Townsend",
@@ -1136,7 +1186,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 107,
+      "rank": 111,
       "id": "aesop-the-bitch-and-her-whelps-f232692a",
       "title": "The Bitch and Her Whelps",
       "author": "Aesop · translated by George Fyler Townsend",
@@ -1146,7 +1196,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 108,
+      "rank": 112,
       "id": "aesop-the-crab-and-the-fox-2359b26e",
       "title": "The Crab and the Fox",
       "author": "Aesop · translated by George Fyler Townsend",
@@ -1156,7 +1206,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 109,
+      "rank": 113,
       "id": "aesop-the-doe-and-the-lion-e350da12",
       "title": "The Doe and the Lion",
       "author": "Aesop · translated by George Fyler Townsend",
@@ -1166,7 +1216,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 110,
+      "rank": 114,
       "id": "aesop-the-she-goats-and-their-beards-ac96c447",
       "title": "The She-Goats and Their Beards",
       "author": "Aesop · translated by George Fyler Townsend",
@@ -1176,7 +1226,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 111,
+      "rank": 115,
       "id": "asp-0022",
       "title": "My baby boy.",
       "author": "Cissy Namugerwa, Nanyonga Allen",
@@ -1186,7 +1236,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 112,
+      "rank": 116,
       "id": "asp-0119",
       "title": "What colors do you like?",
       "author": "Annet Ssebaggala",
@@ -1196,7 +1246,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 113,
+      "rank": 117,
       "id": "asp-0152",
       "title": "What is wrong child?",
       "author": "Ursula Nafula",
@@ -1206,7 +1256,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 114,
+      "rank": 118,
       "id": "aesop-the-mole-and-his-mother-f8dec7f4",
       "title": "The Mole and His Mother",
       "author": "Aesop · translated by George Fyler Townsend",
@@ -1216,7 +1266,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 115,
+      "rank": 119,
       "id": "aesop-the-mule-d0f11373",
       "title": "The Mule",
       "author": "Aesop · translated by George Fyler Townsend",
@@ -1226,7 +1276,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 116,
+      "rank": 120,
       "id": "asp-0020",
       "title": "Pickpocketer",
       "author": "Kate Nkwane",
@@ -1236,7 +1286,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 117,
+      "rank": 121,
       "id": "asp-0285",
       "title": "Serious accident",
       "author": "Zanele Buthelezi, Thembani Dladla, Clare Verbeek",
@@ -1246,7 +1296,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 118,
+      "rank": 122,
       "id": "aesop-the-birds-the-beasts-and-the-bat-41e6bd0a",
       "title": "The Birds, the Beasts, and the Bat",
       "author": "Aesop · translated by George Fyler Townsend",
@@ -1256,7 +1306,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 119,
+      "rank": 123,
       "id": "aesop-the-frogs-complaint-against-the-sun-5313906a",
       "title": "The Frogs’ Complaint Against the Sun",
       "author": "Aesop · translated by George Fyler Townsend",
@@ -1266,7 +1316,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 120,
+      "rank": 124,
       "id": "aesop-the-oak-and-the-reeds-5f083c84",
       "title": "The Oak and the Reeds",
       "author": "Aesop · translated by George Fyler Townsend",
@@ -1276,7 +1326,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 121,
+      "rank": 125,
       "id": "aesop-the-old-woman-and-the-wine-jar-c739c331",
       "title": "The Old Woman and the Wine-Jar",
       "author": "Aesop · translated by George Fyler Townsend",
@@ -1286,7 +1336,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 122,
+      "rank": 126,
       "id": "aesop-the-wild-boar-and-the-fox-1005cada",
       "title": "The Wild Boar and the Fox",
       "author": "Aesop · translated by George Fyler Townsend",
@@ -1296,7 +1346,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 123,
+      "rank": 127,
       "id": "asp-0061",
       "title": "Flowers",
       "author": "Rashida, Joy, Jovia, Zulu, Phionah",
@@ -1306,7 +1356,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 124,
+      "rank": 128,
       "id": "asp-0268",
       "title": "A man who built a house",
       "author": "Remedial class (Kabubbu community Library)",
@@ -1316,7 +1366,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 125,
+      "rank": 129,
       "id": "aesop-the-gnat-and-the-bull-5f16f1b4",
       "title": "The Gnat and the Bull",
       "author": "Aesop · translated by George Fyler Townsend",
@@ -1326,7 +1376,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 126,
+      "rank": 130,
       "id": "aesop-the-stag-the-wolf-and-the-sheep-336e7f33",
       "title": "The Stag, the Wolf, and the Sheep",
       "author": "Aesop · translated by George Fyler Townsend",
@@ -1336,7 +1386,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 127,
+      "rank": 131,
       "id": "asp-0090",
       "title": "Huts in our village",
       "author": "Yusuf, Yvonne, Desire, Arafat, Judith, Susan",
@@ -1346,7 +1396,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 128,
+      "rank": 132,
       "id": "aesop-the-ass-and-the-charger-1ef84634",
       "title": "The Ass and the Charger",
       "author": "Aesop · translated by George Fyler Townsend",
@@ -1356,7 +1406,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 129,
+      "rank": 133,
       "id": "aesop-the-crow-and-mercury-f5d20381",
       "title": "The Crow and Mercury",
       "author": "Aesop · translated by George Fyler Townsend",
@@ -1366,7 +1416,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 130,
+      "rank": 134,
       "id": "aesop-the-farmer-and-the-fox-00d26af0",
       "title": "The Farmer and the Fox",
       "author": "Aesop · translated by George Fyler Townsend",
@@ -1376,7 +1426,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 131,
+      "rank": 135,
       "id": "aesop-the-flies-and-the-honey-pot-84107c77",
       "title": "The Flies and the Honey-Pot",
       "author": "Aesop · translated by George Fyler Townsend",
@@ -1386,7 +1436,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 132,
+      "rank": 136,
       "id": "aesop-the-sick-kite-e6055c90",
       "title": "The Sick Kite",
       "author": "Aesop · translated by George Fyler Townsend",
@@ -1396,7 +1446,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 133,
+      "rank": 137,
       "id": "aesop-the-swallow-the-serpent-and-the-court-of-justice-b0f84fa4",
       "title": "The Swallow, the Serpent, and the Court of Justice",
       "author": "Aesop · translated by George Fyler Townsend",
@@ -1406,7 +1456,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 134,
+      "rank": 138,
       "id": "asp-0012",
       "title": "My Village",
       "author": "Wendy Parry",
@@ -1416,7 +1466,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 135,
+      "rank": 139,
       "id": "asp-0069",
       "title": "My new friends",
       "author": "Zimbili Dlamini, Hlengiwe Zondi",
@@ -1426,7 +1476,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 136,
+      "rank": 140,
       "id": "aesop-the-lark-burying-her-father-53da037c",
       "title": "The Lark Burying Her Father",
       "author": "Aesop · translated by George Fyler Townsend",
@@ -1436,7 +1486,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 137,
+      "rank": 141,
       "id": "aesop-the-monkeys-and-their-mother-0f8ca5ad",
       "title": "The Monkeys and Their Mother",
       "author": "Aesop · translated by George Fyler Townsend",
@@ -1446,7 +1496,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 138,
+      "rank": 142,
       "id": "aesop-the-ants-and-the-grasshopper-3c67fb0a",
       "title": "The Ants and the Grasshopper",
       "author": "Aesop · translated by George Fyler Townsend",
@@ -1456,7 +1506,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 139,
+      "rank": 143,
       "id": "aesop-the-old-man-and-death-25d816bf",
       "title": "The Old Man and Death",
       "author": "Aesop · translated by George Fyler Townsend",
@@ -1466,7 +1516,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 140,
+      "rank": 144,
       "id": "aesop-the-olive-tree-and-the-fig-tree-c654dd2f",
       "title": "The Olive-Tree and the Fig-Tree",
       "author": "Aesop · translated by George Fyler Townsend",
@@ -1476,7 +1526,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 141,
+      "rank": 145,
       "id": "aesop-the-rose-and-the-amaranth-451d0ca7",
       "title": "The Rose and the Amaranth",
       "author": "Aesop · translated by George Fyler Townsend",
@@ -1486,7 +1536,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 142,
+      "rank": 146,
       "id": "aesop-the-fox-and-the-bramble-250b517f",
       "title": "The Fox and the Bramble",
       "author": "Aesop · translated by George Fyler Townsend",
@@ -1496,7 +1546,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 143,
+      "rank": 147,
       "id": "aesop-the-fox-and-the-lion-bd697f4e",
       "title": "The Fox and the Lion",
       "author": "Aesop · translated by George Fyler Townsend",
@@ -1506,7 +1556,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 144,
+      "rank": 148,
       "id": "aesop-the-wolf-and-the-goat-fd763885",
       "title": "The Wolf and the Goat",
       "author": "Aesop · translated by George Fyler Townsend",
@@ -1516,7 +1566,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 145,
+      "rank": 149,
       "id": "asp-0311",
       "title": "Dancing",
       "author": "Mary Nabire, Tessa Welch",
@@ -1526,7 +1576,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 146,
+      "rank": 150,
       "id": "aesop-the-cat-and-the-cock-4b1bda21",
       "title": "The Cat and the Cock",
       "author": "Aesop · translated by George Fyler Townsend",
@@ -1536,7 +1586,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 147,
+      "rank": 151,
       "id": "aesop-the-manslayer-926851b0",
       "title": "The Manslayer",
       "author": "Aesop · translated by George Fyler Townsend",
@@ -1546,7 +1596,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 148,
+      "rank": 152,
       "id": "aesop-the-shepherd-and-the-sheep-f29bbab0",
       "title": "The Shepherd and the Sheep",
       "author": "Aesop · translated by George Fyler Townsend",
@@ -1556,7 +1606,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 149,
+      "rank": 153,
       "id": "aesop-the-sparrow-and-the-hare-9050ff99",
       "title": "The Sparrow and the Hare",
       "author": "Aesop · translated by George Fyler Townsend",
@@ -1566,7 +1616,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 150,
+      "rank": 154,
       "id": "aesop-the-flea-and-the-man-dc26dd39",
       "title": "The Flea and the Man",
       "author": "Aesop · translated by George Fyler Townsend",
@@ -1576,7 +1626,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 151,
+      "rank": 155,
       "id": "aesop-the-fox-and-the-monkey-12850091",
       "title": "The Fox and the Monkey",
       "author": "Aesop · translated by George Fyler Townsend",
@@ -1586,7 +1636,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 152,
+      "rank": 156,
       "id": "aesop-the-hen-and-the-golden-eggs-b71383a4",
       "title": "The Hen and the Golden Eggs",
       "author": "Aesop · translated by George Fyler Townsend",
@@ -1596,7 +1646,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 153,
+      "rank": 157,
       "id": "aesop-the-oaks-and-jupiter-e0da772f",
       "title": "The Oaks and Jupiter",
       "author": "Aesop · translated by George Fyler Townsend",
@@ -1606,7 +1656,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 154,
+      "rank": 158,
       "id": "aesop-the-prophet-0dc7e217",
       "title": "The Prophet",
       "author": "Aesop · translated by George Fyler Townsend",
@@ -1616,7 +1666,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 155,
+      "rank": 159,
       "id": "aesop-the-raven-and-the-swan-37abed77",
       "title": "The Raven and the Swan",
       "author": "Aesop · translated by George Fyler Townsend",
@@ -1626,7 +1676,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 156,
+      "rank": 160,
       "id": "aesop-the-trumpeter-taken-prisoner-52ac25dd",
       "title": "The Trumpeter Taken Prisoner",
       "author": "Aesop · translated by George Fyler Townsend",
@@ -1636,7 +1686,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 157,
+      "rank": 161,
       "id": "aesop-the-wolves-and-the-sheep-76bfb62a",
       "title": "The Wolves and the Sheep",
       "author": "Aesop · translated by George Fyler Townsend",
@@ -1646,7 +1696,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 158,
+      "rank": 162,
       "id": "aesop-the-astronomer-27dcb77f",
       "title": "The Astronomer",
       "author": "Aesop · translated by George Fyler Townsend",
@@ -1656,7 +1706,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 159,
+      "rank": 163,
       "id": "aesop-the-crow-and-the-sheep-826b64db",
       "title": "The Crow and the Sheep",
       "author": "Aesop · translated by George Fyler Townsend",
@@ -1666,7 +1716,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 160,
+      "rank": 164,
       "id": "aesop-the-farmer-and-his-sons-53f7c4aa",
       "title": "The Farmer and His Sons",
       "author": "Aesop · translated by George Fyler Townsend",
@@ -1676,7 +1726,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 161,
+      "rank": 165,
       "id": "aesop-the-three-tradesmen-8a88dd38",
       "title": "The Three Tradesmen",
       "author": "Aesop · translated by George Fyler Townsend",
@@ -1686,7 +1736,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 162,
+      "rank": 166,
       "id": "asp-0121",
       "title": "Porridge",
       "author": "Zimbili Dlamini, Hlengiwe Zondi",
@@ -1696,7 +1746,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 163,
+      "rank": 167,
       "id": "aesop-the-fighting-cocks-and-the-eagle-631c3d6f",
       "title": "The Fighting Cocks and the Eagle",
       "author": "Aesop · translated by George Fyler Townsend",
@@ -1706,7 +1756,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 164,
+      "rank": 168,
       "id": "aesop-the-fly-and-the-draught-mule-3ab447f1",
       "title": "The Fly and the Draught-Mule",
       "author": "Aesop · translated by George Fyler Townsend",
@@ -1716,7 +1766,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 165,
+      "rank": 169,
       "id": "aesop-the-lion-the-mouse-and-the-fox-f56169a5",
       "title": "The Lion, the Mouse, and the Fox",
       "author": "Aesop · translated by George Fyler Townsend",
@@ -1726,7 +1776,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 166,
+      "rank": 170,
       "id": "aesop-the-porker-the-sheep-and-the-goat-e27773ad",
       "title": "The Porker, the Sheep, and the Goat",
       "author": "Aesop · translated by George Fyler Townsend",
@@ -1736,7 +1786,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 167,
+      "rank": 171,
       "id": "aesop-the-widow-and-her-little-maidens-18c8153a",
       "title": "The Widow and Her Little Maidens",
       "author": "Aesop · translated by George Fyler Townsend",
@@ -1746,7 +1796,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 168,
+      "rank": 172,
       "id": "aesop-the-wolf-and-the-sheep-bfe9c40d",
       "title": "The Wolf and the Sheep",
       "author": "Aesop · translated by George Fyler Townsend",
@@ -1756,7 +1806,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 169,
+      "rank": 173,
       "id": "asp-0106",
       "title": "Namukuru's bicycle",
       "author": "Munanga ASP teachers",
@@ -1766,7 +1816,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 170,
+      "rank": 174,
       "id": "asp-0205",
       "title": "Sound Aaa",
       "author": "Cissy Namugerwa, Ritah Katetemera",
@@ -1776,7 +1826,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 171,
+      "rank": 175,
       "id": "aesop-the-blind-man-and-the-whelp-42942677",
       "title": "The Blind Man and the Whelp",
       "author": "Aesop · translated by George Fyler Townsend",
@@ -1786,7 +1836,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 172,
+      "rank": 176,
       "id": "aesop-the-dog-and-the-shadow-e24a05de",
       "title": "The Dog and the Shadow",
       "author": "Aesop · translated by George Fyler Townsend",
@@ -1796,7 +1846,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 173,
+      "rank": 177,
       "id": "aesop-the-eagle-and-the-arrow-e1c81963",
       "title": "The Eagle and the Arrow",
       "author": "Aesop · translated by George Fyler Townsend",
@@ -1806,7 +1856,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 174,
+      "rank": 178,
       "id": "asp-0144",
       "title": "A Trip to Zanzibar",
       "author": "Barke Ramadhan",
@@ -1816,7 +1866,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 175,
+      "rank": 179,
       "id": "aesop-the-ass-and-the-frogs-008dcc05",
       "title": "The Ass and the Frogs",
       "author": "Aesop · translated by George Fyler Townsend",
@@ -1826,7 +1876,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 176,
+      "rank": 180,
       "id": "aesop-the-boy-and-the-filberts-c28cde3b",
       "title": "The Boy and the Filberts",
       "author": "Aesop · translated by George Fyler Townsend",
@@ -1836,7 +1886,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 177,
+      "rank": 181,
       "id": "aesop-the-peacock-and-the-crane-bf711794",
       "title": "The Peacock and the Crane",
       "author": "Aesop · translated by George Fyler Townsend",
@@ -1846,7 +1896,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 178,
+      "rank": 182,
       "id": "aesop-the-lioness-f0aaaa5c",
       "title": "The Lioness",
       "author": "Aesop · translated by George Fyler Townsend",
@@ -1856,7 +1906,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 179,
+      "rank": 183,
       "id": "aesop-the-bull-and-the-goat-eb0d4d0c",
       "title": "The Bull and the Goat",
       "author": "Aesop · translated by George Fyler Townsend",
@@ -1866,7 +1916,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 180,
+      "rank": 184,
       "id": "aesop-the-wolf-and-the-lion-db98203e",
       "title": "The Wolf and the Lion",
       "author": "Aesop · translated by George Fyler Townsend",
@@ -1876,7 +1926,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 181,
+      "rank": 185,
       "id": "asp-0146",
       "title": "My first Trip to kampala",
       "author": "Barke Ramadhan",
@@ -1886,7 +1936,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 182,
+      "rank": 186,
       "id": "aesop-the-hart-and-the-vine-8c59ca45",
       "title": "The Hart and the Vine",
       "author": "Aesop · translated by George Fyler Townsend",
@@ -1896,7 +1946,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 183,
+      "rank": 187,
       "id": "aesop-the-heifer-and-the-ox-6abb03a3",
       "title": "The Heifer and the Ox",
       "author": "Aesop · translated by George Fyler Townsend",
@@ -1906,7 +1956,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 184,
+      "rank": 188,
       "id": "aesop-the-travelers-and-the-plane-tree-99291ec9",
       "title": "The Travelers and the Plane-Tree",
       "author": "Aesop · translated by George Fyler Townsend",
@@ -1916,7 +1966,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 185,
+      "rank": 189,
       "id": "aesop-the-wolf-and-the-horse-d50535ae",
       "title": "The Wolf and the Horse",
       "author": "Aesop · translated by George Fyler Townsend",
@@ -1926,7 +1976,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 186,
+      "rank": 190,
       "id": "asp-0182",
       "title": "Kabali and Kateera",
       "author": "Milly Kasule",
@@ -1936,7 +1986,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 187,
+      "rank": 191,
       "id": "asp-0277",
       "title": "Friends",
       "author": "Zimbili Dlamini, Hlengiwe Zondi",
@@ -1946,7 +1996,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 188,
+      "rank": 192,
       "id": "aesop-the-ass-and-the-horse-7d2397b3",
       "title": "The Ass and the Horse",
       "author": "Aesop · translated by George Fyler Townsend",
@@ -1956,7 +2006,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 189,
+      "rank": 193,
       "id": "aesop-the-cat-and-the-birds-8ae6730d",
       "title": "The Cat and the Birds",
       "author": "Aesop · translated by George Fyler Townsend",
@@ -1966,7 +2016,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 190,
+      "rank": 194,
       "id": "aesop-the-fawn-and-his-mother-6ca6e54b",
       "title": "The Fawn and His Mother",
       "author": "Aesop · translated by George Fyler Townsend",
@@ -1976,7 +2026,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 191,
+      "rank": 195,
       "id": "aesop-the-serpent-and-the-eagle-657078dc",
       "title": "The Serpent and the Eagle",
       "author": "Aesop · translated by George Fyler Townsend",
@@ -1986,7 +2036,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 192,
+      "rank": 196,
       "id": "aesop-the-wolf-in-sheep-s-clothing-261e5513",
       "title": "The Wolf in Sheep’s Clothing",
       "author": "Aesop · translated by George Fyler Townsend",
@@ -1996,7 +2046,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 193,
+      "rank": 197,
       "id": "asp-0140",
       "title": "Bathtub Safari",
       "author": "Tracy Lynn Chemaly, Sarah-Jane Williams",
@@ -2006,7 +2056,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 194,
+      "rank": 198,
       "id": "road-not-taken",
       "title": "The Road Not Taken",
       "author": "Robert Frost",
@@ -2016,7 +2066,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 195,
+      "rank": 199,
       "id": "aesop-the-fowler-and-the-viper-a08a9235",
       "title": "The Fowler and the Viper",
       "author": "Aesop · translated by George Fyler Townsend",
@@ -2026,7 +2076,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 196,
+      "rank": 200,
       "id": "aesop-the-hunter-and-the-woodman-ab551787",
       "title": "The Hunter and the Woodman",
       "author": "Aesop · translated by George Fyler Townsend",
@@ -2036,7 +2086,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 197,
+      "rank": 201,
       "id": "aesop-the-master-and-his-dogs-5757d07a",
       "title": "The Master and His Dogs",
       "author": "Aesop · translated by George Fyler Townsend",
@@ -2046,7 +2096,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 198,
+      "rank": 202,
       "id": "aesop-the-thief-and-the-housedog-a314b309",
       "title": "The Thief and the Housedog",
       "author": "Aesop · translated by George Fyler Townsend",
@@ -2056,7 +2106,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 199,
+      "rank": 203,
       "id": "aesop-the-wolf-and-the-crane-1856ebd3",
       "title": "The Wolf and the Crane",
       "author": "Aesop · translated by George Fyler Townsend",
@@ -2066,7 +2116,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 200,
+      "rank": 204,
       "id": "asp-0100",
       "title": "Jaaka the fisherman",
       "author": "Tom Sabwa, Children's Development Center at Masese",
@@ -2076,7 +2126,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 201,
+      "rank": 205,
       "id": "aesop-the-mice-in-council-5ee95ee9",
       "title": "The Mice in Council",
       "author": "Aesop · translated by George Fyler Townsend",
@@ -2086,7 +2136,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 202,
+      "rank": 206,
       "id": "aesop-the-vine-and-the-goat-e55bdca3",
       "title": "The Vine and the Goat",
       "author": "Aesop · translated by George Fyler Townsend",
@@ -2096,7 +2146,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 203,
+      "rank": 207,
       "id": "aesop-the-swan-and-the-goose-476f4566",
       "title": "The Swan and the Goose",
       "author": "Aesop · translated by George Fyler Townsend",
@@ -2106,7 +2156,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 204,
+      "rank": 208,
       "id": "aesop-hercules-and-the-wagoner-f0111528",
       "title": "Hercules and the Wagoner",
       "author": "Aesop · translated by George Fyler Townsend",
@@ -2116,7 +2166,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 205,
+      "rank": 209,
       "id": "aesop-the-lion-and-the-hare-e5e390ae",
       "title": "The Lion and the Hare",
       "author": "Aesop · translated by George Fyler Townsend",
@@ -2126,7 +2176,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 206,
+      "rank": 210,
       "id": "aesop-the-monkey-and-the-camel-4308bb98",
       "title": "The Monkey and the Camel",
       "author": "Aesop · translated by George Fyler Townsend",
@@ -2136,7 +2186,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 207,
+      "rank": 211,
       "id": "aesop-the-thieves-and-the-cock-746a2e46",
       "title": "The Thieves and the Cock",
       "author": "Aesop · translated by George Fyler Townsend",
@@ -2146,7 +2196,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 208,
+      "rank": 212,
       "id": "aesop-the-ass-and-the-old-shepherd-97f87129",
       "title": "The Ass and the Old Shepherd",
       "author": "Aesop · translated by George Fyler Townsend",
@@ -2156,7 +2206,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 209,
+      "rank": 213,
       "id": "aesop-the-eagle-and-his-captor-d72b102f",
       "title": "The Eagle and His Captor",
       "author": "Aesop · translated by George Fyler Townsend",
@@ -2166,7 +2216,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 210,
+      "rank": 214,
       "id": "aesop-the-lion-and-the-fox-281f476f",
       "title": "The Lion and the Fox",
       "author": "Aesop · translated by George Fyler Townsend",
@@ -2176,7 +2226,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 211,
+      "rank": 215,
       "id": "asp-0350",
       "title": "A house for Mouse",
       "author": "Michele Fry",
@@ -2186,7 +2236,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 212,
+      "rank": 216,
       "id": "aesop-the-dog-and-the-hare-b03c5bbd",
       "title": "The Dog and the Hare",
       "author": "Aesop · translated by George Fyler Townsend",
@@ -2196,7 +2246,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 213,
+      "rank": 217,
       "id": "aesop-the-flea-and-the-ox-1cab41fd",
       "title": "The Flea and the Ox",
       "author": "Aesop · translated by George Fyler Townsend",
@@ -2206,7 +2256,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 214,
+      "rank": 218,
       "id": "aesop-the-wasps-the-partridges-and-the-farmer-900de0c2",
       "title": "The Wasps, the Partridges, and the Farmer",
       "author": "Aesop · translated by George Fyler Townsend",
@@ -2216,7 +2266,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 215,
+      "rank": 219,
       "id": "classic-russian-tolstoy-en-9814da15",
       "title": "The Lion And The Mouse",
       "author": "Leo Tolstoy",
@@ -2226,7 +2276,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 216,
+      "rank": 220,
       "id": "aesop-the-bald-man-and-the-fly-4bc21ec3",
       "title": "The Bald Man and the Fly",
       "author": "Aesop · translated by George Fyler Townsend",
@@ -2236,7 +2286,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 217,
+      "rank": 221,
       "id": "aesop-the-crow-and-the-pitcher-705cabc5",
       "title": "The Crow and the Pitcher",
       "author": "Aesop · translated by George Fyler Townsend",
@@ -2246,7 +2296,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 218,
+      "rank": 222,
       "id": "aesop-the-peasant-and-the-eagle-600cfe22",
       "title": "The Peasant and the Eagle",
       "author": "Aesop · translated by George Fyler Townsend",
@@ -2256,7 +2306,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 219,
+      "rank": 223,
       "id": "aesop-the-horse-and-the-ass-d2ca6cca",
       "title": "The Horse and the Ass",
       "author": "Aesop · translated by George Fyler Townsend",
@@ -2266,7 +2316,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 220,
+      "rank": 224,
       "id": "aesop-the-spendthrift-and-the-swallow-00138198",
       "title": "The Spendthrift and the Swallow",
       "author": "Aesop · translated by George Fyler Townsend",
@@ -2276,7 +2326,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 221,
+      "rank": 225,
       "id": "aesop-the-swollen-fox-aacb5bfa",
       "title": "The Swollen Fox",
       "author": "Aesop · translated by George Fyler Townsend",
@@ -2286,7 +2336,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 222,
+      "rank": 226,
       "id": "aesop-the-two-men-who-were-enemies-61730432",
       "title": "The Two Men Who Were Enemies",
       "author": "Aesop · translated by George Fyler Townsend",
@@ -2296,7 +2346,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 223,
+      "rank": 227,
       "id": "asp-0175",
       "title": "The Chase",
       "author": "Masika Grace, Sara Saunders",
@@ -2306,7 +2356,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 224,
+      "rank": 228,
       "id": "aesop-jupiter-and-the-monkey-4fd307a4",
       "title": "Jupiter and the Monkey",
       "author": "Aesop · translated by George Fyler Townsend",
@@ -2316,7 +2366,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 225,
+      "rank": 229,
       "id": "aesop-the-hunter-and-the-horseman-dd8cb7e2",
       "title": "The Hunter and the Horseman",
       "author": "Aesop · translated by George Fyler Townsend",
@@ -2326,7 +2376,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 226,
+      "rank": 230,
       "id": "asp-0032",
       "title": "Where is the rat?",
       "author": "Ritah Katetemera",
@@ -2336,7 +2386,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 227,
+      "rank": 231,
       "id": "aesop-the-hawk-and-the-nightingale-3c31c94d",
       "title": "The Hawk and the Nightingale",
       "author": "Aesop · translated by George Fyler Townsend",
@@ -2346,7 +2396,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 228,
+      "rank": 232,
       "id": "aesop-the-horse-and-the-stag-90979426",
       "title": "The Horse and the Stag",
       "author": "Aesop · translated by George Fyler Townsend",
@@ -2356,7 +2406,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 229,
+      "rank": 233,
       "id": "aesop-the-man-bitten-by-a-dog-65f6c220",
       "title": "The Man Bitten by a Dog",
       "author": "Aesop · translated by George Fyler Townsend",
@@ -2366,7 +2416,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 230,
+      "rank": 234,
       "id": "aesop-the-seller-of-images-c6e92f32",
       "title": "The Seller of Images",
       "author": "Aesop · translated by George Fyler Townsend",
@@ -2376,7 +2426,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 231,
+      "rank": 235,
       "id": "aesop-the-two-frogs-54a67ad3",
       "title": "The Two Frogs",
       "author": "Aesop · translated by George Fyler Townsend",
@@ -2386,7 +2436,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 232,
+      "rank": 236,
       "id": "aesop-the-two-travelers-and-the-axe-2ceb9640",
       "title": "The Two Travelers and the Axe",
       "author": "Aesop · translated by George Fyler Townsend",
@@ -2396,7 +2446,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 233,
+      "rank": 237,
       "id": "aesop-the-widow-and-the-sheep-3305bd2b",
       "title": "The Widow and the Sheep",
       "author": "Aesop · translated by George Fyler Townsend",
@@ -2406,7 +2456,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 234,
+      "rank": 238,
       "id": "asp-0159",
       "title": "Cow with one horn",
       "author": "Sebongile Daniel, Mpho Ntlhanngoe, Khothatso Ranoosi",
@@ -2416,7 +2466,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 235,
+      "rank": 239,
       "id": "asp-0174",
       "title": "Who is Big?",
       "author": "Sara Saunders",
@@ -2426,7 +2476,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 236,
+      "rank": 240,
       "id": "aesop-the-ass-the-cock-and-the-lion-173eed72",
       "title": "The Ass, the Cock, and the Lion",
       "author": "Aesop · translated by George Fyler Townsend",
@@ -2436,7 +2486,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 237,
+      "rank": 241,
       "id": "aesop-the-cat-and-the-mice-816001a9",
       "title": "The Cat and the Mice",
       "author": "Aesop · translated by George Fyler Townsend",
@@ -2446,7 +2496,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 238,
+      "rank": 242,
       "id": "aesop-the-shepherd-and-the-sea-b8a9b0f9",
       "title": "The Shepherd and the Sea",
       "author": "Aesop · translated by George Fyler Townsend",
@@ -2456,7 +2506,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 239,
+      "rank": 243,
       "id": "aesop-the-jackdaw-and-the-doves-c268258e",
       "title": "The Jackdaw and the Doves",
       "author": "Aesop · translated by George Fyler Townsend",
@@ -2466,7 +2516,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 240,
+      "rank": 244,
       "id": "aesop-the-old-lion-fe229bb1",
       "title": "The Old Lion",
       "author": "Aesop · translated by George Fyler Townsend",
@@ -2476,7 +2526,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 241,
+      "rank": 245,
       "id": "aesop-the-ass-carrying-the-image-f929ef3c",
       "title": "The Ass Carrying the Image",
       "author": "Aesop · translated by George Fyler Townsend",
@@ -2486,7 +2536,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 242,
+      "rank": 246,
       "id": "aesop-the-goat-and-the-ass-fb2b61a8",
       "title": "The Goat and the Ass",
       "author": "Aesop · translated by George Fyler Townsend",
@@ -2496,7 +2546,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 243,
+      "rank": 247,
       "id": "aesop-the-kid-and-the-wolf-3fc18642",
       "title": "The Kid and the Wolf",
       "author": "Aesop · translated by George Fyler Townsend",
@@ -2506,7 +2556,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 244,
+      "rank": 248,
       "id": "aesop-the-lion-in-love-86377d83",
       "title": "The Lion in Love",
       "author": "Aesop · translated by George Fyler Townsend",
@@ -2516,7 +2566,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 245,
+      "rank": 249,
       "id": "aesop-the-mouse-and-the-bull-b7156321",
       "title": "The Mouse and the Bull",
       "author": "Aesop · translated by George Fyler Townsend",
@@ -2526,7 +2576,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 246,
+      "rank": 250,
       "id": "aesop-the-ass-the-fox-and-the-lion-4e50a935",
       "title": "The Ass, the Fox, and the Lion",
       "author": "Aesop · translated by George Fyler Townsend",
@@ -2536,7 +2586,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 247,
+      "rank": 251,
       "id": "aesop-the-fisherman-piping-f3c6acbd",
       "title": "The Fisherman Piping",
       "author": "Aesop · translated by George Fyler Townsend",
@@ -2546,7 +2596,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 248,
+      "rank": 252,
       "id": "aesop-the-lion-and-the-boar-3beb1eca",
       "title": "The Lion and the Boar",
       "author": "Aesop · translated by George Fyler Townsend",
@@ -2556,7 +2606,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 249,
+      "rank": 253,
       "id": "aesop-the-man-and-the-lion-978b104f",
       "title": "The Man and the Lion",
       "author": "Aesop · translated by George Fyler Townsend",
@@ -2566,7 +2616,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 250,
+      "rank": 254,
       "id": "aesop-the-monkey-and-the-fishermen-4ae4f5d7",
       "title": "The Monkey and the Fishermen",
       "author": "Aesop · translated by George Fyler Townsend",
@@ -2576,7 +2626,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 251,
+      "rank": 255,
       "id": "aesop-the-wolf-and-the-fox-50dce7d9",
       "title": "The Wolf and the Fox",
       "author": "Aesop · translated by George Fyler Townsend",
@@ -2586,7 +2636,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 252,
+      "rank": 256,
       "id": "aesop-mercury-and-the-sculptor-e6a71456",
       "title": "Mercury and the Sculptor",
       "author": "Aesop · translated by George Fyler Townsend",
@@ -2596,7 +2646,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 253,
+      "rank": 257,
       "id": "aesop-the-shipwrecked-man-and-the-sea-ab10dddb",
       "title": "The Shipwrecked Man and the Sea",
       "author": "Aesop · translated by George Fyler Townsend",
@@ -2606,7 +2656,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 254,
+      "rank": 258,
       "id": "aesop-the-weasel-and-the-mice-66de172f",
       "title": "The Weasel and the Mice",
       "author": "Aesop · translated by George Fyler Townsend",
@@ -2616,7 +2666,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 255,
+      "rank": 259,
       "id": "asp-0099",
       "title": "Azizi the doll",
       "author": "Lawrence A. Konjuro",
@@ -2626,7 +2676,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 256,
+      "rank": 260,
       "id": "aesop-the-shepherd-s-boy-and-the-wolf-c96634b9",
       "title": "The Shepherd’s Boy and the Wolf",
       "author": "Aesop · translated by George Fyler Townsend",
@@ -2636,7 +2686,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 257,
+      "rank": 261,
       "id": "aesop-the-trees-and-the-axe-a4e78cae",
       "title": "The Trees and the Axe",
       "author": "Aesop · translated by George Fyler Townsend",
@@ -2646,7 +2696,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 258,
+      "rank": 262,
       "id": "aesop-the-trees-under-the-protection-of-the-gods-fcbc5054",
       "title": "The Trees Under the Protection of the Gods",
       "author": "Aesop · translated by George Fyler Townsend",
@@ -2656,7 +2706,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 259,
+      "rank": 263,
       "id": "asp-0021",
       "title": "Dembe the shopkeeper",
       "author": "Annet Ssebaggala",
@@ -2666,7 +2716,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 260,
+      "rank": 264,
       "id": "asp-0188",
       "title": "My mother planted",
       "author": "Tom Sabwa",
@@ -2676,7 +2726,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 261,
+      "rank": 265,
       "id": "aesop-the-ant-and-the-dove-d4d64067",
       "title": "The Ant and the Dove",
       "author": "Aesop · translated by George Fyler Townsend",
@@ -2686,7 +2736,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 262,
+      "rank": 266,
       "id": "aesop-the-traveler-and-fortune-49040851",
       "title": "The Traveler and Fortune",
       "author": "Aesop · translated by George Fyler Townsend",
@@ -2696,7 +2746,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 263,
+      "rank": 267,
       "id": "asp-0136",
       "title": "Hamisi's lucky day",
       "author": "Adelheid Marie Bwire",
@@ -2706,7 +2756,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 264,
+      "rank": 268,
       "id": "asp-0279",
       "title": "Rat and Frog",
       "author": "bubaali primary school",
@@ -2716,7 +2766,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 265,
+      "rank": 269,
       "id": "asp-0325",
       "title": "Rat and Frog",
       "author": "Bubaali Primary School",
@@ -2726,7 +2776,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 266,
+      "rank": 270,
       "id": "classic-russian-tolstoy-en-c7c97220",
       "title": "The Wolf And The Lamb",
       "author": "Leo Tolstoy",
@@ -2736,7 +2786,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 267,
+      "rank": 271,
       "id": "asp-0011",
       "title": "Father and son",
       "author": "Frista Nattabira",
@@ -2746,7 +2796,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 268,
+      "rank": 272,
       "id": "aesop-the-bat-and-the-weasels-164edc6e",
       "title": "The Bat And The Weasels",
       "author": "Aesop · translated by George Fyler Townsend",
@@ -2756,7 +2806,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 269,
+      "rank": 273,
       "id": "aesop-the-image-of-mercury-and-the-carpenter-75cc0a7b",
       "title": "The Image of Mercury and the Carpenter",
       "author": "Aesop · translated by George Fyler Townsend",
@@ -2766,7 +2816,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 270,
+      "rank": 274,
       "id": "asp-0278",
       "title": "No Naughty Fingers, No Weird Websites",
       "author": "Danica Strydom",
@@ -2776,7 +2826,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 271,
+      "rank": 275,
       "id": "aesop-the-fox-and-the-crane-31493ecf",
       "title": "The Fox and the Crane",
       "author": "Aesop · translated by George Fyler Townsend",
@@ -2786,7 +2836,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 272,
+      "rank": 276,
       "id": "aesop-the-old-hound-16136fde",
       "title": "The Old Hound",
       "author": "Aesop · translated by George Fyler Townsend",
@@ -2796,7 +2846,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 273,
+      "rank": 277,
       "id": "aesop-the-ox-and-the-frog-8d357f69",
       "title": "The Ox and the Frog",
       "author": "Aesop · translated by George Fyler Townsend",
@@ -2806,7 +2856,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 274,
+      "rank": 278,
       "id": "aesop-the-boasting-traveler-b5328c08",
       "title": "The Boasting Traveler",
       "author": "Aesop · translated by George Fyler Townsend",
@@ -2816,7 +2866,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 275,
+      "rank": 279,
       "id": "aesop-the-charger-and-the-miller-7a66f796",
       "title": "The Charger and the Miller",
       "author": "Aesop · translated by George Fyler Townsend",
@@ -2826,7 +2876,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 276,
+      "rank": 280,
       "id": "asp-0116",
       "title": "WAMAŊE THE WEAK MAN",
       "author": "Monica Tulina",
@@ -2836,7 +2886,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 277,
+      "rank": 281,
       "id": "asp-0257",
       "title": "Colours of a rainbow",
       "author": "Caren Echesa",
@@ -2846,7 +2896,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 278,
+      "rank": 282,
       "id": "aesop-the-man-and-his-two-sweethearts-e34f3733",
       "title": "The Man and His Two Sweethearts",
       "author": "Aesop · translated by George Fyler Townsend",
@@ -2856,7 +2906,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 279,
+      "rank": 283,
       "id": "aesop-the-two-frogs-bc841c4e",
       "title": "The Two Frogs",
       "author": "Aesop · translated by George Fyler Townsend",
@@ -2866,7 +2916,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 280,
+      "rank": 284,
       "id": "aesop-the-fox-who-had-lost-his-tail-c7a181a0",
       "title": "The Fox Who Had Lost His Tail",
       "author": "Aesop · translated by George Fyler Townsend",
@@ -2876,7 +2926,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 281,
+      "rank": 285,
       "id": "aesop-the-gamecocks-and-the-partridge-6d8b71ad",
       "title": "The Gamecocks and the Partridge",
       "author": "Aesop · translated by George Fyler Townsend",
@@ -2886,7 +2936,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 282,
+      "rank": 286,
       "id": "aesop-the-huntsman-and-the-fisherman-cc3595d7",
       "title": "The Huntsman and the Fisherman",
       "author": "Aesop · translated by George Fyler Townsend",
@@ -2896,7 +2946,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 283,
+      "rank": 287,
       "id": "asp-0266",
       "title": "Bunty and Bubbly",
       "author": "Sorit Gupto",
@@ -2906,7 +2956,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 284,
+      "rank": 288,
       "id": "asp-0269",
       "title": "Soccer skills",
       "author": "Joseph Ejoyi",
@@ -2916,7 +2966,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 285,
+      "rank": 289,
       "id": "asp-0014",
       "title": "Girl called Norah",
       "author": "Annet Ssebaggala",
@@ -2926,7 +2976,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 286,
+      "rank": 290,
       "id": "asp-0307",
       "title": "Thandi misses her school bus",
       "author": "Melissa Chetty",
@@ -2936,7 +2986,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 287,
+      "rank": 291,
       "id": "classic-russian-tolstoy-en-78a762b0",
       "title": "The Two Companions",
       "author": "Leo Tolstoy",
@@ -2946,7 +2996,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 288,
+      "rank": 292,
       "id": "aesop-the-crow-and-the-raven-b1af2f38",
       "title": "The Crow and the Raven",
       "author": "Aesop · translated by George Fyler Townsend",
@@ -2956,7 +3006,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 289,
+      "rank": 293,
       "id": "aesop-the-hares-and-the-frogs-7bf0df0e",
       "title": "The Hares and the Frogs",
       "author": "Aesop · translated by George Fyler Townsend",
@@ -2966,7 +3016,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 290,
+      "rank": 294,
       "id": "aesop-the-mischievous-dog-2de602b1",
       "title": "The Mischievous Dog",
       "author": "Aesop · translated by George Fyler Townsend",
@@ -2976,7 +3026,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 291,
+      "rank": 295,
       "id": "asp-0238",
       "title": "Who wet the bed?",
       "author": "Ivan higenyi",
@@ -2986,7 +3036,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 292,
+      "rank": 296,
       "id": "asp-0287",
       "title": "Mr Fly and Mr Big Head",
       "author": "Dorothy Fetaru",
@@ -2996,7 +3046,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 293,
+      "rank": 297,
       "id": "aesop-the-farmer-and-the-cranes-b650829a",
       "title": "The Farmer and the Cranes",
       "author": "Aesop · translated by George Fyler Townsend",
@@ -3006,7 +3056,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 294,
+      "rank": 298,
       "id": "aesop-the-fox-and-the-crow-3d804fd6",
       "title": "The Fox and the Crow",
       "author": "Aesop · translated by George Fyler Townsend",
@@ -3016,7 +3066,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 295,
+      "rank": 299,
       "id": "aesop-the-one-eyed-doe-18132dfc",
       "title": "The One-Eyed Doe",
       "author": "Aesop · translated by George Fyler Townsend",
@@ -3026,7 +3076,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 296,
+      "rank": 300,
       "id": "aesop-the-two-dogs-9cb21839",
       "title": "The Two Dogs",
       "author": "Aesop · translated by George Fyler Townsend",
@@ -3036,7 +3086,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 297,
+      "rank": 301,
       "id": "asp-0191",
       "title": "What will I use to travel?",
       "author": "Ursula Nafula",
@@ -3046,7 +3096,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 298,
+      "rank": 302,
       "id": "aesop-the-dancing-monkeys-b103a593",
       "title": "The Dancing Monkeys",
       "author": "Aesop · translated by George Fyler Townsend",
@@ -3056,7 +3106,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 299,
+      "rank": 303,
       "id": "aesop-the-cat-and-venus-04ea343f",
       "title": "The Cat and Venus",
       "author": "Aesop · translated by George Fyler Townsend",
@@ -3066,7 +3116,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 300,
+      "rank": 304,
       "id": "aesop-the-fisherman-and-the-little-fish-65b2895d",
       "title": "The Fisherman and the Little Fish",
       "author": "Aesop · translated by George Fyler Townsend",
@@ -3076,7 +3126,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 301,
+      "rank": 305,
       "id": "aesop-the-fox-and-the-monkey-45f16b2c",
       "title": "The Fox and the Monkey",
       "author": "Aesop · translated by George Fyler Townsend",
@@ -3086,7 +3136,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 302,
+      "rank": 306,
       "id": "aesop-the-kingdom-of-the-lion-9173774f",
       "title": "The Kingdom of the Lion",
       "author": "Aesop · translated by George Fyler Townsend",
@@ -3096,7 +3146,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 303,
+      "rank": 307,
       "id": "aesop-the-oxen-and-the-butchers-2f11764a",
       "title": "The Oxen and the Butchers",
       "author": "Aesop · translated by George Fyler Townsend",
@@ -3106,7 +3156,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 304,
+      "rank": 308,
       "id": "tortoise-hare",
       "title": "The Tortoise and the Hare",
       "author": "Aesop",
@@ -3116,7 +3166,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 305,
+      "rank": 309,
       "id": "aesop-the-lion-in-a-farmyard-65fad6f1",
       "title": "The Lion in a Farmyard",
       "author": "Aesop · translated by George Fyler Townsend",
@@ -3126,7 +3176,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 306,
+      "rank": 310,
       "id": "aesop-the-philosopher-the-ants-and-mercury-5ce9b51b",
       "title": "The Philosopher, the Ants, and Mercury",
       "author": "Aesop · translated by George Fyler Townsend",
@@ -3136,7 +3186,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 307,
+      "rank": 311,
       "id": "aesop-the-seaside-travelers-ae370654",
       "title": "The Seaside Travelers",
       "author": "Aesop · translated by George Fyler Townsend",
@@ -3146,7 +3196,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 308,
+      "rank": 312,
       "id": "aesop-the-eagle-and-the-beetle-8f17406a",
       "title": "The Eagle and the Beetle",
       "author": "Aesop · translated by George Fyler Townsend",
@@ -3156,7 +3206,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 309,
+      "rank": 313,
       "id": "aesop-the-fishermen-5dbdf98e",
       "title": "The Fishermen",
       "author": "Aesop · translated by George Fyler Townsend",
@@ -3166,7 +3216,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 310,
+      "rank": 314,
       "id": "asp-0026",
       "title": "Imagine",
       "author": "Kabubbu pilot site",
@@ -3176,7 +3226,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 311,
+      "rank": 315,
       "id": "asp-0114",
       "title": "The Cat and the Rats",
       "author": "Bwambale Peter",
@@ -3186,17 +3236,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 312,
-      "id": "aesop-the-north-wind-and-the-sun-220d9885",
-      "title": "The North Wind and the Sun",
-      "author": "Aesop · translated by George Fyler Townsend",
-      "englishWords": 128,
-      "passages": 5,
-      "sourceUrl": "https://www.gutenberg.org/ebooks/21",
-      "status": "awaiting_translation"
-    },
-    {
-      "rank": 313,
+      "rank": 316,
       "id": "asp-0035",
       "title": "Wind",
       "author": "Ursula Nafula",
@@ -3206,7 +3246,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 314,
+      "rank": 317,
       "id": "aesop-the-man-and-his-wife-b3f48f4f",
       "title": "The Man and His Wife",
       "author": "Aesop · translated by George Fyler Townsend",
@@ -3216,7 +3256,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 315,
+      "rank": 318,
       "id": "asp-0071",
       "title": "Our river, our life",
       "author": "Rebecca Njuguna",
@@ -3226,7 +3266,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 316,
+      "rank": 319,
       "id": "aesop-the-ass-and-his-purchaser-a7ff21a1",
       "title": "The Ass and His Purchaser",
       "author": "Aesop · translated by George Fyler Townsend",
@@ -3236,7 +3276,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 317,
+      "rank": 320,
       "id": "aesop-the-ass-and-the-wolf-b5b38a7b",
       "title": "The Ass and the Wolf",
       "author": "Aesop · translated by George Fyler Townsend",
@@ -3246,7 +3286,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 318,
+      "rank": 321,
       "id": "aesop-the-lion-the-bear-and-the-fox-a1314020",
       "title": "The Lion, the Bear, and the Fox",
       "author": "Aesop · translated by George Fyler Townsend",
@@ -3256,7 +3296,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 319,
+      "rank": 322,
       "id": "aesop-the-peacock-and-juno-a2a8d7aa",
       "title": "The Peacock and Juno",
       "author": "Aesop · translated by George Fyler Townsend",
@@ -3266,7 +3306,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 320,
+      "rank": 323,
       "id": "aesop-the-wild-ass-and-the-lion-33bf4f47",
       "title": "The Wild Ass and the Lion",
       "author": "Aesop · translated by George Fyler Townsend",
@@ -3276,7 +3316,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 321,
+      "rank": 324,
       "id": "classic-grimm-a-riddling-tale-b1d0d8cd",
       "title": "A Riddling Tale",
       "author": "Brothers Grimm",
@@ -3286,7 +3326,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 322,
+      "rank": 325,
       "id": "aesop-the-bowman-and-lion-d61f7cf8",
       "title": "The Bowman and Lion",
       "author": "Aesop · translated by George Fyler Townsend",
@@ -3296,17 +3336,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 323,
-      "id": "aesop-the-lion-and-the-mouse-6913dde9",
-      "title": "The Lion And The Mouse",
-      "author": "Aesop · translated by George Fyler Townsend",
-      "englishWords": 133,
-      "passages": 5,
-      "sourceUrl": "https://www.gutenberg.org/ebooks/21",
-      "status": "awaiting_translation"
-    },
-    {
-      "rank": 324,
+      "rank": 326,
       "id": "aesop-the-mother-and-the-wolf-3be3ad25",
       "title": "The Mother and the Wolf",
       "author": "Aesop · translated by George Fyler Townsend",
@@ -3316,7 +3346,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 325,
+      "rank": 327,
       "id": "aesop-the-mules-and-the-robbers-2eaf5297",
       "title": "The Mules and the Robbers",
       "author": "Aesop · translated by George Fyler Townsend",
@@ -3326,7 +3356,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 326,
+      "rank": 328,
       "id": "aesop-the-peasant-and-the-apple-tree-4b22ec79",
       "title": "The Peasant and the Apple-Tree",
       "author": "Aesop · translated by George Fyler Townsend",
@@ -3336,7 +3366,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 327,
+      "rank": 329,
       "id": "classic-grimm-the-maid-of-brakel-c17151bf",
       "title": "The Maid of Brakel",
       "author": "Brothers Grimm",
@@ -3346,7 +3376,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 328,
+      "rank": 330,
       "id": "aesop-the-ass-and-his-shadow-d1df382f",
       "title": "The Ass and His Shadow",
       "author": "Aesop · translated by George Fyler Townsend",
@@ -3356,7 +3386,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 329,
+      "rank": 331,
       "id": "aesop-the-wolves-and-the-sheepdogs-5025f671",
       "title": "The Wolves and the Sheepdogs",
       "author": "Aesop · translated by George Fyler Townsend",
@@ -3366,7 +3396,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 330,
+      "rank": 332,
       "id": "aesop-the-bee-and-jupiter-e7944db4",
       "title": "The Bee and Jupiter",
       "author": "Aesop · translated by George Fyler Townsend",
@@ -3376,7 +3406,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 331,
+      "rank": 333,
       "id": "asp-0280",
       "title": "Why Frog is So Ugly",
       "author": "Mozambican folktale",
@@ -3386,7 +3416,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 332,
+      "rank": 334,
       "id": "aesop-the-fox-and-the-hedgehog-b8f811cd",
       "title": "The Fox and the Hedgehog",
       "author": "Aesop · translated by George Fyler Townsend",
@@ -3396,7 +3426,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 333,
+      "rank": 335,
       "id": "asp-0056",
       "title": "Clever cat",
       "author": "Ursula Nafula",
@@ -3406,7 +3436,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 334,
+      "rank": 336,
       "id": "aesop-the-brazier-and-his-dog-3f5c7ace",
       "title": "The Brazier and His Dog",
       "author": "Aesop · translated by George Fyler Townsend",
@@ -3416,7 +3446,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 335,
+      "rank": 337,
       "id": "aesop-the-man-and-the-satyr-2780c21f",
       "title": "The Man and the Satyr",
       "author": "Aesop · translated by George Fyler Townsend",
@@ -3426,7 +3456,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 336,
+      "rank": 338,
       "id": "asp-0105",
       "title": "Ms Phone",
       "author": "Ursula Nafula",
@@ -3436,7 +3466,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 337,
+      "rank": 339,
       "id": "aesop-the-vain-jackdaw-fa5dfdef",
       "title": "The Vain Jackdaw",
       "author": "Aesop · translated by George Fyler Townsend",
@@ -3446,7 +3476,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 338,
+      "rank": 340,
       "id": "asp-0076",
       "title": "The Hornbill",
       "author": "Bukheye Mulongo Christopher",
@@ -3456,7 +3486,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 339,
+      "rank": 341,
       "id": "asp-0247",
       "title": "The man who lived alone",
       "author": "Carlos Kanembera",
@@ -3466,7 +3496,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 340,
+      "rank": 342,
       "id": "classic-grimm-the-wilful-child-b68c6ddf",
       "title": "The Wilful Child",
       "author": "Brothers Grimm",
@@ -3476,7 +3506,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 341,
+      "rank": 343,
       "id": "asp-0033",
       "title": "The Big Juicy Mango",
       "author": "Katelyn Mostert",
@@ -3486,7 +3516,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 342,
+      "rank": 344,
       "id": "asp-0149",
       "title": "The Moon and the Cap",
       "author": "Noni",
@@ -3496,7 +3526,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 343,
+      "rank": 345,
       "id": "asp-0292",
       "title": "The Staring Game",
       "author": "Mozambican folktale",
@@ -3506,7 +3536,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 344,
+      "rank": 346,
       "id": "aesop-the-farmer-and-the-stork-2cbd7669",
       "title": "The Farmer and the Stork",
       "author": "Aesop · translated by George Fyler Townsend",
@@ -3516,7 +3546,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 345,
+      "rank": 347,
       "id": "aesop-the-milk-woman-and-her-pail-090cbafb",
       "title": "The Milk-Woman and Her Pail",
       "author": "Aesop · translated by George Fyler Townsend",
@@ -3526,7 +3556,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 346,
+      "rank": 348,
       "id": "aesop-the-bear-and-the-two-travelers-5d0cac6c",
       "title": "The Bear and the Two Travelers",
       "author": "Aesop · translated by George Fyler Townsend",
@@ -3536,7 +3566,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 347,
+      "rank": 349,
       "id": "asp-0224",
       "title": "The Dancing Goat",
       "author": "folktale",
@@ -3546,7 +3576,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 348,
+      "rank": 350,
       "id": "aesop-the-grasshopper-and-the-owl-0275ab19",
       "title": "The Grasshopper and the Owl",
       "author": "Aesop · translated by George Fyler Townsend",
@@ -3556,7 +3586,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 349,
+      "rank": 351,
       "id": "aesop-the-wolf-and-the-lamb-e7abcebc",
       "title": "The Wolf And The Lamb",
       "author": "Aesop · translated by George Fyler Townsend",
@@ -3566,7 +3596,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 350,
+      "rank": 352,
       "id": "asp-0233",
       "title": "Rabbit Goes to a Party",
       "author": "Mozambican folktale",
@@ -3576,7 +3606,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 351,
+      "rank": 353,
       "id": "aesop-the-herdsman-and-the-lost-bull-cf8d0dd3",
       "title": "The Herdsman and the Lost Bull",
       "author": "Aesop · translated by George Fyler Townsend",
@@ -3586,7 +3616,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 352,
+      "rank": 354,
       "id": "classic-grimm-domestic-servants-a4fce42a",
       "title": "Domestic Servants",
       "author": "Brothers Grimm",
@@ -3596,7 +3626,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 353,
+      "rank": 355,
       "id": "aesop-the-laborer-and-the-snake-9ac13792",
       "title": "The Laborer and the Snake",
       "author": "Aesop · translated by George Fyler Townsend",
@@ -3606,7 +3636,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 354,
+      "rank": 356,
       "id": "aesop-the-tortoise-and-the-eagle-03b12751",
       "title": "The Tortoise and the Eagle",
       "author": "Aesop · translated by George Fyler Townsend",
@@ -3616,7 +3646,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 355,
+      "rank": 357,
       "id": "asp-0063",
       "title": "Hen tricks Eagle",
       "author": "Nathan Higenyi",
@@ -3626,7 +3656,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 356,
+      "rank": 358,
       "id": "asp-0125",
       "title": "Monkey Eats his Own Tail",
       "author": "Mozambican folktale",
@@ -3636,7 +3666,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 357,
+      "rank": 359,
       "id": "aesop-the-dog-the-cock-and-the-fox-36e1dffd",
       "title": "The Dog, the Cock, and the Fox",
       "author": "Aesop · translated by George Fyler Townsend",
@@ -3646,7 +3676,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 358,
+      "rank": 360,
       "id": "aesop-the-lion-and-the-dolphin-6e32b753",
       "title": "The Lion and the Dolphin",
       "author": "Aesop · translated by George Fyler Townsend",
@@ -3656,7 +3686,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 359,
+      "rank": 361,
       "id": "aesop-the-wolf-and-the-shepherd-8eb83769",
       "title": "The Wolf and the Shepherd",
       "author": "Aesop · translated by George Fyler Townsend",
@@ -3666,7 +3696,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 360,
+      "rank": 362,
       "id": "asp-0096",
       "title": "Rainbow visits the village",
       "author": "Ursula Nafula",
@@ -3676,7 +3706,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 361,
+      "rank": 363,
       "id": "aesop-the-father-and-his-two-daughters-f885ab99",
       "title": "The Father and His Two Daughters",
       "author": "Aesop · translated by George Fyler Townsend",
@@ -3686,7 +3716,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 362,
+      "rank": 364,
       "id": "asp-0051",
       "title": "The day we saw the rainbow",
       "author": "Ursula Nafula",
@@ -3696,7 +3726,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 363,
+      "rank": 365,
       "id": "classic-grimm-knoist-and-his-three-sons-7e382cf0",
       "title": "Knoist and his Three Sons",
       "author": "Brothers Grimm",
@@ -3706,7 +3736,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 364,
+      "rank": 366,
       "id": "aesop-the-stag-at-the-pool-192d321c",
       "title": "The Stag at the Pool",
       "author": "Aesop · translated by George Fyler Townsend",
@@ -3716,7 +3746,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 365,
+      "rank": 367,
       "id": "aesop-the-two-soldiers-and-the-robber-cf4ae650",
       "title": "The Two Soldiers and the Robber",
       "author": "Aesop · translated by George Fyler Townsend",
@@ -3726,7 +3756,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 366,
+      "rank": 368,
       "id": "aesop-the-horse-and-his-rider-95bce661",
       "title": "The Horse and His Rider",
       "author": "Aesop · translated by George Fyler Townsend",
@@ -3736,7 +3766,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 367,
+      "rank": 369,
       "id": "aesop-the-sick-lion-94d06e0c",
       "title": "The Sick Lion",
       "author": "Aesop · translated by George Fyler Townsend",
@@ -3746,7 +3776,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 368,
+      "rank": 370,
       "id": "asp-0344",
       "title": "How Tembe spends her day in life",
       "author": "Espen Stranger-Johannessen",
@@ -3756,7 +3786,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 369,
+      "rank": 371,
       "id": "aesop-the-eagle-and-the-jackdaw-8a5ed928",
       "title": "The Eagle and the Jackdaw",
       "author": "Aesop · translated by George Fyler Townsend",
@@ -3766,7 +3796,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 370,
+      "rank": 372,
       "id": "classic-grimm-brides-on-their-trial-c0e0db4a",
       "title": "Brides On Their Trial",
       "author": "Brothers Grimm",
@@ -3776,7 +3806,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 371,
+      "rank": 373,
       "id": "aesop-the-lion-and-the-shepherd-e772a029",
       "title": "The Lion and the Shepherd",
       "author": "Aesop · translated by George Fyler Townsend",
@@ -3786,7 +3816,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 372,
+      "rank": 374,
       "id": "asp-0171",
       "title": "The boy who played",
       "author": "Annet Ssebaggala",
@@ -3796,7 +3826,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 373,
+      "rank": 375,
       "id": "classic-grimm-the-rose-2ac89869",
       "title": "The Rose",
       "author": "Brothers Grimm",
@@ -3806,7 +3836,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 374,
+      "rank": 376,
       "id": "aesop-the-lion-the-fox-and-the-ass-132b45e7",
       "title": "The Lion, the Fox, and the Ass",
       "author": "Aesop · translated by George Fyler Townsend",
@@ -3816,7 +3846,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 375,
+      "rank": 377,
       "id": "asp-0153",
       "title": "Rats!",
       "author": "Lourenço Magaia Sabão",
@@ -3826,7 +3856,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 376,
+      "rank": 378,
       "id": "aesop-the-miser-2821b186",
       "title": "The Miser",
       "author": "Aesop · translated by George Fyler Townsend",
@@ -3836,7 +3866,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 377,
+      "rank": 379,
       "id": "asp-0213",
       "title": "Rooster and Hare",
       "author": "Geoffrey Thiiru",
@@ -3846,7 +3876,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 378,
+      "rank": 380,
       "id": "classic-grimm-our-lady-s-little-glass-61fea869",
       "title": "Our Lady’s Little Glass",
       "author": "Brothers Grimm",
@@ -3856,7 +3886,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 379,
+      "rank": 381,
       "id": "asp-0042",
       "title": "Hungry jackal and the sour grapes",
       "author": "Kholeka Mabeta",
@@ -3866,7 +3896,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 380,
+      "rank": 382,
       "id": "asp-0334",
       "title": "The frog and the lizard",
       "author": "Nabune Beatres",
@@ -3876,7 +3906,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 381,
+      "rank": 383,
       "id": "classic-grimm-the-old-beggar-woman-8e1537fc",
       "title": "The Old Beggar-Woman",
       "author": "Brothers Grimm",
@@ -3886,7 +3916,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 382,
+      "rank": 384,
       "id": "asp-0335",
       "title": "The friend I miss",
       "author": "Ursula Nafula",
@@ -3896,7 +3926,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 383,
+      "rank": 385,
       "id": "aesop-the-ass-and-his-masters-2e7eb4f8",
       "title": "The Ass and His Masters",
       "author": "Aesop · translated by George Fyler Townsend",
@@ -3906,7 +3936,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 384,
+      "rank": 386,
       "id": "aesop-the-brother-and-the-sister-f284a212",
       "title": "The Brother and the Sister",
       "author": "Aesop · translated by George Fyler Townsend",
@@ -3916,7 +3946,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 385,
+      "rank": 387,
       "id": "aesop-the-father-and-his-sons-8e7a7dc5",
       "title": "The Father And His Sons",
       "author": "Aesop · translated by George Fyler Townsend",
@@ -3926,7 +3956,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 386,
+      "rank": 388,
       "id": "asp-0101",
       "title": "The Cooking Game",
       "author": "Mozambican folktale",
@@ -3936,7 +3966,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 387,
+      "rank": 389,
       "id": "asp-0181",
       "title": "Sunday at the park",
       "author": "Neo",
@@ -3946,7 +3976,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 388,
+      "rank": 390,
       "id": "classic-grimm-the-ungrateful-son-79026c16",
       "title": "The Ungrateful Son",
       "author": "Brothers Grimm",
@@ -3956,7 +3986,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 389,
+      "rank": 391,
       "id": "aesop-the-salt-merchant-and-his-ass-ebdee59c",
       "title": "The Salt Merchant and His Ass",
       "author": "Aesop · translated by George Fyler Townsend",
@@ -3966,7 +3996,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 390,
+      "rank": 392,
       "id": "asp-0018",
       "title": "Why is Yayeri great?",
       "author": "Michael Oguttu",
@@ -3976,7 +4006,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 391,
+      "rank": 393,
       "id": "asp-0235",
       "title": "Crushed louse",
       "author": "Zimbili Dlamini",
@@ -3986,7 +4016,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 392,
+      "rank": 394,
       "id": "asp-0286",
       "title": "Swimming",
       "author": "Alice Inzikuru",
@@ -3996,7 +4026,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 393,
+      "rank": 395,
       "id": "aesop-the-thief-and-his-mother-88402fa1",
       "title": "The Thief and His Mother",
       "author": "Aesop · translated by George Fyler Townsend",
@@ -4006,7 +4036,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 394,
+      "rank": 396,
       "id": "asp-0198",
       "title": "Soccer game Chiefs and Aces",
       "author": "Letta Machoga",
@@ -4016,7 +4046,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 395,
+      "rank": 397,
       "id": "aesop-the-birdcatcher-the-partridge-and-the-cock-b396ca36",
       "title": "The Birdcatcher, the Partridge, and the Cock",
       "author": "Aesop · translated by George Fyler Townsend",
@@ -4026,7 +4056,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 396,
+      "rank": 398,
       "id": "asp-0150",
       "title": "Disagreement among occupations",
       "author": "Beatrice Inzikuru",
@@ -4036,7 +4066,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 397,
+      "rank": 399,
       "id": "asp-0242",
       "title": "The Elephant and the Frogs",
       "author": "Mozambican folktale",
@@ -4046,7 +4076,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 398,
+      "rank": 400,
       "id": "aesop-the-cobbler-turned-doctor-a18fbea2",
       "title": "The Cobbler Turned Doctor",
       "author": "Aesop · translated by George Fyler Townsend",
@@ -4056,7 +4086,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 399,
+      "rank": 401,
       "id": "aesop-the-frogs-asking-for-a-king-908a39e3",
       "title": "The Frogs Asking for a King",
       "author": "Aesop · translated by George Fyler Townsend",
@@ -4066,7 +4096,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 400,
+      "rank": 402,
       "id": "aesop-the-goods-and-the-ills-70e7a4c9",
       "title": "The Goods and the Ills",
       "author": "Aesop · translated by George Fyler Townsend",
@@ -4076,7 +4106,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 401,
+      "rank": 403,
       "id": "asp-0283",
       "title": "Teacher Akinyi",
       "author": "Lawrence A. Konjuro",
@@ -4086,7 +4116,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 402,
+      "rank": 404,
       "id": "asp-0298",
       "title": "Kumbana's Child",
       "author": "Ingrid Schechter",
@@ -4096,7 +4126,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 403,
+      "rank": 405,
       "id": "asp-0357",
       "title": "Mwari and the ogre",
       "author": "Alice Kapolondo",
@@ -4106,7 +4136,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 404,
+      "rank": 406,
       "id": "aesop-the-gnat-and-the-lion-44b421ed",
       "title": "The Gnat and the Lion",
       "author": "Aesop · translated by George Fyler Townsend",
@@ -4116,7 +4146,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 405,
+      "rank": 407,
       "id": "aesop-the-mouse-the-frog-and-the-hawk-9252845e",
       "title": "The Mouse, the Frog, and the Hawk",
       "author": "Aesop · translated by George Fyler Townsend",
@@ -4126,7 +4156,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 406,
+      "rank": 408,
       "id": "aesop-the-panther-and-the-shepherds-5b6797b2",
       "title": "The Panther and the Shepherds",
       "author": "Aesop · translated by George Fyler Townsend",
@@ -4136,7 +4166,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 407,
+      "rank": 409,
       "id": "aesop-the-eagle-and-the-kite-43fae773",
       "title": "The Eagle and the Kite",
       "author": "Aesop · translated by George Fyler Townsend",
@@ -4146,7 +4176,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 408,
+      "rank": 410,
       "id": "aesop-the-fox-and-the-woodcutter-a31e6ba1",
       "title": "The Fox and the Woodcutter",
       "author": "Aesop · translated by George Fyler Townsend",
@@ -4156,7 +4186,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 409,
+      "rank": 411,
       "id": "aesop-the-lion-and-the-bull-89c9a2b2",
       "title": "The Lion and the Bull",
       "author": "Aesop · translated by George Fyler Townsend",
@@ -4166,7 +4196,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 410,
+      "rank": 412,
       "id": "classic-grimm-the-crumbs-on-the-table-d3907205",
       "title": "The Crumbs on the Table",
       "author": "Brothers Grimm",
@@ -4176,7 +4206,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 411,
+      "rank": 413,
       "id": "aesop-the-ass-and-the-mule-e7acd374",
       "title": "The Ass and the Mule",
       "author": "Aesop · translated by George Fyler Townsend",
@@ -4186,7 +4216,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 412,
+      "rank": 414,
       "id": "asp-0054",
       "title": "How tortoise's nose became crooked",
       "author": "Taiwo Ẹhinẹni",
@@ -4196,7 +4226,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 413,
+      "rank": 415,
       "id": "asp-0220",
       "title": "Keeper and His Special Nursery",
       "author": "Ursula Nafula, Nina Orange",
@@ -4206,7 +4236,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 414,
+      "rank": 416,
       "id": "aesop-jupiter-neptune-minerva-and-momus-0f48c526",
       "title": "Jupiter, Neptune, Minerva, and Momus",
       "author": "Aesop · translated by George Fyler Townsend",
@@ -4216,7 +4246,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 415,
+      "rank": 417,
       "id": "asp-0178",
       "title": "Why Ajao was not buried",
       "author": "Taiwo Ẹhinẹni",
@@ -4226,7 +4256,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 416,
+      "rank": 418,
       "id": "asp-0137",
       "title": "Locusts",
       "author": "Mary Okere",
@@ -4236,7 +4266,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 417,
+      "rank": 419,
       "id": "asp-0361",
       "title": "The Man and the Lion",
       "author": "Mozambican folktale",
@@ -4246,7 +4276,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 418,
+      "rank": 420,
       "id": "asp-0132",
       "title": "No pigs allowed",
       "author": "Basilio Gimo",
@@ -4256,7 +4286,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 419,
+      "rank": 421,
       "id": "classic-grimm-the-golden-key-707d6344",
       "title": "The Golden Key",
       "author": "Brothers Grimm",
@@ -4266,7 +4296,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 420,
+      "rank": 422,
       "id": "aesop-the-monkey-and-the-dolphin-bd1de90a",
       "title": "The Monkey and the Dolphin",
       "author": "Aesop · translated by George Fyler Townsend",
@@ -4276,7 +4306,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 421,
+      "rank": 423,
       "id": "aesop-the-owl-and-the-birds-dd8de2b1",
       "title": "The Owl and the Birds",
       "author": "Aesop · translated by George Fyler Townsend",
@@ -4286,7 +4316,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 422,
+      "rank": 424,
       "id": "asp-0115",
       "title": "Elephant and Chameleon",
       "author": "Stella Badaru",
@@ -4296,7 +4326,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 423,
+      "rank": 425,
       "id": "asp-0197",
       "title": "Dog and Crocodile",
       "author": "Candiru Enzikuru Mary",
@@ -4306,7 +4336,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 424,
+      "rank": 426,
       "id": "asp-0216",
       "title": "The day the sun went away",
       "author": "Khothatso Ranoosi, Marion Drew",
@@ -4316,7 +4346,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 425,
+      "rank": 427,
       "id": "aesop-the-lion-the-wolf-and-the-fox-3f71d9c1",
       "title": "The Lion, the Wolf, and the Fox",
       "author": "Aesop · translated by George Fyler Townsend",
@@ -4326,7 +4356,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 426,
+      "rank": 428,
       "id": "asp-0180",
       "title": "Vayu, the wind",
       "author": "Madhuri Pai, Rohini Nilekani",
@@ -4336,7 +4366,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 427,
+      "rank": 429,
       "id": "asp-0177",
       "title": "Little Dog",
       "author": "Val Morris",
@@ -4346,7 +4376,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 428,
+      "rank": 430,
       "id": "aesop-the-eagle-and-the-fox-dded7280",
       "title": "The Eagle and the Fox",
       "author": "Aesop · translated by George Fyler Townsend",
@@ -4356,7 +4386,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 429,
+      "rank": 431,
       "id": "asp-0023",
       "title": "Lion that wanted friendship",
       "author": "Joachim Muhindo",
@@ -4366,7 +4396,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 430,
+      "rank": 432,
       "id": "asp-0028",
       "title": "The Race",
       "author": "Mozambican folktale",
@@ -4376,7 +4406,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 431,
+      "rank": 433,
       "id": "asp-0219",
       "title": "Rain for Nomvula",
       "author": "Letta Machoga",
@@ -4386,7 +4416,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 432,
+      "rank": 434,
       "id": "aesop-the-mice-and-the-weasels-419400f1",
       "title": "The Mice and the Weasels",
       "author": "Aesop · translated by George Fyler Townsend",
@@ -4396,7 +4426,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 433,
+      "rank": 435,
       "id": "classic-grimm-the-hazel-branch-61dba2bb",
       "title": "The Hazel-Branch",
       "author": "Brothers Grimm",
@@ -4406,7 +4436,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 434,
+      "rank": 436,
       "id": "aesop-the-king-s-son-and-the-painted-lion-e7b5f290",
       "title": "The King’s Son and the Painted Lion",
       "author": "Aesop · translated by George Fyler Townsend",
@@ -4416,7 +4446,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 435,
+      "rank": 437,
       "id": "aesop-the-man-the-horse-the-ox-and-the-dog-a8f766e4",
       "title": "The Man, the Horse, the Ox, and the Dog",
       "author": "Aesop · translated by George Fyler Townsend",
@@ -4426,7 +4456,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 436,
+      "rank": 438,
       "id": "classic-grimm-odds-and-ends-14ff3d8e",
       "title": "Odds And Ends",
       "author": "Brothers Grimm",
@@ -4436,7 +4466,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 437,
+      "rank": 439,
       "id": "aesop-the-goatherd-and-the-wild-goats-11fda292",
       "title": "The Goatherd and the Wild Goats",
       "author": "Aesop · translated by George Fyler Townsend",
@@ -4446,7 +4476,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 438,
+      "rank": 440,
       "id": "asp-0038",
       "title": "Neymar's visit to Africa",
       "author": "Benard Agasi",
@@ -4456,7 +4486,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 439,
+      "rank": 441,
       "id": "asp-0244",
       "title": "The girl with one breast",
       "author": "Cornelius Wekunya",
@@ -4466,7 +4496,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 440,
+      "rank": 442,
       "id": "aesop-the-dog-and-the-cook-c7842c0e",
       "title": "The Dog and the Cook",
       "author": "Aesop · translated by George Fyler Townsend",
@@ -4476,7 +4506,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 441,
+      "rank": 443,
       "id": "asp-0301",
       "title": "Land of no old people",
       "author": "Cleófas Samo",
@@ -4486,7 +4516,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 442,
+      "rank": 444,
       "id": "classic-grimm-the-ditmarsch-tale-of-wonders-661b4346",
       "title": "The Ditmarsch Tale of Wonders",
       "author": "Brothers Grimm",
@@ -4496,7 +4526,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 443,
+      "rank": 445,
       "id": "aesop-the-lark-and-her-young-ones-0f9a0955",
       "title": "The Lark and Her Young Ones",
       "author": "Aesop · translated by George Fyler Townsend",
@@ -4506,7 +4536,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 444,
+      "rank": 446,
       "id": "asp-0207",
       "title": "The wise man",
       "author": "Cornelius Wekunya",
@@ -4516,7 +4546,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 445,
+      "rank": 447,
       "id": "asp-0326",
       "title": "The talking bag",
       "author": "Caroline Lentupuru",
@@ -4526,7 +4556,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 446,
+      "rank": 448,
       "id": "asp-0352",
       "title": "Crocodile and Baboon",
       "author": "Basilio Gimo",
@@ -4536,7 +4566,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 447,
+      "rank": 449,
       "id": "asp-0348",
       "title": "Things I know",
       "author": "Ursula Nafula",
@@ -4546,7 +4576,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 448,
+      "rank": 450,
       "id": "asp-0024",
       "title": "The Sick Hyena",
       "author": "Mozambican folktale",
@@ -4556,7 +4586,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 449,
+      "rank": 451,
       "id": "asp-0232",
       "title": "Sleepy Mr. Sloth",
       "author": "Paul Kennedy",
@@ -4566,7 +4596,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 450,
+      "rank": 452,
       "id": "asp-0353",
       "title": "A naughty girl",
       "author": "Bathokwa book club",
@@ -4576,7 +4606,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 451,
+      "rank": 453,
       "id": "asp-0363",
       "title": "The banana thieves",
       "author": "Ritah Katetemera",
@@ -4586,7 +4616,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 452,
+      "rank": 454,
       "id": "classic-grimm-the-three-sluggards-e4535927",
       "title": "The Three Sluggards",
       "author": "Brothers Grimm",
@@ -4596,7 +4626,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 453,
+      "rank": 455,
       "id": "asp-0225",
       "title": "Clever goats",
       "author": "Bukheye Mulongo Christopher, Alungho Rose",
@@ -4606,7 +4636,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 454,
+      "rank": 456,
       "id": "aesop-the-fox-and-the-goat-859dba38",
       "title": "The Fox and the Goat",
       "author": "Aesop · translated by George Fyler Townsend",
@@ -4616,7 +4646,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 455,
+      "rank": 457,
       "id": "asp-0336",
       "title": "Child as a peacemaker",
       "author": "John Ng'asike",
@@ -4626,7 +4656,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 456,
+      "rank": 458,
       "id": "classic-grimm-the-fox-and-the-geese-02929966",
       "title": "The Fox and the Geese",
       "author": "Brothers Grimm",
@@ -4636,7 +4666,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 457,
+      "rank": 459,
       "id": "classic-grimm-the-bittern-and-the-hoopoe-75a5f61b",
       "title": "The Bittern and the Hoopoe",
       "author": "Brothers Grimm",
@@ -4646,7 +4676,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 458,
+      "rank": 460,
       "id": "asp-0189",
       "title": "Hare the trickster",
       "author": "Dan Kaasha",
@@ -4656,7 +4686,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 459,
+      "rank": 461,
       "id": "asp-0258",
       "title": "The Animals of Uganda",
       "author": "Wendy Parry",
@@ -4666,7 +4696,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 460,
+      "rank": 462,
       "id": "classic-grimm-the-ear-of-corn-11626a9f",
       "title": "The Ear of Corn",
       "author": "Brothers Grimm",
@@ -4676,7 +4706,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 461,
+      "rank": 463,
       "id": "classic-grimm-the-sole-45bb67dd",
       "title": "The Sole",
       "author": "Brothers Grimm",
@@ -4686,7 +4716,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 462,
+      "rank": 464,
       "id": "aesop-the-old-woman-and-the-physician-150ef4fa",
       "title": "The Old Woman and the Physician",
       "author": "Aesop · translated by George Fyler Townsend",
@@ -4696,7 +4726,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 463,
+      "rank": 465,
       "id": "classic-grimm-god-s-food-55bf7048",
       "title": "God’s Food",
       "author": "Brothers Grimm",
@@ -4706,7 +4736,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 464,
+      "rank": 466,
       "id": "classic-grimm-sweet-porridge-ab48a5d3",
       "title": "Sweet Porridge",
       "author": "Brothers Grimm",
@@ -4716,7 +4746,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 465,
+      "rank": 467,
       "id": "asp-0045",
       "title": "The clever jackal and the foolish crow",
       "author": "Kholeka Mabeta",
@@ -4726,7 +4756,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 466,
+      "rank": 468,
       "id": "asp-0314",
       "title": "Fox and Rooster",
       "author": "Vincent Afeku",
@@ -4736,7 +4766,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 467,
+      "rank": 469,
       "id": "asp-0135",
       "title": "Monkey Eats his Own Tail",
       "author": "Mozambican folktale",
@@ -4746,7 +4776,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 468,
+      "rank": 470,
       "id": "classic-grimm-the-old-man-and-his-grandson-e39bab74",
       "title": "The Old Man and His Grandson",
       "author": "Brothers Grimm",
@@ -4756,7 +4786,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 469,
+      "rank": 471,
       "id": "aesop-the-lion-jupiter-and-the-elephant-44e83e82",
       "title": "The Lion, Jupiter, and the Elephant",
       "author": "Aesop · translated by George Fyler Townsend",
@@ -4766,7 +4796,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 470,
+      "rank": 472,
       "id": "classic-grimm-the-wise-servant-c819bd3b",
       "title": "The Wise Servant",
       "author": "Brothers Grimm",
@@ -4776,7 +4806,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 471,
+      "rank": 473,
       "id": "asp-0065",
       "title": "Ah! Football!",
       "author": "Stella Kihweo",
@@ -4786,7 +4816,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 472,
+      "rank": 474,
       "id": "asp-0075",
       "title": "Sly jackal tricks the silly donkey",
       "author": "Kholeka Mabeta",
@@ -4796,7 +4826,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 473,
+      "rank": 475,
       "id": "classic-grimm-the-peasant-in-heaven-39d493cc",
       "title": "The Peasant in Heaven",
       "author": "Brothers Grimm",
@@ -4806,7 +4836,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 474,
+      "rank": 476,
       "id": "classic-grimm-the-shroud-96ac1aed",
       "title": "The Shroud",
       "author": "Brothers Grimm",
@@ -4816,7 +4846,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 475,
+      "rank": 477,
       "id": "aesop-the-eagle-the-cat-and-the-wild-sow-80e1008c",
       "title": "The Eagle, the Cat, and the Wild Sow",
       "author": "Aesop · translated by George Fyler Townsend",
@@ -4826,7 +4856,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 476,
+      "rank": 478,
       "id": "aesop-the-ass-and-the-lapdog-333123ec",
       "title": "The Ass and the Lapdog",
       "author": "Aesop · translated by George Fyler Townsend",
@@ -4836,7 +4866,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 477,
+      "rank": 479,
       "id": "asp-0183",
       "title": "Hare tricks Elephant again",
       "author": "Agnes Gachaba, Ursula Nafula",
@@ -4846,7 +4876,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 478,
+      "rank": 480,
       "id": "asp-0351",
       "title": "Friends become enemies",
       "author": "Kennedy Amandu",
@@ -4856,7 +4886,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 479,
+      "rank": 481,
       "id": "classic-grimm-the-nail-c35d6bba",
       "title": "The Nail",
       "author": "Brothers Grimm",
@@ -4866,7 +4896,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 480,
+      "rank": 482,
       "id": "asp-0239",
       "title": "Namorutunga",
       "author": "Simon Ipoo",
@@ -4876,7 +4906,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 481,
+      "rank": 483,
       "id": "asp-0080",
       "title": "Namoratunga",
       "author": "Simon Ipoo",
@@ -4886,7 +4916,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 482,
+      "rank": 484,
       "id": "asp-0322",
       "title": "One hot Saturday afternoon",
       "author": "Nombulelo Thabane",
@@ -4896,7 +4926,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 483,
+      "rank": 485,
       "id": "asp-0304",
       "title": "Greedy Kiundu",
       "author": "Mutugi Kamundi",
@@ -4906,7 +4936,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 484,
+      "rank": 486,
       "id": "asp-0204",
       "title": "Akatope",
       "author": "Alice Kapolondo",
@@ -4916,7 +4946,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 485,
+      "rank": 487,
       "id": "classic-grimm-the-beam-f8bc8d4a",
       "title": "The Beam",
       "author": "Brothers Grimm",
@@ -4926,17 +4956,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 486,
-      "id": "aesop-the-town-mouse-and-the-country-mouse-ca5f1d0f",
-      "title": "The Town Mouse and the Country Mouse",
-      "author": "Aesop · translated by George Fyler Townsend",
-      "englishWords": 283,
-      "passages": 11,
-      "sourceUrl": "https://www.gutenberg.org/ebooks/21",
-      "status": "awaiting_translation"
-    },
-    {
-      "rank": 487,
+      "rank": 488,
       "id": "asp-0154",
       "title": "Monkey and the hunter's wife",
       "author": "Wesley Kipkorir Rop",
@@ -4946,7 +4966,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 488,
+      "rank": 489,
       "id": "asp-0013",
       "title": "Letter to mum",
       "author": "Ursula Nafula",
@@ -4956,7 +4976,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 489,
+      "rank": 490,
       "id": "asp-0104",
       "title": "Letter to mum",
       "author": "Ursula Nafula",
@@ -4966,7 +4986,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 490,
+      "rank": 491,
       "id": "asp-0161",
       "title": "Keke's swing",
       "author": "Marion Drew, Khothatso Ranoosi",
@@ -4976,7 +4996,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 491,
+      "rank": 492,
       "id": "asp-0142",
       "title": "The boy who would not listen",
       "author": "Jonathan Githui, Gavin Gatamu, Eissa elzaki",
@@ -4986,7 +5006,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 492,
+      "rank": 493,
       "id": "classic-grimm-the-fox-and-the-cat-12591685",
       "title": "The Fox and the Cat",
       "author": "Brothers Grimm",
@@ -4996,7 +5016,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 493,
+      "rank": 494,
       "id": "aesop-the-apes-and-the-two-travelers-f499e23d",
       "title": "The Apes and the Two Travelers",
       "author": "Aesop · translated by George Fyler Townsend",
@@ -5006,7 +5026,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 494,
+      "rank": 495,
       "id": "aesop-the-stag-in-the-ox-stall-dd8bcfc6",
       "title": "The Stag in the Ox-Stall",
       "author": "Aesop · translated by George Fyler Townsend",
@@ -5016,7 +5036,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 495,
+      "rank": 496,
       "id": "asp-0281",
       "title": "How ant saved dove",
       "author": "Kholeka Mabeta, Judith Baker",
@@ -5026,7 +5046,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 496,
+      "rank": 497,
       "id": "aesop-mercury-and-the-workmen-023d4c4e",
       "title": "Mercury and the Workmen",
       "author": "Aesop · translated by George Fyler Townsend",
@@ -5036,7 +5056,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 497,
+      "rank": 498,
       "id": "asp-0362",
       "title": "Nanu's taxi",
       "author": "Marion Drew",
@@ -5046,7 +5066,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 498,
+      "rank": 499,
       "id": "classic-grimm-frau-trude-2b64c2a9",
       "title": "Frau Trude",
       "author": "Brothers Grimm",
@@ -5056,7 +5076,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 499,
+      "rank": 500,
       "id": "classic-grimm-the-water-nix-1c080f40",
       "title": "The Water-Nix",
       "author": "Brothers Grimm",
@@ -5066,7 +5086,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 500,
+      "rank": 501,
       "id": "asp-0345",
       "title": "Khayanga and her Gourd",
       "author": "Ursula Nafula",
@@ -5076,7 +5096,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 501,
+      "rank": 502,
       "id": "asp-0039",
       "title": "First man and first woman",
       "author": "Southern African Folktale",
@@ -5086,7 +5106,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 502,
+      "rank": 503,
       "id": "classic-grimm-fair-katrinelje-and-pif-paf-poltrie-8dd1b7b2",
       "title": "Fair Katrinelje and Pif-Paf-Poltrie",
       "author": "Brothers Grimm",
@@ -5096,7 +5116,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 503,
+      "rank": 504,
       "id": "aesop-the-thief-and-the-innkeeper-6eed946f",
       "title": "The Thief and the Innkeeper",
       "author": "Aesop · translated by George Fyler Townsend",
@@ -5106,7 +5126,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 504,
+      "rank": 505,
       "id": "asp-0155",
       "title": "The Jungle School",
       "author": "Madhav Chavan, Meera Tendolkar",
@@ -5116,7 +5136,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 505,
+      "rank": 506,
       "id": "asp-0077",
       "title": "The bleeding apple",
       "author": "Sara Mohale",
@@ -5126,7 +5146,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 506,
+      "rank": 507,
       "id": "asp-0300",
       "title": "The bleeding apple",
       "author": "Sara Mohale",
@@ -5136,7 +5156,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 507,
+      "rank": 508,
       "id": "asp-0074",
       "title": "The Clever Little Bird",
       "author": "South African Folktale",
@@ -5146,7 +5166,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 508,
+      "rank": 509,
       "id": "asp-0256",
       "title": "My first pair of shoes",
       "author": "Ursula Nafula",
@@ -5156,7 +5176,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 509,
+      "rank": 510,
       "id": "asp-0091",
       "title": "Adun, the beautiful",
       "author": "Taiwo Ẹhinẹni",
@@ -5166,7 +5186,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 510,
+      "rank": 511,
       "id": "asp-0276",
       "title": "Big blue bus",
       "author": "Mecelin Kakoro",
@@ -5176,7 +5196,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 511,
+      "rank": 512,
       "id": "asp-0107",
       "title": "Jackal and the sun",
       "author": "Traditional San story",
@@ -5186,7 +5206,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 512,
+      "rank": 513,
       "id": "asp-0221",
       "title": "Guilty Conscience",
       "author": "Jacinta Recha",
@@ -5196,7 +5216,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 513,
+      "rank": 514,
       "id": "asp-0200",
       "title": "Amazing Daisy",
       "author": "Nozizwe Herero",
@@ -5206,7 +5226,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 514,
+      "rank": 515,
       "id": "asp-0343",
       "title": "Musau saves his father",
       "author": "Kanyiva Sandi",
@@ -5216,7 +5236,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 515,
+      "rank": 516,
       "id": "classic-grimm-the-story-of-schlauraffen-land-12060090",
       "title": "The Story of Schlauraffen Land",
       "author": "Brothers Grimm",
@@ -5226,7 +5246,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 516,
+      "rank": 517,
       "id": "asp-0347",
       "title": "The Monkey and the Crocodile",
       "author": "Mozambican folktale",
@@ -5236,7 +5256,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 517,
+      "rank": 518,
       "id": "asp-0209",
       "title": "Greedy Mairu",
       "author": "Mutugi Kamundi",
@@ -5246,7 +5266,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 518,
+      "rank": 519,
       "id": "asp-0250",
       "title": "Danger of abandoning a mother",
       "author": "John Nga'sike",
@@ -5256,7 +5276,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 519,
+      "rank": 520,
       "id": "classic-grimm-the-star-money-64515860",
       "title": "The Star-Money",
       "author": "Brothers Grimm",
@@ -5266,7 +5286,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 520,
+      "rank": 521,
       "id": "asp-0016",
       "title": "My friend Coco",
       "author": "Ursula Nafula",
@@ -5276,7 +5296,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 521,
+      "rank": 522,
       "id": "asp-0102",
       "title": "Kalabushe The Talkative",
       "author": "Gaspah Juma",
@@ -5286,7 +5306,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 522,
+      "rank": 523,
       "id": "asp-0312",
       "title": "Curious Baby Elephant",
       "author": "Judith Baker",
@@ -5296,7 +5316,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 523,
+      "rank": 524,
       "id": "classic-grimm-the-aged-mother-6d1363ee",
       "title": "The Aged Mother",
       "author": "Brothers Grimm",
@@ -5306,7 +5326,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 524,
+      "rank": 525,
       "id": "asp-0034",
       "title": "Greedy Hyena",
       "author": "John Nga'sike",
@@ -5316,7 +5336,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 525,
+      "rank": 526,
       "id": "asp-0246",
       "title": "The happy revival",
       "author": "Rebecca Njuguna",
@@ -5326,7 +5346,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 526,
+      "rank": 527,
       "id": "asp-0270",
       "title": "Hare Tricks Tortoise",
       "author": "Maimouna Jallow, Haji Gora Haji",
@@ -5336,7 +5356,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 527,
+      "rank": 528,
       "id": "asp-0340",
       "title": "The happy revival",
       "author": "Rebecca Njuguna",
@@ -5346,7 +5366,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 528,
+      "rank": 529,
       "id": "classic-grimm-the-stolen-farthings-cf5fc7f7",
       "title": "The Stolen Farthings",
       "author": "Brothers Grimm",
@@ -5356,7 +5376,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 529,
+      "rank": 530,
       "id": "asp-0196",
       "title": "The baboons that went this way and that",
       "author": "Southern African Folktale",
@@ -5366,7 +5386,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 530,
+      "rank": 531,
       "id": "asp-0128",
       "title": "The girl who played",
       "author": "Annet Ssebaggala",
@@ -5376,7 +5396,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 531,
+      "rank": 532,
       "id": "asp-0059",
       "title": "Akai's special mat",
       "author": "Ursula Nafula",
@@ -5386,7 +5406,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 532,
+      "rank": 533,
       "id": "asp-0046",
       "title": "Monkey's visit to the hunters home.",
       "author": "Wesley Kipkorir Rop",
@@ -5396,7 +5416,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 533,
+      "rank": 534,
       "id": "asp-0288",
       "title": "Maguru gives out legs",
       "author": "Mutugi Kamundi",
@@ -5406,7 +5426,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 534,
+      "rank": 535,
       "id": "asp-0222",
       "title": "Devil's scarf",
       "author": "Azeb Worku Sibane",
@@ -5416,7 +5436,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 535,
+      "rank": 536,
       "id": "classic-grimm-the-shepherd-boy-fd381ad7",
       "title": "The Shepherd Boy",
       "author": "Brothers Grimm",
@@ -5426,7 +5446,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 536,
+      "rank": 537,
       "id": "classic-grimm-the-lord-s-animals-and-the-devil-s-d7779515",
       "title": "The Lord’s Animals and the Devil’s",
       "author": "Brothers Grimm",
@@ -5436,7 +5456,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 537,
+      "rank": 538,
       "id": "asp-0082",
       "title": "Lion is sick",
       "author": "Francisco Escondido",
@@ -5446,7 +5466,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 538,
+      "rank": 539,
       "id": "classic-grimm-the-fox-and-his-cousin-68eb7b24",
       "title": "The Fox and His Cousin",
       "author": "Brothers Grimm",
@@ -5456,7 +5476,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 539,
+      "rank": 540,
       "id": "classic-grimm-the-peasant-and-the-devil-adcdc9f5",
       "title": "The Peasant and the Devil",
       "author": "Brothers Grimm",
@@ -5466,7 +5486,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 540,
+      "rank": 541,
       "id": "asp-0346",
       "title": "Syonzola and his lies",
       "author": "Phoebe Sibomana",
@@ -5476,7 +5496,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 541,
+      "rank": 542,
       "id": "classic-grimm-sharing-joy-and-sorrow-f0df1d94",
       "title": "Sharing Joy and Sorrow",
       "author": "Brothers Grimm",
@@ -5486,7 +5506,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 542,
+      "rank": 543,
       "id": "asp-0167",
       "title": "The seventh sun: A tribal tale from Odisha, India",
       "author": "Indian Folktale",
@@ -5496,7 +5516,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 543,
+      "rank": 544,
       "id": "asp-0166",
       "title": "The girl who got rich",
       "author": "Salaama Wanale",
@@ -5506,7 +5526,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 544,
+      "rank": 545,
       "id": "aesop-the-buffoon-and-the-countryman-246f17e2",
       "title": "The Buffoon and the Countryman",
       "author": "Aesop · translated by George Fyler Townsend",
@@ -5516,7 +5536,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 545,
+      "rank": 546,
       "id": "classic-grimm-herr-korbes-db710fed",
       "title": "Herr Korbes",
       "author": "Brothers Grimm",
@@ -5526,7 +5546,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 546,
+      "rank": 547,
       "id": "aesop-the-miller-his-son-and-their-ass-1ed9182b",
       "title": "The Miller, His Son, and Their Ass",
       "author": "Aesop · translated by George Fyler Townsend",
@@ -5536,7 +5556,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 547,
+      "rank": 548,
       "id": "asp-0187",
       "title": "Anna and the three hairs",
       "author": "Tessa Welch",
@@ -5546,7 +5566,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 548,
+      "rank": 549,
       "id": "classic-grimm-the-flail-from-heaven-cdad8668",
       "title": "The Flail From Heaven",
       "author": "Brothers Grimm",
@@ -5556,7 +5576,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 549,
+      "rank": 550,
       "id": "asp-0185",
       "title": "How night came to Opio's village",
       "author": "Robert Ekuka",
@@ -5566,7 +5586,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 550,
+      "rank": 551,
       "id": "classic-grimm-the-twelve-apostles-cfcd6e2e",
       "title": "The Twelve Apostles",
       "author": "Brothers Grimm",
@@ -5576,7 +5596,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 551,
+      "rank": 552,
       "id": "classic-grimm-the-wolf-and-the-man-b004ef2f",
       "title": "The Wolf and the Man",
       "author": "Brothers Grimm",
@@ -5586,7 +5606,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 552,
+      "rank": 553,
       "id": "asp-0195",
       "title": "Sindiwe and the Fireflies",
       "author": "Cheré ne Pienaar",
@@ -5596,7 +5616,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 553,
+      "rank": 554,
       "id": "asp-0338",
       "title": "'M'e Maneo's pumpkin",
       "author": "Marion Drew",
@@ -5606,7 +5626,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 554,
+      "rank": 555,
       "id": "classic-grimm-going-a-travelling-0d7a39c5",
       "title": "Going A-Travelling",
       "author": "Brothers Grimm",
@@ -5616,7 +5636,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 555,
+      "rank": 556,
       "id": "asp-0303",
       "title": "Namukhaywa",
       "author": "Matthews M Wanga",
@@ -5626,7 +5646,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 556,
+      "rank": 557,
       "id": "asp-0062",
       "title": "Nangila's courage",
       "author": "Violet Otieno",
@@ -5636,7 +5656,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 557,
+      "rank": 558,
       "id": "asp-0133",
       "title": "Little Badger goes to the moon",
       "author": "Melissa Anne Bottcher",
@@ -5646,7 +5666,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 558,
+      "rank": 559,
       "id": "asp-0329",
       "title": "Lazy Anansi",
       "author": "Ghanaian folktale",
@@ -5656,7 +5676,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 559,
+      "rank": 560,
       "id": "asp-0290",
       "title": "The hours and minutes in Ismail's day",
       "author": "Espen Stranger-Johannessen",
@@ -5666,7 +5686,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 560,
+      "rank": 561,
       "id": "asp-0081",
       "title": "Forest of snakes",
       "author": "Joseph Sanchez Nadimo",
@@ -5676,7 +5696,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 561,
+      "rank": 562,
       "id": "classic-grimm-hans-married-97e6051a",
       "title": "Hans Married",
       "author": "Brothers Grimm",
@@ -5686,7 +5706,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 562,
+      "rank": 563,
       "id": "asp-0164",
       "title": "Hare and Elephant",
       "author": "Lawrence A. Konjuro",
@@ -5696,7 +5716,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 563,
+      "rank": 564,
       "id": "asp-0259",
       "title": "A King Finds a Husband for His Princess",
       "author": "John Emongot",
@@ -5706,7 +5726,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 564,
+      "rank": 565,
       "id": "asp-0317",
       "title": "A King Finds a Husband for His Princess Wiwo",
       "author": "John Emongot",
@@ -5716,7 +5736,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 565,
+      "rank": 566,
       "id": "asp-0131",
       "title": "Fun at the farm",
       "author": "Phoebe Sibomana",
@@ -5726,7 +5746,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 566,
+      "rank": 567,
       "id": "classic-grimm-the-louse-and-the-flea-46be7c0e",
       "title": "The Louse and the Flea",
       "author": "Brothers Grimm",
@@ -5736,7 +5756,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 567,
+      "rank": 568,
       "id": "classic-grimm-lean-lisa-e3746938",
       "title": "Lean Lisa",
       "author": "Brothers Grimm",
@@ -5746,7 +5766,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 568,
+      "rank": 569,
       "id": "asp-0092",
       "title": "Hare and Tortoise (Again!)",
       "author": "Venkatramana Gowda, Divaspathy Hegde",
@@ -5756,7 +5776,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 569,
+      "rank": 570,
       "id": "asp-0349",
       "title": "Mod the Toad",
       "author": "Alice Mulwa",
@@ -5766,7 +5786,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 570,
+      "rank": 571,
       "id": "asp-0037",
       "title": "King of the birds",
       "author": "South African Folktale",
@@ -5776,7 +5796,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 571,
+      "rank": 572,
       "id": "asp-0299",
       "title": "Tortoise finds his house",
       "author": "Maya Fowler",
@@ -5786,7 +5806,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 572,
+      "rank": 573,
       "id": "asp-0103",
       "title": "Singing the Truth: The Story of Miriam Makeba",
       "author": "Jade Mathieson",
@@ -5796,7 +5816,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 573,
+      "rank": 574,
       "id": "asp-0048",
       "title": "Rabbit under the tree",
       "author": "Phumy Zikode",
@@ -5806,7 +5826,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 574,
+      "rank": 575,
       "id": "asp-0267",
       "title": "A Dancer's Tale: The Story of Phyllis Spira",
       "author": "Samantha Cutler",
@@ -5816,7 +5836,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 575,
+      "rank": 576,
       "id": "classic-grimm-the-fox-and-the-horse-6725ddaa",
       "title": "The Fox and the Horse",
       "author": "Brothers Grimm",
@@ -5826,7 +5846,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 576,
+      "rank": 577,
       "id": "asp-0040",
       "title": "Kato Clever and the big trouble",
       "author": "Herminder Ohri",
@@ -5836,7 +5856,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 577,
+      "rank": 578,
       "id": "classic-grimm-the-hare-s-bride-050998ac",
       "title": "The Hare’s Bride",
       "author": "Brothers Grimm",
@@ -5846,7 +5866,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 578,
+      "rank": 579,
       "id": "asp-0017",
       "title": "Zanele Situ: My Story",
       "author": "Liz Sparg",
@@ -5856,7 +5876,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 579,
+      "rank": 580,
       "id": "asp-0145",
       "title": "Inyang and the Bird",
       "author": "Simon Ipoo",
@@ -5866,7 +5886,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 580,
+      "rank": 581,
       "id": "classic-grimm-poverty-and-humility-lead-to-heaven-aaede19d",
       "title": "Poverty and Humility Lead to Heaven",
       "author": "Brothers Grimm",
@@ -5876,7 +5896,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 581,
+      "rank": 582,
       "id": "asp-0170",
       "title": "Hyena and Raven",
       "author": "Ann Nduku",
@@ -5886,7 +5906,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 582,
+      "rank": 583,
       "id": "asp-0218",
       "title": "Grandmother and the Smelly Girl",
       "author": "Southern African Folktale",
@@ -5896,7 +5916,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 583,
+      "rank": 584,
       "id": "asp-0088",
       "title": "Young Palinyang'",
       "author": "Gaspah Emukuru Juma",
@@ -5906,7 +5926,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 584,
+      "rank": 585,
       "id": "asp-0226",
       "title": "The blacksmith's dilemma",
       "author": "Ugandan folktale",
@@ -5916,7 +5936,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 585,
+      "rank": 586,
       "id": "asp-0186",
       "title": "Tjenga and the eland man",
       "author": "Traditional San story",
@@ -5926,7 +5946,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 586,
+      "rank": 587,
       "id": "classic-grimm-the-straw-the-coal-and-the-bean-dc9c821a",
       "title": "The Straw, the Coal, and the Bean",
       "author": "Brothers Grimm",
@@ -5936,7 +5956,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 587,
+      "rank": 588,
       "id": "asp-0031",
       "title": "Kisirusiru, the foolish one",
       "author": "Cissy Kiwanuka Luyiga",
@@ -5946,7 +5966,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 588,
+      "rank": 589,
       "id": "asp-0289",
       "title": "Anansi and Vulture",
       "author": "Ghanaian folktale",
@@ -5956,7 +5976,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 589,
+      "rank": 590,
       "id": "asp-0083",
       "title": "Graca's dream",
       "author": "Melissa Fagan",
@@ -5966,7 +5986,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 590,
+      "rank": 591,
       "id": "asp-0168",
       "title": "Pam-Pam bird",
       "author": "Traditional San story",
@@ -5976,7 +5996,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 591,
+      "rank": 592,
       "id": "classic-grimm-the-heavenly-wedding-e84a4abd",
       "title": "The Heavenly Wedding",
       "author": "Brothers Grimm",
@@ -5986,7 +6006,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 592,
+      "rank": 593,
       "id": "classic-grimm-stories-about-snakes-0220613c",
       "title": "Stories about Snakes",
       "author": "Brothers Grimm",
@@ -5996,7 +6016,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 593,
+      "rank": 594,
       "id": "asp-0297",
       "title": "The tree wife",
       "author": "Southern African Folktale",
@@ -6006,7 +6026,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 594,
+      "rank": 595,
       "id": "asp-0139",
       "title": "Crocodile in my body",
       "author": "Val Morris",
@@ -6016,7 +6036,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 595,
+      "rank": 596,
       "id": "asp-0029",
       "title": "Sniffles the crocodile and Punch the butterfly",
       "author": "Herminder Ohri",
@@ -6026,7 +6046,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 596,
+      "rank": 597,
       "id": "asp-0055",
       "title": "Baby snatched by cranes",
       "author": "South African Folktale",
@@ -6036,7 +6056,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 597,
+      "rank": 598,
       "id": "classic-grimm-the-bright-sun-brings-it-to-light-5c1b698c",
       "title": "The Bright Sun Brings It to Light",
       "author": "Brothers Grimm",
@@ -6046,7 +6066,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 598,
+      "rank": 599,
       "id": "classic-grimm-the-old-man-made-young-again-074ec121",
       "title": "The Old Man Made Young Again",
       "author": "Brothers Grimm",
@@ -6056,7 +6076,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 599,
+      "rank": 600,
       "id": "asp-0282",
       "title": "Maddy Moona's Menagerie",
       "author": "Rachel Zadok",
@@ -6066,7 +6086,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 600,
+      "rank": 601,
       "id": "asp-0275",
       "title": "Lion's fire sticks",
       "author": "Traditional San story",
@@ -6076,7 +6096,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 601,
+      "rank": 602,
       "id": "asp-0085",
       "title": "An egg for bride wealth",
       "author": "Nambi Sseppuuya Community Resource Centre",
@@ -6086,7 +6106,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 602,
+      "rank": 603,
       "id": "asp-0184",
       "title": "Mulongo and the hyenas",
       "author": "Sarah Nangobi",
@@ -6096,7 +6116,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 603,
+      "rank": 604,
       "id": "asp-0211",
       "title": "Goat, the false king",
       "author": "Alice Nakasango",
@@ -6106,7 +6126,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 604,
+      "rank": 605,
       "id": "classic-grimm-the-duration-of-life-c305e0ef",
       "title": "The Duration of Life",
       "author": "Brothers Grimm",
@@ -6116,7 +6136,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 605,
+      "rank": 606,
       "id": "classic-grimm-death-s-messengers-5bd4762e",
       "title": "Death’s Messengers",
       "author": "Brothers Grimm",
@@ -6126,7 +6146,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 606,
+      "rank": 607,
       "id": "asp-0005",
       "title": "Anansi and Turtle",
       "author": "Ghanaian folktale",
@@ -6136,7 +6156,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 607,
+      "rank": 608,
       "id": "asp-0272",
       "title": "Lion's fire sticks",
       "author": "Traditional San story",
@@ -6146,7 +6166,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 608,
+      "rank": 609,
       "id": "asp-0354",
       "title": "Old rooster",
       "author": "Cissy Kiwanuka Luyiga",
@@ -6156,7 +6176,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 609,
+      "rank": 610,
       "id": "asp-0261",
       "title": "Fruit",
       "author": "Shakira Bodio",
@@ -6166,7 +6186,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 610,
+      "rank": 611,
       "id": "asp-0274",
       "title": "Animals dig a well",
       "author": "Um conto tradicional dos Manyungwes de Moçambique",
@@ -6176,7 +6196,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 611,
+      "rank": 612,
       "id": "classic-grimm-the-godfather-f8595924",
       "title": "The Godfather",
       "author": "Brothers Grimm",
@@ -6186,7 +6206,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 612,
+      "rank": 613,
       "id": "asp-0162",
       "title": "Hare and Hyena",
       "author": "Mutugi Kamundi",
@@ -6196,7 +6216,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 613,
+      "rank": 614,
       "id": "classic-grimm-the-mouse-the-bird-and-the-sausage-e8ad1da7",
       "title": "The Mouse, the Bird, and the Sausage",
       "author": "Brothers Grimm",
@@ -6206,7 +6226,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 614,
+      "rank": 615,
       "id": "asp-0019",
       "title": "My first day at the market",
       "author": "Timothy Kabare, Ursula Nafula",
@@ -6216,7 +6236,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 615,
+      "rank": 616,
       "id": "classic-grimm-the-lambkin-and-the-little-fish-9b25917f",
       "title": "The Lambkin and the Little Fish",
       "author": "Brothers Grimm",
@@ -6226,7 +6246,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 616,
+      "rank": 617,
       "id": "asp-0169",
       "title": "Anansi gives people stories",
       "author": "Ghanaian folktale",
@@ -6236,7 +6256,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 617,
+      "rank": 618,
       "id": "asp-0124",
       "title": "A Fish and a Gift",
       "author": "Liesl Jobson",
@@ -6246,7 +6266,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 618,
+      "rank": 619,
       "id": "classic-grimm-the-three-brothers-3618f060",
       "title": "The Three Brothers",
       "author": "Brothers Grimm",
@@ -6256,7 +6276,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 619,
+      "rank": 620,
       "id": "asp-0203",
       "title": "Searching for the spirit of Spring",
       "author": "Mosa Mahlaba",
@@ -6266,7 +6286,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 620,
+      "rank": 621,
       "id": "classic-andersen-two-maidens-a326b15f",
       "title": "Two Maidens",
       "author": "Hans Christian Andersen",
@@ -6276,7 +6296,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 621,
+      "rank": 622,
       "id": "classic-famous-lang-452ccb50",
       "title": "Little Red Riding Hood",
       "author": "Charles Perrault",
@@ -6286,7 +6306,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 622,
+      "rank": 623,
       "id": "classic-grimm-the-death-of-the-little-hen-297fb96d",
       "title": "The Death of the Little Hen",
       "author": "Brothers Grimm",
@@ -6296,7 +6316,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 623,
+      "rank": 624,
       "id": "classic-grimm-eve-s-various-children-109472a2",
       "title": "Eve’s Various Children",
       "author": "Brothers Grimm",
@@ -6306,7 +6326,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 624,
+      "rank": 625,
       "id": "asp-0273",
       "title": "Sizwe's Smile",
       "author": "Vianne Venter",
@@ -6316,7 +6336,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 625,
+      "rank": 626,
       "id": "asp-0228",
       "title": "Our wonderful world",
       "author": "Herminder Ohri",
@@ -6326,7 +6346,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 626,
+      "rank": 627,
       "id": "asp-0237",
       "title": "Mr Mkhize's quarters",
       "author": "Lindiwe Tshabalala, Lorato Trok",
@@ -6336,7 +6356,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 627,
+      "rank": 628,
       "id": "asp-0328",
       "title": "The tree that saved the village of Ombalantu",
       "author": "Karen von Wiese, Beryl Salt, Muhdni Grimwood, Barbara Meyerowitz",
@@ -6346,7 +6366,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 628,
+      "rank": 629,
       "id": "classic-andersen-the-dumb-book-34ced3da",
       "title": "The Dumb Book",
       "author": "Hans Christian Andersen",
@@ -6356,7 +6376,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 629,
+      "rank": 630,
       "id": "asp-0165",
       "title": "Mulongo and the ogre",
       "author": "Fabian Wakholi",
@@ -6366,7 +6386,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 630,
+      "rank": 631,
       "id": "classic-grimm-the-three-black-princesses-5c5bbcb4",
       "title": "The Three Black Princesses",
       "author": "Brothers Grimm",
@@ -6376,7 +6396,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 631,
+      "rank": 632,
       "id": "asp-0094",
       "title": "Anansi, the crows, and the crocodiles",
       "author": "Ghanaian folktale",
@@ -6386,7 +6406,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 632,
+      "rank": 633,
       "id": "asp-0263",
       "title": "Queen of Soweto: The Story of Basetsana Kumalo",
       "author": "Jessica Taylor",
@@ -6396,7 +6416,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 633,
+      "rank": 634,
       "id": "classic-russian-tolstoy-en-0ef7263f",
       "title": "Little Girls Wiser Than Old People",
       "author": "Leo Tolstoy",
@@ -6406,7 +6426,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 634,
+      "rank": 635,
       "id": "asp-0308",
       "title": "The Honeyguide's revenge",
       "author": "Zulu folktale",
@@ -6416,7 +6436,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 635,
+      "rank": 636,
       "id": "classic-grimm-the-wolf-and-the-fox-1e332ecc",
       "title": "The Wolf and the Fox",
       "author": "Brothers Grimm",
@@ -6426,7 +6446,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 636,
+      "rank": 637,
       "id": "classic-grimm-the-giant-and-the-tailor-f99c39bd",
       "title": "The Giant and the Tailor",
       "author": "Brothers Grimm",
@@ -6436,7 +6456,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 637,
+      "rank": 638,
       "id": "classic-andersen-in-a-thousand-years-de8b4f5e",
       "title": "In a Thousand Years",
       "author": "Hans Christian Andersen",
@@ -6446,7 +6466,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 638,
+      "rank": 639,
       "id": "classic-grimm-the-singing-bone-bd8cf288",
       "title": "The Singing Bone",
       "author": "Brothers Grimm",
@@ -6456,7 +6476,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 639,
+      "rank": 640,
       "id": "asp-0118",
       "title": "Tselane and the Giant",
       "author": "Lorato Trok",
@@ -6466,7 +6486,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 640,
+      "rank": 641,
       "id": "asp-0255",
       "title": "The baboons that went this way and that",
       "author": "Southern African Folktale",
@@ -6476,7 +6496,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 641,
+      "rank": 642,
       "id": "asp-0332",
       "title": "Lion and Warthog",
       "author": "South African traditional",
@@ -6486,7 +6506,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 642,
+      "rank": 643,
       "id": "classic-grimm-old-rinkrank-1d6e37a9",
       "title": "Old Rinkrank",
       "author": "Brothers Grimm",
@@ -6496,7 +6516,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 643,
+      "rank": 644,
       "id": "asp-0036",
       "title": "Miss Helen's Magical World",
       "author": "Jacqui L'ange",
@@ -6506,7 +6526,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 644,
+      "rank": 645,
       "id": "classic-grimm-the-lazy-spinner-6dadf7ce",
       "title": "The Lazy Spinner",
       "author": "Brothers Grimm",
@@ -6516,7 +6536,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 645,
+      "rank": 646,
       "id": "classic-grimm-doctor-knowall-0eb62854",
       "title": "Doctor Knowall",
       "author": "Brothers Grimm",
@@ -6526,7 +6546,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 646,
+      "rank": 647,
       "id": "asp-0236",
       "title": "King Kayanja and his daughter",
       "author": "Amana Yunus",
@@ -6536,7 +6556,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 647,
+      "rank": 648,
       "id": "classic-grimm-the-tailor-in-heaven-1c7490fb",
       "title": "The Tailor in Heaven",
       "author": "Brothers Grimm",
@@ -6546,7 +6566,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 648,
+      "rank": 649,
       "id": "asp-0251",
       "title": "Nonkungu and the imbulu",
       "author": "Alan Kenyon, Viv Kenyon",
@@ -6556,7 +6576,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 649,
+      "rank": 650,
       "id": "asp-0260",
       "title": "The boy who nobody loved",
       "author": "Phumy Zikode",
@@ -6566,7 +6586,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 650,
+      "rank": 651,
       "id": "classic-grimm-the-moon-3af6bbd4",
       "title": "The Moon",
       "author": "Brothers Grimm",
@@ -6576,7 +6596,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 651,
+      "rank": 652,
       "id": "classic-grimm-the-wedding-of-mrs-fox-6c9f0939",
       "title": "The Wedding of Mrs. Fox",
       "author": "Brothers Grimm",
@@ -6586,7 +6606,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 652,
+      "rank": 653,
       "id": "classic-grimm-the-thief-and-his-master-0a7244cd",
       "title": "The Thief and his Master",
       "author": "Brothers Grimm",
@@ -6596,7 +6616,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 653,
+      "rank": 654,
       "id": "asp-0097",
       "title": "Silly Sizwe",
       "author": "Val Morris",
@@ -6606,7 +6626,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 654,
+      "rank": 655,
       "id": "classic-grimm-the-queen-bee-ce92a649",
       "title": "The Queen Bee",
       "author": "Brothers Grimm",
@@ -6616,7 +6636,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 655,
+      "rank": 656,
       "id": "classic-grimm-the-pack-of-ragamuffins-2af9cf2b",
       "title": "The Pack of Ragamuffins",
       "author": "Brothers Grimm",
@@ -6626,7 +6646,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 656,
+      "rank": 657,
       "id": "classic-grimm-the-owl-ae81ee4c",
       "title": "The Owl",
       "author": "Brothers Grimm",
@@ -6636,7 +6656,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 657,
+      "rank": 658,
       "id": "classic-grimm-simeli-mountain-849bacad",
       "title": "Simeli Mountain",
       "author": "Brothers Grimm",
@@ -6646,7 +6666,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 658,
+      "rank": 659,
       "id": "classic-andersen-the-pen-and-inkstand-fa7804ed",
       "title": "The Pen and Inkstand",
       "author": "Hans Christian Andersen",
@@ -6656,7 +6676,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 659,
+      "rank": 660,
       "id": "classic-grimm-old-sultan-ba13909d",
       "title": "Old Sultan",
       "author": "Brothers Grimm",
@@ -6666,7 +6686,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 660,
+      "rank": 661,
       "id": "classic-andersen-the-farmyard-cock-and-the-weathercock-6b3afd2f",
       "title": "The Farmyard Cock and the Weathercock",
       "author": "Hans Christian Andersen",
@@ -6676,7 +6696,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 661,
+      "rank": 662,
       "id": "classic-andersen-in-the-uttermost-parts-of-the-sea-72217cd2",
       "title": "In the Uttermost Parts of the Sea",
       "author": "Hans Christian Andersen",
@@ -6686,7 +6706,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 662,
+      "rank": 663,
       "id": "classic-grimm-clever-hans-1d60b4b5",
       "title": "Clever Hans",
       "author": "Brothers Grimm",
@@ -6696,7 +6716,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 663,
+      "rank": 664,
       "id": "classic-grimm-the-three-spinners-91b9e2d1",
       "title": "The Three Spinners",
       "author": "Brothers Grimm",
@@ -6706,7 +6726,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 664,
+      "rank": 665,
       "id": "classic-russian-tolstoy-en-2fe5d75b",
       "title": "The Two Brothers And The Gold",
       "author": "Leo Tolstoy",
@@ -6716,7 +6736,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 665,
+      "rank": 666,
       "id": "classic-grimm-the-willow-wren-and-the-bear-3550ecc4",
       "title": "The Willow-Wren and the Bear",
       "author": "Brothers Grimm",
@@ -6726,7 +6746,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 666,
+      "rank": 667,
       "id": "classic-grimm-the-old-woman-in-the-wood-24e1fefe",
       "title": "The Old Woman in the Wood",
       "author": "Brothers Grimm",
@@ -6736,7 +6756,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 667,
+      "rank": 668,
       "id": "classic-grimm-clever-grethel-24521671",
       "title": "Clever Grethel",
       "author": "Brothers Grimm",
@@ -6746,7 +6766,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 668,
+      "rank": 669,
       "id": "classic-andersen-the-butterfly-ee4e60b5",
       "title": "The Butterfly",
       "author": "Hans Christian Andersen",
@@ -6756,7 +6776,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 669,
+      "rank": 670,
       "id": "classic-grimm-the-sparrow-and-his-four-children-8d16ae16",
       "title": "The Sparrow And His Four Children",
       "author": "Brothers Grimm",
@@ -6766,7 +6786,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 670,
+      "rank": 671,
       "id": "classic-grimm-jorinda-and-joringel-b2368968",
       "title": "Jorinda and Joringel",
       "author": "Brothers Grimm",
@@ -6776,7 +6796,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 671,
+      "rank": 672,
       "id": "classic-grimm-the-seven-ravens-aa430abe",
       "title": "The Seven Ravens",
       "author": "Brothers Grimm",
@@ -6786,7 +6806,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 672,
+      "rank": 673,
       "id": "classic-grimm-the-three-languages-3a3ca651",
       "title": "The Three Languages",
       "author": "Brothers Grimm",
@@ -6796,7 +6816,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 673,
+      "rank": 674,
       "id": "classic-grimm-fundevogel-bird-foundling-abd123c1",
       "title": "Fundevogel (Bird-foundling)",
       "author": "Brothers Grimm",
@@ -6806,7 +6826,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 674,
+      "rank": 675,
       "id": "classic-grimm-the-three-green-twigs-739cd9a0",
       "title": "The Three Green Twigs",
       "author": "Brothers Grimm",
@@ -6816,7 +6836,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 675,
+      "rank": 676,
       "id": "classic-famous-andersen-10420656",
       "title": "The Little Match Girl",
       "author": "Hans Christian Andersen",
@@ -6826,7 +6846,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 676,
+      "rank": 677,
       "id": "classic-grimm-cat-and-mouse-in-partnership-2095e91c",
       "title": "Cat and Mouse in Partnership",
       "author": "Brothers Grimm",
@@ -6836,7 +6856,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 677,
+      "rank": 678,
       "id": "classic-grimm-gambling-hansel-b8e8123b",
       "title": "Gambling Hansel",
       "author": "Brothers Grimm",
@@ -6846,7 +6866,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 678,
+      "rank": 679,
       "id": "classic-grimm-the-little-folks-presents-e829800a",
       "title": "The Little Folks’ Presents",
       "author": "Brothers Grimm",
@@ -6856,7 +6876,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 679,
+      "rank": 680,
       "id": "classic-grimm-the-three-sons-of-fortune-90a4dcff",
       "title": "The Three Sons of Fortune",
       "author": "Brothers Grimm",
@@ -6866,7 +6886,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 680,
+      "rank": 681,
       "id": "classic-andersen-a-leaf-from-the-sky-54ec1f22",
       "title": "A Leaf From the Sky",
       "author": "Hans Christian Andersen",
@@ -6876,7 +6896,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 681,
+      "rank": 682,
       "id": "classic-grimm-lazy-harry-54c329d1",
       "title": "Lazy Harry",
       "author": "Brothers Grimm",
@@ -6886,7 +6906,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 682,
+      "rank": 683,
       "id": "classic-grimm-the-three-feathers-82dee202",
       "title": "The Three Feathers",
       "author": "Brothers Grimm",
@@ -6896,7 +6916,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 683,
+      "rank": 684,
       "id": "classic-grimm-the-seven-swabians-783d8c84",
       "title": "The Seven Swabians",
       "author": "Brothers Grimm",
@@ -6906,7 +6926,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 684,
+      "rank": 685,
       "id": "classic-saki-clovis-on-parental-responsibilities-9e7eefd4",
       "title": "Clovis on Parental Responsibilities",
       "author": "Saki",
@@ -6916,7 +6936,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 685,
+      "rank": 686,
       "id": "classic-andersen-the-pigs-dba6f8d2",
       "title": "The Pigs",
       "author": "Hans Christian Andersen",
@@ -6926,7 +6946,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 686,
+      "rank": 687,
       "id": "classic-grimm-the-wonderful-musician-5fb9ddaf",
       "title": "The Wonderful Musician",
       "author": "Brothers Grimm",
@@ -6936,7 +6956,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 687,
+      "rank": 688,
       "id": "classic-grimm-the-crystal-ball-4541bd62",
       "title": "The Crystal Ball",
       "author": "Brothers Grimm",
@@ -6946,7 +6966,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 688,
+      "rank": 689,
       "id": "classic-famous-lang-36bd14fe",
       "title": "Rumpelstiltskin",
       "author": "Brothers Grimm",
@@ -6956,7 +6976,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 689,
+      "rank": 690,
       "id": "classic-grimm-rumpelstiltskin-90ebf599",
       "title": "Rumpelstiltskin",
       "author": "Brothers Grimm",
@@ -6966,7 +6986,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 690,
+      "rank": 691,
       "id": "classic-grimm-the-twelve-huntsmen-c8d94fe1",
       "title": "The Twelve Huntsmen",
       "author": "Brothers Grimm",
@@ -6976,7 +6996,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 691,
+      "rank": 692,
       "id": "classic-grimm-the-three-army-surgeons-c3a7b419",
       "title": "The Three Army-Surgeons",
       "author": "Brothers Grimm",
@@ -6986,7 +7006,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 692,
+      "rank": 693,
       "id": "classic-grimm-the-golden-goose-038ace4d",
       "title": "The Golden Goose",
       "author": "Brothers Grimm",
@@ -6996,7 +7016,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 693,
+      "rank": 694,
       "id": "classic-grimm-the-spindle-the-shuttle-and-the-needle-65a8b174",
       "title": "The Spindle, The Shuttle, and the Needle",
       "author": "Brothers Grimm",
@@ -7006,7 +7026,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 694,
+      "rank": 695,
       "id": "classic-grimm-the-wolf-and-the-seven-little-kids-2ff64b62",
       "title": "The Wolf and the Seven Little Kids",
       "author": "Brothers Grimm",
@@ -7016,7 +7036,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 695,
+      "rank": 696,
       "id": "classic-grimm-the-twelve-idle-servants-e823dd66",
       "title": "The Twelve Idle Servants",
       "author": "Brothers Grimm",
@@ -7026,7 +7046,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 696,
+      "rank": 697,
       "id": "classic-grimm-the-willow-wren-1571b229",
       "title": "The Willow-Wren",
       "author": "Brothers Grimm",
@@ -7036,7 +7056,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 697,
+      "rank": 698,
       "id": "classic-grimm-the-riddle-b5190e17",
       "title": "The Riddle",
       "author": "Brothers Grimm",
@@ -7046,7 +7066,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 698,
+      "rank": 699,
       "id": "classic-grimm-the-turnip-09c22bc9",
       "title": "The Turnip",
       "author": "Brothers Grimm",
@@ -7056,7 +7076,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 699,
+      "rank": 700,
       "id": "classic-grimm-st-joseph-in-the-forest-39c147b2",
       "title": "St. Joseph in the Forest",
       "author": "Brothers Grimm",
@@ -7066,7 +7086,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 700,
+      "rank": 701,
       "id": "classic-grimm-the-three-apprentices-36016400",
       "title": "The Three Apprentices",
       "author": "Brothers Grimm",
@@ -7076,7 +7096,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 701,
+      "rank": 702,
       "id": "classic-grimm-the-elves-d95fd5ce",
       "title": "The Elves",
       "author": "Brothers Grimm",
@@ -7086,7 +7106,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 702,
+      "rank": 703,
       "id": "classic-grimm-mother-holle-fa1bf7dc",
       "title": "Mother Holle",
       "author": "Brothers Grimm",
@@ -7096,7 +7116,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 703,
+      "rank": 704,
       "id": "classic-grimm-the-dog-and-the-sparrow-5160ee9d",
       "title": "The Dog and the Sparrow",
       "author": "Brothers Grimm",
@@ -7106,7 +7126,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 704,
+      "rank": 705,
       "id": "classic-saki-the-open-window-3f491a3a",
       "title": "The Open Window",
       "author": "Saki",
@@ -7116,7 +7136,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 705,
+      "rank": 706,
       "id": "classic-grimm-the-cunning-little-tailor-d59f4de7",
       "title": "The Cunning Little Tailor",
       "author": "Brothers Grimm",
@@ -7126,7 +7146,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 706,
+      "rank": 707,
       "id": "classic-grimm-godfather-death-45911d5c",
       "title": "Godfather Death",
       "author": "Brothers Grimm",
@@ -7136,7 +7156,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 707,
+      "rank": 708,
       "id": "classic-grimm-the-devil-and-his-grandmother-7014504a",
       "title": "The Devil and his Grandmother",
       "author": "Brothers Grimm",
@@ -7146,7 +7166,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 708,
+      "rank": 709,
       "id": "classic-grimm-the-bremen-town-musicians-77280e8c",
       "title": "The Bremen Town-Musicians",
       "author": "Brothers Grimm",
@@ -7156,7 +7176,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 709,
+      "rank": 710,
       "id": "classic-grimm-the-devil-s-sooty-brother-12c50936",
       "title": "The Devil’s Sooty Brother",
       "author": "Brothers Grimm",
@@ -7166,7 +7186,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 710,
+      "rank": 711,
       "id": "classic-grimm-the-poor-boy-in-the-grave-432c4c9b",
       "title": "The Poor Boy in the Grave",
       "author": "Brothers Grimm",
@@ -7176,7 +7196,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 711,
+      "rank": 712,
       "id": "classic-andersen-the-old-gravestone-8deef257",
       "title": "The Old Gravestone",
       "author": "Hans Christian Andersen",
@@ -7186,7 +7206,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 712,
+      "rank": 713,
       "id": "classic-andersen-the-bell-deep-4851dc47",
       "title": "The Bell-Deep",
       "author": "Hans Christian Andersen",
@@ -7196,7 +7216,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 713,
+      "rank": 714,
       "id": "classic-grimm-the-donkey-2082231a",
       "title": "The Donkey",
       "author": "Brothers Grimm",
@@ -7206,7 +7226,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 714,
+      "rank": 715,
       "id": "classic-saki-the-treasure-ship-4aa28a34",
       "title": "The Treasure Ship",
       "author": "Saki",
@@ -7216,7 +7236,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 715,
+      "rank": 716,
       "id": "classic-grimm-the-sea-hare-6ca3e2de",
       "title": "The Sea-Hare",
       "author": "Brothers Grimm",
@@ -7226,7 +7246,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 716,
+      "rank": 717,
       "id": "classic-andersen-there-is-a-difference-7733be6b",
       "title": "\"there Is a Difference.\"",
       "author": "Hans Christian Andersen",
@@ -7236,7 +7256,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 717,
+      "rank": 718,
       "id": "classic-grimm-briar-rose-e5c6ad57",
       "title": "Briar-Rose",
       "author": "Brothers Grimm",
@@ -7246,7 +7266,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 718,
+      "rank": 719,
       "id": "classic-grimm-old-hildebrand-719f888b",
       "title": "Old Hildebrand",
       "author": "Brothers Grimm",
@@ -7256,7 +7276,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 719,
+      "rank": 720,
       "id": "classic-grimm-clever-elsie-107ff6c9",
       "title": "Clever Elsie",
       "author": "Brothers Grimm",
@@ -7266,7 +7286,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 720,
+      "rank": 721,
       "id": "classic-andersen-the-ph-nix-bird-d46cea45",
       "title": "The Phœnix Bird",
       "author": "Hans Christian Andersen",
@@ -7276,7 +7296,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 721,
+      "rank": 722,
       "id": "classic-saki-the-quince-tree-bde178de",
       "title": "The Quince Tree",
       "author": "Saki",
@@ -7286,7 +7306,7 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 722,
+      "rank": 723,
       "id": "classic-saki-the-romancers-92a0b811",
       "title": "The Romancers",
       "author": "Saki",
@@ -7296,23 +7316,13 @@
       "status": "awaiting_translation"
     },
     {
-      "rank": 723,
+      "rank": 724,
       "id": "classic-grimm-the-hare-and-the-hedgehog-39a49a5d",
       "title": "The Hare and the Hedgehog",
       "author": "Brothers Grimm",
       "englishWords": 1360,
       "passages": 75,
       "sourceUrl": "https://www.gutenberg.org/cache/epub/5314/pg5314-images.html#chap187",
-      "status": "awaiting_translation"
-    },
-    {
-      "rank": 724,
-      "id": "classic-grimm-little-red-cap-6fd57228",
-      "title": "Little Red-Cap",
-      "author": "Brothers Grimm",
-      "englishWords": 1383,
-      "passages": 70,
-      "sourceUrl": "https://www.gutenberg.org/cache/epub/5314/pg5314-images.html#chap26",
       "status": "awaiting_translation"
     },
     {

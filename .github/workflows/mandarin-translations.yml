@@ -1,0 +1,74 @@
+name: Generate priority Mandarin translations
+on:
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: Show the durable batch without downloading or running a model
+        type: boolean
+        default: false
+      max_passages:
+        description: Maximum new passages this run (1–100)
+        type: number
+        default: 100
+  schedule:
+    - cron: '17 3 * * *'
+permissions:
+  contents: read
+concurrency:
+  group: mandarin-translations
+  cancel-in-progress: false
+jobs:
+  translate:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 55
+    permissions:
+      contents: write
+      actions: write
+      id-token: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - name: Install isolated pinned translation runtime
+        working-directory: scripts/translation-runner
+        run: npm ci --no-audit --no-fund
+      - name: Generate or reuse licensed shared Mandarin passages
+        env:
+          DRY_RUN: ${{ inputs.dry_run }}
+          MAX_PASSAGES: ${{ inputs.max_passages || 100 }}
+        run: |
+          options=()
+          if [ "$DRY_RUN" = 'true' ]; then options+=(--dry-run); fi
+          node --experimental-strip-types scripts/translation-runner/run.mjs "${options[@]}"
+      - name: Commit complete works and update narration
+        if: always() && inputs.dry_run != true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          node --experimental-strip-types scripts/build-mandarin-backlog.mjs
+          content_changed=false
+          git diff --quiet web/src/data/generatedMandarin.json || content_changed=true
+          git diff --quiet web/src/data/generatedMandarin.json docs/mandarin-generation-state.json docs/mandarin-translation-backlog.json && exit 0
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add web/src/data/generatedMandarin.json docs/mandarin-generation-state.json docs/mandarin-translation-backlog.json
+          git commit -m 'Publish complete priority Mandarin translations and generation progress'
+          git pull --rebase origin main
+          git push origin main
+          # A GITHUB_TOKEN push does not trigger other workflows.
+          if [ "$content_changed" = 'true' ]; then
+            gh workflow run deploy.yml --ref main
+            gh workflow run community-narration.yml --ref main
+          fi
+      - name: Retain exact-version translation progress
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: mandarin-translation-progress
+          path: |
+            docs/mandarin-generation-state.json
+            web/src/data/generatedMandarin.json
+          retention-days: 7

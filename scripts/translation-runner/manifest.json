@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "profileId": "opus-mt-en-zh-xenova-046f55a-q8-v1",
+  "priorityBasis": "Editorial familiar-title selection; not measured reader popularity. Explicit owner request puts exact Little Red-Cap first.",
+  "works": [
+    {
+      "id": "classic-grimm-little-red-cap-6fd57228",
+      "priority": 100,
+      "sourceSha256": "89bff96b2ddb4e873e137c0fec48f71f6c6ccb5c93ea66058d03b82d91fbbb9c",
+      "passages": 70,
+      "edition": "pg:5314:hunt-1884:89bff96b2ddb4e873e137c0fec48f71f6c6ccb5c93ea66058d03b82d91fbbb9c"
+    },
+    {
+      "id": "aesop-the-lion-and-the-mouse-6913dde9",
+      "priority": 99,
+      "sourceSha256": "ad026e961dcfb0cafa113ae2e9d6beb1fb0e201cc03778826ff22dc8425677c1",
+      "passages": 5,
+      "edition": "pg:21:townsend:ad026e961dcfb0cafa113ae2e9d6beb1fb0e201cc03778826ff22dc8425677c1"
+    },
+    {
+      "id": "aesop-the-fox-and-the-grapes-f5ee9a14",
+      "priority": 98,
+      "sourceSha256": "931808a16cb5c9de215fd2737427dc7f8fe4206a2b2ba61b0e67760d12b3b19b",
+      "passages": 3,
+      "edition": "pg:21:townsend:931808a16cb5c9de215fd2737427dc7f8fe4206a2b2ba61b0e67760d12b3b19b"
+    },
+    {
+      "id": "aesop-the-north-wind-and-the-sun-220d9885",
+      "priority": 97,
+      "sourceSha256": "aeb6b2e939e63c118898743ae52e6ed6a4b730aa6027cb2ac93bda5c850925cc",
+      "passages": 5,
+      "edition": "pg:21:townsend:aeb6b2e939e63c118898743ae52e6ed6a4b730aa6027cb2ac93bda5c850925cc"
+    },
+    {
+      "id": "aesop-the-town-mouse-and-the-country-mouse-ca5f1d0f",
+      "priority": 96,
+      "sourceSha256": "876001a6b556c7b270cd66ea49a468d7f41948f95d795003ddd66c6b10c0feb2",
+      "passages": 11,
+      "edition": "pg:21:townsend:876001a6b556c7b270cd66ea49a468d7f41948f95d795003ddd66c6b10c0feb2"
+    }
+  ]
+}

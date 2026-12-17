@@ -1,9 +1,11 @@
 // Run with node --experimental-strip-types scripts/build-mandarin-backlog.mjs.
-import { writeFile } from 'node:fs/promises';
+import { readFile, writeFile } from 'node:fs/promises';
 import { TEXT_TEMPLATES } from '../web/src/data/texts.ts';
 
 const english = TEXT_TEMPLATES.filter(text => text.translations.en);
 const ready = english.filter(text => text.translations.zh?.length === text.translations.en.length);
+const manifest = JSON.parse(await readFile(new URL('./translation-runner/manifest.json', import.meta.url), 'utf8'));
+const priorities = new Map(manifest.works.map(work => [work.id, work.priority]));
 const missing = english.filter(text => !ready.includes(text)).map(text => ({
   id: text.id,
   title: text.title,
@@ -12,12 +14,13 @@ const missing = english.filter(text => !ready.includes(text)).map(text => ({
   passages: text.translations.en.length,
   sourceUrl: text.translationCredits?.en?.url ?? text.source?.url ?? null,
   status: 'awaiting_translation',
-})).sort((a, b) => a.englishWords - b.englishWords || a.id.localeCompare(b.id));
+  ...(priorities.has(text.id) ? { generationPriority: priorities.get(text.id), generationSchedule: 'GitHub Actions: mandarin-translations.yml' } : {}),
+})).sort((a, b) => (b.generationPriority ?? 0) - (a.generationPriority ?? 0) || a.englishWords - b.englishWords || a.id.localeCompare(b.id));
 const backlog = {
   version: 1,
   pair: { source: 'en', target: 'zh-Hans', spokenTarget: 'Mandarin' },
   priority: 'P1: English–Mandarin before further language expansion',
-  order: 'Shortest English works first, then stable story ID',
+  order: 'Editorial familiar-title batch first (Little Red-Cap, four Aesop fables); then shortest English works and stable story ID. No measured popularity claim.',
   englishWorks: english.length,
   alignedMandarinWorks: ready.length,
   awaitingTranslation: missing.length,
@@ -25,7 +28,7 @@ const backlog = {
   acceptance: [
     'Translate every source passage into Simplified Chinese for spoken Mandarin; preserve passage order and meaning.',
     'Retain source author, translator credit and a compatible redistribution license.',
-    'Review Mandarin accuracy and alignment before publishing or requesting narration.',
+    'Publish machine-labelled results after technical checks without mandatory human review; users report issues afterward.',
     'Only actual published translations may enter the shared narration queue; pending records are not translated content.',
   ],
   items: missing.map((item, index) => ({ rank: index + 1, ...item })),

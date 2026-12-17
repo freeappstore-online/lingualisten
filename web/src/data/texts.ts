@@ -6,6 +6,8 @@ import publicProverbs from "./publicProverbs.json" with { type: "json" };
 import russianClassics from "./russianClassics.json" with { type: "json" };
 import famousFairyTales from "./famousFairyTales.json" with { type: "json" };
 import shixie from "./shixie.json" with { type: "json" };
+import generatedMandarin from "./generatedMandarin.json" with { type: "json" };
+import { applyGeneratedMandarin, type GeneratedMandarinOverlay } from './generatedMandarin.ts';
 export { SUPPORTED_LANGUAGES, LANG_TO_LOCALE } from "./languages.ts";
 
 export type TextCategory = "poem" | "story" | "proverb" | "fable";
@@ -324,7 +326,7 @@ export const TEXT_TEMPLATES: TextTemplate[] = [
   ...(shixie as TextTemplate[]),
   ...(russianClassics as unknown as TextTemplate[]),
   ...(famousFairyTales as unknown as TextTemplate[]),
-];
+].map(text => applyGeneratedMandarin(text, generatedMandarin as GeneratedMandarinOverlay));
 
 /** Build a BilingualText from a template + two language codes */
 export function buildBilingualText(
