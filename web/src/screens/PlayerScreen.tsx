@@ -126,7 +126,7 @@ export function PlayerScreen({
     ...chunks.learn.map(learn => ({ learn, known: "" })),
     ...chunks.known.map(known => ({ learn: "", known })),
   ]), [passageChunks]);
-  const pinyinInputs = useMemo(() => passageChunks.flatMap(chunks => chunks.learn), [passageChunks]);
+  const pinyinInputs = useMemo(() => passagePlans.flatMap((plan, index) => plan.blocked ? [sentences[index].learn] : plan.parts.map(part => part.learn)), [passagePlans, sentences]);
   const pinyin = usePassagePinyin(pinyinInputs, showPinyin && learnLang === "zh");
   const narration = useNarration(narrationInputs, learnLang, knownLang);
   const deviceVoices = useDeviceVoices();
@@ -348,6 +348,7 @@ export function PlayerScreen({
                   {passagePlans[i].blocked && <>
                     <p className="rounded-xl border border-line p-3 text-sm text-muted" role="note">{alignmentUnavailableMessage}</p>
                     <p className="px-3 text-sm text-ink" lang={learnLang}>{sentence.learn}</p>
+                    {pinyin.transcripts[sentence.learn.normalize("NFC").trim()] && <p lang="zh-Latn-pinyin" className="px-3 text-muted leading-relaxed break-words" style={{fontSize: `${Math.max(12, Math.min(32, pinyinFontSize)) / 16}rem`}}>{pinyin.transcripts[sentence.learn.normalize("NFC").trim()]}</p>}
                     <p className="px-3 text-sm text-muted" lang={knownLang}>{sentence.known}</p>
                   </>}
                   {passagePlans[i].parts.map((part, chunkIndex) => <div key={chunkIndex} className="flex min-w-0 flex-col gap-2 rounded-xl border border-line p-2">
