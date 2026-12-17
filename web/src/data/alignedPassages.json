@@ -2752,6 +2752,82 @@
         "Then the smell of the sausages reached the wolf, and he sniffed and peeped down, and at last stretched out his neck so far that he could no longer keep his footing and began to slip, and slipped down from the roof straight into the great trough, and was drowned.",
         "But Red-Cap went joyously home, and never did anything to harm any one."
       ]
+    },
+    "classic-russian-tolstoy-en-fc5442dc": {
+      "sourceSha256": "a6af4bb04099625324faa0105f7c95c0b6267ddb00fca4390e1bfaa7993b3ca1",
+      "sourcePassages": [
+        "A Fox saw some ripe bunches of grapes hanging high, and tried to get at them, in order to eat them.",
+        "She tried hard, but could not get them. To drown her annoyance she said:",
+        "\"They are still sour.\""
+      ],
+      "passages": {
+        "0": {
+          "sourceText": "A Fox saw some ripe bunches of grapes hanging high, and tried to get at them, in order to eat them.",
+          "targetText": "一只狐狸看见几串成熟的葡萄高高地挂着，便试着去够，想把它们吃掉。",
+          "parts": [
+            {
+              "source": "A Fox saw some ripe bunches of grapes hanging high,",
+              "target": "一只狐狸看见几串成熟的葡萄高高地挂着，"
+            },
+            {
+              "source": "and tried to get at them,",
+              "target": "便试着去够，"
+            },
+            {
+              "source": "in order to eat them.",
+              "target": "想把它们吃掉。"
+            }
+          ],
+          "provenance": {
+            "origin": "assistant-sample-alignment",
+            "date": "2026-12-18",
+            "author": "GPT-6 / OpenAI assistant",
+            "license": "CC0-1.0",
+            "sampleProvenance": "scripts/sources/assistant-sample-fox-grapes.json",
+            "reviewDocument": "docs/MANDARIN-SAMPLE-REVIEW.md",
+            "sourceSha256": "ddf2b1f59932e7e381b97867ab0847c52abb54baaae96934370b9290981bb30e",
+            "targetSha256": "7fcafae52a739ca23046942128899fa5294d302d596f1db78d8bf802c2801508",
+            "review": "model-reviewed boundaries; not independently human-reviewed",
+            "reviewRecord": {
+              "reviewer": "GPT-6 / alignment_quality_docs agent; separate from original translating agent",
+              "method": "Compare existing authorized English/Mandarin sample at each matching clause boundary; reconstruct exact original full texts and retain referents, effort, failure, purpose and speech context.",
+              "decision": "Accepted resegmentation of the unchanged sample, model review only.",
+              "limitations": "No new translation, source search, human review or audio review; tighter limits may still block indivisible paired units."
+            }
+          }
+        },
+        "1": {
+          "sourceText": "She tried hard, but could not get them. To drown her annoyance she said:",
+          "targetText": "她费了很大的劲，却还是够不着。为了排解心中的懊恼，她说道：",
+          "parts": [
+            {
+              "source": "She tried hard, but could not get them.",
+              "target": "她费了很大的劲，却还是够不着。"
+            },
+            {
+              "source": "To drown her annoyance she said:",
+              "target": "为了排解心中的懊恼，她说道："
+            }
+          ],
+          "provenance": {
+            "origin": "assistant-sample-alignment",
+            "date": "2026-12-18",
+            "author": "GPT-6 / OpenAI assistant",
+            "license": "CC0-1.0",
+            "sampleProvenance": "scripts/sources/assistant-sample-fox-grapes.json",
+            "reviewDocument": "docs/MANDARIN-SAMPLE-REVIEW.md",
+            "sourceSha256": "f3da74efee6d5bb4f29d61ae387e0b520a9f731baf65b196ae8e8e92f78d8948",
+            "targetSha256": "8b2f851e0cb4ad46f02956b49475b07142e144ae942a555ca1c0570a485fb8fc",
+            "review": "model-reviewed boundaries; not independently human-reviewed",
+            "reviewRecord": {
+              "reviewer": "GPT-6 / alignment_quality_docs agent; separate from original translating agent",
+              "method": "Compare existing authorized English/Mandarin sample at each matching clause boundary; reconstruct exact original full texts and retain referents, effort, failure, purpose and speech context.",
+              "decision": "Accepted resegmentation of the unchanged sample, model review only.",
+              "limitations": "No new translation, source search, human review or audio review; tighter limits may still block indivisible paired units."
+            }
+          }
+        }
+      }
     }
   }
 }
