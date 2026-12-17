@@ -54,7 +54,8 @@ it("reads an explicitly chosen English original without changing saved Mandarin,
   await render();
   expect(host.textContent).toContain("Reading the English source text");
   expect(host.querySelector('[aria-label="Reading English source text. Open language settings."]')).not.toBeNull();
-  expect(host.querySelector('[aria-label="Text passages"]')?.textContent).toContain(story.translations.en![0]);
+  const firstPassageParts = [...host.querySelectorAll('[aria-label="Text passages"] > li:first-child button span[lang="en"]')].map(part => part.textContent);
+  expect(firstPassageParts.join(" ").replace(/\s+/g, " ").trim()).toBe(story.translations.en![0].replace(/\s+/g, " ").trim());
   await click("Settings");
   await click("Close settings");
   expect(window.location.search).toBe("?readLanguage=en");
