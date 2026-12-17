@@ -1,3 +1,4 @@
+import { applyMandarinPassageCorrections } from './alignedPassages.ts';
 import type { TextTemplate } from './texts.ts';
 
 export interface GeneratedMandarinWork {
@@ -10,7 +11,7 @@ export interface GeneratedMandarinWork {
 export interface GeneratedMandarinOverlay { version: number; works: Record<string, GeneratedMandarinWork> }
 
 /** A stale or incomplete overlay never pretends to translate the current source edition. */
-export function applyGeneratedMandarin(text: TextTemplate, overlay: GeneratedMandarinOverlay): TextTemplate {
+function applyOverlay(text: TextTemplate, overlay: GeneratedMandarinOverlay): TextTemplate {
   const work = overlay.works[text.id];
   if (!work || text.translations.zh || !text.translations.en ||
     JSON.stringify(text.translations.en) !== JSON.stringify(work.sourcePassages) ||
@@ -26,4 +27,8 @@ export function applyGeneratedMandarin(text: TextTemplate, overlay: GeneratedMan
       url, license: 'CC0 1.0', licenseUrl: 'https://creativecommons.org/publicdomain/zero/1.0/',
       note: `Machine-generated against this exact English edition with ${work.profileId}; published without human review. Shared version IDs and source fingerprint are retained in the generated Mandarin manifest. Report problems to the app owner.`,
     } } };
+}
+
+export function applyGeneratedMandarin(text: TextTemplate, overlay: GeneratedMandarinOverlay): TextTemplate {
+  return applyMandarinPassageCorrections(applyOverlay(text, overlay));
 }
