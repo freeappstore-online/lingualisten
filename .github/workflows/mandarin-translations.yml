@@ -54,12 +54,12 @@ jobs:
           node --experimental-strip-types scripts/build-mandarin-backlog.mjs
           content_changed=false
           translation_changed=false
-          git diff --quiet web/src/data/generatedMandarin.json || translation_changed=true
-          git diff --quiet web/src/data/generatedMandarin.json web/src/reading/pinyin.json || content_changed=true
-          git diff --quiet web/src/data/generatedMandarin.json web/src/reading/pinyin.json docs/mandarin-generation-state.json docs/mandarin-translation-backlog.json && exit 0
+          git diff --quiet web/src/data/generatedMandarin.json web/src/data/alignedPassages.json || translation_changed=true
+          git diff --quiet web/src/data/generatedMandarin.json web/src/data/alignedPassages.json web/src/reading/pinyin.json || content_changed=true
+          git diff --quiet web/src/data/generatedMandarin.json web/src/data/alignedPassages.json web/src/reading/pinyin.json docs/mandarin-generation-state.json docs/mandarin-translation-backlog.json && exit 0
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add web/src/data/generatedMandarin.json web/src/reading/pinyin.json docs/mandarin-generation-state.json docs/mandarin-translation-backlog.json
+          git add web/src/data/generatedMandarin.json web/src/data/alignedPassages.json web/src/reading/pinyin.json docs/mandarin-generation-state.json docs/mandarin-translation-backlog.json
           git commit -m 'Publish complete priority Mandarin translations and generation progress'
           git pull --rebase origin main
           git push origin main
@@ -78,4 +78,5 @@ jobs:
           path: |
             docs/mandarin-generation-state.json
             web/src/data/generatedMandarin.json
+            web/src/data/alignedPassages.json
           retention-days: 7

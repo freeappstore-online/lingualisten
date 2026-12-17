@@ -1,11 +1,13 @@
 import { readFile, writeFile } from "node:fs/promises";
 import { TEXT_TEMPLATES } from "../src/data/texts.ts";
 import { transcribeMandarin } from "../src/reading/transcribe.ts";
+import { ALIGNED_PASSAGES } from "../src/data/alignedPassages.ts";
 import { splitVoicedPassage } from "../src/reading/passageChunks.ts";
 
 const passages = [
   ...new Set(
-    TEXT_TEMPLATES.flatMap((text) => text.translations.zh ?? []).flatMap((text) => [text, ...splitVoicedPassage(text)]).map((text) =>
+    [...TEXT_TEMPLATES.flatMap((text) => text.translations.zh ?? []),
+      ...Object.values(ALIGNED_PASSAGES.works).flatMap(work => Object.values(work.passages).flatMap(passage => passage.parts.map(part => part.target)))].flatMap((text) => [text, ...splitVoicedPassage(text)]).map((text) =>
       text.normalize("NFC").trim(),
     ),
   ),

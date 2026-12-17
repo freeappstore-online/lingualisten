@@ -10,6 +10,9 @@ const manifest = JSON.parse(await readFile(new URL('./manifest.json', import.met
 const files = JSON.parse(await readFile(new URL('./model-files.json', import.meta.url), 'utf8'));
 const overlayPath = new URL('web/src/data/generatedMandarin.json', ROOT);
 const overlay = JSON.parse(await readFile(overlayPath, 'utf8'));
+const alignedPath = new URL('web/src/data/alignedPassages.json', ROOT);
+const aligned = JSON.parse(await readFile(alignedPath, 'utf8'));
+const { sourceClauses } = await import('./source-clauses.mjs');
 const statePath = new URL('docs/mandarin-generation-state.json', ROOT);
 const state = { version: 1, checkedAt: new Date().toISOString(), profileId: manifest.profileId,
   priorityBasis: manifest.priorityBasis, works: [] };
@@ -133,6 +136,51 @@ try {
       progress.state = 'published';
       await writeFile(overlayPath, JSON.stringify(overlay, null, 2) + '\n');
     } else progress.state = 'partially_published';
+    // The same approved runner publishes translations of explicit source clauses.
+    // A separately translated paragraph is never cut proportionally or paired by punctuation.
+    if (translations.length === en.length) {
+      const alignedWork = aligned.works[spec.id] ??= { sourceSha256: spec.sourceSha256, passages: {} };
+      if (alignedWork.sourceSha256 !== spec.sourceSha256) throw new Error('Aligned source edition drift');
+      for (let index = 0; index < en.length; index++) {
+        if (alignedWork.passages[index]?.provenance.origin === 'assistant-correction') continue;
+        const sources = sourceClauses(en[index]);
+        if (sources.length < 2) continue;
+        const parts = [];
+        for (let partIndex = 0; partIndex < sources.length; partIndex++) {
+          const source = sources[partIndex];
+          const edition = `${spec.edition}:source-clauses-v1`;
+          const passage = `${spec.id}:${String(index + 1).padStart(4, '0')}:part${String(partIndex + 1).padStart(4, '0')}`;
+          const result = await call('/v1/translations/lookup', { sourceLang: 'eng', targetLang: 'cmn', sourceScript: 'Latn', targetScript: 'Hans', edition, passage, texts: [source] });
+          let item = result.results[0].matches.find(item => item.provenance?.generation?.profileId === manifest.profileId);
+          if (alignedWork.passages[index]?.parts[partIndex]?.version?.id !== item?.id) {
+            delete alignedWork.passages[index];
+            await writeFile(alignedPath, JSON.stringify(aligned, null, 2) + '\n');
+          }
+          if (item) reused++;
+          else {
+            if (generated >= budget) break;
+            const target = await translate(source);
+            ({ item } = await call('/v1/apps/lingualisten/translations/contributions', {
+              origin: 'model', publicConsent: true, sourceText: source, targetText: target,
+              sourceLang: 'eng', targetLang: 'cmn', sourceScript: 'Latn', targetScript: 'Hans', edition, passage,
+              sourceAttribution: { author: work.author + (sourceCredit.translator ? `; English translation: ${sourceCredit.translator}` : ''), license: 'public-domain', url: sourceCredit.url },
+              targetAttribution: { author: 'OPUS-MT / Helsinki-NLP; Xenova ONNX; LinguaListen automated runner', license: 'CC0-1.0', url: runUrl },
+              generation: { profileId: manifest.profileId, runtimeVersion: '3.8.1', inputSha256: digest(source), outputSha256: digest(target), runUrl, segmentation: 'source-clauses-v1' }
+            }, true));
+            generated++;
+          }
+          if (item.review !== undefined && item.review !== 'unreviewed') throw new Error('Unexpected review status');
+          parts.push({ source, target: item.targetText, version: { id: item.id, contentHash: item.provenance?.contentHash ?? item.contentHash,
+            runUrl: item.provenance?.generation?.runUrl ?? item.generation?.runUrl ?? runUrl } });
+        }
+        if (parts.length !== sources.length) break;
+        alignedWork.passages[index] = { sourceText: en[index], targetText: translations[index], parts,
+          provenance: { origin: 'model', profileId: manifest.profileId, segmentation: 'source-clauses-v1', review: 'unreviewed',
+            sourceSha256: digest(en[index]), sourceEditionSha256: spec.sourceSha256,
+            targetSha256: digest(parts.map(part => part.target).join('')), runUrl } };
+        await writeFile(alignedPath, JSON.stringify(aligned, null, 2) + '\n');
+      }
+    }
   }
 } catch (error) { failure = error; state.error = String(error.message); }
 finally {

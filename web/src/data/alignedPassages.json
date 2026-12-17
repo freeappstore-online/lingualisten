@@ -1,0 +1,39 @@
+{
+  "version": 1,
+  "works": {
+    "classic-grimm-little-red-cap-6fd57228": {
+      "sourceSha256": "89bff96b2ddb4e873e137c0fec48f71f6c6ccb5c93ea66058d03b82d91fbbb9c",
+      "passages": {
+        "1": {
+          "sourceText": "Once she gave her a little cap of red velvet, which suited her so well that she would never wear anything else; so she was always called “Little Red-Cap.”",
+          "targetText": "有一次，外婆送给她一顶红丝绒做的小帽子，她戴着非常合适，便再也不愿戴别的帽子了；所以大家总是叫她“小红帽”。",
+          "supersededTargetText": "她曾经给她一小块红丝绒,非常适合她,所以她永远也穿不到其他衣服;所以她总是被称作“小红帽”。",
+          "parts": [
+            {
+              "source": "Once she gave her a little cap of red velvet,",
+              "target": "有一次，外婆送给她一顶红丝绒做的小帽子，"
+            },
+            {
+              "source": "which suited her so well that she would never wear anything else;",
+              "target": "她戴着非常合适，便再也不愿戴别的帽子了；"
+            },
+            {
+              "source": "so she was always called “Little Red-Cap.”",
+              "target": "所以大家总是叫她“小红帽”。"
+            }
+          ],
+          "provenance": {
+            "origin": "assistant-correction",
+            "author": "GPT-6 / OpenAI assistant",
+            "date": "2026-12-17",
+            "license": "CC0-1.0",
+            "review": "model-reviewed; not independently human-reviewed",
+            "sourceSha256": "b7a2f6f730edc78edf234e6910c6f4071f0b30e249668b91d7931446a37e01eb",
+            "targetSha256": "229aca6499c140011b8aed9a92fc60ee3ca19960532f8f4c1886eb520b8396aa",
+            "reason": "Correct cap (not piece of cloth), voluntary refusal (not inability), and explicit gift/fit/naming group map. Targeted issue #26 defect repair, not a bulk translation sample."
+          }
+        }
+      }
+    }
+  }
+}
