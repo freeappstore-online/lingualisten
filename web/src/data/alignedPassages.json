@@ -4,6 +4,50 @@
     "classic-grimm-little-red-cap-6fd57228": {
       "sourceSha256": "89bff96b2ddb4e873e137c0fec48f71f6c6ccb5c93ea66058d03b82d91fbbb9c",
       "passages": {
+        "0": {
+          "sourceText": "Once upon a time there was a dear little girl who was loved by every one who looked at her, but most of all by her grandmother, and there was nothing that she would not have given to the child.",
+          "targetText": "从前有个可爱的小女孩 被每一个看着她的人爱着但最重要的是她祖母的爱她没有不给孩子的东西",
+          "supersededTargetText": "从前有个可爱的小女孩 被每一个看着她的人爱着 但最重要的是她祖母",
+          "parts": [
+            {
+              "source": "Once upon a time there was a dear little girl who was loved by every one who looked at her,",
+              "target": "从前有个可爱的小女孩 被每一个看着她的人爱着",
+              "version": {
+                "id": "model:65942ec9-9d7b-4ecf-a50e-bf3407ffa5ab",
+                "contentHash": "0ffc8cbb6fa416a2b6457a967c7881d235553c6dc3696d3daef51c73d5bb5a70",
+                "runUrl": "https://github.com/freeappstore-online/lingualisten/actions/runs/50057947289"
+              }
+            },
+            {
+              "source": "but most of all by her grandmother,",
+              "target": "但最重要的是她祖母的爱",
+              "version": {
+                "id": "model:fc245b07-fb1c-44c3-82dc-20171ff3d9df",
+                "contentHash": "e7d89bdb09ec8bf6837e25783aeb846089ee0b59f9ef3f7e18270f6d1e9318bf",
+                "runUrl": "https://github.com/freeappstore-online/lingualisten/actions/runs/50057947289"
+              }
+            },
+            {
+              "source": "and there was nothing that she would not have given to the child.",
+              "target": "她没有不给孩子的东西",
+              "version": {
+                "id": "model:916abb7f-87d4-4c84-b24b-01be0663068f",
+                "contentHash": "b1e20310c661f56cd00d6eee93e6d8a210384c7eb3114d39771d19ef5a186369",
+                "runUrl": "https://github.com/freeappstore-online/lingualisten/actions/runs/50057947289"
+              }
+            }
+          ],
+          "provenance": {
+            "origin": "model",
+            "profileId": "opus-mt-en-zh-xenova-046f55a-q8-v1",
+            "segmentation": "source-clauses-v1",
+            "review": "unreviewed",
+            "sourceSha256": "66f55944ca90d651514887c90a579ef0784ad462d19148f2c8fffcded7ea8448",
+            "sourceEditionSha256": "89bff96b2ddb4e873e137c0fec48f71f6c6ccb5c93ea66058d03b82d91fbbb9c",
+            "targetSha256": "dfbe865c950ca4be052b48640abd3605dd8d03be17d6d2de7032e05580f39fb2",
+            "runUrl": "https://github.com/freeappstore-online/lingualisten/actions/runs/50057947289"
+          }
+        },
         "1": {
           "sourceText": "Once she gave her a little cap of red velvet, which suited her so well that she would never wear anything else; so she was always called “Little Red-Cap.”",
           "targetText": "有一次，外婆送给她一顶红丝绒做的小帽子，她戴着非常合适，便再也不愿戴别的帽子了；所以大家总是叫她“小红帽”。",
@@ -37,6 +81,1193 @@
               "decision": "Accepted for this passage only; model review, no independent bilingual human or audio review.",
               "limitations": "Does not certify other Little Red-Cap passages. Known neighbouring machine-translation quality concerns remain."
             }
+          }
+        },
+        "2": {
+          "sourceText": "One day her mother said to her, “Come, Little Red-Cap, here is a piece of cake and a bottle of wine; take them to your grandmother, she is ill and weak, and they will do her good.",
+          "targetText": "有一天,她母亲对她说,“来,小红帽这是一块蛋糕和一瓶酒带他们去你奶奶那儿她病了又虚弱他们会对她好一点的",
+          "supersededTargetText": "有一天,她母亲对她说:“来,小红帽,这里有一块蛋糕和一瓶酒;带她们去见你的祖母,她病了又虚弱,她们对她有好处。",
+          "parts": [
+            {
+              "source": "One day her mother said to her,",
+              "target": "有一天,她母亲对她说,",
+              "version": {
+                "id": "model:69e19f0b-2b7c-4065-a725-5b67e76742bd",
+                "contentHash": "4cf9adef116bec669c5b7ab58e5e33f32ad78c9a16146bf807a5a3bb1b7db16c",
+                "runUrl": "https://github.com/freeappstore-online/lingualisten/actions/runs/50057947289"
+              }
+            },
+            {
+              "source": "“Come,",
+              "target": "“来,",
+              "version": {
+                "id": "model:8ea5d04a-4b90-4935-a4af-e0dffda638cf",
+                "contentHash": "15f37e0cb7148625deb87428f4009180f61434ff0baa43cfbfd294e4c7c31f0e",
+                "runUrl": "https://github.com/freeappstore-online/lingualisten/actions/runs/50057947289"
+              }
+            },
+            {
+              "source": "Little Red-Cap,",
+              "target": "小红帽",
+              "version": {
+                "id": "model:38454504-6faa-4b7f-9cba-f98e9141e66c",
+                "contentHash": "a00e1e40f851e1660241a2e44f680142b796d18cbe78fe114b296f98b681a65b",
+                "runUrl": "https://github.com/freeappstore-online/lingualisten/actions/runs/50057947289"
+              }
+            },
+            {
+              "source": "here is a piece of cake and a bottle of wine;",
+              "target": "这是一块蛋糕和一瓶酒",
+              "version": {
+                "id": "model:68427a6a-a810-4bec-abb5-3023431d3510",
+                "contentHash": "fd24a1f2a2c0eda287ab3c7d43865eb54e5cc9d42ede805119f7878e747c94a3",
+                "runUrl": "https://github.com/freeappstore-online/lingualisten/actions/runs/50057947289"
+              }
+            },
+            {
+              "source": "take them to your grandmother,",
+              "target": "带他们去你奶奶那儿",
+              "version": {
+                "id": "model:ea21a539-2b8f-4435-9b77-6b7c2504e4f2",
+                "contentHash": "2a58a4832ba9e4519aec9fd2c48da5b9c59ca275e45d58455c0cde1ac46c4eeb",
+                "runUrl": "https://github.com/freeappstore-online/lingualisten/actions/runs/50057947289"
+              }
+            },
+            {
+              "source": "she is ill and weak,",
+              "target": "她病了又虚弱",
+              "version": {
+                "id": "model:c6647f16-f2ae-4af4-8a49-409a28f738e3",
+                "contentHash": "5bbb31fc9d886c13cf0f5c7edaf4842fd03a6053845e9ffca7fdbdd245630a06",
+                "runUrl": "https://github.com/freeappstore-online/lingualisten/actions/runs/50057947289"
+              }
+            },
+            {
+              "source": "and they will do her good.",
+              "target": "他们会对她好一点的",
+              "version": {
+                "id": "model:f79f314f-807d-4ec7-a612-d6b4629e3227",
+                "contentHash": "cffe3e85cb3944be1c6ed5b187d9c7cfda8af66c6a985b6439079669b2b515ad",
+                "runUrl": "https://github.com/freeappstore-online/lingualisten/actions/runs/50057947289"
+              }
+            }
+          ],
+          "provenance": {
+            "origin": "model",
+            "profileId": "opus-mt-en-zh-xenova-046f55a-q8-v1",
+            "segmentation": "source-clauses-v1",
+            "review": "unreviewed",
+            "sourceSha256": "744188ccc8da391e8e2cc373c27cf3afb01a647726cae4653acf942a8e3dbc5a",
+            "sourceEditionSha256": "89bff96b2ddb4e873e137c0fec48f71f6c6ccb5c93ea66058d03b82d91fbbb9c",
+            "targetSha256": "9cd9d94b2065835df461c0a7b6ace6f13661cd44b1ab0d27878795d964a5066f",
+            "runUrl": "https://github.com/freeappstore-online/lingualisten/actions/runs/50057947289"
+          }
+        },
+        "3": {
+          "sourceText": "Set out before it gets hot, and when you are going, walk nicely and quietly and do not run off the path, or you may fall and break the bottle, and then your grandmother will get nothing; and when you go into her room, don’t forget to say, ‘Good-morning,’ and don’t peep into every corner before you do it.”",
+          "targetText": "趁热出动当你去,走路要安静,不要走远或者你可能摔倒 打破瓶子,然后,你的祖母将一无所获;当你走进她的房间也不要忘记说:『好梦』并且不要在行动之前窥视每个角落。",
+          "supersededTargetText": "在热的时候,当你走的时候,请安静地走,不要离开道路,或者你可能掉下去砸碎瓶子,然后你祖母就一无所获;当你走进她的房间时,不要忘记说,“好梦”,不要在走之前就窥探每个角落。",
+          "parts": [
+            {
+              "source": "Set out before it gets hot,",
+              "target": "趁热出动",
+              "version": {
+                "id": "model:5cdd67da-106d-4463-b38e-aac5f2265a6a",
+                "contentHash": "9f843073223743fdf09cf0aacd2c801491cc34996cc68b5ea225e852c3e2133d",
+                "runUrl": "https://github.com/freeappstore-online/lingualisten/actions/runs/50057947289"
+              }
+            },
+            {
+              "source": "and when you are going,",
+              "target": "当你去,",
+              "version": {
+                "id": "model:3b593ed1-9cd0-4f66-b649-5ce7d280765e",
+                "contentHash": "29fc37070912381f0bfd43c98983b827c04e3f68c7e980146f3388f81315b50d",
+                "runUrl": "https://github.com/freeappstore-online/lingualisten/actions/runs/50057947289"
+              }
+            },
+            {
+              "source": "walk nicely and quietly and do not run off the path,",
+              "target": "走路要安静,不要走远",
+              "version": {
+                "id": "model:29b2b64c-9406-4452-8cc2-bc9ef018be0a",
+                "contentHash": "6fcb62f0d12410e8d1e157f5555b9b39766453bdeffc4cef92877c1911f7103b",
+                "runUrl": "https://github.com/freeappstore-online/lingualisten/actions/runs/50057947289"
+              }
+            },
+            {
+              "source": "or you may fall and break the bottle,",
+              "target": "或者你可能摔倒 打破瓶子,",
+              "version": {
+                "id": "model:d2d54e2d-a8f3-4a6a-ad1f-839f638d147b",
+                "contentHash": "38f57132715553ad4e6ccd0e18154f6d1466d6f2d2def7c40f7d89e286695199",
+                "runUrl": "https://github.com/freeappstore-online/lingualisten/actions/runs/50057947289"
+              }
+            },
+            {
+              "source": "and then your grandmother will get nothing;",
+              "target": "然后,你的祖母将一无所获;",
+              "version": {
+                "id": "model:df044001-c405-4225-aa0c-11ab10743d85",
+                "contentHash": "9885fac9dc14aa5587c6869de56afa8db0e25022772cc0755734c8af382d63f2",
+                "runUrl": "https://github.com/freeappstore-online/lingualisten/actions/runs/50057947289"
+              }
+            },
+            {
+              "source": "and when you go into her room,",
+              "target": "当你走进她的房间",
+              "version": {
+                "id": "model:a2c775d5-c17e-4f64-9f0f-8b2d3954dfc2",
+                "contentHash": "f0af9ae16e3f2f5cab9e2cab2d3dd2e42ae119f8b159adb8ee63d832bf6fe656",
+                "runUrl": "https://github.com/freeappstore-online/lingualisten/actions/runs/50057947289"
+              }
+            },
+            {
+              "source": "don’t forget to say,",
+              "target": "也不要忘记说:",
+              "version": {
+                "id": "model:beffd326-71b1-4d41-8758-2cf963f442cc",
+                "contentHash": "aba01ab8949a51543ebd8786856ba831b58e50db9bb35d21339473e5d7f13ec6",
+                "runUrl": "https://github.com/freeappstore-online/lingualisten/actions/runs/50057947289"
+              }
+            },
+            {
+              "source": "‘Good-morning,’",
+              "target": "『好梦』",
+              "version": {
+                "id": "model:819a97e7-f376-4adc-88ef-984ee298c178",
+                "contentHash": "d42149027f335341f7ef5f91e890529725f85bc3fbfd57808183e187b99db86e",
+                "runUrl": "https://github.com/freeappstore-online/lingualisten/actions/runs/50057947289"
+              }
+            },
+            {
+              "source": "and don’t peep into every corner before you do it.”",
+              "target": "并且不要在行动之前窥视每个角落。",
+              "version": {
+                "id": "model:3486a4af-99bf-4a51-8c21-ec1a657a3c5c",
+                "contentHash": "14140afa92059abcb92bd2c83e2aeaeb73b81d8c3a863ffbe6b0d0218dd91a47",
+                "runUrl": "https://github.com/freeappstore-online/lingualisten/actions/runs/50057947289"
+              }
+            }
+          ],
+          "provenance": {
+            "origin": "model",
+            "profileId": "opus-mt-en-zh-xenova-046f55a-q8-v1",
+            "segmentation": "source-clauses-v1",
+            "review": "unreviewed",
+            "sourceSha256": "df2908e0d29976dc54eeaa8e1cff540e11842942dbabe2716aacab955a2af7cc",
+            "sourceEditionSha256": "89bff96b2ddb4e873e137c0fec48f71f6c6ccb5c93ea66058d03b82d91fbbb9c",
+            "targetSha256": "f52471ad868023010a0d170427a9e4a61fd64b04f65738908efc26919fec341d",
+            "runUrl": "https://github.com/freeappstore-online/lingualisten/actions/runs/50057947289"
+          }
+        },
+        "4": {
+          "sourceText": "“I will take great care,” said Little Red-Cap to her mother, and gave her hand on it.",
+          "targetText": "\" 我会非常小心的,\"说小红帽给她的母亲,并给了她手在它。",
+          "supersededTargetText": "”她母亲说,“我会非常小心,小红帽”她手握着。",
+          "parts": [
+            {
+              "source": "“I will take great care,”",
+              "target": "\" 我会非常小心的,\"",
+              "version": {
+                "id": "model:a8c3a0a6-9942-4e90-ba6f-3ac3169f3637",
+                "contentHash": "bf04553c87054ae1b8a767fb953139e91ea9aa4a88b6a58e241aade7ff3d7860",
+                "runUrl": "https://github.com/freeappstore-online/lingualisten/actions/runs/50057947289"
+              }
+            },
+            {
+              "source": "said Little Red-Cap to her mother,",
+              "target": "说小红帽给她的母亲,",
+              "version": {
+                "id": "model:5ccd55dd-6919-481c-bf0a-7eed76e74895",
+                "contentHash": "c303a248239522c131cfa1a9562c681b87a0dd7babc746842ebff5dbc9da6935",
+                "runUrl": "https://github.com/freeappstore-online/lingualisten/actions/runs/50057947289"
+              }
+            },
+            {
+              "source": "and gave her hand on it.",
+              "target": "并给了她手在它。",
+              "version": {
+                "id": "model:3605c5cb-689f-49c5-8fc0-b3397858ec00",
+                "contentHash": "077715cdae7bafa2d73ed0e1d088d1c21cd75cfd31922abf3176bcc71dcd5b5f",
+                "runUrl": "https://github.com/freeappstore-online/lingualisten/actions/runs/50057947289"
+              }
+            }
+          ],
+          "provenance": {
+            "origin": "model",
+            "profileId": "opus-mt-en-zh-xenova-046f55a-q8-v1",
+            "segmentation": "source-clauses-v1",
+            "review": "unreviewed",
+            "sourceSha256": "7716bfe5ce720ef0855d33ce210e7d88650b981e4814962c15efc346a6c3377b",
+            "sourceEditionSha256": "89bff96b2ddb4e873e137c0fec48f71f6c6ccb5c93ea66058d03b82d91fbbb9c",
+            "targetSha256": "32717d2e6d52db823cbfdffe2388f30dbd65c41e445fdfe1f13e953f48cf32ea",
+            "runUrl": "https://github.com/freeappstore-online/lingualisten/actions/runs/50057947289"
+          }
+        },
+        "5": {
+          "sourceText": "The grandmother lived out in the wood, half a league from the village, and just as Little Red-Cap entered the wood, a wolf met her.",
+          "targetText": "奶奶住在树林里半个村庄里的人和恰好当小红帽进入木材,狼遇到了她。",
+          "supersededTargetText": "祖母住在树林里 半个村庄里 和小红帽进入树林时 一只狼遇到了她",
+          "parts": [
+            {
+              "source": "The grandmother lived out in the wood,",
+              "target": "奶奶住在树林里",
+              "version": {
+                "id": "model:705f9978-afc9-40f5-9a0f-cbfe2f291069",
+                "contentHash": "0c94126df2257d1557ecb617c2e5d0e8b50bcefc16804046e43644858c64beeb",
+                "runUrl": "https://github.com/freeappstore-online/lingualisten/actions/runs/50057947289"
+              }
+            },
+            {
+              "source": "half a league from the village,",
+              "target": "半个村庄里的人",
+              "version": {
+                "id": "model:f0a061d0-bc75-416d-8ea8-140449cc06fe",
+                "contentHash": "71bde1d4e7532ba10f7213fbb02a9b8c28c9ff0408aba6de608e5ceec503a0b2",
+                "runUrl": "https://github.com/freeappstore-online/lingualisten/actions/runs/50057947289"
+              }
+            },
+            {
+              "source": "and just as Little Red-Cap entered the wood,",
+              "target": "和恰好当小红帽进入木材,",
+              "version": {
+                "id": "model:f04e38db-8c59-4a67-a6f9-401a797c3ff4",
+                "contentHash": "3942c28f2b12a139d940ca44eb5903169478f23ec20e0969a222cc38d24af27d",
+                "runUrl": "https://github.com/freeappstore-online/lingualisten/actions/runs/50057947289"
+              }
+            },
+            {
+              "source": "a wolf met her.",
+              "target": "狼遇到了她。",
+              "version": {
+                "id": "model:b76d53b4-520b-4b38-90a5-23f5c0a6be68",
+                "contentHash": "dae08a0c9083a24c2b2918f0d3dbed28e12038d78340c11a495d5753859aaa45",
+                "runUrl": "https://github.com/freeappstore-online/lingualisten/actions/runs/50057947289"
+              }
+            }
+          ],
+          "provenance": {
+            "origin": "model",
+            "profileId": "opus-mt-en-zh-xenova-046f55a-q8-v1",
+            "segmentation": "source-clauses-v1",
+            "review": "unreviewed",
+            "sourceSha256": "9a8bfd08e6ccb08ca62f64b2404d193665a57fcf4805ce2d036ccfecd15411ec",
+            "sourceEditionSha256": "89bff96b2ddb4e873e137c0fec48f71f6c6ccb5c93ea66058d03b82d91fbbb9c",
+            "targetSha256": "98be00bfa63c4a17b1e4bfff9d98cd118fbd8429d1173b73161f0d3282be9cc7",
+            "runUrl": "https://github.com/freeappstore-online/lingualisten/actions/runs/50057947289"
+          }
+        },
+        "6": {
+          "sourceText": "Red-Cap did not know what a wicked creature he was, and was not at all afraid of him.",
+          "targetText": "红帽队不知道他是个邪恶的生物并且一点也不怕他",
+          "supersededTargetText": "红帽小子不知道他是个什么样的邪恶生物 根本不怕他",
+          "parts": [
+            {
+              "source": "Red-Cap did not know what a wicked creature he was,",
+              "target": "红帽队不知道他是个邪恶的生物",
+              "version": {
+                "id": "model:a3afb96f-50a7-4d7d-98ed-a20af64a32d4",
+                "contentHash": "66a8fe11d91b17db025a0c806f7aa200e0eda24b12a9786ea76d591233cfce42",
+                "runUrl": "https://github.com/freeappstore-online/lingualisten/actions/runs/50057947289"
+              }
+            },
+            {
+              "source": "and was not at all afraid of him.",
+              "target": "并且一点也不怕他",
+              "version": {
+                "id": "model:0c2ece6e-3467-4af5-851a-cbd857ac8120",
+                "contentHash": "2591f5c8b4f856bf7017ab71cae9f5066da40f26296aa918c9d20cded7cc4c11",
+                "runUrl": "https://github.com/freeappstore-online/lingualisten/actions/runs/50057947289"
+              }
+            }
+          ],
+          "provenance": {
+            "origin": "model",
+            "profileId": "opus-mt-en-zh-xenova-046f55a-q8-v1",
+            "segmentation": "source-clauses-v1",
+            "review": "unreviewed",
+            "sourceSha256": "4ea6d285795ff1919887dcdd393d344f1c9e37e480c3b0fd87e4fb4989892132",
+            "sourceEditionSha256": "89bff96b2ddb4e873e137c0fec48f71f6c6ccb5c93ea66058d03b82d91fbbb9c",
+            "targetSha256": "bda2ff7aaa7fe304eb0955a1469d1b212759d5bc832fe78a1d201eeafb99fb5e",
+            "runUrl": "https://github.com/freeappstore-online/lingualisten/actions/runs/50057947289"
+          }
+        },
+        "7": {
+          "sourceText": "“Good-day, Little Red-Cap,” said he.",
+          "targetText": "“欢迎光临,”小红帽,他说他。",
+          "supersededTargetText": "他说:“小红帽,你好”。",
+          "parts": [
+            {
+              "source": "“Good-day,",
+              "target": "“欢迎光临,",
+              "version": {
+                "id": "model:de707d22-81e9-4ba7-9540-7640bac23cd4",
+                "contentHash": "0c8ba631aeb29c185a9a58db027eb2fefae7913942612d9a13c9ef9fe6a5bb41",
+                "runUrl": "https://github.com/freeappstore-online/lingualisten/actions/runs/50057947289"
+              }
+            },
+            {
+              "source": "Little Red-Cap,”",
+              "target": "”小红帽,",
+              "version": {
+                "id": "model:52f279e0-b503-4727-9c9b-9c31882489dd",
+                "contentHash": "ba33f013a5a9118d05f3c011754d5305d0cde79850389f70deb517781448edaf",
+                "runUrl": "https://github.com/freeappstore-online/lingualisten/actions/runs/50057947289"
+              }
+            },
+            {
+              "source": "said he.",
+              "target": "他说他。",
+              "version": {
+                "id": "model:851b50cb-51fa-4eb6-a096-b89d71d592c0",
+                "contentHash": "eaff2c98a23d39da3bdffc36ac79e82ac5b490b771ba529f5ba071e5b6d09dfb",
+                "runUrl": "https://github.com/freeappstore-online/lingualisten/actions/runs/50057947289"
+              }
+            }
+          ],
+          "provenance": {
+            "origin": "model",
+            "profileId": "opus-mt-en-zh-xenova-046f55a-q8-v1",
+            "segmentation": "source-clauses-v1",
+            "review": "unreviewed",
+            "sourceSha256": "a48458e7d4462ec3b2a7d69e0a1fd8e37ad0516a838078b2984c6e868d585eb1",
+            "sourceEditionSha256": "89bff96b2ddb4e873e137c0fec48f71f6c6ccb5c93ea66058d03b82d91fbbb9c",
+            "targetSha256": "cff0c4dc6c77c0ac08a07f8d4d659b73cb1913cdba76d7173a271dc4f3536177",
+            "runUrl": "https://github.com/freeappstore-online/lingualisten/actions/runs/50057947289"
+          }
+        },
+        "8": {
+          "sourceText": "“Thank you kindly, wolf.”",
+          "targetText": "“谢谢你的热情,狼群。”",
+          "supersededTargetText": "“谢谢你,狼。",
+          "parts": [
+            {
+              "source": "“Thank you kindly,",
+              "target": "“谢谢你的热情,",
+              "version": {
+                "id": "model:08b4e429-8c20-4610-8071-ae63938aa98e",
+                "contentHash": "f88646f8a7515899185c265fbb2d10e08ec5e6ac009de92c27f31089f4f581d0",
+                "runUrl": "https://github.com/freeappstore-online/lingualisten/actions/runs/50057947289"
+              }
+            },
+            {
+              "source": "wolf.”",
+              "target": "狼群。”",
+              "version": {
+                "id": "model:8e79dc2b-7830-44f6-aa0c-ead68d23c484",
+                "contentHash": "377bac5936fd6c1103e5487470e73cfebca12b6edc97beb9d0c49b7f4c8ce3fa",
+                "runUrl": "https://github.com/freeappstore-online/lingualisten/actions/runs/50057947289"
+              }
+            }
+          ],
+          "provenance": {
+            "origin": "model",
+            "profileId": "opus-mt-en-zh-xenova-046f55a-q8-v1",
+            "segmentation": "source-clauses-v1",
+            "review": "unreviewed",
+            "sourceSha256": "1d7734267d4862299de2d13ecb002c37eed2cf1a868bd8b375dd7b1efc1e23ea",
+            "sourceEditionSha256": "89bff96b2ddb4e873e137c0fec48f71f6c6ccb5c93ea66058d03b82d91fbbb9c",
+            "targetSha256": "1376b9b398f204a3cb516c55806b8a98ecbd20f69ff81437558f58277db00885",
+            "runUrl": "https://github.com/freeappstore-online/lingualisten/actions/runs/50057947289"
+          }
+        },
+        "9": {
+          "sourceText": "“Whither away so early, Little Red-Cap?”",
+          "targetText": "\"这么早就走了,小红帽?”",
+          "supersededTargetText": "\"这么早就走了,小红帽\"?",
+          "parts": [
+            {
+              "source": "“Whither away so early,",
+              "target": "\"这么早就走了,",
+              "version": {
+                "id": "model:aa171aa9-d823-469e-85d2-54942404f328",
+                "contentHash": "40e8656793d9cf817a600af3d5ef63a7c18c5690faa5278e3aae5dffb10ec4ec",
+                "runUrl": "https://github.com/freeappstore-online/lingualisten/actions/runs/50057947289"
+              }
+            },
+            {
+              "source": "Little Red-Cap?”",
+              "target": "小红帽?”",
+              "version": {
+                "id": "model:3ad35e8e-a0cd-495e-abd2-e8a3223fa388",
+                "contentHash": "8adeddde49324f9b2f03672400cfdac9c56ebbfd8d9783d76821be38eee60c65",
+                "runUrl": "https://github.com/freeappstore-online/lingualisten/actions/runs/50057947289"
+              }
+            }
+          ],
+          "provenance": {
+            "origin": "model",
+            "profileId": "opus-mt-en-zh-xenova-046f55a-q8-v1",
+            "segmentation": "source-clauses-v1",
+            "review": "unreviewed",
+            "sourceSha256": "8ae17a468deb674e20589ba2354e3cb99b3943bde64f118652495f2d23ef3b3c",
+            "sourceEditionSha256": "89bff96b2ddb4e873e137c0fec48f71f6c6ccb5c93ea66058d03b82d91fbbb9c",
+            "targetSha256": "1d2e3dc68317663cbf72f5b3c67dbbac05b94953e4134bb3682de66cf5596d04",
+            "runUrl": "https://github.com/freeappstore-online/lingualisten/actions/runs/50057947289"
+          }
+        },
+        "12": {
+          "sourceText": "“Cake and wine; yesterday was baking-day, so poor sick grandmother is to have something good, to make her stronger.”",
+          "targetText": "“蛋糕和酒;昨天是烤鸡的一天可怜的祖母 病得要好东西使她更加强大。”",
+          "supersededTargetText": "”昨天,蛋糕和酒在沸腾,所以可怜的祖母病得要好,要让她更强壮。",
+          "parts": [
+            {
+              "source": "“Cake and wine;",
+              "target": "“蛋糕和酒;",
+              "version": {
+                "id": "model:96a5df74-d414-41f6-a445-b73fe9e5145a",
+                "contentHash": "b7f625a06513dfadc7b32cda6be7c847fc6f90fc35133a54ac2127436a0bb2c7",
+                "runUrl": "https://github.com/freeappstore-online/lingualisten/actions/runs/50057947289"
+              }
+            },
+            {
+              "source": "yesterday was baking-day,",
+              "target": "昨天是烤鸡的一天",
+              "version": {
+                "id": "model:d86943dd-abb1-4cfe-9900-9e878505e940",
+                "contentHash": "91533e76e7011a0e375d56ce9eab203fe4c7bc99c1c2643b3983ac6e44da2c1b",
+                "runUrl": "https://github.com/freeappstore-online/lingualisten/actions/runs/50057947289"
+              }
+            },
+            {
+              "source": "so poor sick grandmother is to have something good,",
+              "target": "可怜的祖母 病得要好东西",
+              "version": {
+                "id": "model:2d2b4215-9e55-4e1e-8d55-f3ba2abb4dbd",
+                "contentHash": "69ea6ae2056120f7bf29896ea6f81b4e5518256dbc09b4791c4876fc6ff4fd41",
+                "runUrl": "https://github.com/freeappstore-online/lingualisten/actions/runs/50057947289"
+              }
+            },
+            {
+              "source": "to make her stronger.”",
+              "target": "使她更加强大。”",
+              "version": {
+                "id": "model:80ab3c55-a9b5-4ad6-a5fa-7cc7cbecec27",
+                "contentHash": "c44fee64f21a71b0cb3b8012bf95682c7b0f99e7d7ec0222bc9ab0f2dc65a7d9",
+                "runUrl": "https://github.com/freeappstore-online/lingualisten/actions/runs/50057947289"
+              }
+            }
+          ],
+          "provenance": {
+            "origin": "model",
+            "profileId": "opus-mt-en-zh-xenova-046f55a-q8-v1",
+            "segmentation": "source-clauses-v1",
+            "review": "unreviewed",
+            "sourceSha256": "38cbe9dcb04b99370659c96d43ceacbb1f4ab44f7c56e11f2030f360e3c9a784",
+            "sourceEditionSha256": "89bff96b2ddb4e873e137c0fec48f71f6c6ccb5c93ea66058d03b82d91fbbb9c",
+            "targetSha256": "b86ed6543a11a1cd3222521e8504def1eb8f987f712260ccee72a35c3fc561dd",
+            "runUrl": "https://github.com/freeappstore-online/lingualisten/actions/runs/50057947289"
+          }
+        },
+        "19": {
+          "sourceText": "I believe, too, that you do not hear how sweetly the little birds are singing; you walk gravely along as if you were going to school, while everything else out here in the wood is merry.”",
+          "targetText": "我相信,我必须...也这样你听不见小鸟唱得多么甜美你走得很严肃,好像你要去上学林子里的一切都是快乐的。”",
+          "supersededTargetText": "我也相信,你听不到小鸟唱得多么甜美,你走得很认真,好像你上学一样,而外面的木头里的一切却都很好。”",
+          "parts": [
+            {
+              "source": "I believe,",
+              "target": "我相信,我必须...",
+              "version": {
+                "id": "model:16ecd9b4-1917-41b5-b10a-93b941a35701",
+                "contentHash": "92360f9411da2cb477b44303f9c39cd0b1f2d2546a671ae58000fe1b77c67f19",
+                "runUrl": "https://github.com/freeappstore-online/lingualisten/actions/runs/50057947289"
+              }
+            },
+            {
+              "source": "too,",
+              "target": "也这样",
+              "version": {
+                "id": "model:db951325-0c6b-477f-89ae-10a0f614d7e6",
+                "contentHash": "e513c5261dd05706311698fb139e94fc170f1ed2498a7dd0d5cdeb3dfbf90b01",
+                "runUrl": "https://github.com/freeappstore-online/lingualisten/actions/runs/50057947289"
+              }
+            },
+            {
+              "source": "that you do not hear how sweetly the little birds are singing;",
+              "target": "你听不见小鸟唱得多么甜美",
+              "version": {
+                "id": "model:587459ad-0f3c-4f04-9a2d-0a14f0ca9542",
+                "contentHash": "8b11ff82cb4e2c924b56b2f810abf22d80f7409b3c1c32297869448ddf64bfd6",
+                "runUrl": "https://github.com/freeappstore-online/lingualisten/actions/runs/50057947289"
+              }
+            },
+            {
+              "source": "you walk gravely along as if you were going to school,",
+              "target": "你走得很严肃,好像你要去上学",
+              "version": {
+                "id": "model:30454af3-9176-434b-9e9a-c28e781608e3",
+                "contentHash": "52a9e0b683bccd8b7c28adeb58637fea4b9ec2bcfa01fd937684b93fbf6968d2",
+                "runUrl": "https://github.com/freeappstore-online/lingualisten/actions/runs/50057947289"
+              }
+            },
+            {
+              "source": "while everything else out here in the wood is merry.”",
+              "target": "林子里的一切都是快乐的。”",
+              "version": {
+                "id": "model:06b0d509-acbe-4f7d-a8ba-1a4240235abe",
+                "contentHash": "c3454c3e851ecd4f1fe8aaf8a2ee8b0ec4f4eceb2aecf69fbaf01668425e86f3",
+                "runUrl": "https://github.com/freeappstore-online/lingualisten/actions/runs/50057947289"
+              }
+            }
+          ],
+          "provenance": {
+            "origin": "model",
+            "profileId": "opus-mt-en-zh-xenova-046f55a-q8-v1",
+            "segmentation": "source-clauses-v1",
+            "review": "unreviewed",
+            "sourceSha256": "0fefde0bc8bd172218a5f011985c40ba103c6d4197cdab23cf6ff4e0244e08ff",
+            "sourceEditionSha256": "89bff96b2ddb4e873e137c0fec48f71f6c6ccb5c93ea66058d03b82d91fbbb9c",
+            "targetSha256": "3da7209392469e3fbd802684093844abba21c0d9b7063517966c79ea97267663",
+            "runUrl": "https://github.com/freeappstore-online/lingualisten/actions/runs/50057947289"
+          }
+        },
+        "20": {
+          "sourceText": "Little Red-Cap raised her eyes, and when she saw the sunbeams dancing here and there through the trees, and pretty flowers growing everywhere, she thought, “Suppose I take grandmother a fresh nosegay; that would please her too.",
+          "targetText": "小红帽抬起她的眼睛当她看到太阳光 跳着舞 从树上跳着和美丽的花 到处都在生长,她觉得“假设我给祖母带了新鲜鼻罩;那样她也会高兴的",
+          "supersededTargetText": "她看到阳光光照着树上跳舞, 花朵到处长着, 她想:“我给祖母买个新鲜的鼻子,",
+          "parts": [
+            {
+              "source": "Little Red-Cap raised her eyes,",
+              "target": "小红帽抬起她的眼睛",
+              "version": {
+                "id": "model:3aa1084a-506c-4907-b5c8-b2e3abf2fc64",
+                "contentHash": "5f69dfa6906f8b34bbee85c04ba8a4b591f174be7dd44b9d0f946a443ba1ca97",
+                "runUrl": "https://github.com/freeappstore-online/lingualisten/actions/runs/50057947289"
+              }
+            },
+            {
+              "source": "and when she saw the sunbeams dancing here and there through the trees,",
+              "target": "当她看到太阳光 跳着舞 从树上跳着",
+              "version": {
+                "id": "model:af6a94df-1a90-4b42-9a76-cc629d9bfbdb",
+                "contentHash": "1583e419b25b9872f8a7f2ada30b6e8f06da748d50a9644ec44b0fcf2891b3d4",
+                "runUrl": "https://github.com/freeappstore-online/lingualisten/actions/runs/50057947289"
+              }
+            },
+            {
+              "source": "and pretty flowers growing everywhere,",
+              "target": "和美丽的花 到处都在生长,",
+              "version": {
+                "id": "model:5fe3ed94-5202-464d-96f4-bf74eb3b41cb",
+                "contentHash": "de7a04bf0a350520daef309db9f3de3d4bf11a6807b56d050a53523146af1bd7",
+                "runUrl": "https://github.com/freeappstore-online/lingualisten/actions/runs/50057947289"
+              }
+            },
+            {
+              "source": "she thought,",
+              "target": "她觉得",
+              "version": {
+                "id": "model:26060683-caa3-455d-9404-2bd38771fb59",
+                "contentHash": "fbd14de3587fc48a5ceca7a5893378f32522dc435f93ee81d76b727e89c03cda",
+                "runUrl": "https://github.com/freeappstore-online/lingualisten/actions/runs/50057947289"
+              }
+            },
+            {
+              "source": "“Suppose I take grandmother a fresh nosegay;",
+              "target": "“假设我给祖母带了新鲜鼻罩;",
+              "version": {
+                "id": "model:e13b6d40-a73f-45ae-aa35-cc6f85a1adca",
+                "contentHash": "10183057a853c3161e2497585eabdfab9534c4c8e7e8821eb2654de9390b487a",
+                "runUrl": "https://github.com/freeappstore-online/lingualisten/actions/runs/50057947289"
+              }
+            },
+            {
+              "source": "that would please her too.",
+              "target": "那样她也会高兴的",
+              "version": {
+                "id": "model:cb73bd24-a7a7-4966-a334-091349ebbcde",
+                "contentHash": "516cfc7688f2f4fb3e831f6834bc9e0142e802f39ecf63f3b89817d5cecbd76b",
+                "runUrl": "https://github.com/freeappstore-online/lingualisten/actions/runs/50057947289"
+              }
+            }
+          ],
+          "provenance": {
+            "origin": "model",
+            "profileId": "opus-mt-en-zh-xenova-046f55a-q8-v1",
+            "segmentation": "source-clauses-v1",
+            "review": "unreviewed",
+            "sourceSha256": "d86dad886b888de56b7b7ccf2808780eac45edcec982f9fe61c4514b5b0130f5",
+            "sourceEditionSha256": "89bff96b2ddb4e873e137c0fec48f71f6c6ccb5c93ea66058d03b82d91fbbb9c",
+            "targetSha256": "fa711f1408adae591808b7846c124644f1d52992c22d3128d0578820893887a6",
+            "runUrl": "https://github.com/freeappstore-online/lingualisten/actions/runs/50057947289"
+          }
+        },
+        "54": {
+          "sourceText": "Then just as he was going to fire at him, it occurred to him that the wolf might have devoured the grandmother, and that she might still be saved, so he did not fire, but took a pair of scissors, and began to cut open the stomach of the sleeping wolf.",
+          "targetText": "然后当他要向他开火时他以为狼吃了她的祖母并且说她或许仍能得救,故他没有开火,却拿了一把剪刀开始割开睡狼的胃",
+          "supersededTargetText": "然后当他要向他开火时,他想到狼可能已经吃了她的祖母,她可能仍然被拯救,所以他没有开火,而是拿了一把剪刀,开始割开睡狼的胃。",
+          "parts": [
+            {
+              "source": "Then just as he was going to fire at him,",
+              "target": "然后当他要向他开火时",
+              "version": {
+                "id": "model:974d68ef-38b6-4364-99ce-67348414d47f",
+                "contentHash": "a354403cd86acca9684cf9040c0d1b068a369df3f7676a9e398aaa97a7072965",
+                "runUrl": "https://github.com/freeappstore-online/lingualisten/actions/runs/50057947289"
+              }
+            },
+            {
+              "source": "it occurred to him that the wolf might have devoured the grandmother,",
+              "target": "他以为狼吃了她的祖母",
+              "version": {
+                "id": "model:0c0d998b-a044-4738-b05e-cd8702e12504",
+                "contentHash": "5c67ed4b0f2001bf5c16fb2ae3463c3cfc8a087e5686d8c3d253b5ae57b99ac5",
+                "runUrl": "https://github.com/freeappstore-online/lingualisten/actions/runs/50057947289"
+              }
+            },
+            {
+              "source": "and that she might still be saved,",
+              "target": "并且说她或许仍能得救,",
+              "version": {
+                "id": "model:f4bfb33b-b7bf-4b86-8e36-bb21c458b282",
+                "contentHash": "91836aed69d7c2210e60bb02eaaaeabea8889d4619d25a80e3d7e4a962a44525",
+                "runUrl": "https://github.com/freeappstore-online/lingualisten/actions/runs/50057947289"
+              }
+            },
+            {
+              "source": "so he did not fire,",
+              "target": "故他没有开火,",
+              "version": {
+                "id": "model:408a9b61-fd61-470e-a9e7-0232be851d6d",
+                "contentHash": "cf9a86e82ffc8a3b456790c5bb04d9767d4307ff64e9c5b5a96a7744d177c33b",
+                "runUrl": "https://github.com/freeappstore-online/lingualisten/actions/runs/50057947289"
+              }
+            },
+            {
+              "source": "but took a pair of scissors,",
+              "target": "却拿了一把剪刀",
+              "version": {
+                "id": "model:bd903e68-7ac8-4f43-a8e4-af3ccf7576f9",
+                "contentHash": "a393c9b130bdd579d26d2c1845f05f0f1d25847aafb25fb5f8e7c9be1f12d5f3",
+                "runUrl": "https://github.com/freeappstore-online/lingualisten/actions/runs/50057947289"
+              }
+            },
+            {
+              "source": "and began to cut open the stomach of the sleeping wolf.",
+              "target": "开始割开睡狼的胃",
+              "version": {
+                "id": "model:e2226384-222f-43a2-8c5d-4b06b2de2abc",
+                "contentHash": "45033adbfae8c1bb767db7f653072355e41cd4eb3b3ef24c9ce3800589b16d01",
+                "runUrl": "https://github.com/freeappstore-online/lingualisten/actions/runs/50057947289"
+              }
+            }
+          ],
+          "provenance": {
+            "origin": "model",
+            "profileId": "opus-mt-en-zh-xenova-046f55a-q8-v1",
+            "segmentation": "source-clauses-v1",
+            "review": "unreviewed",
+            "sourceSha256": "adb2d1a38641c0318bbdd476f1a9989fcff141db317f00edbf69422b736262a1",
+            "sourceEditionSha256": "89bff96b2ddb4e873e137c0fec48f71f6c6ccb5c93ea66058d03b82d91fbbb9c",
+            "targetSha256": "9e3c4bb090f276350c7a76d79752e476194e01add82318469ef7b3c2dc533bc4",
+            "runUrl": "https://github.com/freeappstore-online/lingualisten/actions/runs/50057947289"
+          }
+        },
+        "57": {
+          "sourceText": "Red-Cap, however, quickly fetched great stones with which they filled the wolf’s body, and when he awoke, he wanted to run away, but the stones were so heavy that he fell down at once, and fell dead.",
+          "targetText": "红帽不过迅速取出大石,用它填满狼的躯体,当他大叫时他想逃跑,我.....石头太重了,他立刻就倒下了死而无归",
+          "supersededTargetText": "红帽侠很快地拿起大石头, 装满狼的身躯, 当他大叫时, 他想逃跑,",
+          "parts": [
+            {
+              "source": "Red-Cap,",
+              "target": "红帽",
+              "version": {
+                "id": "model:0827c72c-e7cf-4c75-bb8b-437e71e073c3",
+                "contentHash": "e8dd48fadd0f8601eb3c41d0fb1c476a09685ae93987df16ca10b13822da3e65",
+                "runUrl": "https://github.com/freeappstore-online/lingualisten/actions/runs/50057947289"
+              }
+            },
+            {
+              "source": "however,",
+              "target": "不过",
+              "version": {
+                "id": "model:69e9f59b-c640-4756-9a72-aa737984ecd8",
+                "contentHash": "13bbb2d98b34c3f85bd8893fc07940a2eea8bcfd09c2e525bec6f8276f7fe987",
+                "runUrl": "https://github.com/freeappstore-online/lingualisten/actions/runs/50057947289"
+              }
+            },
+            {
+              "source": "quickly fetched great stones with which they filled the wolf’s body,",
+              "target": "迅速取出大石,用它填满狼的躯体,",
+              "version": {
+                "id": "model:256abfb9-efaf-4f01-8712-5374620642d0",
+                "contentHash": "5bc2ee56dc343d7e2a0a37eb9a006721d839d1b786b09ebebe336babbde68dfa",
+                "runUrl": "https://github.com/freeappstore-online/lingualisten/actions/runs/50057947289"
+              }
+            },
+            {
+              "source": "and when he awoke,",
+              "target": "当他大叫时",
+              "version": {
+                "id": "model:a23d8c37-6535-42cd-af95-3e2c82d79b6c",
+                "contentHash": "e8e6db4fa572c6d2013cd1bf8c84eab418db06ce7dcb4daef4f09c66dfa7f40f",
+                "runUrl": "https://github.com/freeappstore-online/lingualisten/actions/runs/50057947289"
+              }
+            },
+            {
+              "source": "he wanted to run away,",
+              "target": "他想逃跑,我.....",
+              "version": {
+                "id": "model:9467ff08-b6db-41ae-8c8a-91719d30dc5d",
+                "contentHash": "e533b91cfb1ef379c886d76ab3eff58d79ff5906834ed4040e10e5d37086bc18",
+                "runUrl": "https://github.com/freeappstore-online/lingualisten/actions/runs/50057947289"
+              }
+            },
+            {
+              "source": "but the stones were so heavy that he fell down at once,",
+              "target": "石头太重了,他立刻就倒下了",
+              "version": {
+                "id": "model:7f103885-2769-4904-a0a5-561a3a7772f6",
+                "contentHash": "19c69c9be0d407cbeaccdfbc87c9dcb236f1133519963ad3b1f90ac3fae2cfb0",
+                "runUrl": "https://github.com/freeappstore-online/lingualisten/actions/runs/50057947289"
+              }
+            },
+            {
+              "source": "and fell dead.",
+              "target": "死而无归",
+              "version": {
+                "id": "model:ec55734f-2d23-4010-8664-5ce5f3310c00",
+                "contentHash": "8b43558940ffd797f0dca407d89349f9db5f06da6444ccf16e3636a78b5245bd",
+                "runUrl": "https://github.com/freeappstore-online/lingualisten/actions/runs/50057947289"
+              }
+            }
+          ],
+          "provenance": {
+            "origin": "model",
+            "profileId": "opus-mt-en-zh-xenova-046f55a-q8-v1",
+            "segmentation": "source-clauses-v1",
+            "review": "unreviewed",
+            "sourceSha256": "7f15dbef789293406422a3018c094ede00d3eddf7fa2a8fb5dfc2edcdbb79bca",
+            "sourceEditionSha256": "89bff96b2ddb4e873e137c0fec48f71f6c6ccb5c93ea66058d03b82d91fbbb9c",
+            "targetSha256": "750a5cfc8c313b01a8be1794f71d2dee7ca0f27315cb5abb3d060f678f61f9d4",
+            "runUrl": "https://github.com/freeappstore-online/lingualisten/actions/runs/50057947289"
+          }
+        },
+        "59": {
+          "sourceText": "The huntsman drew off the wolf’s skin and went home with it; the grandmother ate the cake and drank the wine which Red-Cap had brought, and revived, but Red-Cap thought to herself, “As long as I live, I will never by myself leave the path, to run into the wood, when my mother has forbidden me to do so.”",
+          "targetText": "猎人从狼的皮肤上拔下来,然后带着它回家;奶奶吃了蛋糕 喝了红帽子带的酒并且复活,但Red -Cap 自己想着“只要我活着,我永远不会离开这条路跑进树林里我妈妈禁止我这样做。”",
+          "supersededTargetText": "猎人从狼的皮肤上抽出,然后带着它回家;祖母吃了蛋糕,喝了红帽子带回来的酒,然后复活了,但红帽子却对自己说 : “ 只要我活着,我就不会独自离开这条道路,跑进树林里,而我妈妈禁止我这么做。 ”",
+          "parts": [
+            {
+              "source": "The huntsman drew off the wolf’s skin and went home with it;",
+              "target": "猎人从狼的皮肤上拔下来,然后带着它回家;",
+              "version": {
+                "id": "model:fe6b7cf3-2e97-4fbc-9f40-5cbac2cf2cc9",
+                "contentHash": "97a8e094a8da849df1764915b01806d81aacb53c7e69e6ce9186f2c0ff400212",
+                "runUrl": "https://github.com/freeappstore-online/lingualisten/actions/runs/50057947289"
+              }
+            },
+            {
+              "source": "the grandmother ate the cake and drank the wine which Red-Cap had brought,",
+              "target": "奶奶吃了蛋糕 喝了红帽子带的酒",
+              "version": {
+                "id": "model:c7589710-8fae-427b-b979-d7b2139c74f3",
+                "contentHash": "e457c8a59c4af29846864b443875b1b5843469a4eeff7b7804f264371e1aaf33",
+                "runUrl": "https://github.com/freeappstore-online/lingualisten/actions/runs/50057947289"
+              }
+            },
+            {
+              "source": "and revived,",
+              "target": "并且复活,",
+              "version": {
+                "id": "model:71888ae7-2293-410f-9990-6dd84a0157e5",
+                "contentHash": "a1ab43721010854cf7c57671393517b8fa48692aebd3fde28d043ec6d846caa1",
+                "runUrl": "https://github.com/freeappstore-online/lingualisten/actions/runs/50057947289"
+              }
+            },
+            {
+              "source": "but Red-Cap thought to herself,",
+              "target": "但Red -Cap 自己想着",
+              "version": {
+                "id": "model:69210b3f-f5c2-4018-9d74-a1853d7d9d78",
+                "contentHash": "75a5d93dbf2e2c2c0b4a5b63275f3e9cc1c29cb41875427b32ca2e9b2e2194b6",
+                "runUrl": "https://github.com/freeappstore-online/lingualisten/actions/runs/50057947289"
+              }
+            },
+            {
+              "source": "“As long as I live,",
+              "target": "“只要我活着,",
+              "version": {
+                "id": "model:5ba9a502-6ba4-4a6a-aa30-48e3e24d393a",
+                "contentHash": "f2e9021b5e08eee2c0a561c71f2c4de50116e8ec274e9fac4cbf473fde7278f2",
+                "runUrl": "https://github.com/freeappstore-online/lingualisten/actions/runs/50057947289"
+              }
+            },
+            {
+              "source": "I will never by myself leave the path,",
+              "target": "我永远不会离开这条路",
+              "version": {
+                "id": "model:76b6c6d7-ae05-4563-bd4f-07069af8c8d2",
+                "contentHash": "d39d2f4b29f8c8d522d464c662962c858058684180ce21d68ac84a49325cea89",
+                "runUrl": "https://github.com/freeappstore-online/lingualisten/actions/runs/50057947289"
+              }
+            },
+            {
+              "source": "to run into the wood,",
+              "target": "跑进树林里",
+              "version": {
+                "id": "model:5d9a1a35-f25f-4f32-89c9-ba3c8ddc1eb8",
+                "contentHash": "b26656883995bdbb849fe6440b109f288824e338a0fc25c858096c625464d8f7",
+                "runUrl": "https://github.com/freeappstore-online/lingualisten/actions/runs/50057947289"
+              }
+            },
+            {
+              "source": "when my mother has forbidden me to do so.”",
+              "target": "我妈妈禁止我这样做。”",
+              "version": {
+                "id": "model:c827efc1-308f-4948-9abe-7ef99a00504f",
+                "contentHash": "0e390014b21ca0d95b4ef568667d50c07df4f8d6bfb8a37ffdc2880e9056e0e4",
+                "runUrl": "https://github.com/freeappstore-online/lingualisten/actions/runs/50057947289"
+              }
+            }
+          ],
+          "provenance": {
+            "origin": "model",
+            "profileId": "opus-mt-en-zh-xenova-046f55a-q8-v1",
+            "segmentation": "source-clauses-v1",
+            "review": "unreviewed",
+            "sourceSha256": "08b47449e4d9afe9f1326868b8b4b49fcc5629575998323c558155f6b5b946d4",
+            "sourceEditionSha256": "89bff96b2ddb4e873e137c0fec48f71f6c6ccb5c93ea66058d03b82d91fbbb9c",
+            "targetSha256": "5f8324e1befc4ff99371f1370c075b65a505341170dd2d63eaa7a680ddb0b158",
+            "runUrl": "https://github.com/freeappstore-online/lingualisten/actions/runs/50057947289"
+          }
+        },
+        "60": {
+          "sourceText": "* * * * * * * It is also related that once when Red-Cap was again taking cakes to the old grandmother, another wolf spoke to her, and tried to entice her from the path.",
+          "targetText": "* * * * * * * * * 也与以下情况有关:当Red-Cap再次拿蛋糕给老祖母时,另一只狼跟她说话并试图引诱她离开这条道路。",
+          "supersededTargetText": "* * * * * * * * * 也与此有关,当Red-Cap再次拿蛋糕给老祖母时,另一只狼又跟她说话,试图引诱她离开这条路。",
+          "parts": [
+            {
+              "source": "* * * * * * * It is also related that once when Red-Cap was again taking cakes to the old grandmother,",
+              "target": "* * * * * * * * * 也与以下情况有关:当Red-Cap再次拿蛋糕给老祖母时,",
+              "version": {
+                "id": "model:7137de8f-b347-45f7-859c-01985b252238",
+                "contentHash": "c3c3914e350f0c88b35b6e7b07a730d9f3443d5b25b1f85cce6341fd9f429a98",
+                "runUrl": "https://github.com/freeappstore-online/lingualisten/actions/runs/50057947289"
+              }
+            },
+            {
+              "source": "another wolf spoke to her,",
+              "target": "另一只狼跟她说话",
+              "version": {
+                "id": "model:57a68f40-b850-4a63-b146-71bd75d6aada",
+                "contentHash": "5ccf75da3d604802ece7c2a8fd8a1c2595420ed975517fd127c87b2754969d2f",
+                "runUrl": "https://github.com/freeappstore-online/lingualisten/actions/runs/50057947289"
+              }
+            },
+            {
+              "source": "and tried to entice her from the path.",
+              "target": "并试图引诱她离开这条道路。",
+              "version": {
+                "id": "model:0ea5e525-0987-40ac-88ee-c7dfa865b51a",
+                "contentHash": "ec79448757606eb51cce3a5b17c8805e73b11e8e3fc21f6e78fd5aa5ed3cb7ac",
+                "runUrl": "https://github.com/freeappstore-online/lingualisten/actions/runs/50057947289"
+              }
+            }
+          ],
+          "provenance": {
+            "origin": "model",
+            "profileId": "opus-mt-en-zh-xenova-046f55a-q8-v1",
+            "segmentation": "source-clauses-v1",
+            "review": "unreviewed",
+            "sourceSha256": "def51713c39eb0e05dd3fae1c0232b0c8060eaf8e00f63398a3ec5d0b78f8d8c",
+            "sourceEditionSha256": "89bff96b2ddb4e873e137c0fec48f71f6c6ccb5c93ea66058d03b82d91fbbb9c",
+            "targetSha256": "54e4be977598d8fe38940ea795c902989099f04c749cee404da560604fe5e6b0",
+            "runUrl": "https://github.com/freeappstore-online/lingualisten/actions/runs/50057947289"
+          }
+        },
+        "61": {
+          "sourceText": "Red-Cap, however, was on her guard, and went straight forward on her way, and told her grandmother that she had met the wolf, and that he had said “good-morning” to her, but with such a wicked look in his eyes, that if they had not been on the public road she was certain he would have eaten her up.",
+          "targetText": "红帽不过是在她的守卫下并且直奔前方,告诉她的祖母 她遇到了狼他对她说:祝你们平安!却眼神如此邪恶如果他们没上过公路 她肯定他会把她吃掉",
+          "supersededTargetText": "但是,Red-Cap在她的面前,她直接走在路上,告诉她的祖母,她见过那匹狼,他对她说“好梦”,但他的眼睛却长得那么坏,如果她们不在公共道路上,她肯定会把她吃掉。",
+          "parts": [
+            {
+              "source": "Red-Cap,",
+              "target": "红帽",
+              "version": {
+                "id": "model:f38bbe8f-be25-458f-93cd-647394048d16",
+                "contentHash": "85a84f75c84b5e664da35f0402bfef8f426c7dc475e690646208c5cb363cbf99",
+                "runUrl": "https://github.com/freeappstore-online/lingualisten/actions/runs/50057947289"
+              }
+            },
+            {
+              "source": "however,",
+              "target": "不过",
+              "version": {
+                "id": "model:0712e7ce-e059-4e58-ba12-f68fc1a7f952",
+                "contentHash": "78d77074ae7fb146d85034375f827dc662ab37a72bc8173becc55edc8743def1",
+                "runUrl": "https://github.com/freeappstore-online/lingualisten/actions/runs/50057947289"
+              }
+            },
+            {
+              "source": "was on her guard,",
+              "target": "是在她的守卫下",
+              "version": {
+                "id": "model:22df36f2-3078-43f1-a0be-8a960a02f88c",
+                "contentHash": "7f5bfef176a0189bb2c5e1c8e7ccaa789856a3f6bd1680b06a864ba4b87e5bd8",
+                "runUrl": "https://github.com/freeappstore-online/lingualisten/actions/runs/50057947289"
+              }
+            },
+            {
+              "source": "and went straight forward on her way,",
+              "target": "并且直奔前方,",
+              "version": {
+                "id": "model:97b5b7f6-09f3-42b9-aa75-845e0dc9395f",
+                "contentHash": "7466b92859aa952d9eea8a0bf2b171557ba5408f313c35df7a28c79d07dda440",
+                "runUrl": "https://github.com/freeappstore-online/lingualisten/actions/runs/50057947289"
+              }
+            },
+            {
+              "source": "and told her grandmother that she had met the wolf,",
+              "target": "告诉她的祖母 她遇到了狼",
+              "version": {
+                "id": "model:2db3a692-2f26-42ab-9a86-21ce50b4fa1c",
+                "contentHash": "ad62b54f50e4b99932ae7f7b718dc6028e8f6f594ed5be62ca478866b87cb97c",
+                "runUrl": "https://github.com/freeappstore-online/lingualisten/actions/runs/50057947289"
+              }
+            },
+            {
+              "source": "and that he had said “good-morning” to her,",
+              "target": "他对她说:祝你们平安!",
+              "version": {
+                "id": "model:0ce7ee67-005b-4ad2-8570-8826f3107817",
+                "contentHash": "4b5f1afa226f21243b7aebac702851a763b6b784b29cb611be7ea24a4258b5ed",
+                "runUrl": "https://github.com/freeappstore-online/lingualisten/actions/runs/50057947289"
+              }
+            },
+            {
+              "source": "but with such a wicked look in his eyes,",
+              "target": "却眼神如此邪恶",
+              "version": {
+                "id": "model:6c4df9ff-dd52-4566-bc22-7172ddb85196",
+                "contentHash": "72f6b0631bd05a37241ff90c6ab628ae49780fb568c91177418e5086a5e03d5b",
+                "runUrl": "https://github.com/freeappstore-online/lingualisten/actions/runs/50057947289"
+              }
+            },
+            {
+              "source": "that if they had not been on the public road she was certain he would have eaten her up.",
+              "target": "如果他们没上过公路 她肯定他会把她吃掉",
+              "version": {
+                "id": "model:2036574c-c640-4e74-ad29-1139c12549e2",
+                "contentHash": "6635e042274646ec7643f97a06dc0ca61e57f3e4a9b5a7fc1356a81a07d630db",
+                "runUrl": "https://github.com/freeappstore-online/lingualisten/actions/runs/50057947289"
+              }
+            }
+          ],
+          "provenance": {
+            "origin": "model",
+            "profileId": "opus-mt-en-zh-xenova-046f55a-q8-v1",
+            "segmentation": "source-clauses-v1",
+            "review": "unreviewed",
+            "sourceSha256": "72e6bc582645f1571dc6526e4e53575e40c2fa4e98d80d48968cf37e4f2da920",
+            "sourceEditionSha256": "89bff96b2ddb4e873e137c0fec48f71f6c6ccb5c93ea66058d03b82d91fbbb9c",
+            "targetSha256": "f27425474af358f6661afea182e98feabc373b1be7a1bddf5826450193c10972",
+            "runUrl": "https://github.com/freeappstore-online/lingualisten/actions/runs/50057947289"
+          }
+        },
+        "64": {
+          "sourceText": "But they did not speak, or open the door, so the grey-beard stole twice or thrice round the house, and at last jumped on the roof, intending to wait until Red-Cap went home in the evening, and then to steal after her and devour her in the darkness.",
+          "targetText": "但他们没说话或开门,灰胡子在房子周围偷了两次或三次终于跳到屋顶上打算等到红帽队晚上回家然后偷她之后,在黑暗中吃掉她",
+          "supersededTargetText": "但他们没说话,也没开门, 所以灰胡子在房子周围偷两次,或者三次, 最后跳到屋顶上, 打算等到红帽子晚上回家, 然后偷她,然后在黑暗中把她吞噬。",
+          "parts": [
+            {
+              "source": "But they did not speak,",
+              "target": "但他们没说话",
+              "version": {
+                "id": "model:cd9fc2a7-ff9a-4f1f-8b38-38b7bacf0cc4",
+                "contentHash": "738126a6e989ed926266e756250123706a71aca4c186ff0b0a99bb83a7013c5e",
+                "runUrl": "https://github.com/freeappstore-online/lingualisten/actions/runs/50057947289"
+              }
+            },
+            {
+              "source": "or open the door,",
+              "target": "或开门,",
+              "version": {
+                "id": "model:0c6bf57c-a56d-48e0-800a-e6e994dfd8e0",
+                "contentHash": "1588a3baefe668b0d54138c44aae94a036ae2ac7de49e518df666a6e7e2f641b",
+                "runUrl": "https://github.com/freeappstore-online/lingualisten/actions/runs/50057947289"
+              }
+            },
+            {
+              "source": "so the grey-beard stole twice or thrice round the house,",
+              "target": "灰胡子在房子周围偷了两次或三次",
+              "version": {
+                "id": "model:84629fa9-c8d8-4ddc-b68d-5e6a28843152",
+                "contentHash": "03156541d0ba64bc6b0a96f7d086ec0d73717aca96ee5f06995a728c9b6c8a2d",
+                "runUrl": "https://github.com/freeappstore-online/lingualisten/actions/runs/50057947289"
+              }
+            },
+            {
+              "source": "and at last jumped on the roof,",
+              "target": "终于跳到屋顶上",
+              "version": {
+                "id": "model:24666cf3-c9ee-4e53-bc75-a50eb4d073c3",
+                "contentHash": "315ce42a4b31e73fae06a42a5d69489f01b38aa3d89809050ff6548040a12b26",
+                "runUrl": "https://github.com/freeappstore-online/lingualisten/actions/runs/50057947289"
+              }
+            },
+            {
+              "source": "intending to wait until Red-Cap went home in the evening,",
+              "target": "打算等到红帽队晚上回家",
+              "version": {
+                "id": "model:d3894a08-b07b-43b3-be2a-937d177d378a",
+                "contentHash": "de824f695329aeec16af24cbcc0a1fe95fb9373d7c8177daf0eaa42ec472c300",
+                "runUrl": "https://github.com/freeappstore-online/lingualisten/actions/runs/50057947289"
+              }
+            },
+            {
+              "source": "and then to steal after her and devour her in the darkness.",
+              "target": "然后偷她之后,在黑暗中吃掉她",
+              "version": {
+                "id": "model:a1a956f4-0e2f-475a-b380-b65b1d4ae827",
+                "contentHash": "688fdd6c85d045d75c3b6d331e0857c9e5dad564064367f34d59c1025ff97482",
+                "runUrl": "https://github.com/freeappstore-online/lingualisten/actions/runs/50057947289"
+              }
+            }
+          ],
+          "provenance": {
+            "origin": "model",
+            "profileId": "opus-mt-en-zh-xenova-046f55a-q8-v1",
+            "segmentation": "source-clauses-v1",
+            "review": "unreviewed",
+            "sourceSha256": "3781b676c3436dd3c71eb5cf7b68c1e30dc6f241155da81f54d91a41bfab6459",
+            "sourceEditionSha256": "89bff96b2ddb4e873e137c0fec48f71f6c6ccb5c93ea66058d03b82d91fbbb9c",
+            "targetSha256": "54a15191725a17c40a57b3e2a3e840f0d1d56f372cc0a8cd3b53f4b5a707da19",
+            "runUrl": "https://github.com/freeappstore-online/lingualisten/actions/runs/50057947289"
+          }
+        },
+        "66": {
+          "sourceText": "In front of the house was a great stone trough, so she said to the child, “Take the pail, Red-Cap; I made some sausages yesterday, so carry the water in which I boiled them to the trough.”",
+          "targetText": "在房子前面 是一个伟大的石头槽,于是她对孩子说“拿桶子,红帽;我昨天做了些香肠故你应当将我所煮的水,拿去水中。",
+          "supersededTargetText": "在房子前面有一个巨大的石洞,她对孩子说,“拿桶子,红帽;我昨天做了一些香肠,所以我把水煮到沟里去。”",
+          "parts": [
+            {
+              "source": "In front of the house was a great stone trough,",
+              "target": "在房子前面 是一个伟大的石头槽,",
+              "version": {
+                "id": "model:1b11b2cf-99bb-48ea-b177-56015db4560c",
+                "contentHash": "764b66a0496d420defc798cb959b66e7e50fbc883760b964040577f8553f0539",
+                "runUrl": "https://github.com/freeappstore-online/lingualisten/actions/runs/50057947289"
+              }
+            },
+            {
+              "source": "so she said to the child,",
+              "target": "于是她对孩子说",
+              "version": {
+                "id": "model:6b0aec7d-d87d-4727-9142-91a4dcdb6a99",
+                "contentHash": "9e85126ad97ab4b02c9eb59055b46e6b395457a3a461f459d52b1d7b06c9d028",
+                "runUrl": "https://github.com/freeappstore-online/lingualisten/actions/runs/50057947289"
+              }
+            },
+            {
+              "source": "“Take the pail,",
+              "target": "“拿桶子,",
+              "version": {
+                "id": "model:ec3ca9ac-92e6-4cc5-99f8-bdf9c6c8b1eb",
+                "contentHash": "49a35fa27ae6deb470cc8c4004a8f4a443c30453f6b3ca5053aa45c627c4021e",
+                "runUrl": "https://github.com/freeappstore-online/lingualisten/actions/runs/50057947289"
+              }
+            },
+            {
+              "source": "Red-Cap;",
+              "target": "红帽;",
+              "version": {
+                "id": "model:00235862-0970-465d-a488-fdbfcb56f686",
+                "contentHash": "d8729970d54d450d8f0a1cadadd5ebd8ee7d16409e18616ae6d7d1baef392db8",
+                "runUrl": "https://github.com/freeappstore-online/lingualisten/actions/runs/50057947289"
+              }
+            },
+            {
+              "source": "I made some sausages yesterday,",
+              "target": "我昨天做了些香肠",
+              "version": {
+                "id": "model:3ccfc31f-1f73-42cc-8520-e2659645bf44",
+                "contentHash": "6ce144ad225faa08db699698abbcc4c47e213ceec3e01a20ac2b514fecd12ba8",
+                "runUrl": "https://github.com/freeappstore-online/lingualisten/actions/runs/50057947289"
+              }
+            },
+            {
+              "source": "so carry the water in which I boiled them to the trough.”",
+              "target": "故你应当将我所煮的水,拿去水中。",
+              "version": {
+                "id": "model:e4cbbe8c-058a-42f1-b861-4054753a9993",
+                "contentHash": "787a08e0c1bd6e95959dcf69abe800fcd6b0e294075fba13a972c366fc8fec4a",
+                "runUrl": "https://github.com/freeappstore-online/lingualisten/actions/runs/50057947289"
+              }
+            }
+          ],
+          "provenance": {
+            "origin": "model",
+            "profileId": "opus-mt-en-zh-xenova-046f55a-q8-v1",
+            "segmentation": "source-clauses-v1",
+            "review": "unreviewed",
+            "sourceSha256": "ea75e797aabf338faa19e8ab5015ee01efe3deaa580a6be40e4c0607fba61bc0",
+            "sourceEditionSha256": "89bff96b2ddb4e873e137c0fec48f71f6c6ccb5c93ea66058d03b82d91fbbb9c",
+            "targetSha256": "7874126ad13b6f23ec6b395a869dfec1d36bab1ae4df7b712e063034f571acd9",
+            "runUrl": "https://github.com/freeappstore-online/lingualisten/actions/runs/50057947289"
+          }
+        },
+        "68": {
+          "sourceText": "Then the smell of the sausages reached the wolf, and he sniffed and peeped down, and at last stretched out his neck so far that he could no longer keep his footing and began to slip, and slipped down from the roof straight into the great trough, and was drowned.",
+          "targetText": "然后香肠的味道 到达狼,他嗅了一下,终于拉出他的脖子 以至于他无法保持他的立足点 并开始滑倒顺着从屋顶滑下去,直入大坑,被淹死了,",
+          "supersededTargetText": "香肠的味道到达狼, 他嗅了下来, 偷窥了下来, 最后拉出他的脖子 如此之远,他无法 保持他的脚下,开始滑倒, 从屋顶滑下 直到大槽, 淹死。",
+          "parts": [
+            {
+              "source": "Then the smell of the sausages reached the wolf,",
+              "target": "然后香肠的味道 到达狼,",
+              "version": {
+                "id": "model:99dd9731-9abf-4f0e-89b0-b56384a2eb7d",
+                "contentHash": "a2b524bb0ddfcaf350cbcc1c8910d2a1a2252ced1b258e4e2e21ed56ba6b6fc1",
+                "runUrl": "https://github.com/freeappstore-online/lingualisten/actions/runs/50057947289"
+              }
+            },
+            {
+              "source": "and he sniffed and peeped down,",
+              "target": "他嗅了一下,",
+              "version": {
+                "id": "model:ec812422-19bd-435c-96be-2378cd6d0b65",
+                "contentHash": "3e11afa33974deca7e9662419055bcb26fdf44db8f8ef898befcc975410ffb1d",
+                "runUrl": "https://github.com/freeappstore-online/lingualisten/actions/runs/50057947289"
+              }
+            },
+            {
+              "source": "and at last stretched out his neck so far that he could no longer keep his footing and began to slip,",
+              "target": "终于拉出他的脖子 以至于他无法保持他的立足点 并开始滑倒",
+              "version": {
+                "id": "model:a746e80f-d705-403f-815b-1b4cfc7801dc",
+                "contentHash": "389fa979eeb72c09edd87b1d7c5230383a35357e5e6acc9ce8c439c960d43b62",
+                "runUrl": "https://github.com/freeappstore-online/lingualisten/actions/runs/50057947289"
+              }
+            },
+            {
+              "source": "and slipped down from the roof straight into the great trough,",
+              "target": "顺着从屋顶滑下去,直入大坑,",
+              "version": {
+                "id": "model:ece98274-0459-4bd2-bcd0-6c78eda2a82d",
+                "contentHash": "431bbb1437d1939f130dee24be87109ba44d1e36686e337b20e23e462daedb1f",
+                "runUrl": "https://github.com/freeappstore-online/lingualisten/actions/runs/50057947289"
+              }
+            },
+            {
+              "source": "and was drowned.",
+              "target": "被淹死了,",
+              "version": {
+                "id": "model:362de112-4e2d-40cd-9fab-ae7005417220",
+                "contentHash": "6da447e26e1e9e5c3fedcc0a2a7932fc2950695a4dd883b21bc5576ffac5b7f2",
+                "runUrl": "https://github.com/freeappstore-online/lingualisten/actions/runs/50057947289"
+              }
+            }
+          ],
+          "provenance": {
+            "origin": "model",
+            "profileId": "opus-mt-en-zh-xenova-046f55a-q8-v1",
+            "segmentation": "source-clauses-v1",
+            "review": "unreviewed",
+            "sourceSha256": "9cd50d7866d18bbb74c2afd3b175082f2ef06f5bd7802e3818f3376494b160f2",
+            "sourceEditionSha256": "89bff96b2ddb4e873e137c0fec48f71f6c6ccb5c93ea66058d03b82d91fbbb9c",
+            "targetSha256": "1e2663461879c3e74a6fe7269ed48c5454c0663cfff1c4eced7114ec17459478",
+            "runUrl": "https://github.com/freeappstore-online/lingualisten/actions/runs/50057947289"
           }
         }
       },
