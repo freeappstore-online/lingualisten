@@ -1,4 +1,4 @@
-import { useEffect, useState, useCallback } from "react";
+import { useEffect, useState, useCallback, lazy, Suspense } from "react";
 import { initApp } from "@freeappstore/sdk";
 import {
   type NavItem,
@@ -7,10 +7,10 @@ import {
   useSetting,
   useToast,
 } from "@freeappstore/sdk/ui";
-import { LibraryScreen } from "./screens/LibraryScreen";
-import { PlayerScreen } from "./screens/PlayerScreen";
-import { ProgressScreen } from "./screens/ProgressScreen";
-import { SUPPORTED_LANGUAGES } from "./data/texts";
+import { SUPPORTED_LANGUAGES } from "./data/languages";
+const LibraryScreen = lazy(() => import("./screens/LibraryScreen").then(m => ({ default: m.LibraryScreen })));
+const PlayerScreen = lazy(() => import("./screens/PlayerScreen").then(m => ({ default: m.PlayerScreen })));
+const ProgressScreen = lazy(() => import("./screens/ProgressScreen").then(m => ({ default: m.ProgressScreen })));
 
 // "lingualisten" is replaced by the CLI scaffold or deployment flow with this app's id.
 export const fas = initApp({ appId: "lingualisten" });
@@ -72,10 +72,10 @@ const SETTINGS: SettingDefinition[] = [
 ];
 
 const ABOUT =
-  `LinguaListen plays texts — poems, stories, fables and proverbs — sentence by sentence ` +
-  `in two languages: the one you're learning and the one you know. Tap any sentence to replay ` +
-  `it, adjust speed (0.6×–1.2×) and the pause between sentences. All content and progress are ` +
-  `stored on your device.`;
+  `LinguaListen plays short stories, fables and small texts — one brief passage at a time ` +
+  `in two languages: the one you're learning and the one you know. Tap any passage to replay ` +
+  `it, adjust speed (0.6×–1.2×) and the pause between passages. All content and progress are ` +
+  `stored on your device. Generated narration is used when available, with device voices as a fallback.`;
 
 // Hooks that consume Shell contexts must be rendered below Shell.
 function LanguageWarning() {
@@ -108,6 +108,7 @@ export default function App() {
     <Shell app={fas} appName="LinguaListen" nav={NAV} onNavigate={navigate}
       settings={SETTINGS} about={ABOUT} statusBar={templateId === null}>
       <LanguageWarning />
+      <Suspense fallback={<p className="p-4 text-muted" role="status">Loading short texts…</p>}>
       {templateId !== null ? (
         <PlayerScreen key={templateId} templateId={templateId} onBack={() => navigate("/")} />
       ) : path === "/progress" ? (
@@ -115,6 +116,7 @@ export default function App() {
       ) : (
         <LibraryScreen onSelect={(id) => navigate(`/player/${id}`)} />
       )}
+      </Suspense>
     </Shell>
   );
 }

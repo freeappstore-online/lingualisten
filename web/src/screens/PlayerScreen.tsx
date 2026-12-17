@@ -7,6 +7,8 @@ import {
   buildBilingualText,
   type BilingualText,
 } from "../data/texts";
+import { SourceCredits } from "../components/SourceCredits";
+import { useNarration } from "../narration/useNarration";
 import { useListenSession, type PlayMode } from "../hooks/useListenSession";
 
 // ── Persist helpers ───────────────────────────────────────────────────────────
@@ -69,11 +71,15 @@ export function PlayerScreen({ templateId, onBack }: PlayerScreenProps) {
     [bilingualText]
   );
 
+  const narration = useNarration(sentences, learnLang, knownLang);
+  const hasKnownTranslation = bilingualText?.hasKnownTranslation ?? false;
+  const effectiveMode = hasKnownTranslation ? playMode : "learnOnly";
   const session = useListenSession({
     sentences,
     learnLang,
     knownLang,
-    mode: playMode,
+    mode: effectiveMode,
+    audioClips: narration.clips,
     rate,
     pauseMs,
   });
@@ -99,17 +105,10 @@ export function PlayerScreen({ templateId, onBack }: PlayerScreenProps) {
   }, [session.activeSentenceIndex, session.state]);
 
   const ttsSupported =
-    typeof window !== "undefined" && "speechSynthesis" in window && "SpeechSynthesisUtterance" in window;
+    Object.keys(narration.clips).length > 0 ||
+    (typeof window !== "undefined" && "speechSynthesis" in window && "SpeechSynthesisUtterance" in window);
 
-  const handlePlay = useCallback(() => {
-    if (!ttsSupported) {
-      toast.show("Text-to-speech is not supported in this browser.", {
-        variant: "error",
-      });
-      return;
-    }
-    session.play();
-  }, [session, ttsSupported, toast]);
+  const handlePlay = useCallback(() => session.play(), [session]);
 
   const handleSentenceClick = useCallback(
     (index: number, half: "learn" | "known") => {
@@ -184,14 +183,14 @@ export function PlayerScreen({ templateId, onBack }: PlayerScreenProps) {
             Playback order
           </p>
           <div className="flex flex-wrap gap-2" role="group" aria-label="Playback order">
-            {(["alternating", "reversed", "learnOnly"] as PlayMode[]).map((m) => (
+            {((hasKnownTranslation ? ["alternating", "reversed", "learnOnly"] : ["learnOnly"]) as PlayMode[]).map((m) => (
               <button
                 key={m}
                 onClick={() => setPlayMode(m)}
-                aria-pressed={playMode === m}
+                aria-pressed={effectiveMode === m}
                 className={[
                   "flex min-h-11 items-center gap-1.5 rounded-xl px-3 py-1.5 text-sm font-medium border transition-colors",
-                  playMode === m
+                  effectiveMode === m
                     ? "bg-[var(--accent)] text-white border-[var(--accent)]"
                     : "bg-[var(--paper)] text-[var(--ink)] border-[var(--line)] hover:border-[var(--accent)]",
                 ].join(" ")}
@@ -273,21 +272,27 @@ export function PlayerScreen({ templateId, onBack }: PlayerScreenProps) {
             />
             {learnLabel} (learning)
           </span>
-          <span className="flex items-center gap-1.5">
+          {hasKnownTranslation && <span className="flex items-center gap-1.5">
             <span
               className="inline-block w-2.5 h-2.5 rounded-full bg-[var(--accent)]"
               style={{ opacity: 0.45 }}
               aria-hidden="true"
             />
             {knownLabel} (known)
-          </span>
+          </span>}
         </div>
       </div>
 
+      {!hasKnownTranslation && <p className="mx-4 mb-3 text-sm text-muted">Translation unavailable in {knownLabel}; listen in {learnLabel}.</p>}
+      <p className="mx-4 mb-4 text-sm text-muted" role="status">
+        {narration.loading ? "Checking narration…" : Object.keys(narration.clips).length > 0
+          ? "Generated narration when available; device voice for other passages."
+          : "Device voice · generated narration is not available for these passages yet."}
+      </p>
       {session.error && <p role="alert" className="mx-4 mb-4 rounded-xl bg-danger-soft p-4 text-danger">{session.error}</p>}
 
       {/* Sentence list */}
-      <ol className="flex flex-col gap-2 px-4" aria-label="Text sentences">
+      <ol className="flex flex-col gap-2 px-4" aria-label="Text passages">
         {sentences.map((sentence, i) => {
           const isActive = session.activeSentenceIndex === i && (isPlaying || isPaused);
           const learnActive = isActive && session.activeHalf === "learn";
@@ -318,7 +323,7 @@ export function PlayerScreen({ templateId, onBack }: PlayerScreenProps) {
                   <button
                     onClick={() => handleSentenceClick(i, "learn")}
                     disabled={!ttsSupported}
-                    aria-label={`Replay sentence ${i + 1} in ${learnLabel}. ${sentence.learn}`}
+                    aria-label={`Replay passage ${i + 1} in ${learnLabel}. ${sentence.learn}`}
                     className={[
                       "text-left w-full min-h-11 break-words rounded-xl px-3 py-2 text-sm transition-colors",
                       learnActive
@@ -340,11 +345,11 @@ export function PlayerScreen({ templateId, onBack }: PlayerScreenProps) {
                   </button>
 
                   {/* Known language — hidden in learnOnly mode */}
-                  {playMode !== "learnOnly" && (
+                  {effectiveMode !== "learnOnly" && (
                     <button
                       onClick={() => handleSentenceClick(i, "known")}
                       disabled={!ttsSupported}
-                      aria-label={`Replay sentence ${i + 1} in ${knownLabel}. ${sentence.known}`}
+                      aria-label={`Replay passage ${i + 1} in ${knownLabel}. ${sentence.known}`}
                       className={[
                         "text-left w-full min-h-11 break-words rounded-xl px-3 py-2 text-sm transition-colors",
                         knownActive
@@ -371,6 +376,8 @@ export function PlayerScreen({ templateId, onBack }: PlayerScreenProps) {
           );
         })}
       </ol>
+
+      {template && <SourceCredits template={template} learnLang={learnLang} knownLang={knownLang} />}
 
       {/* ── Sticky playback bar ───────────────────────────────────────────── */}
       <div className="fixed bottom-[calc(18px+env(safe-area-inset-bottom,0px))] left-0 right-0 z-30 flex justify-center pointer-events-none px-4">
@@ -449,7 +456,7 @@ export function PlayerScreen({ templateId, onBack }: PlayerScreenProps) {
             )}
             {session.state === "idle" && (
               <p className="text-sm text-[var(--muted)] truncate">
-                {sentences.length} sentences · tap ▶ to listen
+                {sentences.length} passages · tap ▶ to listen
               </p>
             )}
           </div>

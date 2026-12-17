@@ -111,3 +111,50 @@ it("cancels pending gaps and speech when leaving the player", async () => {
   await tick(5000);
   expect(spoken).toHaveLength(1);
 });
+
+class GeneratedAudio {
+  static instances: GeneratedAudio[] = [];
+  playbackRate = 1;
+  onended: (() => void) | null = null;
+  onerror: (() => void) | null = null;
+  play = vi.fn(async () => {});
+  pause = vi.fn();
+  removeAttribute = vi.fn();
+  constructor(public src: string) { GeneratedAudio.instances.push(this); }
+}
+
+it("plays accepted generated clips and pauses, resumes and cancels them without reviving old audio", async () => {
+  GeneratedAudio.instances = [];
+  vi.stubGlobal("Audio", GeneratedAudio);
+  options.audioClips = { "fr\u0000Bonjour": "https://api.freeappstore.online/clip.mp4" };
+  options.rate = 0.8;
+  await action(() => root.render(<Harness />));
+  await action(() => session.play());
+  const audio = GeneratedAudio.instances[0];
+  expect(audio.src).toContain("clip.mp4");
+  expect(audio.playbackRate).toBe(0.8);
+  expect(spoken).toHaveLength(0);
+  await action(() => session.pause());
+  expect(audio.pause).toHaveBeenCalled();
+  await action(() => session.resume());
+  expect(audio.play).toHaveBeenCalledTimes(2);
+  const lateEnd = audio.onended;
+  await action(() => session.stop());
+  await action(() => lateEnd?.());
+  await tick(3000);
+  expect(session.state).toBe("idle");
+  expect(spoken).toHaveLength(0);
+});
+
+it("falls back to device speech when an accepted audio URL cannot play", async () => {
+  GeneratedAudio.instances = [];
+  vi.stubGlobal("Audio", GeneratedAudio);
+  options.audioClips = { "fr\u0000Bonjour": "https://api.freeappstore.online/clip.mp4" };
+  await action(() => root.render(<Harness />));
+  await action(() => session.play());
+  await action(() => GeneratedAudio.instances[0].onerror?.());
+  expect(spoken.map(s => s.text)).toEqual(["Bonjour"]);
+  expect(session.state).toBe("playing");
+  await action(() => spoken[0].onerror?.({ error: "language-unavailable" }));
+  expect(session.state).toBe("error");
+});

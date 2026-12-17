@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
+import { clipIdentity } from "../narration/useNarration";
 import { LANG_TO_LOCALE, type BilingualSentence } from "../data/texts";
 
 export type PlayMode = "alternating" | "reversed" | "learnOnly";
@@ -9,6 +10,7 @@ export interface ListenSessionOptions {
   mode: PlayMode;
   rate: number;
   pauseMs: number;
+  audioClips?: Record<string, string>;
 }
 export type SessionState = "idle" | "playing" | "paused" | "done" | "error";
 export interface ListenSession {
@@ -39,6 +41,7 @@ export function useListenSession(opts: ListenSessionOptions): ListenSession {
   const releasePause = useRef<(() => void) | null>(null);
   const releasePending = useRef<(() => void) | null>(null);
   const utterance = useRef<SpeechSynthesisUtterance | null>(null);
+  const audio = useRef<HTMLAudioElement | null>(null);
 
   const cancel = useCallback(() => {
     generation.current++;
@@ -48,6 +51,13 @@ export function useListenSession(opts: ListenSessionOptions): ListenSession {
     releasePending.current?.();
     releasePending.current = null;
     utterance.current = null;
+    if (audio.current) {
+      audio.current.onended = null;
+      audio.current.onerror = null;
+      audio.current.pause();
+      audio.current.removeAttribute("src");
+      audio.current = null;
+    }
     if (supported()) {
       window.speechSynthesis.cancel();
       // Some browsers retain the paused flag across cancel().
@@ -65,6 +75,7 @@ export function useListenSession(opts: ListenSessionOptions): ListenSession {
   const speak = (text: string, lang: string, rate: number, run: number) =>
     new Promise<void>((resolve, reject) => {
       if (generation.current !== run) return resolve();
+      if (!supported()) return reject(new Error("No generated narration is ready for this passage, and device speech is unavailable."));
       const current = new SpeechSynthesisUtterance(text);
       current.lang = LANG_TO_LOCALE[lang] ?? lang;
       current.rate = rate;
@@ -82,6 +93,35 @@ export function useListenSession(opts: ListenSessionOptions): ListenSession {
       catch { finish("Speech playback could not start. Try again in a browser with text-to-speech support."); }
     });
 
+  const playPassage = async (text: string, language: string, rate: number, run: number) => {
+    const url = optsRef.current.audioClips?.[clipIdentity(language, text)];
+    if (!url) return speak(text, language, rate, run);
+    try {
+      await new Promise<void>((resolve, reject) => {
+        const current = new Audio(url);
+        current.playbackRate = rate;
+        audio.current = current;
+        const finish = (failure = false) => {
+          if (audio.current !== current) return;
+          current.onended = null;
+          current.onerror = null;
+          current.pause();
+          audio.current = null;
+          releasePending.current = null;
+          failure ? reject(new Error("Narration playback failed")) : resolve();
+        };
+        current.onended = () => finish();
+        current.onerror = () => finish(true);
+        releasePending.current = resolve;
+        void current.play().catch(() => finish(true));
+      });
+    } catch {
+      // Offline/unavailable clips can still be heard through the device's voice.
+      await waitForResume(run);
+      if (generation.current === run) await speak(text, language, rate, run);
+    }
+  };
+
   const delay = (ms: number, run: number) => new Promise<void>((resolve) => {
     if (generation.current !== run) return resolve();
     const timer = setTimeout(() => {
@@ -94,11 +134,6 @@ export function useListenSession(opts: ListenSessionOptions): ListenSession {
   const start = useCallback((replay?: { index: number; half: "learn" | "known" }) => {
     cancel();
     setError(null);
-    if (!supported()) {
-      setError("Text-to-speech is not supported in this browser.");
-      setState("error");
-      return;
-    }
     const run = generation.current;
     setState("playing");
     const sequence = async () => {
@@ -113,7 +148,7 @@ export function useListenSession(opts: ListenSessionOptions): ListenSession {
           const current = optsRef.current;
           setActiveSentenceIndex(i);
           setActiveHalf(half);
-          await speak(sentences[i][half], half === "learn" ? current.learnLang : current.knownLang, current.rate, run);
+          await playPassage(sentences[i][half], half === "learn" ? current.learnLang : current.knownLang, current.rate, run);
           if (generation.current !== run) return;
           await waitForResume(run);
           if (generation.current !== run) return;
@@ -137,12 +172,16 @@ export function useListenSession(opts: ListenSessionOptions): ListenSession {
   }, [start]);
   const pause = useCallback(() => {
     paused.current = true;
-    if (supported()) window.speechSynthesis.pause();
+    if (audio.current) audio.current.pause();
+    else if (supported()) window.speechSynthesis.pause();
     setState("paused");
   }, []);
   const resume = useCallback(() => {
     paused.current = false;
-    if (supported()) window.speechSynthesis.resume();
+    if (audio.current) {
+      const current = audio.current;
+      void current.play().catch(() => { if (audio.current === current) current.onerror?.(new Event("error")); });
+    } else if (supported()) window.speechSynthesis.resume();
     releasePause.current?.();
     releasePause.current = null;
     setState("playing");

@@ -1,0 +1,54 @@
+name: Register short-text narration
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'web/src/data/**'
+      - 'web/src/narration/**'
+      - 'web/scripts/register-narration.mjs'
+      - '.github/workflows/community-narration.yml'
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: Count clips without registering or queueing
+        type: boolean
+        default: false
+permissions:
+  contents: read
+concurrency:
+  group: short-text-narration
+  cancel-in-progress: false
+jobs:
+  register:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write
+      actions: write
+      id-token: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - name: Register voices and queue unique clips
+        env:
+          DRY_RUN: ${{ inputs.dry_run }}
+        run: |
+          options=()
+          if [ "$DRY_RUN" = 'true' ]; then options+=(--dry-run); fi
+          node --experimental-strip-types web/scripts/register-narration.mjs "${options[@]}"
+      - name: Publish set identifiers and redeploy
+        if: always() && inputs.dry_run != true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git diff --quiet web/public/narration.json && exit 0
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add web/public/narration.json
+          git commit -m 'Register short-text narration voice sets'
+          git pull --rebase origin main
+          git push origin main
+          gh workflow run deploy.yml --ref main
