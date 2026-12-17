@@ -1,17 +1,36 @@
-import { useEffect, useState, useCallback, lazy, Suspense } from "react";
+import {
+  useEffect,
+  useState,
+  useCallback,
+  useRef,
+  lazy,
+  Suspense,
+} from "react";
 import { initApp } from "@freeappstore/sdk";
 import {
   type NavItem,
-  type SettingDefinition,
   Shell,
   useSetting,
   useToast,
 } from "@freeappstore/sdk/ui";
-import { SUPPORTED_LANGUAGES } from "./data/languages";
+import { SETTINGS } from "./settings";
 import { LanguageControl } from "./components/LanguageControl";
-const LibraryScreen = lazy(() => import("./screens/LibraryScreen").then(m => ({ default: m.LibraryScreen })));
-const PlayerScreen = lazy(() => import("./screens/PlayerScreen").then(m => ({ default: m.PlayerScreen })));
-const ProgressScreen = lazy(() => import("./screens/ProgressScreen").then(m => ({ default: m.ProgressScreen })));
+const LibraryScreen = lazy(() =>
+  import("./screens/LibraryScreen").then((m) => ({ default: m.LibraryScreen })),
+);
+const PlayerScreen = lazy(() =>
+  import("./screens/PlayerScreen").then((m) => ({ default: m.PlayerScreen })),
+);
+const SettingsScreen = lazy(() =>
+  import("./screens/SettingsScreen").then((m) => ({
+    default: m.SettingsScreen,
+  })),
+);
+const ProgressScreen = lazy(() =>
+  import("./screens/ProgressScreen").then((m) => ({
+    default: m.ProgressScreen,
+  })),
+);
 
 // "lingualisten" is replaced by the CLI scaffold or deployment flow with this app's id.
 export const fas = initApp({ appId: "lingualisten" });
@@ -40,35 +59,15 @@ const NAV: NavItem[] = [
     label: "Library",
     href: "/",
     title: "Library — LinguaListen",
-    icon: <Icon d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20M4 19.5A2.5 2.5 0 0 0 6.5 22H20V2H6.5A2.5 2.5 0 0 0 4 4.5v15z" />,
+    icon: (
+      <Icon d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20M4 19.5A2.5 2.5 0 0 0 6.5 22H20V2H6.5A2.5 2.5 0 0 0 4 4.5v15z" />
+    ),
   },
   {
     label: "Progress",
     href: "/progress",
     title: "Progress — LinguaListen",
     icon: <Icon d="M22 12h-4l-3 9L9 3l-3 9H2" />,
-  },
-];
-
-const LANG_OPTIONS = SUPPORTED_LANGUAGES.map((l) => ({
-  value: l.code,
-  label: l.nativeName,
-}));
-
-const SETTINGS: SettingDefinition[] = [
-  {
-    key: "learnLang",
-    label: "Language I'm learning",
-    type: "select",
-    options: LANG_OPTIONS,
-    default: "fr",
-  },
-  {
-    key: "knownLang",
-    label: "Language I know",
-    type: "select",
-    options: LANG_OPTIONS,
-    default: "en",
   },
 ];
 
@@ -85,15 +84,31 @@ function LanguageWarning() {
   const toast = useToast();
   useEffect(() => {
     if (learnLang === knownLang) {
-      toast.show("Learning and known languages should be different", { variant: "error" });
+      toast.show("Learning and known languages should be different", {
+        variant: "error",
+      });
     }
   }, [learnLang, knownLang, toast]);
   return null;
 }
 
+function settingsReturn() {
+  const value =
+    new URLSearchParams(window.location.search).get("returnTo") ?? "/";
+  return value.startsWith("/") &&
+    !value.startsWith("//") &&
+    !value.startsWith("/settings")
+    ? value
+    : "/";
+}
+
 export default function App() {
+  const positions = useRef<Record<string, number>>({});
+  const [libraryState, setLibraryState] = useState({ query: "", limit: 24 });
   const [path, setPath] = useState(() => window.location.pathname);
   const navigate = useCallback((href: string) => {
+    if (window.location.pathname !== "/settings")
+      positions.current[window.location.pathname] = window.scrollY;
     window.history.pushState({}, "", href);
     setPath(new URL(href, window.location.href).pathname);
   }, []);
@@ -104,25 +119,99 @@ export default function App() {
     return () => window.removeEventListener("popstate", onPop);
   }, []);
 
-  const templateId = path.startsWith("/player/") ? path.slice("/player/".length) : null;
+  useEffect(() => {
+    if (path === "/settings") return;
+    const frame = requestAnimationFrame(() =>
+      window.scrollTo({
+        top: positions.current[path] ?? 0,
+        behavior: "instant",
+      }),
+    );
+    return () => cancelAnimationFrame(frame);
+  }, [path]);
+
+  const returnPath =
+    path === "/settings"
+      ? new URL(settingsReturn(), window.location.origin).pathname
+      : path;
+  const templateId = returnPath.startsWith("/player/")
+    ? returnPath.slice("/player/".length)
+    : null;
+  const returnHref = settingsReturn;
   const openLanguages = () => {
     if (window.location.pathname === "/settings") return;
-    const returnTo = window.location.pathname + window.location.search + window.location.hash;
+    const returnTo =
+      window.location.pathname + window.location.search + window.location.hash;
     navigate(`/settings?returnTo=${encodeURIComponent(returnTo)}`);
   };
   return (
-    <Shell app={fas} appName="LinguaListen" nav={NAV} onNavigate={navigate}
-      headerActions={<LanguageControl onOpen={openLanguages} />}
-      settings={SETTINGS} about={ABOUT} statusBar={templateId === null}>
+    <Shell
+      app={fas}
+      appName="LinguaListen"
+      nav={templateId || path === "/settings" ? [] : NAV}
+      onNavigate={(href) =>
+        href === "/settings" ? openLanguages() : navigate(href)
+      }
+      profileHref="/settings"
+      headerAppearance={false}
+      headerActions={
+        path === "/settings" ? (
+          <button
+            className="grid size-11 place-items-center rounded-full text-ink"
+            aria-label="Close settings"
+            onClick={() => navigate(returnHref())}
+          >
+            ✕
+          </button>
+        ) : (
+          <>
+            {templateId && (
+              <button
+                className="grid size-11 place-items-center rounded-full text-ink"
+                aria-label="Back to library"
+                onClick={() => navigate("/")}
+              >
+                ←
+              </button>
+            )}
+            <LanguageControl onOpen={openLanguages} />
+          </>
+        )
+      }
+      settings={SETTINGS}
+      about={ABOUT}
+      statusBar={false}
+    >
       <LanguageWarning />
-      <Suspense fallback={<p className="p-4 text-muted" role="status">Loading short texts…</p>}>
-      {templateId !== null ? (
-        <PlayerScreen key={templateId} templateId={templateId} onBack={() => navigate("/")} />
-      ) : path === "/progress" ? (
-        <ProgressScreen />
-      ) : (
-        <LibraryScreen onSelect={(id) => navigate(`/player/${id}`)} />
-      )}
+      <Suspense
+        fallback={
+          <p className="p-4 text-muted" role="status">
+            Loading short texts…
+          </p>
+        }
+      >
+        {templateId !== null && (
+          <div hidden={path === "/settings"}>
+            <PlayerScreen
+              key={templateId}
+              templateId={templateId}
+              active={path !== "/settings"}
+              onBack={() => navigate("/")}
+            />
+          </div>
+        )}
+        {path === "/settings" ? (
+          <SettingsScreen app={fas} about={ABOUT} />
+        ) : templateId !== null ? null : path === "/progress" ? (
+          <ProgressScreen />
+        ) : (
+          <LibraryScreen
+            onSelect={(id) => navigate(`/player/${id}`)}
+            state={libraryState}
+            onState={setLibraryState}
+            onSettings={openLanguages}
+          />
+        )}
       </Suspense>
     </Shell>
   );

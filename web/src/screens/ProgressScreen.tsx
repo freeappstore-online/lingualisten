@@ -13,40 +13,49 @@ export function ProgressScreen() {
   const [knownLang] = useSetting<string>("knownLang");
 
   const listenedIds = useMemo<string[]>(() => {
-    const result = getPreference<string[]>("lingualisten", "listenedIds", isStringArray);
+    const result = getPreference<string[]>(
+      "lingualisten",
+      "listenedIds",
+      isStringArray,
+    );
     return result.ok ? (result.value ?? []) : [];
   }, []);
 
   const learnLabel =
-    SUPPORTED_LANGUAGES.find((l) => l.code === learnLang)?.nativeName ?? learnLang;
+    SUPPORTED_LANGUAGES.find((l) => l.code === learnLang)?.nativeName ??
+    learnLang;
   const knownLabel =
-    SUPPORTED_LANGUAGES.find((l) => l.code === knownLang)?.nativeName ?? knownLang;
+    SUPPORTED_LANGUAGES.find((l) => l.code === knownLang)?.nativeName ??
+    knownLang;
 
   const availableTexts = useMemo(
-    () =>
-      TEXT_TEMPLATES.filter(
-        (t) =>
-          t.translations[learnLang] !== undefined
-      ),
-    [learnLang, knownLang]
+    () => TEXT_TEMPLATES.filter((t) => t.translations[learnLang] !== undefined),
+    [learnLang, knownLang],
   );
 
-  const listenedCount = availableTexts.filter((t) => listenedIds.includes(t.id)).length;
+  const listenedCount = availableTexts.filter((t) =>
+    listenedIds.includes(t.id),
+  ).length;
   const totalCount = availableTexts.length;
-  const pct = totalCount > 0 ? Math.round((listenedCount / totalCount) * 100) : 0;
+  const pct =
+    totalCount > 0 ? Math.round((listenedCount / totalCount) * 100) : 0;
 
   return (
-    <div className="flex flex-col gap-6 pb-8">
-      <PageHeader title="Progress" />
+    <div className="mx-auto w-full max-w-3xl flex flex-col gap-4 pb-8">
+      <div className="sr-only">
+        <PageHeader title="Progress" />
+      </div>
 
       {/* Summary card */}
       <div className="mx-4 rounded-2xl bg-[var(--panel)] border border-[var(--line)] p-5">
         <p className="text-sm text-[var(--muted)] mb-1">
           {learnLabel} ← {knownLabel}
         </p>
-        <p className="text-3xl font-bold text-[var(--ink)] font-[Fraunces] mb-3">
+        <p className="text-2xl font-bold text-[var(--ink)] font-[Fraunces] mb-3">
           {listenedCount} / {totalCount}
-          <span className="text-base font-normal text-[var(--muted)] ml-2">texts listened</span>
+          <span className="text-base font-normal text-[var(--muted)] ml-2">
+            texts listened
+          </span>
         </p>
 
         {/* Progress bar */}
@@ -63,7 +72,9 @@ export function ProgressScreen() {
             style={{ width: `${pct}%` }}
           />
         </div>
-        <p className="text-xs text-[var(--muted)] mt-1 text-right">{pct}% complete</p>
+        <p className="text-xs text-[var(--muted)] mt-1 text-right">
+          {pct}% complete
+        </p>
       </div>
 
       {/* Text list with status */}
@@ -76,14 +87,11 @@ export function ProgressScreen() {
             No texts available for this language pair.
           </p>
         ) : (
-          <ul className="flex flex-col gap-2" role="list">
+          <ul className="flex flex-col divide-y divide-line" role="list">
             {availableTexts.slice(0, limit).map((t) => {
               const listened = listenedIds.includes(t.id);
               return (
-                <li
-                  key={t.id}
-                  className="flex items-center gap-3 rounded-xl bg-[var(--panel)] border border-[var(--line)] px-4 py-3"
-                >
+                <li key={t.id} className="flex items-center gap-3 px-4 py-3">
                   <span
                     className={[
                       "w-6 h-6 rounded-full flex items-center justify-center shrink-0 text-xs",
@@ -96,7 +104,9 @@ export function ProgressScreen() {
                     {listened ? "✓" : "○"}
                   </span>
                   <div className="flex-1 min-w-0">
-                    <p className="text-sm font-medium text-[var(--ink)] truncate">{t.title}</p>
+                    <p className="text-sm font-medium text-[var(--ink)] truncate">
+                      {t.title}
+                    </p>
                     <p className="text-xs text-[var(--muted)]">{t.author}</p>
                   </div>
                   {listened && (
@@ -111,11 +121,19 @@ export function ProgressScreen() {
         )}
       </div>
 
-      {availableTexts.length > limit && <button type="button" className="mx-4 min-h-11 rounded-xl border border-line bg-panel px-4 py-2" onClick={() => setLimit(value => value + 24)}>Show more progress</button>}
+      {availableTexts.length > limit && (
+        <button
+          type="button"
+          className="mx-4 min-h-11 rounded-xl border border-line bg-panel px-4 py-2"
+          onClick={() => setLimit((value) => value + 24)}
+        >
+          Show more progress
+        </button>
+      )}
       <div className="mx-4 rounded-xl bg-[var(--panel)] border border-[var(--line)] p-4 text-sm text-[var(--muted)]">
         <p>
-          Progress is saved on this device. Listen to a text all the way through to mark it as
-          complete.
+          Progress is saved on this device. Listen to a text all the way through
+          to mark it as complete.
         </p>
       </div>
     </div>
