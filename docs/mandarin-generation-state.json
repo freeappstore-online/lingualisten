@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "checkedAt": "2026-12-17T12:56:52.675Z",
+  "checkedAt": "2026-12-17T13:01:46.661Z",
   "profileId": "opus-mt-en-zh-xenova-046f55a-q8-v1",
   "priorityBasis": "Editorial familiar-title selection; not measured reader popularity. Explicit owner request puts exact Little Red-Cap first.",
   "works": [
@@ -13,7 +13,7 @@
       "total": 70,
       "published": 70,
       "state": "published",
-      "alignedPublished": 21,
+      "alignedPublished": 52,
       "defaultOversized": 13,
       "defaultOversizedAligned": 13
     },
@@ -71,5 +71,5 @@
     }
   ],
   "generated": 100,
-  "reused": 94
+  "reused": 194
 }
