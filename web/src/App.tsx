@@ -32,6 +32,10 @@ const ProgressScreen = lazy(() =>
   })),
 );
 
+const AuthorsScreen = lazy(() =>
+  import("./screens/AuthorsScreen").then((m) => ({ default: m.AuthorsScreen })),
+);
+
 // "lingualisten" is replaced by the CLI scaffold or deployment flow with this app's id.
 export const fas = initApp({ appId: "lingualisten" });
 
@@ -77,6 +81,14 @@ const NAV: NavItem[] = [
     title: "History — LinguaListen",
     icon: <Icon d="M3 12a9 9 0 1 0 2.6-6.4M3 3v5h5M12 7v5l3 2" />,
   },
+  {
+    label: "Authors",
+    href: "/authors",
+    title: "Authors — LinguaListen",
+    icon: (
+      <Icon d="M20 21v-2a7 7 0 0 0-14 0v2M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8" />
+    ),
+  },
 ];
 
 const ABOUT =
@@ -112,6 +124,7 @@ function settingsReturn() {
 
 export default function App() {
   const positions = useRef<Record<string, number>>({});
+  const [authorSearch, setAuthorSearch] = useState("");
   const [libraryStates, setLibraryStates] = useState<
     Record<string, { query: string; limit: number }>
   >({});
@@ -148,6 +161,17 @@ export default function App() {
   const templateId = returnPath.startsWith("/player/")
     ? returnPath.slice("/player/".length)
     : null;
+  const readerUrl =
+    path === "/settings"
+      ? new URL(settingsReturn(), window.location.origin)
+      : new URL(window.location.href);
+  const readingLanguage = templateId
+    ? (readerUrl.searchParams.get("readLanguage") ?? undefined)
+    : undefined;
+  const authorRoute = path === "/authors" || path.startsWith("/authors/");
+  const currentAuthorId = path.startsWith("/authors/")
+    ? path.slice("/authors/".length)
+    : undefined;
   const returnHref = settingsReturn;
   const openLanguages = () => {
     if (window.location.pathname === "/settings") return;
@@ -177,16 +201,23 @@ export default function App() {
           </button>
         ) : (
           <>
-            {templateId && (
+            {(templateId || currentAuthorId) && (
               <button
                 className="grid size-11 place-items-center rounded-full text-ink"
-                aria-label="Back to library"
-                onClick={() => navigate(readerReturn.current)}
+                aria-label={
+                  currentAuthorId ? "Back to authors" : "Back to library"
+                }
+                onClick={() =>
+                  navigate(currentAuthorId ? "/authors" : readerReturn.current)
+                }
               >
                 ←
               </button>
             )}
-            <LanguageControl onOpen={openLanguages} />
+            <LanguageControl
+              onOpen={openLanguages}
+              readingLanguage={readingLanguage}
+            />
           </>
         )
       }
@@ -208,13 +239,29 @@ export default function App() {
               key={templateId}
               templateId={templateId}
               active={path !== "/settings"}
+              readingLanguage={readingLanguage}
+              onAuthor={(id) => navigate(`/authors/${id}`)}
               onBack={() => navigate(readerReturn.current)}
             />
           </div>
         )}
         {path === "/settings" ? (
           <SettingsScreen app={fas} about={ABOUT} />
-        ) : templateId !== null ? null : path === "/progress" ? (
+        ) : templateId !== null ? null : authorRoute ? (
+          <AuthorsScreen
+            key={path}
+            authorId={currentAuthorId}
+            search={authorSearch}
+            onSearch={setAuthorSearch}
+            onAuthor={(id) => navigate(`/authors/${id}`)}
+            onSelect={(id, language) => {
+              readerReturn.current = path;
+              navigate(
+                `/player/${id}${language ? `?readLanguage=${encodeURIComponent(language)}` : ""}`,
+              );
+            }}
+          />
+        ) : path === "/progress" ? (
           <ProgressScreen />
         ) : (
           <>
@@ -244,6 +291,7 @@ export default function App() {
                 setLibraryStates((previous) => ({ ...previous, [path]: state }))
               }
               onSettings={openLanguages}
+              onAuthors={() => navigate("/authors")}
             />
           </>
         )}

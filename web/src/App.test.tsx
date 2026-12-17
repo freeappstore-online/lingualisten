@@ -4,6 +4,7 @@ import { createRoot, type Root } from "react-dom/client";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import App from "./App";
 import { TEXT_TEMPLATES } from "./data/texts";
+import { getPreference, setPreference } from "@freeappstore/sdk/persist";
 
 let root: Root;
 let host: HTMLDivElement;
@@ -29,6 +30,7 @@ async function render() {
       import("./screens/PlayerScreen"),
       import("./screens/ProgressScreen"),
       import("./screens/SettingsScreen"),
+      import("./screens/AuthorsScreen"),
     ]);
   });
 }
@@ -43,6 +45,23 @@ async function click(label: string) {
   expect(element, label).toBeDefined();
   await act(async () => element!.click());
 }
+
+it("reads an explicitly chosen English original without changing saved Mandarin, including through Settings", async () => {
+  setPreference("lingualisten.settings", "learnLang", "zh");
+  setPreference("lingualisten.settings", "knownLang", "en");
+  const story = TEXT_TEMPLATES.find(text => text.id.startsWith("classic-saki-"))!;
+  window.history.replaceState({}, "", `/player/${story.id}?readLanguage=en`);
+  await render();
+  expect(host.textContent).toContain("Reading the English source text");
+  expect(host.querySelector('[aria-label="Reading English source text. Open language settings."]')).not.toBeNull();
+  expect(host.querySelector('[aria-label="Text passages"]')?.textContent).toContain(story.translations.en![0]);
+  await click("Settings");
+  await click("Close settings");
+  expect(window.location.search).toBe("?readLanguage=en");
+  expect(host.textContent).toContain("Reading the English source text");
+  const preferred = getPreference("lingualisten.settings", "learnLang");
+  expect(preferred.ok && preferred.value).toBe("zh");
+});
 
 it("renders the library inside the SDK providers, opens texts and survives history navigation", async () => {
   await render();
@@ -189,4 +208,33 @@ it("offers all, favourites and last-played history and returns a reader to its c
   await click("History");
   expect(window.location.pathname).toBe("/history");
   expect(host.textContent).toContain("No listening history yet.");
+});
+
+it("browses author profiles and preserves the directory search when returning", async () => {
+  await render();
+  await click("Authors");
+  expect(window.location.pathname).toBe("/authors");
+  const input = host.querySelector<HTMLInputElement>("#author-search")!;
+  expect(input).not.toBeNull();
+  await act(async () => {
+    const setter = Object.getOwnPropertyDescriptor(
+      HTMLInputElement.prototype,
+      "value",
+    )!.set!;
+    setter.call(input, "Robert Frost");
+    input.dispatchEvent(new Event("input", { bubbles: true }));
+  });
+  const authorButton = [
+    ...host.querySelectorAll<HTMLButtonElement>("li button"),
+  ].find((b) => b.textContent?.includes("Robert Frost"))!;
+  expect(authorButton).toBeDefined();
+  await act(async () => authorButton.click());
+  expect(window.location.pathname).toBe("/authors/Robert%20Frost");
+  expect(host.textContent).toContain("Biography");
+  expect(host.textContent).toContain("American poet");
+  await click("Back to authors");
+  expect(window.location.pathname).toBe("/authors");
+  expect(host.querySelector<HTMLInputElement>("#author-search")?.value).toBe(
+    "Robert Frost",
+  );
 });

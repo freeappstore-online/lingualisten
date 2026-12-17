@@ -7,7 +7,8 @@ import {
   buildBilingualText,
   type BilingualText,
 } from "../data/texts";
-import { SourceCredits } from "../components/SourceCredits";
+import { StoryDetails } from "../components/StoryDetails";
+import { readingLanguages } from "../data/readingLanguages";
 import { StoryFavouriteButton } from "../components/StoryFavouriteButton";
 import { useStoryCollections } from "../hooks/useStoryCollections";
 import transcripts from "../reading/pinyin.json";
@@ -47,15 +48,24 @@ interface PlayerScreenProps {
   templateId: string;
   onBack: () => void;
   active?: boolean;
+  readingLanguage?: string;
+  onAuthor?: (id: string) => void;
 }
 
 export function PlayerScreen({
   templateId,
   onBack,
   active = true,
+  readingLanguage,
+  onAuthor,
 }: PlayerScreenProps) {
-  const [learnLang] = useSetting<string>("learnLang");
-  const [knownLang] = useSetting<string>("knownLang");
+  const [preferredLearn] = useSetting<string>("learnLang");
+  const [preferredKnown] = useSetting<string>("knownLang");
+  const { learnLang, knownLang, sourceReading } = readingLanguages(
+    preferredLearn,
+    preferredKnown,
+    readingLanguage,
+  );
   const toast = useToast();
 
   const [playMode] = useSetting<PlayMode>("playbackOrder");
@@ -208,6 +218,20 @@ export function PlayerScreen({
           {collectionsError}
         </p>
       )}
+      {sourceReading && (
+        <p className="mx-4 mb-3 text-sm text-muted">
+          Reading the {languageName(learnLang)} source text. Your saved learning
+          language is unchanged.
+        </p>
+      )}
+      {template && (
+        <StoryDetails
+          template={template}
+          learnLang={learnLang}
+          knownLang={knownLang}
+          onAuthor={onAuthor}
+        />
+      )}
       {!hasKnownTranslation && (
         <p className="mx-4 mb-3 text-sm text-muted">
           Translation unavailable in {knownLabel}; listen in {learnLabel}.
@@ -347,14 +371,6 @@ export function PlayerScreen({
           );
         })}
       </ol>
-
-      {template && (
-        <SourceCredits
-          template={template}
-          learnLang={learnLang}
-          knownLang={knownLang}
-        />
-      )}
 
       {/* ── Sticky playback bar ───────────────────────────────────────────── */}
       <div className="fixed bottom-0 left-0 right-0 z-30 flex justify-center border-t border-line bg-paper px-4 pb-[env(safe-area-inset-bottom,0px)]">

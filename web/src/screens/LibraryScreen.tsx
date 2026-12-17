@@ -8,6 +8,7 @@ import {
   type LibraryFilterValues,
 } from "../components/LibraryFilters";
 import { StoryFavouriteButton } from "../components/StoryFavouriteButton";
+import { CatalogueCoverage } from "../components/CatalogueCoverage";
 import {
   useStoryCollections,
   type LibraryCollection,
@@ -36,12 +37,14 @@ export function LibraryScreen({
   state,
   onState,
   onSettings,
+  onAuthors,
   collection = "all",
 }: {
   onSelect: (id: string) => void;
   state?: { query: string; limit: number };
   onState?: (state: { query: string; limit: number }) => void;
   onSettings?: () => void;
+  onAuthors?: () => void;
   collection?: LibraryCollection;
 }) {
   const [learnLang] = useSetting<string>("learnLang");
@@ -256,6 +259,17 @@ export function LibraryScreen({
         <p className="border-b border-line px-4 py-2 text-sm text-muted">
           {summary}
         </p>
+      )}
+      {collection === "all" && (
+        <CatalogueCoverage
+          texts={TEXT_TEMPLATES}
+          learnLang={learnLang}
+          knownLang={knownLang}
+          coverage={coverage}
+          query={query}
+          onIncludeUntranslated={() => changeFilter("coverage", "all")}
+          onAuthors={onAuthors}
+        />
       )}
       {collections.error && (
         <p role="alert" className="p-4 text-danger">

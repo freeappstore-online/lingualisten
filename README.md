@@ -16,12 +16,12 @@ pnpm dev
 Checks: `pnpm typecheck`, `pnpm test`, `pnpm build`, `fas check`, and
 `fas screencheck`. Push to `main` deploys through GitHub Actions.
 
-The catalogue currently contains 624 standalone short texts: 310 African
-Storybook / Global Storybooks works, 311 public-domain Aesop fables and three
-existing brief texts. There are 622 English, 96 French, 39 Spanish, 38 German,
+The catalogue currently contains 883 standalone short texts: 310 African
+Storybook / Global Storybooks works, 311 public-domain Aesop fables, 259 British
+and European classics and three existing brief texts. There are 881 English, 96 French, 39 Spanish, 38 German,
 93 Portuguese, 33 Italian and 54 Simplified Mandarin versions. Counts overlap across languages; not every
-work has every translation. New imports contain no more than 1,000 words per
-language. Search by title or author, filter by type, author, catalogue label, country/cultural origin, translation or length,
+work has every translation. Storybook imports contain at most 1,000 words per
+language; complete short classics may contain up to 3,000 words. Search by title or author, filter by type, author, catalogue label, country/cultural origin, translation or length,
 and use **Show more texts** to browse the entire selection.
 
 Text, author, translator, source and license credits are available in each
@@ -62,7 +62,7 @@ has an installed voice.
 English–Mandarin is the current P1 content pair. The 54 existing Mandarin
 translations are credited, page-aligned Simplified Chinese source texts.
 [The translation backlog](docs/mandarin-translation-backlog.json) separately
-tracks the 568 English works still awaiting Mandarin translation, shortest first.
+tracks the 827 English works still awaiting Mandarin translation, shortest first.
 The language pair works in either learning direction; select Mandarin as
 **普通话（简体中文）** in Settings.
 
@@ -83,12 +83,28 @@ and Filters visible while scrolling; the reader keeps transport
 controls available. Opening Settings pauses playback and returning preserves
 the passage, search, pagination and scroll position without automatically resuming.
 
-The app menu has **All**, **My favourites** and **History**. Use the heart beside
+The app menu has **All**, **My favourites**, **History** and **Authors**. Use the heart beside
 a story or in the reader to save it. History contains each story once, ordered by
 its latest actual playback; opening a story without playing it does not add an
 entry. Favourites and history stay on the device. Each collection retains its
 own search and pagination while navigating, and the reader's back button returns
 to the collection it came from. Listening progress remains accessible from History.
+
+**Authors** searches the complete catalogue across languages. Profiles list each
+author's works, nine sourced biographies or source-credit notes, and four credited
+public-domain portraits. Unknown biographies and publication dates stay explicitly
+unrecorded. **Story details** in the reader shows author, source edition/year,
+first publication when verified, translators, languages, length, origin, labels,
+image attribution and source/license links. See [author and image sources](docs/AUTHOR-SOURCES.md).
+
+The British/European selection contains 36 Saki stories, two Oscar Wilde tales,
+192 Grimm tales and 29 Andersen tales. These additions currently have English text
+only. Library availability notes explain translation gaps. From Authors, choose
+**Read in English** to open an original without changing the saved learning
+language; the reader and header identify that temporary source-language view.
+When learning English, **Include English-only texts** reveals classics hidden by
+the known-language translation filter. Reproduce the import with
+`node scripts/import-classics.mjs`.
 
 Playback defaults to **0.85×**. Automatic Mandarin device speech prefers ordinary
 system voices such as Tingting over character voices such as Eddy. A saved
