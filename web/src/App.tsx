@@ -8,6 +8,7 @@ import {
   useToast,
 } from "@freeappstore/sdk/ui";
 import { SUPPORTED_LANGUAGES } from "./data/languages";
+import { LanguageControl } from "./components/LanguageControl";
 const LibraryScreen = lazy(() => import("./screens/LibraryScreen").then(m => ({ default: m.LibraryScreen })));
 const PlayerScreen = lazy(() => import("./screens/PlayerScreen").then(m => ({ default: m.PlayerScreen })));
 const ProgressScreen = lazy(() => import("./screens/ProgressScreen").then(m => ({ default: m.ProgressScreen })));
@@ -104,8 +105,14 @@ export default function App() {
   }, []);
 
   const templateId = path.startsWith("/player/") ? path.slice("/player/".length) : null;
+  const openLanguages = () => {
+    if (window.location.pathname === "/settings") return;
+    const returnTo = window.location.pathname + window.location.search + window.location.hash;
+    navigate(`/settings?returnTo=${encodeURIComponent(returnTo)}`);
+  };
   return (
     <Shell app={fas} appName="LinguaListen" nav={NAV} onNavigate={navigate}
+      headerActions={<LanguageControl onOpen={openLanguages} />}
       settings={SETTINGS} about={ABOUT} statusBar={templateId === null}>
       <LanguageWarning />
       <Suspense fallback={<p className="p-4 text-muted" role="status">Loading short texts…</p>}>

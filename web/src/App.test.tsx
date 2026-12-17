@@ -71,3 +71,30 @@ it("shows unavailable text feedback for an unknown player URL", async () => {
   expect(window.location.pathname).toBe("/");
   expect(host.textContent).toContain("texts available");
 });
+
+it("exposes both language roles in the header and preserves the player URL through a saved language change", async () => {
+  window.history.replaceState({}, "", "/player/asp-0001?mode=practice#passage-2");
+  await render();
+  const control = () => host.querySelector<HTMLButtonElement>('header button[aria-label^="Change languages."]')!;
+  expect(control().getAttribute("aria-label")).toContain("Learning Français; known English");
+  await act(async () => control().click());
+  expect(window.location.pathname).toBe("/settings");
+  expect(new URLSearchParams(window.location.search).get("returnTo")).toBe("/player/asp-0001?mode=practice#passage-2");
+  const learningGroup = () => [...host.querySelectorAll("fieldset")].find(fieldset => fieldset.querySelector("legend")?.textContent === "Language I'm learning");
+  await vi.waitFor(async () => {
+    await act(async () => {});
+    expect(learningGroup()).toBeDefined();
+  });
+  const group = learningGroup()!;
+  expect(group.querySelectorAll("button")).toHaveLength(7);
+  const mandarin = [...group.querySelectorAll<HTMLButtonElement>("button")].find(button => button.textContent === "普通话（简体中文）")!;
+  expect(mandarin).toBeDefined();
+  await act(async () => mandarin.click());
+  expect(control().textContent).toContain("中文");
+  await click("Close settings");
+  expect(window.location.pathname + window.location.search + window.location.hash).toBe("/player/asp-0001?mode=practice#passage-2");
+  expect(host.querySelector('[aria-label="Text passages"]')).not.toBeNull();
+  await act(async () => root.render(null));
+  await render();
+  expect(control().getAttribute("aria-label")).toContain("Learning 普通话（简体中文）; known English");
+});
