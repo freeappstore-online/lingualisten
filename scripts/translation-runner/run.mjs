@@ -165,7 +165,7 @@ try {
               sourceLang: 'eng', targetLang: 'cmn', sourceScript: 'Latn', targetScript: 'Hans', edition, passage,
               sourceAttribution: { author: work.author + (sourceCredit.translator ? `; English translation: ${sourceCredit.translator}` : ''), license: 'public-domain', url: sourceCredit.url },
               targetAttribution: { author: 'OPUS-MT / Helsinki-NLP; Xenova ONNX; LinguaListen automated runner', license: 'CC0-1.0', url: runUrl },
-              generation: { profileId: manifest.profileId, runtimeVersion: '3.8.1', inputSha256: digest(source), outputSha256: digest(target), runUrl, segmentation: 'source-clauses-v1' }
+              generation: { profileId: manifest.profileId, runtimeVersion: '3.8.1', inputSha256: digest(source), outputSha256: digest(target), runUrl, segmentation: 'passage-v1' }
             }, true));
             generated++;
           }
