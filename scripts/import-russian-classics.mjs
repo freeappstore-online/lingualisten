@@ -42,6 +42,19 @@ for(const title of selection){
  result.push({id:`classic-russian-tolstoy-en-${hash(title).slice(0,8)}`,title:display,author:'Leo Tolstoy',category:selection.indexOf(title)<4?'fable':'story',translations:{en:paragraphs},translationCredits:{en:{title:display,author:'Leo Tolstoy',translator:'Leo Wiener',url,license:'Public domain in the USA',licenseUrl:'https://www.gutenberg.org/policy/license.html',note}},publication:{editionYear:1904,editionLabel:'Dana Estes & Company, Leo Wiener translation, 1904',sourceUrl:url},source:{name:'Project Gutenberg: Fables for Children and Moral Tales',url,license:'Public domain in the USA',licenseUrl:'https://www.gutenberg.org/policy/license.html',note}});
  console.log(title,words,paragraphs.at(-1).slice(-80));
 }
+// One explicitly requested assistant sample, pinned to this exact English edition.
+const sampleRaw=await readFile(new URL('scripts/sources/assistant-sample-fox-grapes.json',root),'utf8');
+const sample=JSON.parse(sampleRaw);
+const sampleText=result.find(t=>t.id===sample.workId);
+if(!sampleText||JSON.stringify(sampleText.translations.en)!==JSON.stringify(sample.sourcePassages)||
+ hash(JSON.stringify(sampleText.translations.en))!==sample.sourceSha256||
+ sample.translations.length!==sample.sourcePassages.length||sample.translations.some(p=>!p.trim()))throw Error('Assistant sample does not match its pinned English source');
+sampleText.translations.zh=sample.translations;
+sampleText.translationCredits.zh={title:'狐狸与葡萄',author:sampleText.author,
+ translator:'GPT-6 / OpenAI assistant, AI-assisted modern Mandarin sample',
+ url:'https://github.com/freeappstore-online/lingualisten/blob/main/scripts/sources/assistant-sample-fox-grapes.json',
+ license:sample.provenance.license,licenseUrl:sample.provenance.licenseUrl,
+ note:'Translated directly from the exact Leo Wiener 1904 English passages, one source unit per Mandarin unit. AI-assisted sample; not human-reviewed. Source text, SHA-256 and model provenance are retained in the linked sample. This is not a historical Mandarin edition or a platform translation run.'};
 await writeFile(new URL('web/src/data/russianClassics.json',root),JSON.stringify(result,null,2)+'\n');
-await writeFile(new URL('scripts/sources/russian-classics-provenance.json',root),JSON.stringify({sources:[{file:'russian-classics-wikisource.json',sha256:hash(raw),revisions:pages.map(p=>({title:p.title,revision:p.revisions[0].revid}))},{file:'tolstoy-pg38025.html.snapshot',sha256:hash(html),url:'https://www.gutenberg.org/cache/epub/38025/pg38025-images.html'}],entries:result.map(t=>({id:t.id,title:t.title,language:Object.keys(t.translations)[0],paragraphs:Object.values(t.translations)[0].length,sha256:hash(JSON.stringify(t.translations))}))},null,2)+'\n');
+await writeFile(new URL('scripts/sources/russian-classics-provenance.json',root),JSON.stringify({sources:[{file:'assistant-sample-fox-grapes.json',sha256:hash(sampleRaw)},{file:'russian-classics-wikisource.json',sha256:hash(raw),revisions:pages.map(p=>({title:p.title,revision:p.revisions[0].revid}))},{file:'tolstoy-pg38025.html.snapshot',sha256:hash(html),url:'https://www.gutenberg.org/cache/epub/38025/pg38025-images.html'}],entries:result.map(t=>({id:t.id,title:t.title,language:Object.keys(t.translations)[0],paragraphs:Object.values(t.translations)[0].length,sha256:hash(JSON.stringify(t.translations))}))},null,2)+'\n');
 console.log('Imported',result.length,'complete source editions.');

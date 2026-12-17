@@ -1,0 +1,30 @@
+{
+  "workId": "classic-russian-tolstoy-en-fc5442dc",
+  "sourceLanguage": "en",
+  "targetLanguage": "zh",
+  "sourceEdition": "Leo Tolstoy, Leo Wiener English translation, Dana Estes & Company, 1904; Project Gutenberg #38025",
+  "sourceUrl": "https://www.gutenberg.org/ebooks/38025",
+  "sourceSnapshotUrl": "https://github.com/freeappstore-online/lingualisten/blob/1e9662c6f1af61590b0f73f11f55e9d1cfdb3897/scripts/sources/tolstoy-pg38025.html.snapshot",
+  "sourceSha256": "a6af4bb04099625324faa0105f7c95c0b6267ddb00fca4390e1bfaa7993b3ca1",
+  "sourcePassages": [
+    "A Fox saw some ripe bunches of grapes hanging high, and tried to get at them, in order to eat them.",
+    "She tried hard, but could not get them. To drown her annoyance she said:",
+    "\"They are still sour.\""
+  ],
+  "translations": [
+    "一只狐狸看见几串成熟的葡萄高高地挂着，便试着去够，想把它们吃掉。",
+    "她费了很大的劲，却还是够不着。为了排解心中的懊恼，她说道：",
+    "“葡萄还酸着呢。”"
+  ],
+  "provenance": {
+    "method": "Direct English-to-modern-Mandarin translation by the OpenAI assistant in this conversation; one requested sample, not a platform translation run.",
+    "model": "GPT-6",
+    "provider": "OpenAI",
+    "createdDate": "2026-12-17",
+    "humanReviewed": false,
+    "reviewStatus": "Reviewed by a separate GPT-6 assistant against all three English source units; model review only, not human verification.",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "reviewDocument": "docs/MANDARIN-SAMPLE-REVIEW.md"
+  }
+}

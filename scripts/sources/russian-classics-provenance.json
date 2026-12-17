@@ -1,6 +1,10 @@
 {
   "sources": [
     {
+      "file": "assistant-sample-fox-grapes.json",
+      "sha256": "369636485a46c95c9ce8736ad53e672815cc810d570116154c7a1031de188ad8"
+    },
+    {
       "file": "russian-classics-wikisource.json",
       "sha256": "e8b427113fe4d11a527ae461f8465712401075ffa7c54f044f0c3957a58df9bf",
       "revisions": [
@@ -146,7 +150,7 @@
       "title": "The Fox And The Grapes",
       "language": "en",
       "paragraphs": 3,
-      "sha256": "a151a137b6f02cca99f3354e2a670187d96bac27605dec4ba066cf0155e0d330"
+      "sha256": "2b22e2854c6a3657e748180b679797eaed18f01d3a016784a4436cbc47283a20"
     },
     {
       "id": "classic-russian-tolstoy-en-c7c97220",
