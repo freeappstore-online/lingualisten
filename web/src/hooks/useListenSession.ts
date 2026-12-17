@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { clipIdentity } from "../narration/useNarration";
-import { LANG_TO_LOCALE, type BilingualSentence } from "../data/texts";
+import type { BilingualSentence } from "../data/texts";
+import { readDeviceVoices, selectDeviceVoice, voiceUnavailableMessage } from "./useDeviceVoices";
 
 export type PlayMode = "alternating" | "reversed" | "learnOnly";
 export interface ListenSessionOptions {
@@ -76,8 +77,11 @@ export function useListenSession(opts: ListenSessionOptions): ListenSession {
     new Promise<void>((resolve, reject) => {
       if (generation.current !== run) return resolve();
       if (!supported()) return reject(new Error("No generated narration is ready for this passage, and device speech is unavailable."));
+      const voice = selectDeviceVoice(readDeviceVoices(), lang);
+      if (!voice) return reject(new Error(voiceUnavailableMessage(lang)));
       const current = new SpeechSynthesisUtterance(text);
-      current.lang = LANG_TO_LOCALE[lang] ?? lang;
+      current.lang = voice.lang;
+      current.voice = voice;
       current.rate = rate;
       utterance.current = current;
       const finish = (failure?: string) => {

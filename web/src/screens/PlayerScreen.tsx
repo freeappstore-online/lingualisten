@@ -9,6 +9,8 @@ import {
 } from "../data/texts";
 import { SourceCredits } from "../components/SourceCredits";
 import { useNarration } from "../narration/useNarration";
+import { selectDeviceVoice, useDeviceVoices } from "../hooks/useDeviceVoices";
+import { clipIdentity } from "../narration/useNarration";
 import { useListenSession, type PlayMode } from "../hooks/useListenSession";
 
 // ── Persist helpers ───────────────────────────────────────────────────────────
@@ -72,8 +74,16 @@ export function PlayerScreen({ templateId, onBack }: PlayerScreenProps) {
   );
 
   const narration = useNarration(sentences, learnLang, knownLang);
+  const deviceVoices = useDeviceVoices();
   const hasKnownTranslation = bilingualText?.hasKnownTranslation ?? false;
   const effectiveMode = hasKnownTranslation ? playMode : "learnOnly";
+  const requiredLanguages = effectiveMode === "learnOnly" ? [learnLang] : [...new Set([learnLang, knownLang])];
+  const missingLanguages = requiredLanguages.filter(language =>
+    !selectDeviceVoice(deviceVoices.voices, language) && sentences.some(sentence => {
+      const text = language === learnLang ? sentence.learn : sentence.known;
+      return text && !narration.clips[clipIdentity(language, text)];
+    }));
+  const languageName = (language: string) => SUPPORTED_LANGUAGES.find(item => item.code === language)?.name ?? language;
   const session = useListenSession({
     sentences,
     learnLang,
@@ -285,9 +295,11 @@ export function PlayerScreen({ templateId, onBack }: PlayerScreenProps) {
 
       {!hasKnownTranslation && <p className="mx-4 mb-3 text-sm text-muted">Translation unavailable in {knownLabel}; listen in {learnLabel}.</p>}
       <p className="mx-4 mb-4 text-sm text-muted" role="status">
-        {narration.loading ? "Checking narration…" : Object.keys(narration.clips).length > 0
+        {narration.loading || deviceVoices.loading ? "Checking narration and device voices…" : missingLanguages.length > 0
+          ? `Device speech unavailable for ${missingLanguages.map(languageName).join(", ")}. Shared recordings are not available for every passage. Install the missing speech voice in your device’s language settings, then reload.`
+          : Object.keys(narration.clips).length > 0
           ? "Generated narration when available; device voice for other passages."
-          : "Device voice · generated narration is not available for these passages yet."}
+          : `Device voices: ${requiredLanguages.map(language => `${languageName(language)} — ${selectDeviceVoice(deviceVoices.voices, language)?.name}`).join("; ")}. Shared narration is still pending.`}
       </p>
       {session.error && <p role="alert" className="mx-4 mb-4 rounded-xl bg-danger-soft p-4 text-danger">{session.error}</p>}
 
@@ -402,6 +414,7 @@ export function PlayerScreen({ templateId, onBack }: PlayerScreenProps) {
 
           {/* Play / Pause / Resume */}
           <button
+            disabled={deviceVoices.loading && missingLanguages.length > 0}
             onClick={
               isPlaying
                 ? session.pause

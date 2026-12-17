@@ -7,6 +7,7 @@ import { useListenSession, type ListenSession, type ListenSessionOptions } from 
 class Utterance {
   lang = "";
   rate = 1;
+  voice: SpeechSynthesisVoice | null = null;
   onend: (() => void) | null = null;
   onerror: ((event: { error: string }) => void) | null = null;
   constructor(public text: string) {}
@@ -29,6 +30,7 @@ beforeEach(async () => {
     speak: vi.fn((utterance: Utterance) => spoken.push(utterance)),
     // Deliberately does not emit onend/onerror: browsers may omit these on cancel.
     cancel: vi.fn(), pause: vi.fn(), resume: vi.fn(),
+    getVoices: () => [{ name: "French", lang: "fr-FR" }, { name: "English", lang: "en-US" }],
   });
   options = {
     sentences: [{ learn: "Bonjour", known: "Hello" }, { learn: "Salut", known: "Hi" }],
@@ -157,4 +159,42 @@ it("falls back to device speech when an accepted audio URL cannot play", async (
   expect(session.state).toBe("playing");
   await action(() => spoken[0].onerror?.({ error: "language-unavailable" }));
   expect(session.state).toBe("error");
+});
+
+
+it("selects an installed Mandarin voice instead of the browser default", async () => {
+  const mandarin = { name: "Tingting", lang: "zh-CN", localService: true };
+  window.speechSynthesis.getVoices = () => [
+    { name: "English default", lang: "en-US", default: true },
+    { name: "Cantonese", lang: "zh-HK" }, mandarin,
+  ] as SpeechSynthesisVoice[];
+  options = { ...options, learnLang: "zh", mode: "learnOnly", sentences: [{ learn: "你好。", known: "Hello." }] };
+  await action(() => root.render(<Harness />));
+  await action(() => session.play());
+  expect(spoken[0].voice).toBe(mandarin);
+  expect(spoken[0].lang).toBe("zh-CN");
+});
+
+it("does not speak Mandarin with an English or Cantonese voice or record completion", async () => {
+  window.speechSynthesis.getVoices = () => [
+    { name: "English", lang: "en-US" }, { name: "Cantonese", lang: "zh-HK" },
+  ] as SpeechSynthesisVoice[];
+  options = { ...options, learnLang: "zh", mode: "learnOnly", sentences: [{ learn: "你好。", known: "Hello." }] };
+  await action(() => root.render(<Harness />));
+  await action(() => session.play());
+  await tick(5000);
+  expect(spoken).toHaveLength(0);
+  expect(session.state).toBe("error");
+  expect(session.error).toContain("No Mandarin");
+});
+
+
+it("uses the chosen regional Mandarin voice locale", async () => {
+  const mandarin = { name: "Taiwan Mandarin", lang: "zh-TW" };
+  window.speechSynthesis.getVoices = () => [mandarin] as SpeechSynthesisVoice[];
+  options = { ...options, learnLang: "zh", mode: "learnOnly", sentences: [{ learn: "你好。", known: "Hello." }] };
+  await action(() => root.render(<Harness />));
+  await action(() => session.play());
+  expect(spoken[0].voice).toBe(mandarin);
+  expect(spoken[0].lang).toBe("zh-TW");
 });

@@ -15,7 +15,7 @@ export function LibraryScreen({ onSelect }: { onSelect: (id: string) => void }) 
   const [knownLang] = useSetting<string>("knownLang");
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState("all");
-  const [coverage, setCoverage] = useState("all");
+  const [coverage, setCoverage] = useState("bilingual");
   const [length, setLength] = useState("all");
   const [limit, setLimit] = useState(PAGE_SIZE);
   const available = useMemo(() => TEXT_TEMPLATES.filter(t => t.translations[learnLang]), [learnLang]);
@@ -57,7 +57,7 @@ export function LibraryScreen({ onSelect }: { onSelect: (id: string) => void }) 
       </label>
     </div>
     <p role="status" className="text-sm text-muted">{texts.length} text{texts.length === 1 ? "" : "s"} available · showing {Math.min(limit,texts.length)}</p>
-    {texts.length === 0 ? <div className="rounded-2xl border border-line bg-panel p-6"><p>No texts match these filters. Change the filters or your learning language in Settings.</p><button type="button" className="mt-3 min-h-11 rounded-xl border border-line px-4" onClick={()=>{setQuery("");setCategory("all");setLength("all");setCoverage("all");reset();}}>Clear filters</button></div> :
+    {texts.length === 0 ? <div className="rounded-2xl border border-line bg-panel p-6"><p>No texts match these filters. Change the filters or your learning language in Settings.</p><button type="button" className="mt-3 min-h-11 rounded-xl border border-line px-4" onClick={()=>{setQuery("");setCategory("all");setLength("all");setCoverage("bilingual");reset();}}>Clear filters</button></div> :
       <ul className="flex flex-col gap-3" aria-label="Short texts">
       {texts.slice(0,limit).map(t => {
         const paired = t.translations[knownLang]?.length === t.translations[learnLang]?.length;
