@@ -74,7 +74,18 @@ replacing their accepted recordings. The workflow checks that FAS retains
 the requested priorities. Use the workflow’s `status_only` option to read
 waiting, leased, uploaded, accepted and rejected counts without changing work.
 
-Author, label and origin filters are grouped in **Author, labels & origin** to
-keep phone layouts compact. Labels include Classics, Folklore, African Storybook
+Languages, device voices, playback order, speed, pauses and all library filters
+live in **Settings**, opened from the header gear or language indicator. The
+library keeps search visible while scrolling; the reader keeps transport
+controls available. Opening Settings pauses playback and returning preserves
+the passage, search, pagination and scroll position without automatically resuming.
+
+Playback defaults to **0.85×**. Automatic Mandarin device speech prefers ordinary
+system voices such as Tingting over character voices such as Eddy. A saved
+per-language voice selection overrides Automatic. Device voice quality depends
+on installed voices; generated Kokoro narration is a separate audio source and
+is preferred whenever an accepted recording exists.
+
+Labels include Classics, Folklore, African Storybook
 and Sayings. Origin evidence is available in each work’s **Source & credits**;
 unknown provenance stays explicitly unrecorded. See [label definitions and sources](docs/CATALOGUE-LABELS.md).
