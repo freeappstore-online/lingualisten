@@ -1,3 +1,5 @@
+import { storyIllustration } from "../data/storyIllustrations";
+import { StoryIllustration } from "../components/StoryIllustration";
 import { usePlaybackUpdateGuard } from '../hooks/usePlaybackUpdateGuard';
 import { readingScrollBehavior } from "../reading/scrollBehavior";
 import { readingPlaybackRates } from "../hooks/readingPlaybackRates";
@@ -253,6 +255,7 @@ export function PlayerScreen({
         </div>
         <StoryFavouriteButton templateId={templateId} />
       </div>
+      {storyIllustration(templateId) && <div className="px-4 pb-3"><StoryIllustration key={templateId} id={templateId} /></div>}
       {speedError && (
         <p role="alert" className="mx-4 mb-3 text-sm text-danger">
           {speedError}

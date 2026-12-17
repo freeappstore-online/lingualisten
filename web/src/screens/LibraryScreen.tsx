@@ -1,3 +1,4 @@
+import { StoryIllustration } from "../components/StoryIllustration";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { PageHeader, useSetting } from "@freeappstore/sdk/ui";
 import { authorProfile } from "../data/authors";
@@ -367,8 +368,10 @@ export function LibraryScreen({
                 <button
                   type="button"
                   onClick={() => onSelect(t.id, reading === learnLang ? undefined : reading)}
-                  className="flex min-h-11 min-w-0 flex-1 flex-col gap-1 p-4 text-left hover:bg-accent-soft focus-visible:outline-2 focus-visible:outline-accent"
+                  className="flex min-h-11 min-w-0 flex-1 items-start gap-3 p-4 text-left hover:bg-accent-soft focus-visible:outline-2 focus-visible:outline-accent"
                 >
+                  <StoryIllustration id={t.id} thumbnail />
+                  <span className="flex min-w-0 flex-1 flex-col gap-1 break-words">
                   <span className="break-words font-semibold text-ink">
                     {t.translationCredits?.[reading]?.title ?? t.title}
                   </span>
@@ -384,6 +387,7 @@ export function LibraryScreen({
                       : `Read in ${readingLabel}`}
                   </span>
                   {!t.translations[learnLang] && <span className="text-sm text-muted">{learnLabel} translation unavailable</span>}
+                  </span>
                 </button>
                 <div className="pt-2">
                   <StoryFavouriteButton

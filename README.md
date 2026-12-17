@@ -36,6 +36,8 @@ other established classical-author works remain browsable. Some complete classic
 tales exceed 3,000 words. Search by title or author, filter by type, author, label,
 origin, translation or length, and use **Show more texts** for the full selection.
 
+The three reviewed fables now have original AI-generated story illustrations in library cards and the reader (the Fox scene also accompanies the Tolstoy edition). Images are optional, bundled for offline use, and credited in Story details. See [image provenance and generation prompts](docs/STORY-ILLUSTRATIONS.md).
+
 Text, author, translator, source and license credits are available in each
 work's **Source & credits** section. The code's MIT license does not replace
 those content licenses. See [content sources and reproduction](docs/CONTENT-SOURCES.md).
