@@ -133,8 +133,7 @@ it("filters a European origin globally while retaining explicit translation stat
   await select("Country / cultural origin",german.value);
   expect(storyButtons().length).toBeGreaterThan(0);
   expect(storyButtons().every(b=>b.textContent?.includes("Brothers Grimm"))).toBe(true);
-  expect(storyButtons()[0].textContent).toContain("Read in English");
-  expect(storyButtons()[0].textContent).toContain("Русский translation unavailable");
+  expect(storyButtons().some(b=>b.textContent?.includes("Read in English") && b.textContent?.includes("Русский translation unavailable"))).toBe(true);
 });
 it("preserves search on reset and pagination on external state updates",async()=>{
   Object.assign(store.prefs,{filterCatalogueCoverage:"catalogue"});

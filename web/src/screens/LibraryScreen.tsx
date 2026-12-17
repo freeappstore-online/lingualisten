@@ -1,6 +1,7 @@
 import { useMemo, useRef, useState } from "react";
 import { PageHeader, useSetting } from "@freeappstore/sdk/ui";
 import { authorProfile } from "../data/authors";
+import { catalogueSearchText, classicDiscoveryRank, normalizeCatalogueSearch } from "../data/classicDiscovery";
 import { catalogueMetadata } from "../data/catalogueMetadata";
 import {
   DEFAULT_LIBRARY_FILTERS,
@@ -28,12 +29,6 @@ export const CATEGORY_LABELS: Record<TextCategory, string> = {
   proverb: "Proverbs",
 };
 const PAGE_SIZE = 24;
-const famousTitles = ["Little Red-Cap", "Hansel and Gretel", "The Ugly Duckling", "The Selfish Giant", "The Nightingale and the Rose", "The Tortoise and the Hare", "The Fox and the Grapes", "The Emperor’s New Clothes", "The Emperor's New Clothes", "The Little Match Girl", "Филипок", "Лев и собачка", "Хамелеон", "Ванька", "Толстый и тонкий", "Тоска", "Красная Шапочка", "The Three Hermits", "Little Girls Wiser than Old People", "The Two Brothers and the Gold", "Ilyas"];
-const classicRank = (text: TextTemplate) => {
-  const famous = famousTitles.indexOf(text.title);
-  if (famous >= 0) return famous;
-  return catalogueMetadata(text).labels.includes("Classics") ? 100 : 1000;
-};
 // Chinese text is not delimited into words by spaces; display character counts.
 const textLength = (passages: string[], language: string) =>
   language === "zh"
@@ -143,10 +138,9 @@ export function LibraryScreen({
     const metadata = catalogueMetadata(t);
     const reading = readingLanguage(t);
     const words = textLength(t.translations[reading]!, reading);
-    const searchable =
-      `${t.title} ${t.author} ${Object.values(t.translationCredits ?? {}).map(c => c.title).join(" ")}`.toLocaleLowerCase();
+    const searchable = catalogueSearchText(t);
     return (
-      searchable.includes(query.trim().toLocaleLowerCase()) &&
+      searchable.includes(normalizeCatalogueSearch(query)) &&
       (category === "all" || t.category === category) &&
       (author === "all" || metadata.author === author) &&
       (label === "all" || metadata.labels.includes(label)) &&
@@ -162,7 +156,7 @@ export function LibraryScreen({
     () => {
       const matched = collectionTexts.filter((t) => matchesFilters(t));
       if (collection !== "all") return matched;
-      return matched.sort((a,b) => classicRank(a) - classicRank(b));
+      return matched.sort((a,b) => classicDiscoveryRank(a, learnLang) - classicDiscoveryRank(b, learnLang));
     },
     [
       collectionTexts,
