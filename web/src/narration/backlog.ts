@@ -1,7 +1,8 @@
 import type { TextTemplate } from "../data/texts.ts";
 import { narrationText } from "./identity.ts";
 
-export const ENGLISH_MANDARIN_PRIORITY = 1000;
+export const MANDARIN_PRIORITY = 1000;
+export const PAIRED_ENGLISH_PRIORITY = 900;
 
 /** Priorities apply to public recordings, independently of the listener's language direction. */
 export function narrationBacklog(templates: TextTemplate[], language: string) {
@@ -10,7 +11,8 @@ export function narrationBacklog(templates: TextTemplate[], language: string) {
     const passages = template.translations[language] ?? [];
     const paired = !!template.translations.en?.length &&
       template.translations.en.length === template.translations.zh?.length;
-    const priority = paired && (language === "zh" || language === "en") ? ENGLISH_MANDARIN_PRIORITY : 0;
+    const priority = language === "zh" ? MANDARIN_PRIORITY :
+      paired && language === "en" ? PAIRED_ENGLISH_PRIORITY : 0;
     for (const passage of passages) {
       const text = narrationText(passage);
       if (text) clips.set(text, Math.max(clips.get(text) ?? 0, priority));

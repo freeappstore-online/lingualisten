@@ -53,7 +53,7 @@ for (const [language, voice] of Object.entries(profiles)) {
   const clips = narrationBacklog(TEXT_TEMPLATES, language);
   const jobs = await Promise.all(clips.map(async ({ text, priority }) => ({ key: await narrationKey(text), input: { text }, priority })));
   console.log(`${language}: ${jobs.length} unique short-text clips`);
-  if (dry) { summary.push({ language, clips: jobs.length, prioritized: jobs.filter(j => j.priority === 1000).length }); continue; }
+  if (dry) { summary.push({ language, clips: jobs.length, prioritized: jobs.filter(j => j.priority > 0).length }); continue; }
   let set = existing.find(s => s.language === language && s.model === 'kokoro' && s.modelVersion === 'v1.0' && s.params.voice === voice && (s.params.speed ?? 1) === 1);
   if (!set) set = (await call('/sets', { kind: 'tts', model: 'kokoro', modelVersion: 'v1.0', language, params: { voice, speed: 1 }, formats: ['audio/mp4'], maxBytes: 5_000_000, replicas: 1 })).set;
   config.sets[language] = { id: set.id, model: 'kokoro', modelVersion: 'v1.0', voice, requestedClips: jobs.length };
@@ -69,7 +69,7 @@ for (const [language, voice] of Object.entries(profiles)) {
       priorities[job.priority] = (priorities[job.priority] ?? 0) + 1;
     }
   }
-  summary.push({ language, setId: set.id, clips: jobs.length, prioritized: jobs.filter(j => j.priority === 1000).length, statuses, priorities });
+  summary.push({ language, setId: set.id, clips: jobs.length, prioritized: jobs.filter(j => j.priority > 0).length, statuses, priorities });
 }
 console.log(JSON.stringify(summary, null, 2));
 if (process.env.GITHUB_STEP_SUMMARY) await writeFile(process.env.GITHUB_STEP_SUMMARY, `## LinguaListen short-text narration\n\n\`\`\`json\n${JSON.stringify(summary, null, 2)}\n\`\`\`\n\nRegistration queues public text. Audio is available only after contributors generate and the platform accepts it. German uses device speech because the model catalogue has no German voice.\n`);

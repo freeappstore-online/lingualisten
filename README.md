@@ -66,9 +66,10 @@ tracks the 568 English works still awaiting Mandarin translation, shortest first
 The language pair works in either learning direction; select Mandarin as
 **普通话（简体中文）** in Settings.
 
-Mandarin narration uses **Kokoro v1.0 / `zm_yunxi`**. Mandarin passages and
-their aligned English passages have generation priority 1000; other clips
-have priority 0. Re-registration updates priorities on existing jobs without
+Mandarin narration uses **Kokoro v1.0 / `zm_yunxi`**. Mandarin passages have
+generation priority 1000, their aligned English passages have priority 900,
+and other clips have priority 0. This puts Mandarin ahead of the older English
+backlog. Re-registration updates priorities on existing jobs without
 replacing their accepted recordings. The workflow checks that FAS retains
 the requested priorities. Use the workflow’s `status_only` option to read
 waiting, leased, uploaded, accepted and rejected counts without changing work.
