@@ -105,7 +105,7 @@ export function LibraryScreen({
     setFiltersOpen(true);
     requestAnimationFrame(() => {
       if (!panel.current) return;
-      panel.current.style.scrollMarginTop = `${49 + (toolbar.current?.getBoundingClientRect().height ?? 0)}px`;
+      panel.current.style.scrollMarginTop = `${(document.querySelector("header")?.getBoundingClientRect().height ?? 49) + (toolbar.current?.getBoundingClientRect().height ?? 0)}px`;
       panel.current.scrollIntoView?.({ block: "start", behavior: "instant" });
       panel.current
         .querySelector<HTMLButtonElement>("button")
@@ -228,7 +228,7 @@ export function LibraryScreen({
       </div>
       <div
         ref={toolbar}
-        className="sticky top-[49px] z-20 border-b border-line bg-paper px-4 py-3"
+        className="sticky top-[var(--fas-header-height,49px)] z-20 border-b border-line bg-paper px-4 py-3"
       >
         <label className="sr-only" htmlFor="story-search">
           Search stories and authors
