@@ -2,8 +2,10 @@
 
 The library contains standalone works rather than chapters or audiobook volumes.
 African Storybook and Aesop imports contain at most 1,000 words per language;
-complete short classics allow up to 3,000 words. No automatic translations are
-created. Missing translations are presented as learning-language-only texts.
+complete short classics allow up to 3,000 words. Imported source texts are not
+automatically rewritten. A separate [scheduled generation workflow](mandarin-generation.md)
+can add explicitly unreviewed machine translations. Missing translations are
+presented as learning-language-only texts.
 
 ## African Storybook / Global Storybooks
 
@@ -55,6 +57,11 @@ to keep the app focused on standalone short works; saved progress is not erased.
 The application's MIT license covers code, not these separately credited texts.
 
 ## English–Mandarin priority
+
+The [translation-quality policy](TRANSLATION-QUALITY.md) defines semantic acceptance
+and review evidence; the [bounded alignment audit](CLASSIC-ALIGNMENT-AUDIT.md)
+records edition mismatches and what current source/page correspondence proves.
+Existing playback availability is not a verified translation-quality claim.
 
 The pinned Global ASP `zh` source supplies 54 Simplified Chinese translations
 for spoken Mandarin, all aligned with existing English stories. These retain
