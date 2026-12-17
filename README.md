@@ -21,7 +21,7 @@ Storybook / Global Storybooks works, 311 public-domain Aesop fables and three
 existing brief texts. There are 622 English, 96 French, 39 Spanish, 38 German,
 93 Portuguese, 33 Italian and 54 Simplified Mandarin versions. Counts overlap across languages; not every
 work has every translation. New imports contain no more than 1,000 words per
-language. Search by title or author, filter by type, translation or word count,
+language. Search by title or author, filter by type, author, catalogue label, country/cultural origin, translation or length,
 and use **Show more texts** to browse the entire selection.
 
 Text, author, translator, source and license credits are available in each
@@ -72,3 +72,8 @@ have priority 0. Re-registration updates priorities on existing jobs without
 replacing their accepted recordings. The workflow checks that FAS retains
 the requested priorities. Use the workflow’s `status_only` option to read
 waiting, leased, uploaded, accepted and rejected counts without changing work.
+
+Author, label and origin filters are grouped in **Author, labels & origin** to
+keep phone layouts compact. Labels include Classics, Folklore, African Storybook
+and Sayings. Origin evidence is available in each work’s **Source & credits**;
+unknown provenance stays explicitly unrecorded. See [label definitions and sources](docs/CATALOGUE-LABELS.md).
