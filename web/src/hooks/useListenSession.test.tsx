@@ -198,3 +198,21 @@ it("uses the chosen regional Mandarin voice locale", async () => {
   expect(spoken[0].voice).toBe(mandarin);
   expect(spoken[0].lang).toBe("zh-TW");
 });
+
+
+it("uses a saved language-specific voice choice for subsequent passages", async () => {
+  const tingting = { name: "Tingting", lang: "zh-CN", voiceURI: "tingting" };
+  const limu = { name: "Li-mu", lang: "zh-CN", voiceURI: "limu" };
+  window.speechSynthesis.getVoices = () => [tingting, limu] as SpeechSynthesisVoice[];
+  options = { ...options, learnLang: "zh", mode: "learnOnly", pauseMs: 200,
+    sentences: [{ learn: "你好。", known: "Hello." }, { learn: "再见。", known: "Goodbye." }],
+    voiceChoices: { zh: "limu" } };
+  await action(() => root.render(<Harness />));
+  await action(() => session.play());
+  expect(spoken[0].voice).toBe(limu);
+  options = { ...options, voiceChoices: { zh: "tingting" } };
+  await action(() => root.render(<Harness />));
+  await end();
+  await tick(200);
+  expect(spoken[1].voice).toBe(tingting);
+});

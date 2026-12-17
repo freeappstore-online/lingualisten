@@ -12,6 +12,7 @@ export interface ListenSessionOptions {
   rate: number;
   pauseMs: number;
   audioClips?: Record<string, string>;
+  voiceChoices?: Record<string, string>;
 }
 export type SessionState = "idle" | "playing" | "paused" | "done" | "error";
 export interface ListenSession {
@@ -77,7 +78,7 @@ export function useListenSession(opts: ListenSessionOptions): ListenSession {
     new Promise<void>((resolve, reject) => {
       if (generation.current !== run) return resolve();
       if (!supported()) return reject(new Error("No generated narration is ready for this passage, and device speech is unavailable."));
-      const voice = selectDeviceVoice(readDeviceVoices(), lang);
+      const voice = selectDeviceVoice(readDeviceVoices(), lang, optsRef.current.voiceChoices?.[lang]);
       if (!voice) return reject(new Error(voiceUnavailableMessage(lang)));
       const current = new SpeechSynthesisUtterance(text);
       current.lang = voice.lang;
