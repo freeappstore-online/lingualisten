@@ -4,6 +4,7 @@ import classics from "./classics.json" with { type: "json" };
 import linshu from "./linshu.json" with { type: "json" };
 import publicProverbs from "./publicProverbs.json" with { type: "json" };
 import russianClassics from "./russianClassics.json" with { type: "json" };
+import famousFairyTales from "./famousFairyTales.json" with { type: "json" };
 import shixie from "./shixie.json" with { type: "json" };
 export { SUPPORTED_LANGUAGES, LANG_TO_LOCALE } from "./languages.ts";
 
@@ -322,6 +323,7 @@ export const TEXT_TEMPLATES: TextTemplate[] = [
   ...(publicProverbs as TextTemplate[]),
   ...(shixie as TextTemplate[]),
   ...(russianClassics as unknown as TextTemplate[]),
+  ...(famousFairyTales as unknown as TextTemplate[]),
 ];
 
 /** Build a BilingualText from a template + two language codes */

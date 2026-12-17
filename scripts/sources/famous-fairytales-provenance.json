@@ -1,0 +1,92 @@
+{
+  "sources": [
+    {
+      "file": "famous-pg503.html.snapshot",
+      "sha256": "b734d2ae672663e3827420dab64d7dec204d0b10af3d154f93bceec567da0de9"
+    },
+    {
+      "file": "classics-pg5314.html",
+      "sha256": "3b6c703a28fcc2d7e85f39ae27765ba9a4ec1d6e35b73fe348429b3d8a4b53e2"
+    },
+    {
+      "file": "famous-andersen-10420656.html.snapshot",
+      "sha256": "1434c0426161c962825038e2755393da87f0f4bbc48b9420e1746a3972f53d6c"
+    },
+    {
+      "file": "famous-andersen-10420663.html.snapshot",
+      "sha256": "025c45ad30f12b9b57109b36c2c9e7fd0caad9c1acfff555d28c650e3a9df8e8"
+    },
+    {
+      "file": "famous-andersen-10420642.html.snapshot",
+      "sha256": "eb897f3c12a98f72ab0f5d55e1e9198a85939adfc58e1e7e4eca916a44e92e88"
+    }
+  ],
+  "entries": [
+    {
+      "id": "classic-famous-lang-452ccb50",
+      "title": "Little Red Riding Hood",
+      "words": 664,
+      "sha256": "b247d35bde88820cee3fec63a36eb1831a6d53b225c08793399fee688bdca594"
+    },
+    {
+      "id": "classic-famous-lang-849ca247",
+      "title": "Sleeping Beauty",
+      "words": 3635,
+      "sha256": "5cf8fcb3d8c112e523e34380751c19299d935ece0a7d3ca94e4ffd22e3ceb3e1"
+    },
+    {
+      "id": "classic-famous-lang-8ae9ad6a",
+      "title": "Cinderella",
+      "words": 2452,
+      "sha256": "2a1863d09cf84843506aa43e4accb5a44af5fb6aaf53e2d9249cfc46444c74eb"
+    },
+    {
+      "id": "classic-famous-lang-8eadb1dc",
+      "title": "Puss in Boots",
+      "words": 1726,
+      "sha256": "650b167d15a1bc80842d1e01ce1fbb920669a816bccf20cb0f2c7737c9f85891"
+    },
+    {
+      "id": "classic-famous-lang-36bd14fe",
+      "title": "Rumpelstiltskin",
+      "words": 1080,
+      "sha256": "5730d167571645e84d1cf79ec979b451c8761ada4ca435aeaf8e5c196a89ee1b"
+    },
+    {
+      "id": "classic-famous-lang-e220917e",
+      "title": "Hansel and Gretel",
+      "words": 2818,
+      "sha256": "3e279bf8002bfbe5f898a56614fe710d42a26616f827fb0fec7611a3dd1b3b73"
+    },
+    {
+      "id": "classic-famous-lang-ea919409",
+      "title": "The Brave Little Tailor",
+      "words": 3351,
+      "sha256": "854587ea46ee049fd1aee5589fe1916de5a9dc0b27ebd467b3fcc43b2c84555a"
+    },
+    {
+      "id": "classic-famous-grimm-snow-white",
+      "title": "Snow White",
+      "words": 3102,
+      "sha256": "00f3a746ad2691b41755c920498ff63411532f05d73b2892d786f706145af63e"
+    },
+    {
+      "id": "classic-famous-andersen-10420656",
+      "title": "The Little Match Girl",
+      "words": 969,
+      "sha256": "6d6931b248c257d7aa6986863bfc38540f0408d1b2b7013a741866805730090e"
+    },
+    {
+      "id": "classic-famous-andersen-10420663",
+      "title": "The Emperor's New Clothes",
+      "words": 1680,
+      "sha256": "021846c6eabf832832618dbde9830b1dda0e768fc0ab70a8945d4fee91823d7b"
+    },
+    {
+      "id": "classic-famous-andersen-10420642",
+      "title": "The Ugly Duckling",
+      "words": 3838,
+      "sha256": "00095d0678412135edfce896e98ec70d29de3c10e06c1c9d3e8960341b5ff06b"
+    }
+  ]
+}

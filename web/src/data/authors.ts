@@ -21,6 +21,7 @@ export const AUTHOR_COUNTRIES = {
   gb: { code: "gb", name: "United Kingdom" },
   us: { code: "us", name: "United States" },
   ru: { code: "ru", name: "Russia" },
+  fr: { code: "fr", name: "France" },
 } satisfies Record<string, AuthorCountry>;
 export interface AuthorProfile {
   id: string;
@@ -35,6 +36,13 @@ export interface AuthorProfile {
 const commons = "https://commons.wikimedia.org/wiki/File:";
 const pd = "https://creativecommons.org/publicdomain/mark/1.0/";
 const curated: Record<string, Omit<AuthorProfile, "id" | "name">> = {
+  "Charles Perrault": {
+    countries: [AUTHOR_COUNTRIES.fr],
+    countryNote: "French literary association; the English collection credits him separately from its editor.",
+    dates: "1628–1703",
+    biography: "Charles Perrault was a French writer and member of the Académie française. His Mother Goose tales helped establish familiar literary versions of Cinderella, Sleeping Beauty, Little Red Riding Hood and Puss in Boots. The library credits the English source edition separately.",
+    sources: [{ title: "Château de Versailles: Charles Perrault", url: "https://en.chateauversailles.fr/discover/history/great-characters/charles-perrault" }, { title: "Académie française", url: "https://www.academie-francaise.fr/les-immortels/charles-perrault" }],
+  },
   "Leo Tolstoy": {
     countries: [AUTHOR_COUNTRIES.ru],
     countryNote: "Russian literary association; not a claim about present-day citizenship.",

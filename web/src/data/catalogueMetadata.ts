@@ -51,6 +51,10 @@ const traditions: Record<
 
 /** Editorial annotations stay separate from reproducible source imports and narration input. */
 export function catalogueMetadata(text: TextTemplate): CatalogueMetadata {
+  if (text.id.startsWith("classic-famous-")) {
+    const origin = text.author === "Hans Christian Andersen" ? ["danish-literature", "Danish literary tradition"] : text.author === "Charles Perrault" ? ["french-literature", "French literary tradition"] : ["german-literature", "German literary tradition"];
+    return { author: text.author, labels: ["Classics", "European classics", "Fairy tales"], origin: { id: origin[0], label: origin[1], kind: "culture", basis: "Literary source tradition credited by this edition; not the English translator's nationality or the story setting.", sourceUrl: text.source!.url } };
+  }
   if (text.id.startsWith("classic-grimm-shixie-")) return {
     author: "Brothers Grimm",
     labels: ["Classics", "European classics", "Fairy tales", "Classical Chinese", "Historical translations"],
