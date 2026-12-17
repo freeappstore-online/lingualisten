@@ -185,7 +185,7 @@ export function AuthorsScreen({
       <div className="sr-only">
         <PageHeader title="Authors" />
       </div>
-      <div className="authors-toolbar sticky top-[49px] z-20 border-b border-line bg-paper">
+      <div className="authors-toolbar sticky top-[var(--fas-header-height,49px)] z-20 border-b border-line bg-paper">
         <label htmlFor="author-search" className="sr-only">
           Search authors or countries
         </label>

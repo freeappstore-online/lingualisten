@@ -1,4 +1,5 @@
 import { usePlaybackUpdateGuard } from '../hooks/usePlaybackUpdateGuard';
+import { readingScrollBehavior } from "../reading/scrollBehavior";
 import { readingPlaybackRates } from "../hooks/readingPlaybackRates";
 import { useCallback, useEffect, useMemo, useRef } from "react";
 import { PageHeader, useSetting, useToast } from "@freeappstore/sdk/ui";
@@ -182,7 +183,7 @@ export function PlayerScreen({
   useEffect(() => {
     const el = chunkRefs.current[`${session.activeSentenceIndex}:${session.activeHalf}:${session.activeChunkIndex}`] ?? sentenceRefs.current[session.activeSentenceIndex];
     if (el && session.state === "playing") {
-      el.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      el.scrollIntoView({ behavior: readingScrollBehavior(), block: "nearest" });
     }
   }, [session.activeSentenceIndex, session.activeHalf, session.activeChunkIndex, session.state]);
 

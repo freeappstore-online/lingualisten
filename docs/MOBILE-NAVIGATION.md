@@ -1,0 +1,47 @@
+# Mobile navigation audit
+
+Issue18 reports the top navigation moving in an iPhone Home Screen PWA.
+Ordinary desktop Chromium and Playwright WebKit document scrolling did not
+reproduce iOS elastic scrolling: the original sticky header stayed at top0.
+Those browser checks do not establish physical iPhone standalone behavior.
+
+The app now opts into a viewport-pinned header through a checked-in SDK patch,
+instead of overriding SDK classes or replacing the frame. The SDK default stays
+document-sticky. `pinnedHeader` fixes the existing topbar to the viewport and
+reserves its height before the content; document scrolling, app route position
+storage and the existing update notice remain in place. The top safe area is
+owned once by the header. `--fas-header-height` is49px plus that safe-area inset;
+the frame's top padding and Library/Authors sticky toolbars use the same height.
+
+A separate, reproducible frame defect was fixed: Back and Close controls used
+rem-sized44px utilities that grew to77px at Huge text, making the header82px.
+They now use44CSS-pixel targets, keeping the header49px at zero top inset while
+reading text still enlarges. Reduced Motion now disables animated document and
+automatic reader scrolling.
+
+The patch is tracked upstream at
+[platform1061](https://github.com/freeappstore-online/platform/issues/1061).
+Remove the local Shell patch after adopting an upstream equivalent and rerun
+the scrolling regression. Preserve the independent PWA activation patch
+tracked by platform910 during that dependency upgrade.
+
+## Verification
+
+The browser harness exercised64 Chromium/WebKit combinations: Library,
+Authors (all authors loaded), Settings and a long reader;320×640,390×844,
+844×390 touch landscape and1280×800; normal and Huge text. At the end of
+each long page the header remained fixed at top0 and49px high, its controls
+remained tappable, no sideways overflow appeared, and Settings return retained
+the route. These are standalone-mode browser emulations, not physical installs.
+Real iPhone Home Screen elastic overscroll, browser chrome and keyboard behavior
+remain unverified by this desktop test. Nonzero safe-area wiring is present;
+the installed browser's CDP did not support synthetic safe-area emulation.
+
+Run after building and starting preview:
+
+```sh
+PLAYWRIGHT_MODULE=/path/to/playwright/index.mjs node web/scripts/verify-mobile-header.mjs
+```
+
+Omit `PLAYWRIGHT_MODULE` when `@playwright/test` is available to Node. Set
+`BASE_URL` to check a deployed build. The script owns disposable browser contexts.
