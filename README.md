@@ -74,11 +74,21 @@ replacing their accepted recordings. The workflow checks that FAS retains
 the requested priorities. Use the workflow’s `status_only` option to read
 waiting, leased, uploaded, accepted and rejected counts without changing work.
 
-Languages, device voices, playback order, speed, pauses and all library filters
+Languages, device voices, playback order, speed, pauses and pinyin preferences
 live in **Settings**, opened from the header gear or language indicator. The
-library keeps search visible while scrolling; the reader keeps transport
+Library's visible **Filters** button opens author, type, label, origin, length
+and translation filters, with an active selection summary and reset. Filters
+apply to each collection and stay saved on the device. The library keeps search
+and Filters visible while scrolling; the reader keeps transport
 controls available. Opening Settings pauses playback and returning preserves
 the passage, search, pagination and scroll position without automatically resuming.
+
+The app menu has **All**, **My favourites** and **History**. Use the heart beside
+a story or in the reader to save it. History contains each story once, ordered by
+its latest actual playback; opening a story without playing it does not add an
+entry. Favourites and history stay on the device. Each collection retains its
+own search and pagination while navigating, and the reader's back button returns
+to the collection it came from. Listening progress remains accessible from History.
 
 Playback defaults to **0.85×**. Automatic Mandarin device speech prefers ordinary
 system voices such as Tingting over character voices such as Eddy. A saved

@@ -56,18 +56,26 @@ function Icon({ d }: { d: string }) {
 // ── Navigation ────────────────────────────────────────────────────────────────
 const NAV: NavItem[] = [
   {
-    label: "Library",
+    label: "All",
     href: "/",
-    title: "Library — LinguaListen",
+    title: "All stories — LinguaListen",
     icon: (
       <Icon d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20M4 19.5A2.5 2.5 0 0 0 6.5 22H20V2H6.5A2.5 2.5 0 0 0 4 4.5v15z" />
     ),
   },
   {
-    label: "Progress",
-    href: "/progress",
-    title: "Progress — LinguaListen",
-    icon: <Icon d="M22 12h-4l-3 9L9 3l-3 9H2" />,
+    label: "My favourites",
+    href: "/favourites",
+    title: "My favourites — LinguaListen",
+    icon: (
+      <Icon d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z" />
+    ),
+  },
+  {
+    label: "History",
+    href: "/history",
+    title: "History — LinguaListen",
+    icon: <Icon d="M3 12a9 9 0 1 0 2.6-6.4M3 3v5h5M12 7v5l3 2" />,
   },
 ];
 
@@ -104,7 +112,10 @@ function settingsReturn() {
 
 export default function App() {
   const positions = useRef<Record<string, number>>({});
-  const [libraryState, setLibraryState] = useState({ query: "", limit: 24 });
+  const [libraryStates, setLibraryStates] = useState<
+    Record<string, { query: string; limit: number }>
+  >({});
+  const readerReturn = useRef("/");
   const [path, setPath] = useState(() => window.location.pathname);
   const navigate = useCallback((href: string) => {
     if (window.location.pathname !== "/settings")
@@ -149,6 +160,7 @@ export default function App() {
       app={fas}
       appName="LinguaListen"
       nav={templateId || path === "/settings" ? [] : NAV}
+      navPlacement="bottom"
       onNavigate={(href) =>
         href === "/settings" ? openLanguages() : navigate(href)
       }
@@ -169,7 +181,7 @@ export default function App() {
               <button
                 className="grid size-11 place-items-center rounded-full text-ink"
                 aria-label="Back to library"
-                onClick={() => navigate("/")}
+                onClick={() => navigate(readerReturn.current)}
               >
                 ←
               </button>
@@ -196,7 +208,7 @@ export default function App() {
               key={templateId}
               templateId={templateId}
               active={path !== "/settings"}
-              onBack={() => navigate("/")}
+              onBack={() => navigate(readerReturn.current)}
             />
           </div>
         )}
@@ -205,12 +217,35 @@ export default function App() {
         ) : templateId !== null ? null : path === "/progress" ? (
           <ProgressScreen />
         ) : (
-          <LibraryScreen
-            onSelect={(id) => navigate(`/player/${id}`)}
-            state={libraryState}
-            onState={setLibraryState}
-            onSettings={openLanguages}
-          />
+          <>
+            {path === "/history" && (
+              <button
+                type="button"
+                className="mx-4 min-h-11 self-start text-accent underline"
+                onClick={() => navigate("/progress")}
+              >
+                Listening progress
+              </button>
+            )}
+            <LibraryScreen
+              collection={
+                path === "/favourites"
+                  ? "favourites"
+                  : path === "/history"
+                    ? "history"
+                    : "all"
+              }
+              onSelect={(id) => {
+                readerReturn.current = path;
+                navigate(`/player/${id}`);
+              }}
+              state={libraryStates[path] ?? { query: "", limit: 24 }}
+              onState={(state) =>
+                setLibraryStates((previous) => ({ ...previous, [path]: state }))
+              }
+              onSettings={openLanguages}
+            />
+          </>
         )}
       </Suspense>
     </Shell>

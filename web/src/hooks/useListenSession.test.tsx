@@ -2,12 +2,17 @@
 import { act } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
-import { useListenSession, type ListenSession, type ListenSessionOptions } from "./useListenSession";
+import {
+  useListenSession,
+  type ListenSession,
+  type ListenSessionOptions,
+} from "./useListenSession";
 
 class Utterance {
   lang = "";
   rate = 1;
   voice: SpeechSynthesisVoice | null = null;
+  onstart: (() => void) | null = null;
   onend: (() => void) | null = null;
   onerror: ((event: { error: string }) => void) | null = null;
   constructor(public text: string) {}
@@ -29,12 +34,24 @@ beforeEach(async () => {
   vi.stubGlobal("speechSynthesis", {
     speak: vi.fn((utterance: Utterance) => spoken.push(utterance)),
     // Deliberately does not emit onend/onerror: browsers may omit these on cancel.
-    cancel: vi.fn(), pause: vi.fn(), resume: vi.fn(),
-    getVoices: () => [{ name: "French", lang: "fr-FR" }, { name: "English", lang: "en-US" }],
+    cancel: vi.fn(),
+    pause: vi.fn(),
+    resume: vi.fn(),
+    getVoices: () => [
+      { name: "French", lang: "fr-FR" },
+      { name: "English", lang: "en-US" },
+    ],
   });
   options = {
-    sentences: [{ learn: "Bonjour", known: "Hello" }, { learn: "Salut", known: "Hi" }],
-    learnLang: "fr", knownLang: "en", mode: "alternating", rate: 1, pauseMs: 800,
+    sentences: [
+      { learn: "Bonjour", known: "Hello" },
+      { learn: "Salut", known: "Hi" },
+    ],
+    learnLang: "fr",
+    knownLang: "en",
+    mode: "alternating",
+    rate: 1,
+    pauseMs: 800,
   };
   host = document.createElement("div");
   document.body.append(host);
@@ -47,9 +64,15 @@ afterEach(async () => {
   vi.useRealTimers();
   vi.unstubAllGlobals();
 });
-async function action(callback: () => void) { await act(async () => callback()); }
-async function tick(ms = 800) { await act(async () => vi.advanceTimersByTimeAsync(ms)); }
-async function end() { await action(() => spoken.at(-1)!.onend?.()); }
+async function action(callback: () => void) {
+  await act(async () => callback());
+}
+async function tick(ms = 800) {
+  await act(async () => vi.advanceTimersByTimeAsync(ms));
+}
+async function end() {
+  await action(() => spoken.at(-1)!.onend?.());
+}
 
 it("pauses during the gap without hanging on resume or speaking the next half early", async () => {
   await action(() => session.play());
@@ -68,7 +91,10 @@ it("ignores late speech events when stopping, restarting and replaying", async (
   const old = spoken[0];
   await action(() => session.stop());
   await action(() => session.play());
-  await action(() => { old.onend?.(); old.onerror?.({ error: "interrupted" }); });
+  await action(() => {
+    old.onend?.();
+    old.onerror?.({ error: "interrupted" });
+  });
   await tick(3000);
   expect(spoken.map((s) => s.text)).toEqual(["Bonjour", "Bonjour"]);
   expect(session.state).toBe("playing");
@@ -117,18 +143,23 @@ it("cancels pending gaps and speech when leaving the player", async () => {
 class GeneratedAudio {
   static instances: GeneratedAudio[] = [];
   playbackRate = 1;
+  onplaying: (() => void) | null = null;
   onended: (() => void) | null = null;
   onerror: (() => void) | null = null;
   play = vi.fn(async () => {});
   pause = vi.fn();
   removeAttribute = vi.fn();
-  constructor(public src: string) { GeneratedAudio.instances.push(this); }
+  constructor(public src: string) {
+    GeneratedAudio.instances.push(this);
+  }
 }
 
 it("plays accepted generated clips and pauses, resumes and cancels them without reviving old audio", async () => {
   GeneratedAudio.instances = [];
   vi.stubGlobal("Audio", GeneratedAudio);
-  options.audioClips = { "fr\u0000Bonjour": "https://api.freeappstore.online/clip.mp4" };
+  options.audioClips = {
+    "fr\u0000Bonjour": "https://api.freeappstore.online/clip.mp4",
+  };
   options.rate = 0.8;
   await action(() => root.render(<Harness />));
   await action(() => session.play());
@@ -151,24 +182,32 @@ it("plays accepted generated clips and pauses, resumes and cancels them without 
 it("falls back to device speech when an accepted audio URL cannot play", async () => {
   GeneratedAudio.instances = [];
   vi.stubGlobal("Audio", GeneratedAudio);
-  options.audioClips = { "fr\u0000Bonjour": "https://api.freeappstore.online/clip.mp4" };
+  options.audioClips = {
+    "fr\u0000Bonjour": "https://api.freeappstore.online/clip.mp4",
+  };
   await action(() => root.render(<Harness />));
   await action(() => session.play());
   await action(() => GeneratedAudio.instances[0].onerror?.());
-  expect(spoken.map(s => s.text)).toEqual(["Bonjour"]);
+  expect(spoken.map((s) => s.text)).toEqual(["Bonjour"]);
   expect(session.state).toBe("playing");
   await action(() => spoken[0].onerror?.({ error: "language-unavailable" }));
   expect(session.state).toBe("error");
 });
 
-
 it("selects an installed Mandarin voice instead of the browser default", async () => {
   const mandarin = { name: "Tingting", lang: "zh-CN", localService: true };
-  window.speechSynthesis.getVoices = () => [
-    { name: "English default", lang: "en-US", default: true },
-    { name: "Cantonese", lang: "zh-HK" }, mandarin,
-  ] as SpeechSynthesisVoice[];
-  options = { ...options, learnLang: "zh", mode: "learnOnly", sentences: [{ learn: "你好。", known: "Hello." }] };
+  window.speechSynthesis.getVoices = () =>
+    [
+      { name: "English default", lang: "en-US", default: true },
+      { name: "Cantonese", lang: "zh-HK" },
+      mandarin,
+    ] as SpeechSynthesisVoice[];
+  options = {
+    ...options,
+    learnLang: "zh",
+    mode: "learnOnly",
+    sentences: [{ learn: "你好。", known: "Hello." }],
+  };
   await action(() => root.render(<Harness />));
   await action(() => session.play());
   expect(spoken[0].voice).toBe(mandarin);
@@ -176,10 +215,17 @@ it("selects an installed Mandarin voice instead of the browser default", async (
 });
 
 it("does not speak Mandarin with an English or Cantonese voice or record completion", async () => {
-  window.speechSynthesis.getVoices = () => [
-    { name: "English", lang: "en-US" }, { name: "Cantonese", lang: "zh-HK" },
-  ] as SpeechSynthesisVoice[];
-  options = { ...options, learnLang: "zh", mode: "learnOnly", sentences: [{ learn: "你好。", known: "Hello." }] };
+  window.speechSynthesis.getVoices = () =>
+    [
+      { name: "English", lang: "en-US" },
+      { name: "Cantonese", lang: "zh-HK" },
+    ] as SpeechSynthesisVoice[];
+  options = {
+    ...options,
+    learnLang: "zh",
+    mode: "learnOnly",
+    sentences: [{ learn: "你好。", known: "Hello." }],
+  };
   await action(() => root.render(<Harness />));
   await action(() => session.play());
   await tick(5000);
@@ -188,25 +234,37 @@ it("does not speak Mandarin with an English or Cantonese voice or record complet
   expect(session.error).toContain("No Mandarin");
 });
 
-
 it("uses the chosen regional Mandarin voice locale", async () => {
   const mandarin = { name: "Taiwan Mandarin", lang: "zh-TW" };
   window.speechSynthesis.getVoices = () => [mandarin] as SpeechSynthesisVoice[];
-  options = { ...options, learnLang: "zh", mode: "learnOnly", sentences: [{ learn: "你好。", known: "Hello." }] };
+  options = {
+    ...options,
+    learnLang: "zh",
+    mode: "learnOnly",
+    sentences: [{ learn: "你好。", known: "Hello." }],
+  };
   await action(() => root.render(<Harness />));
   await action(() => session.play());
   expect(spoken[0].voice).toBe(mandarin);
   expect(spoken[0].lang).toBe("zh-TW");
 });
 
-
 it("uses a saved language-specific voice choice for subsequent passages", async () => {
   const tingting = { name: "Tingting", lang: "zh-CN", voiceURI: "tingting" };
   const limu = { name: "Li-mu", lang: "zh-CN", voiceURI: "limu" };
-  window.speechSynthesis.getVoices = () => [tingting, limu] as SpeechSynthesisVoice[];
-  options = { ...options, learnLang: "zh", mode: "learnOnly", pauseMs: 200,
-    sentences: [{ learn: "你好。", known: "Hello." }, { learn: "再见。", known: "Goodbye." }],
-    voiceChoices: { zh: "limu" } };
+  window.speechSynthesis.getVoices = () =>
+    [tingting, limu] as SpeechSynthesisVoice[];
+  options = {
+    ...options,
+    learnLang: "zh",
+    mode: "learnOnly",
+    pauseMs: 200,
+    sentences: [
+      { learn: "你好。", known: "Hello." },
+      { learn: "再见。", known: "Goodbye." },
+    ],
+    voiceChoices: { zh: "limu" },
+  };
   await action(() => root.render(<Harness />));
   await action(() => session.play());
   expect(spoken[0].voice).toBe(limu);
@@ -215,4 +273,39 @@ it("uses a saved language-specific voice choice for subsequent passages", async 
   await end();
   await tick(200);
   expect(spoken[1].voice).toBe(tingting);
+});
+
+it("records history only for actual current playback, ignoring queued and stale starts", async () => {
+  const started = vi.fn();
+  options.onPlaybackStarted = started;
+  await action(() => root.render(<Harness />));
+  expect(started).not.toHaveBeenCalled();
+  await action(() => session.play());
+  expect(started).not.toHaveBeenCalled();
+  const old = spoken[0];
+  await action(() => session.stop());
+  await action(() => old.onstart?.());
+  expect(started).not.toHaveBeenCalled();
+  await action(() => session.play());
+  await action(() => spoken.at(-1)!.onstart?.());
+  expect(started).toHaveBeenCalledTimes(1);
+});
+it("records real generated audio playback and ignores cancelled callbacks", async () => {
+  GeneratedAudio.instances = [];
+  vi.stubGlobal("Audio", GeneratedAudio);
+  const started = vi.fn();
+  options.onPlaybackStarted = started;
+  options.audioClips = {
+    "fr\u0000Bonjour": "https://audio.example/bonjour.m4a",
+  };
+  await action(() => root.render(<Harness />));
+  await action(() => session.play());
+  const current = GeneratedAudio.instances[0];
+  expect(started).not.toHaveBeenCalled();
+  const old = current.onplaying;
+  await action(() => current.onplaying?.());
+  expect(started).toHaveBeenCalledTimes(1);
+  await action(() => session.stop());
+  await action(() => old?.());
+  expect(started).toHaveBeenCalledTimes(1);
 });

@@ -1,8 +1,7 @@
 import { ProfilePage, useSetting } from "@freeappstore/sdk/ui";
 import type { FreeAppStore } from "@freeappstore/sdk";
 import { PREFERENCES } from "../settings";
-import { TEXT_TEMPLATES, SUPPORTED_LANGUAGES } from "../data/texts";
-import { catalogueMetadata } from "../data/catalogueMetadata";
+import { SUPPORTED_LANGUAGES } from "../data/texts";
 import {
   matchingDeviceVoices,
   selectDeviceVoice,
@@ -11,39 +10,6 @@ import {
 } from "../hooks/useDeviceVoices";
 const field =
   "min-h-11 w-full min-w-0 rounded-xl border border-line bg-paper px-3 py-2 text-ink";
-function Filter({
-  setting,
-  label,
-  options,
-}: {
-  setting: string;
-  label: string;
-  options: { value: string; label: string }[];
-}) {
-  const [value, setValue] = useSetting<string>(setting);
-  return (
-    <label className="flex min-w-0 flex-col gap-2 text-sm font-semibold">
-      {label}
-      <select
-        aria-label={label}
-        className={field}
-        value={value}
-        onChange={(e) => setValue(e.target.value)}
-      >
-        {!options.some((o) => o.value === value) && (
-          <option value={value}>
-            {value} (not available in this language)
-          </option>
-        )}
-        {options.map((o) => (
-          <option key={o.value} value={o.value}>
-            {o.label}
-          </option>
-        ))}
-      </select>
-    </label>
-  );
-}
 export function SettingsScreen({
   app,
   about,
@@ -55,10 +21,6 @@ export function SettingsScreen({
   const [known] = useSetting<string>("knownLang");
   const device = useDeviceVoices();
   const preferences = useDeviceVoicePreferences();
-  const available = TEXT_TEMPLATES.filter((t) => t.translations[learn]);
-  const metadata = available.map(catalogueMetadata);
-  const values = (items: string[]) =>
-    [...new Set(items)].sort().map((value) => ({ value, label: value }));
   return (
     <ProfilePage
       app={app}
@@ -120,75 +82,6 @@ export function SettingsScreen({
           Installed device voices are used while shared recordings are pending.
           Try another voice if pronunciation is unclear.
         </p>
-      </section>
-      <section
-        className="mb-4 flex min-w-0 flex-col gap-4 rounded-xl border border-line bg-panel p-4"
-        aria-labelledby="library-settings"
-      >
-        <h2 id="library-settings" className="font-semibold">
-          Library filters
-        </h2>
-        <Filter
-          setting="filterCoverage"
-          label="Translation"
-          options={[
-            { value: "bilingual", label: "With known-language translation" },
-            { value: "all", label: "All in learning language" },
-          ]}
-        />
-        <Filter
-          setting="filterType"
-          label="Type"
-          options={[
-            { value: "all", label: "All types" },
-            ...Object.entries({
-              story: "Short story",
-              fable: "Fable",
-              poem: "Poem",
-              proverb: "Proverbs",
-            }).map(([value, label]) => ({ value, label })),
-          ]}
-        />
-        <Filter
-          setting="filterLength"
-          label="Length"
-          options={[
-            { value: "all", label: "All lengths" },
-            { value: "tiny", label: "Up to 100 words / Chinese characters" },
-            { value: "brief", label: "101–300 words / Chinese characters" },
-          ]}
-        />
-        <Filter
-          setting="filterAuthor"
-          label="Author"
-          options={[
-            { value: "all", label: "All authors" },
-            ...values(metadata.map((m) => m.author)),
-          ]}
-        />
-        <Filter
-          setting="filterLabel"
-          label="Label"
-          options={[
-            { value: "all", label: "All labels" },
-            ...values(metadata.flatMap((m) => m.labels)),
-          ]}
-        />
-        <Filter
-          setting="filterOrigin"
-          label="Country / cultural origin"
-          options={[
-            { value: "all", label: "All origins" },
-            ...[
-              ...new Map(
-                metadata.flatMap((m) =>
-                  m.origin ? [[m.origin.id, m.origin] as const] : [],
-                ),
-              ).values(),
-            ].map((o) => ({ value: o.id, label: o.label })),
-            { value: "unknown", label: "Origin not recorded" },
-          ]}
-        />
       </section>
     </ProfilePage>
   );

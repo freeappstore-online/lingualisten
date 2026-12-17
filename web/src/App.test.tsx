@@ -136,26 +136,57 @@ it("exposes both language roles in the header and preserves the player URL throu
   );
 });
 
-it("keeps library configuration in Settings and persists it across route returns", async () => {
+it("keeps author filtering in Library and persists it across Settings", async () => {
   await render();
-  expect(host.querySelectorAll("select")).toHaveLength(0);
-  await click("Settings");
-  await vi.waitFor(() =>
-    expect(host.querySelector('select[aria-label="Author"]')).not.toBeNull(),
-  );
+  await click("Filters");
   const author = host.querySelector<HTMLSelectElement>(
     'select[aria-label="Author"]',
   )!;
+  expect(author).not.toBeNull();
   await act(async () => {
     author.value = "Aesop";
     author.dispatchEvent(new Event("change", { bubbles: true }));
   });
-  await click("Close settings");
   expect(host.textContent).toContain("1 texts available");
-  expect(host.querySelectorAll("select")).toHaveLength(0);
   await click("Settings");
+  await vi.waitFor(() =>
+    expect(host.querySelector('input[type="number"]')).not.toBeNull(),
+  );
+  expect(host.querySelector('select[aria-label="Author"]')).toBeNull();
+  await click("Close settings");
+  await click("Filters");
   expect(
     host.querySelector<HTMLSelectElement>('select[aria-label="Author"]')?.value,
   ).toBe("Aesop");
-  expect(host.querySelector('input[type="number"]')).not.toBeNull();
+  await click("Reset filters");
+  expect(host.textContent).toContain("95 texts available");
+});
+
+it("offers all, favourites and last-played history and returns a reader to its collection", async () => {
+  await render();
+  const links = [...host.querySelectorAll<HTMLAnchorElement>("nav a")].map(
+    (a) => a.textContent,
+  );
+  expect(links.join(" ")).toContain("All");
+  expect(links.join(" ")).toContain("My favourites");
+  expect(links.join(" ")).toContain("History");
+  const heart = host.querySelector<HTMLButtonElement>(
+    '[aria-label^="Add to favourites:"]',
+  )!;
+  await act(async () => heart.click());
+  await click("My favourites");
+  expect(window.location.pathname).toBe("/favourites");
+  expect(
+    host.querySelectorAll('ul[aria-label="Short texts"] > li'),
+  ).toHaveLength(1);
+  const story = host.querySelector<HTMLButtonElement>(
+    'ul[aria-label="Short texts"] li button',
+  )!;
+  await act(async () => story.click());
+  expect(window.location.pathname).toMatch(/^\/player\//);
+  await click("Back to library");
+  expect(window.location.pathname).toBe("/favourites");
+  await click("History");
+  expect(window.location.pathname).toBe("/history");
+  expect(host.textContent).toContain("No listening history yet.");
 });

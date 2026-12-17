@@ -8,6 +8,8 @@ import {
   type BilingualText,
 } from "../data/texts";
 import { SourceCredits } from "../components/SourceCredits";
+import { StoryFavouriteButton } from "../components/StoryFavouriteButton";
+import { useStoryCollections } from "../hooks/useStoryCollections";
 import transcripts from "../reading/pinyin.json";
 import { useNarration } from "../narration/useNarration";
 import {
@@ -62,6 +64,7 @@ export function PlayerScreen({
   const [showPinyin] = useSetting<boolean>("showPinyin");
   const [pinyinFontSize] = useSetting<number>("pinyinFontSize");
   const { choices: voiceChoices } = useDeviceVoicePreferences();
+  const { recordPlayed, error: collectionsError } = useStoryCollections();
 
   const template = useMemo(
     () => TEXT_TEMPLATES.find((t) => t.id === templateId) ?? null,
@@ -110,6 +113,7 @@ export function PlayerScreen({
     voiceChoices,
     rate,
     pauseMs,
+    onPlaybackStarted: () => recordPlayed(templateId),
   });
 
   useEffect(() => {
@@ -192,10 +196,18 @@ export function PlayerScreen({
         <PageHeader title={bilingualText.title} />
       </div>
 
-      <div className="px-4 py-3">
-        <p className="font-semibold text-ink">{bilingualText.title}</p>
-        <p className="text-sm text-muted">{bilingualText.author}</p>
+      <div className="flex min-w-0 items-start gap-3 px-4 py-3">
+        <div className="min-w-0 flex-1 break-words">
+          <p className="font-semibold text-ink">{bilingualText.title}</p>
+          <p className="text-sm text-muted">{bilingualText.author}</p>
+        </div>
+        <StoryFavouriteButton templateId={templateId} />
       </div>
+      {collectionsError && (
+        <p role="alert" className="mx-4 mb-3 text-sm text-danger">
+          {collectionsError}
+        </p>
+      )}
       {!hasKnownTranslation && (
         <p className="mx-4 mb-3 text-sm text-muted">
           Translation unavailable in {knownLabel}; listen in {learnLabel}.

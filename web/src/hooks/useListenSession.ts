@@ -1,7 +1,11 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { clipIdentity } from "../narration/useNarration";
 import type { BilingualSentence } from "../data/texts";
-import { readDeviceVoices, selectDeviceVoice, voiceUnavailableMessage } from "./useDeviceVoices";
+import {
+  readDeviceVoices,
+  selectDeviceVoice,
+  voiceUnavailableMessage,
+} from "./useDeviceVoices";
 
 export type PlayMode = "alternating" | "reversed" | "learnOnly";
 export interface ListenSessionOptions {
@@ -13,6 +17,8 @@ export interface ListenSessionOptions {
   pauseMs: number;
   audioClips?: Record<string, string>;
   voiceChoices?: Record<string, string>;
+  /** Called only when audio actually starts, including a passage replay. */
+  onPlaybackStarted?: () => void;
 }
 export type SessionState = "idle" | "playing" | "paused" | "done" | "error";
 export interface ListenSession {
@@ -27,8 +33,10 @@ export interface ListenSession {
   replaySentence: (index: number, half: "learn" | "known") => void;
 }
 
-const supported = () => typeof window !== "undefined" &&
-  "speechSynthesis" in window && "SpeechSynthesisUtterance" in window;
+const supported = () =>
+  typeof window !== "undefined" &&
+  "speechSynthesis" in window &&
+  "SpeechSynthesisUtterance" in window;
 
 export function useListenSession(opts: ListenSessionOptions): ListenSession {
   const [state, setState] = useState<SessionState>("idle");
@@ -56,6 +64,7 @@ export function useListenSession(opts: ListenSessionOptions): ListenSession {
     if (audio.current) {
       audio.current.onended = null;
       audio.current.onerror = null;
+      audio.current.onplaying = null;
       audio.current.pause();
       audio.current.removeAttribute("src");
       audio.current = null;
@@ -69,7 +78,9 @@ export function useListenSession(opts: ListenSessionOptions): ListenSession {
 
   const waitForResume = async (run: number) => {
     if (paused.current && generation.current === run) {
-      await new Promise<void>((resolve) => { releasePause.current = resolve; });
+      await new Promise<void>((resolve) => {
+        releasePause.current = resolve;
+      });
       releasePause.current = null;
     }
   };
@@ -77,8 +88,17 @@ export function useListenSession(opts: ListenSessionOptions): ListenSession {
   const speak = (text: string, lang: string, rate: number, run: number) =>
     new Promise<void>((resolve, reject) => {
       if (generation.current !== run) return resolve();
-      if (!supported()) return reject(new Error("No generated narration is ready for this passage, and device speech is unavailable."));
-      const voice = selectDeviceVoice(readDeviceVoices(), lang, optsRef.current.voiceChoices?.[lang]);
+      if (!supported())
+        return reject(
+          new Error(
+            "No generated narration is ready for this passage, and device speech is unavailable.",
+          ),
+        );
+      const voice = selectDeviceVoice(
+        readDeviceVoices(),
+        lang,
+        optsRef.current.voiceChoices?.[lang],
+      );
       if (!voice) return reject(new Error(voiceUnavailableMessage(lang)));
       const current = new SpeechSynthesisUtterance(text);
       current.lang = voice.lang;
@@ -92,13 +112,30 @@ export function useListenSession(opts: ListenSessionOptions): ListenSession {
         failure ? reject(new Error(failure)) : resolve();
       };
       releasePending.current = resolve;
+      current.onstart = () => {
+        if (generation.current === run && utterance.current === current)
+          optsRef.current.onPlaybackStarted?.();
+      };
       current.onend = () => finish();
-      current.onerror = (event) => finish(`Speech playback failed (${event.error}). Try again or choose another language in Settings.`);
-      try { window.speechSynthesis.speak(current); }
-      catch { finish("Speech playback could not start. Try again in a browser with text-to-speech support."); }
+      current.onerror = (event) =>
+        finish(
+          `Speech playback failed (${event.error}). Try again or choose another language in Settings.`,
+        );
+      try {
+        window.speechSynthesis.speak(current);
+      } catch {
+        finish(
+          "Speech playback could not start. Try again in a browser with text-to-speech support.",
+        );
+      }
     });
 
-  const playPassage = async (text: string, language: string, rate: number, run: number) => {
+  const playPassage = async (
+    text: string,
+    language: string,
+    rate: number,
+    run: number,
+  ) => {
     const url = optsRef.current.audioClips?.[clipIdentity(language, text)];
     if (!url) return speak(text, language, rate, run);
     try {
@@ -110,10 +147,15 @@ export function useListenSession(opts: ListenSessionOptions): ListenSession {
           if (audio.current !== current) return;
           current.onended = null;
           current.onerror = null;
+          current.onplaying = null;
           current.pause();
           audio.current = null;
           releasePending.current = null;
           failure ? reject(new Error("Narration playback failed")) : resolve();
+        };
+        current.onplaying = () => {
+          if (generation.current === run && audio.current === current)
+            optsRef.current.onPlaybackStarted?.();
         };
         current.onended = () => finish();
         current.onerror = () => finish(true);
@@ -127,54 +169,74 @@ export function useListenSession(opts: ListenSessionOptions): ListenSession {
     }
   };
 
-  const delay = (ms: number, run: number) => new Promise<void>((resolve) => {
-    if (generation.current !== run) return resolve();
-    const timer = setTimeout(() => {
-      releasePending.current = null;
-      resolve();
-    }, ms);
-    releasePending.current = () => { clearTimeout(timer); resolve(); };
-  });
-
-  const start = useCallback((replay?: { index: number; half: "learn" | "known" }) => {
-    cancel();
-    setError(null);
-    const run = generation.current;
-    setState("playing");
-    const sequence = async () => {
-      const sentences = optsRef.current.sentences;
-      for (let i = replay?.index ?? 0; i < sentences.length; i++) {
-        const { mode } = optsRef.current;
-        const halves: ("learn" | "known")[] = replay ? [replay.half] :
-          mode === "learnOnly" ? ["learn"] : mode === "alternating" ? ["learn", "known"] : ["known", "learn"];
-        for (const half of halves) {
-          await waitForResume(run);
-          if (generation.current !== run) return;
-          const current = optsRef.current;
-          setActiveSentenceIndex(i);
-          setActiveHalf(half);
-          await playPassage(sentences[i][half], half === "learn" ? current.learnLang : current.knownLang, current.rate, run);
-          if (generation.current !== run) return;
-          await waitForResume(run);
-          if (generation.current !== run) return;
-          if (!replay) await delay(optsRef.current.pauseMs, run);
-        }
-        if (replay) break;
-      }
-      await waitForResume(run);
-      if (generation.current === run) setState(replay ? "idle" : "done");
-    };
-    void sequence().catch((failure: Error) => {
-      if (generation.current !== run) return;
-      setError(failure.message);
-      setState("error");
+  const delay = (ms: number, run: number) =>
+    new Promise<void>((resolve) => {
+      if (generation.current !== run) return resolve();
+      const timer = setTimeout(() => {
+        releasePending.current = null;
+        resolve();
+      }, ms);
+      releasePending.current = () => {
+        clearTimeout(timer);
+        resolve();
+      };
     });
-  }, [cancel]);
+
+  const start = useCallback(
+    (replay?: { index: number; half: "learn" | "known" }) => {
+      cancel();
+      setError(null);
+      const run = generation.current;
+      setState("playing");
+      const sequence = async () => {
+        const sentences = optsRef.current.sentences;
+        for (let i = replay?.index ?? 0; i < sentences.length; i++) {
+          const { mode } = optsRef.current;
+          const halves: ("learn" | "known")[] = replay
+            ? [replay.half]
+            : mode === "learnOnly"
+              ? ["learn"]
+              : mode === "alternating"
+                ? ["learn", "known"]
+                : ["known", "learn"];
+          for (const half of halves) {
+            await waitForResume(run);
+            if (generation.current !== run) return;
+            const current = optsRef.current;
+            setActiveSentenceIndex(i);
+            setActiveHalf(half);
+            await playPassage(
+              sentences[i][half],
+              half === "learn" ? current.learnLang : current.knownLang,
+              current.rate,
+              run,
+            );
+            if (generation.current !== run) return;
+            await waitForResume(run);
+            if (generation.current !== run) return;
+            if (!replay) await delay(optsRef.current.pauseMs, run);
+          }
+          if (replay) break;
+        }
+        await waitForResume(run);
+        if (generation.current === run) setState(replay ? "idle" : "done");
+      };
+      void sequence().catch((failure: Error) => {
+        if (generation.current !== run) return;
+        setError(failure.message);
+        setState("error");
+      });
+    },
+    [cancel],
+  );
 
   const play = useCallback(() => start(), [start]);
-  const replaySentence = useCallback((index: number, half: "learn" | "known") => {
-    if (optsRef.current.sentences[index]) start({ index, half });
-  }, [start]);
+  const replaySentence = useCallback(
+    (index: number, half: "learn" | "known") => {
+      if (optsRef.current.sentences[index]) start({ index, half });
+    },
+    [start],
+  );
   const pause = useCallback(() => {
     paused.current = true;
     if (audio.current) audio.current.pause();
@@ -185,7 +247,9 @@ export function useListenSession(opts: ListenSessionOptions): ListenSession {
     paused.current = false;
     if (audio.current) {
       const current = audio.current;
-      void current.play().catch(() => { if (audio.current === current) current.onerror?.(new Event("error")); });
+      void current.play().catch(() => {
+        if (audio.current === current) current.onerror?.(new Event("error"));
+      });
     } else if (supported()) window.speechSynthesis.resume();
     releasePause.current?.();
     releasePause.current = null;
@@ -201,7 +265,19 @@ export function useListenSession(opts: ListenSessionOptions): ListenSession {
 
   useEffect(() => cancel, [cancel]);
   // Content/language changes cannot continue a sequence using the old text.
-  useEffect(() => { stop(); }, [opts.sentences, opts.learnLang, opts.knownLang, stop]);
+  useEffect(() => {
+    stop();
+  }, [opts.sentences, opts.learnLang, opts.knownLang, stop]);
 
-  return { state, error, activeSentenceIndex, activeHalf, play, pause, resume, stop, replaySentence };
+  return {
+    state,
+    error,
+    activeSentenceIndex,
+    activeHalf,
+    play,
+    pause,
+    resume,
+    stop,
+    replaySentence,
+  };
 }
