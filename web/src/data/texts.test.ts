@@ -2,13 +2,15 @@ import { describe, expect, it } from "vitest";
 import { TEXT_TEMPLATES, buildBilingualText } from "./texts";
 import { LANG_TO_LOCALE, SUPPORTED_LANGUAGES } from "./languages";
 import mandarinBacklog from "../../../docs/mandarin-translation-backlog.json";
+const generationPriority = (item: object): number => 'generationPriority' in item ? Number(item.generationPriority) : 0;
 
 describe("short-text catalogue", () => {
   it("offers credited aligned Mandarin stories and an honest ordered translation backlog", () => {
     const paired = TEXT_TEMPLATES.filter(
       (text) => text.translations.zh && text.translations.en,
     );
-    expect(paired).toHaveLength(56);
+    expect(paired).toHaveLength(mandarinBacklog.alignedMandarinWorks);
+    expect(paired.length).toBeGreaterThanOrEqual(56);
     expect(
       SUPPORTED_LANGUAGES.find((language) => language.code === "zh")?.name,
     ).toContain("Mandarin");
@@ -33,10 +35,10 @@ describe("short-text catalogue", () => {
     expect(mandarinBacklog.englishWorks).toBe(
       paired.length + mandarinBacklog.items.length,
     );
-    const scheduled = mandarinBacklog.items.filter(item => item.generationPriority);
+    const scheduled = mandarinBacklog.items.filter(item => generationPriority(item));
     if (scheduled.some(item => item.id === 'classic-grimm-little-red-cap-6fd57228')) expect(scheduled[0].id).toBe('classic-grimm-little-red-cap-6fd57228');
     for (let index = 1; index < mandarinBacklog.items.length; index++) {
-      expect(mandarinBacklog.items[index].generationPriority ?? 0).toBeLessThanOrEqual(mandarinBacklog.items[index - 1].generationPriority ?? 0);
+      expect(generationPriority(mandarinBacklog.items[index])).toBeLessThanOrEqual(generationPriority(mandarinBacklog.items[index - 1]));
     }
     mandarinBacklog.items.forEach((item, index) => {
       const text = TEXT_TEMPLATES.find((text) => text.id === item.id)!;
@@ -44,7 +46,7 @@ describe("short-text catalogue", () => {
       expect(text.translations.zh).toBeUndefined();
       expect(item.status).toBe("awaiting_translation");
       expect(item.rank).toBe(index + 1);
-      if (index && (item.generationPriority ?? 0) === (mandarinBacklog.items[index - 1].generationPriority ?? 0))
+      if (index && generationPriority(item) === generationPriority(mandarinBacklog.items[index - 1]))
         expect(item.englishWords).toBeGreaterThanOrEqual(
           mandarinBacklog.items[index - 1].englishWords,
         );

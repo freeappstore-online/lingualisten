@@ -36,9 +36,12 @@ it("adds complete British and European short classics from verifiable snapshots"
     expect(catalogueMetadata(text).labels).toContain("Classics");
     expect(catalogueMetadata(text).origin?.sourceUrl).toBe(story.source.url);
     expect(buildBilingualText(text, "en", "zh")?.hasKnownTranslation).toBe(
-      false,
+      text.translations.zh?.length === text.translations.en?.length,
     );
   }
+  const untranslated = TEXT_TEMPLATES.find(text => text.id === 'classic-grimm-rapunzel-07a1c29f')!;
+  expect(untranslated.translations.zh).toBeUndefined();
+  expect(buildBilingualText(untranslated, 'en', 'zh')?.hasKnownTranslation).toBe(false);
 });
 it("keeps complete boundaries, named translators and edition dates honest", () => {
   const window = classics.find((t) => t.title === "The Open Window")!;

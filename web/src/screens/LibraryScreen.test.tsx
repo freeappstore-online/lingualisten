@@ -99,7 +99,7 @@ it("shows classics and global origins to Mandarin, Russian and French learners, 
     expect(storyButtons().some(b=>b.textContent?.includes("Little Red-Cap"))).toBe(true);
     const cap=storyButtons().find(b=>b.textContent?.includes("Little Red-Cap"))!;
     await act(async()=>cap.click());
-    expect(onSelect).toHaveBeenLastCalledWith(expect.stringContaining("classic-grimm-little-red-cap"),"en");
+    expect(onSelect).toHaveBeenLastCalledWith(expect.stringContaining("classic-grimm-little-red-cap"),language === 'zh' ? undefined : "en");
     expect(store.prefs.learnLang).toBe(language);
     await click("Filters");
     for (const name of ["Brothers Grimm","Hans Christian Andersen","Oscar Wilde","Saki"])
@@ -113,9 +113,9 @@ it("shows classics and global origins to Mandarin, Russian and French learners, 
 it("offers explicit translated-only mode and a classics action which clears restrictive old filters",async()=>{
   Object.assign(store.prefs,{learnLang:"zh",knownLang:"en",filterCatalogueCoverage:"bilingual"});
   await act(async()=>root.render(<LibraryScreen onSelect={vi.fn()}/>));
-  expect(status()).toContain("56 texts available");
+  expect(status()).toContain(`${TEXT_TEMPLATES.filter(text => text.translations.zh && text.translations.en).length} texts available`);
   await click("Filters"); await select("Author","Brothers Grimm");
-  expect(host.textContent).toContain("No stories match");
+  expect(storyButtons().some(button => button.textContent?.includes('Little Red-Cap'))).toBe(true);
   await click("Famous classics");
   expect(store.prefs.filterCatalogueCoverage).toBe("catalogue");
   expect(store.prefs.filterAuthor).toBe("all");
@@ -145,7 +145,8 @@ it("preserves search on reset and pagination on external state updates",async()=
   expect(host.querySelector<HTMLInputElement>('input[type=search]')?.value).toBe("fox");
 });
 it("retains saved source-only stories in favourites and history even with another learning language",async()=>{
-  const cap=TEXT_TEMPLATES.find(t=>t.title==="Little Red-Cap")!;
+  const cap=TEXT_TEMPLATES.find(t=>t.id==="classic-grimm-rapunzel-07a1c29f")!;
+  expect(cap.translations.zh).toBeUndefined();
   Object.assign(store.prefs,{learnLang:"zh",knownLang:"en",filterCatalogueCoverage:"catalogue"});
   store.favourites=[cap.id];store.history=[{id:cap.id,playedAt:200}];
   const onSelect=vi.fn();

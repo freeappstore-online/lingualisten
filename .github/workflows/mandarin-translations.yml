@@ -31,6 +31,7 @@ jobs:
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version: '22'
+      - uses: pnpm/action-setup@b906affcce14559ad1aafd4ab0e942779e9f58b1
       - name: Install isolated pinned translation runtime
         working-directory: scripts/translation-runner
         run: npm ci --no-audit --no-fund
@@ -48,19 +49,25 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
+          pnpm install --frozen-lockfile
+          pnpm --dir web generate:pinyin
           node --experimental-strip-types scripts/build-mandarin-backlog.mjs
           content_changed=false
-          git diff --quiet web/src/data/generatedMandarin.json || content_changed=true
-          git diff --quiet web/src/data/generatedMandarin.json docs/mandarin-generation-state.json docs/mandarin-translation-backlog.json && exit 0
+          translation_changed=false
+          git diff --quiet web/src/data/generatedMandarin.json || translation_changed=true
+          git diff --quiet web/src/data/generatedMandarin.json web/src/reading/pinyin.json || content_changed=true
+          git diff --quiet web/src/data/generatedMandarin.json web/src/reading/pinyin.json docs/mandarin-generation-state.json docs/mandarin-translation-backlog.json && exit 0
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add web/src/data/generatedMandarin.json docs/mandarin-generation-state.json docs/mandarin-translation-backlog.json
+          git add web/src/data/generatedMandarin.json web/src/reading/pinyin.json docs/mandarin-generation-state.json docs/mandarin-translation-backlog.json
           git commit -m 'Publish complete priority Mandarin translations and generation progress'
           git pull --rebase origin main
           git push origin main
           # A GITHUB_TOKEN push does not trigger other workflows.
           if [ "$content_changed" = 'true' ]; then
             gh workflow run deploy.yml --ref main
+          fi
+          if [ "$translation_changed" = 'true' ]; then
             gh workflow run community-narration.yml --ref main
           fi
       - name: Retain exact-version translation progress

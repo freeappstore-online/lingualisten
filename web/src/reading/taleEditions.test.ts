@@ -15,5 +15,7 @@ it("uses explicit source-edition groups for related retellings", () => {
   expect(relatedTaleEditions("classic-grimm-briar-rose-e5c6ad57")).toHaveLength(3);
   const red = relatedTaleEditions("classic-grimm-little-red-cap-6fd57228");
   expect(red).toHaveLength(3);
-  expect(red.flatMap((edition) => Object.keys(edition.translations))).toEqual(["en", "ru", "en"]);
+  expect(red[0].translations.en).toBeDefined();
+  expect(red[0].translations.zh).toBeDefined();
+  expect(red.some(edition => edition.translations.ru)).toBe(true);
 });
