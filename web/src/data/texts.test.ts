@@ -33,13 +33,18 @@ describe("short-text catalogue", () => {
     expect(mandarinBacklog.englishWorks).toBe(
       paired.length + mandarinBacklog.items.length,
     );
+    const scheduled = mandarinBacklog.items.filter(item => item.generationPriority);
+    if (scheduled.some(item => item.id === 'classic-grimm-little-red-cap-6fd57228')) expect(scheduled[0].id).toBe('classic-grimm-little-red-cap-6fd57228');
+    for (let index = 1; index < mandarinBacklog.items.length; index++) {
+      expect(mandarinBacklog.items[index].generationPriority ?? 0).toBeLessThanOrEqual(mandarinBacklog.items[index - 1].generationPriority ?? 0);
+    }
     mandarinBacklog.items.forEach((item, index) => {
       const text = TEXT_TEMPLATES.find((text) => text.id === item.id)!;
       expect(text.translations.en).toBeDefined();
       expect(text.translations.zh).toBeUndefined();
       expect(item.status).toBe("awaiting_translation");
       expect(item.rank).toBe(index + 1);
-      if (index)
+      if (index && (item.generationPriority ?? 0) === (mandarinBacklog.items[index - 1].generationPriority ?? 0))
         expect(item.englishWords).toBeGreaterThanOrEqual(
           mandarinBacklog.items[index - 1].englishWords,
         );
