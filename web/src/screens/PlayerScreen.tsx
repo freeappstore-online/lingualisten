@@ -3,10 +3,10 @@ import { PageHeader, useSetting, useToast } from "@freeappstore/sdk/ui";
 import { getPreference, setPreference } from "@freeappstore/sdk/persist";
 import {
   TEXT_TEMPLATES,
-  SUPPORTED_LANGUAGES,
   buildBilingualText,
   type BilingualText,
 } from "../data/texts";
+import { SUPPORTED_LANGUAGES } from "../data/languages";
 import { useListenSession, type PlayMode } from "../hooks/useListenSession";
 
 // ── Persist helpers ───────────────────────────────────────────────────────────

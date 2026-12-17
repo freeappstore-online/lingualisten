@@ -1,5 +1,8 @@
 export type TextCategory = "poem" | "story" | "proverb" | "fable";
 
+// Re-export language data so existing imports from "./texts" keep working
+export { SUPPORTED_LANGUAGES, LANG_TO_LOCALE } from "./languages";
+
 export interface BilingualSentence {
   learn: string; // language being learned
   known: string; // language the user knows
@@ -15,11 +18,29 @@ export interface BilingualText {
   learnLang: string;
   /** BCP-47 tag for the "known" language */
   knownLang: string;
+  /** True when both languages have a known/credited translation (not machine-generated) */
+  hasKnownTranslation?: boolean;
 }
 
 // Built-in library — each text is stored in multiple language pairs.
 // The app lets the user pick their pair from Settings; we ship a few
 // popular pairs so the app works fully offline.
+
+export interface TextSource {
+  name: string;
+  url: string;
+  licenseUrl: string;
+  license: string;
+  note?: string;
+}
+
+export interface TranslationCredit {
+  author?: string;
+  translator?: string;
+  url?: string;
+  licenseUrl?: string;
+  license?: string;
+}
 
 export interface TextTemplate {
   id: string;
@@ -27,6 +48,10 @@ export interface TextTemplate {
   author: string;
   category: TextCategory;
   translations: Partial<Record<string, string[]>>; // lang-code → sentences
+  /** Source publication / attribution info */
+  source?: TextSource;
+  /** Per-language translation credits */
+  translationCredits?: Partial<Record<string, TranslationCredit>>;
 }
 
 export const TEXT_TEMPLATES: TextTemplate[] = [
@@ -358,27 +383,6 @@ export const TEXT_TEMPLATES: TextTemplate[] = [
   },
 ];
 
-export const SUPPORTED_LANGUAGES: { code: string; name: string; nativeName: string }[] = [
-  { code: "en", name: "English", nativeName: "English" },
-  { code: "fr", name: "French", nativeName: "Français" },
-  { code: "es", name: "Spanish", nativeName: "Español" },
-  { code: "de", name: "German", nativeName: "Deutsch" },
-  { code: "pt", name: "Portuguese", nativeName: "Português" },
-  { code: "it", name: "Italian", nativeName: "Italiano" },
-  { code: "zh", name: "Mandarin Chinese", nativeName: "中文" },
-];
-
-/** BCP-47 locale tags for TTS */
-export const LANG_TO_LOCALE: Record<string, string> = {
-  en: "en-US",
-  fr: "fr-FR",
-  es: "es-ES",
-  de: "de-DE",
-  pt: "pt-PT",
-  it: "it-IT",
-  zh: "zh-CN",
-};
-
 /** Build a BilingualText from a template + two language codes */
 export function buildBilingualText(
   template: TextTemplate,
@@ -403,5 +407,6 @@ export function buildBilingualText(
     sentences,
     learnLang,
     knownLang,
+    hasKnownTranslation: true,
   };
 }

@@ -1,6 +1,6 @@
 export const SUPPORTED_LANGUAGES: { code: string; name: string; nativeName: string }[] = [
   { code: "en", name: "English", nativeName: "English" },
-  { code: "zh", name: "Mandarin (Simplified Chinese)", nativeName: "普通话（简体中文）" },
+  { code: "zh", name: "Mandarin Chinese", nativeName: "中文" },
   { code: "fr", name: "French", nativeName: "Français" },
   { code: "es", name: "Spanish", nativeName: "Español" },
   { code: "de", name: "German", nativeName: "Deutsch" },
@@ -18,4 +18,3 @@ export const LANG_TO_LOCALE: Record<string, string> = {
   pt: "pt-PT",
   it: "it-IT",
 };
-

@@ -10,7 +10,7 @@ import {
 import { LibraryScreen } from "./screens/LibraryScreen";
 import { PlayerScreen } from "./screens/PlayerScreen";
 import { ProgressScreen } from "./screens/ProgressScreen";
-import { SUPPORTED_LANGUAGES } from "./data/texts";
+import { SUPPORTED_LANGUAGES } from "./data/languages";
 
 // ── Language mismatch warning (must be inside Shell/ToastProvider) ─────────────
 function LangMismatchWatcher() {
