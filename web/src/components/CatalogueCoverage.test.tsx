@@ -34,7 +34,7 @@ it("explains missing target translations and offers author discovery without cha
       ),
     );
     expect(host.textContent).toContain(
-      "await Mandarin (Simplified Chinese) translations",
+      "no aligned Mandarin (Simplified Chinese) text",
     );
     await act(async () =>
       host.querySelector<HTMLButtonElement>("button")!.click(),
@@ -51,6 +51,58 @@ it("explains missing target translations and offers author discovery without cha
           query="not-in-this-catalogue"
           onIncludeUntranslated={include}
           onAuthors={onAuthors}
+        />,
+      ),
+    );
+    expect(host.textContent).toBe("");
+  } finally {
+    await act(async () => root.unmount());
+    vi.unstubAllGlobals();
+  }
+});
+
+it("reveals existing Chinese-only editions explicitly without pretending they have English pairs", async () => {
+  vi.stubGlobal("IS_REACT_ACT_ENVIRONMENT", true);
+  const host = document.createElement("div");
+  const root = createRoot(host);
+  const include = vi.fn();
+  const chinese: TextTemplate = {
+    ...classic,
+    id: "aesop-linshu-coverage",
+    translations: { zh: ["古译寓言。"] },
+  };
+  try {
+    await act(async () =>
+      root.render(
+        <CatalogueCoverage
+          texts={[chinese]}
+          learnLang="zh"
+          knownLang="en"
+          coverage="bilingual"
+          query=""
+          onIncludeUntranslated={include}
+        />,
+      ),
+    );
+    expect(host.textContent).toContain(
+      "1 Chinese text has no aligned English version",
+    );
+    expect(host.querySelector("button")?.textContent).toBe(
+      "Include Chinese-only texts",
+    );
+    await act(async () =>
+      host.querySelector<HTMLButtonElement>("button")!.click(),
+    );
+    expect(include).toHaveBeenCalledOnce();
+    await act(async () =>
+      root.render(
+        <CatalogueCoverage
+          texts={[chinese]}
+          learnLang="zh"
+          knownLang="en"
+          coverage="all"
+          query=""
+          onIncludeUntranslated={include}
         />,
       ),
     );

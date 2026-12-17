@@ -31,7 +31,10 @@ export function AuthorsScreen({
           <p>This author is not in the current catalogue.</p>
         </div>
       );
-    const stories = authorStories(author.name);
+    const stories = authorStories(author.name).sort(
+      (a, b) =>
+        Number(!!b.translations[learn]) - Number(!!a.translations[learn]),
+    );
     return (
       <div className="mx-auto flex w-full max-w-3xl min-w-0 flex-col gap-5 p-4 pb-8">
         <div>
@@ -69,8 +72,9 @@ export function AuthorsScreen({
             Works in the library ({stories.length})
           </h2>
           <p className="my-2 text-sm text-muted">
-            All catalogue languages are shown. Reading another language here
-            does not change your saved learning language.
+            All catalogue languages are shown, with your learning language
+            first. Reading another language here does not change your saved
+            learning language.
           </p>
           <ul className="divide-y divide-line">
             {stories.slice(0, limit).map((story) => {

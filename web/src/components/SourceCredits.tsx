@@ -14,7 +14,7 @@ export function SourceCredits({
   const metadata = catalogueMetadata(template);
   const source = template.source;
   const languages = [...new Set([learnLang, knownLang])].filter(
-    (lang) => template.translations[lang]
+    (lang) => template.translations[lang],
   );
 
   return (
@@ -56,6 +56,9 @@ export function SourceCredits({
                 >
                   {credit?.license ?? source.license}
                 </a>
+                {credit?.note && (
+                  <span className="mt-2 block">{credit.note}</span>
+                )}
               </p>
             );
           })}
@@ -66,9 +69,7 @@ export function SourceCredits({
       )}
 
       {metadata.labels.length > 0 && (
-        <p className="my-2">
-          Labels: {metadata.labels.join(", ")}.
-        </p>
+        <p className="my-2">Labels: {metadata.labels.join(", ")}.</p>
       )}
 
       {metadata.origin ? (

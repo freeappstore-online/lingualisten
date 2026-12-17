@@ -16,10 +16,13 @@ pnpm dev
 Checks: `pnpm typecheck`, `pnpm test`, `pnpm build`, `fas check`, and
 `fas screencheck`. Push to `main` deploys through GitHub Actions.
 
-The catalogue currently contains 883 standalone short texts: 310 African
+The catalogue currently contains 1,183 standalone text entries: 310 African
 Storybook / Global Storybooks works, 311 public-domain Aesop fables, 259 British
-and European classics and three existing brief texts. There are 881 English, 96 French, 39 Spanish, 38 German,
-93 Portuguese, 33 Italian and 54 Simplified Mandarin versions. Counts overlap across languages; not every
+and European classics, 298 distinct historical Chinese Aesop editions, two
+bilingual proverbs and three existing brief texts. There are 883 English, 96 French, 39 Spanish, 38 German,
+93 Portuguese, 33 Italian and 354 Chinese versions. Of those Chinese entries,
+56 have aligned English text; 298 are Classical Chinese editions in simplified
+characters and are not modern Mandarin adaptations. Counts overlap across languages; not every
 work has every translation. Storybook imports contain at most 1,000 words per
 language; complete short classics may contain up to 3,000 words. Search by title or author, filter by type, author, catalogue label, country/cultural origin, translation or length,
 and use **Show more texts** to browse the entire selection.
@@ -59,16 +62,17 @@ texts support offline use after the service worker finishes caching; generated
 audio is fetched online, with device speech available offline when the browser
 has an installed voice.
 
-English–Mandarin is the current P1 content pair. The 54 existing Mandarin
-translations are credited, page-aligned Simplified Chinese source texts.
+English–Mandarin is the current P1 content pair. There are 54 credited,
+page-aligned story pairs and two complete bilingual proverbs reused from the
+FAS public translation library with separate CC BY 2.0 FR source credits.
 [The translation backlog](docs/mandarin-translation-backlog.json) separately
 tracks the 827 English works still awaiting Mandarin translation, shortest first.
 The language pair works in either learning direction; select Mandarin as
 **普通话（简体中文）** in Settings.
 
-Mandarin narration uses **Kokoro v1.0 / `zm_yunxi`**. Mandarin passages have
+Mandarin narration uses **Kokoro v1.0 / `zm_yunxi`**. Aligned Mandarin passages have
 generation priority 1000, their aligned English passages have priority 900,
-and other clips have priority 0. This puts Mandarin ahead of the older English
+Chinese-only editions have priority 800, and other clips have priority 0. This puts paired learning audio ahead of historical source-only readings and the older English
 backlog. Re-registration updates priorities on existing jobs without
 replacing their accepted recordings. The workflow checks that FAS retains
 the requested priorities. Use the workflow’s `status_only` option to read
@@ -106,7 +110,12 @@ When learning English, **Include English-only texts** reveals classics hidden by
 the known-language translation filter. Reproduce the import with
 `node scripts/import-classics.mjs`.
 
-Playback defaults to **0.85×**. Automatic Mandarin device speech prefers ordinary
+Settings provides separate **Learning-language speed** (default **0.85×**) and
+**Known-language speed** (default **1×**). Both generated audio and browser speech
+use the role's rate in every playback order and passage replay. A previously
+saved shared speed migrates to both missing role preferences without replacing
+new choices. Temporary original-language reading honors a matching saved
+known-language rate. Automatic Mandarin device speech prefers ordinary
 system voices such as Tingting over character voices such as Eddy. A saved
 per-language voice selection overrides Automatic. Device voice quality depends
 on installed voices; generated Kokoro narration is a separate audio source and
@@ -115,13 +124,35 @@ is preferred whenever an accepted recording exists.
 Settings also offers **Show Mandarin pinyin** and **Pinyin font size** (12–32px,
 16px by default). Tone-marked pinyin appears below Mandarin learning passages,
 before their translations, and follows the app's overall text-size preference.
-All 510 distinct Mandarin transcripts are bundled for offline reading. The pinned
+All 1,863 distinct Chinese pinyin transcripts are bundled for offline reading. The pinned
 development dependency [pinyin-pro](https://pinyin-pro.cn/en/use/pinyin.html)
 generates them during builds; no pronunciation dictionary or conversion service
 is loaded in the browser. Regenerate with
 `pnpm --filter @lingualisten/web generate:pinyin`, or verify with
 `pnpm --filter @lingualisten/web generate:pinyin --check`. Source text and narration keys
 remain unchanged.
+
+Existing translated texts can be reused independently of speech generation.
+The [FAS public translation library](https://freeappstore.online/app/translations)
+contains a bounded imported corpus; it is not an arbitrary translation service.
+All 970 English–Mandarin pairs were compared with the existing English passages:
+three exact passage matches, no fully covered multi-passage works. The two whole
+matched proverbs are included separately; the original anthology remains unchanged.
+Reproduce them with `node scripts/import-public-proverbs.mjs`.
+
+The Lin Shu / Yan Peinan / Yan Qu translation supplies 298 complete historical
+Chinese fables, with source edition and translator notes retained. Use
+**Include Chinese-only texts** to read these unpaired editions, or filter by
+**Classical Chinese**. They are not assigned to different English versions as
+fake parallel translations. Reproduce with `node scripts/import-linshu.mjs`.
+
+Little Red-Cap still needs a verified reusable translation aligned to its exact
+70-passage English edition. Existing Chinese candidates and version differences
+are documented in [the research note](docs/mandarin-classics-source-research.md).
+FAS device contribution currently supports audio; public translation contributions
+and reviewed generation are tracked in [platform #1056](https://github.com/freeappstore-online/platform/issues/1056),
+building on the existing private text-to-text pilot tickets. This ticket is a plan,
+not an implemented translation generator.
 
 Labels include Classics, Folklore, African Storybook
 and Sayings. Origin evidence is available in each work’s **Source & credits**;

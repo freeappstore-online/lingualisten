@@ -13,7 +13,10 @@ export interface ListenSessionOptions {
   learnLang: string;
   knownLang: string;
   mode: PlayMode;
-  rate: number;
+  /** Legacy shared rate for callers that have not adopted role speeds. */
+  rate?: number;
+  learningRate?: number;
+  knownRate?: number;
   pauseMs: number;
   audioClips?: Record<string, string>;
   voiceChoices?: Record<string, string>;
@@ -208,7 +211,9 @@ export function useListenSession(opts: ListenSessionOptions): ListenSession {
             await playPassage(
               sentences[i][half],
               half === "learn" ? current.learnLang : current.knownLang,
-              current.rate,
+              half === "learn"
+                ? (current.learningRate ?? current.rate ?? 0.85)
+                : (current.knownRate ?? current.rate ?? 1),
               run,
             );
             if (generation.current !== run) return;

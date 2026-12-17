@@ -1,3 +1,4 @@
+import { usePlaybackRateMigration } from "../hooks/usePlaybackRateMigration";
 import { ProfilePage, useSetting } from "@freeappstore/sdk/ui";
 import type { FreeAppStore } from "@freeappstore/sdk";
 import { PREFERENCES } from "../settings";
@@ -17,6 +18,7 @@ export function SettingsScreen({
   app: FreeAppStore;
   about: string;
 }) {
+  const speedError = usePlaybackRateMigration();
   const [learn] = useSetting<string>("learnLang");
   const [known] = useSetting<string>("knownLang");
   const device = useDeviceVoices();
@@ -28,6 +30,11 @@ export function SettingsScreen({
       settings={PREFERENCES}
       about={about}
     >
+      {speedError && (
+        <p role="alert" className="mb-4 text-danger">
+          {speedError}
+        </p>
+      )}
       <section
         className="mb-4 flex min-w-0 flex-col gap-4 rounded-xl border border-line bg-panel p-4"
         aria-labelledby="voices-heading"

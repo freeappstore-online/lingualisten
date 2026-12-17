@@ -43,7 +43,8 @@ export function StoryDetails({
     ),
   ];
   if (
-    template.id.startsWith("aesop-") &&
+    template.translations.en &&
+    template.source?.name.includes("George Fyler Townsend") &&
     !translators.includes("George Fyler Townsend")
   )
     translators.push("George Fyler Townsend");

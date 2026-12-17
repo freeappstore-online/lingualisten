@@ -20,16 +20,20 @@ export function CatalogueCoverage({
   onAuthors?: () => void;
 }) {
   const search = query.trim().toLocaleLowerCase();
-  const classics = texts.filter(
+  const matchingTexts = texts.filter((text) =>
+    `${text.title} ${text.author} ${text.translationCredits?.[learnLang]?.title ?? ""}`
+      .toLocaleLowerCase()
+      .includes(search),
+  );
+  const classics = matchingTexts.filter(
     (text) =>
       text.translations.en &&
-      catalogueMetadata(text).labels.includes("Classics") &&
-      `${text.title} ${text.author}`.toLocaleLowerCase().includes(search),
+      catalogueMetadata(text).labels.includes("Classics"),
   );
   const missingTarget = classics.filter(
     (text) => !text.translations[learnLang],
   );
-  const hiddenByTranslation = classics.filter(
+  const hiddenByTranslation = matchingTexts.filter(
     (text) =>
       text.translations[learnLang] &&
       text.translations[knownLang]?.length !==
@@ -38,6 +42,8 @@ export function CatalogueCoverage({
   const languageName = (code: string) =>
     SUPPORTED_LANGUAGES.find((language) => language.code === code)?.name ??
     code;
+  const readingLanguage =
+    learnLang === "zh" ? "Chinese" : languageName(learnLang);
   if (
     missingTarget.length === 0 &&
     (coverage !== "bilingual" || hiddenByTranslation.length === 0)
@@ -48,11 +54,29 @@ export function CatalogueCoverage({
       aria-label="Classics language availability"
       className="border-b border-line px-4 py-3 text-sm text-muted"
     >
-      {missingTarget.length > 0 ? (
+      {coverage === "bilingual" && hiddenByTranslation.length > 0 && (
         <>
           <p>
-            {missingTarget.length} classics are available in English and await{" "}
-            {languageName(learnLang)} translations.
+            {hiddenByTranslation.length} {readingLanguage}{" "}
+            {hiddenByTranslation.length === 1 ? "text has" : "texts have"} no
+            aligned {languageName(knownLang)} version and{" "}
+            {hiddenByTranslation.length === 1 ? "is" : "are"} hidden by the
+            translation filter.
+          </p>
+          <button
+            type="button"
+            className="min-h-11 text-accent underline"
+            onClick={onIncludeUntranslated}
+          >
+            Include {readingLanguage}-only texts
+          </button>
+        </>
+      )}
+      {missingTarget.length > 0 && (
+        <>
+          <p>
+            {missingTarget.length} English classic editions have no aligned{" "}
+            {languageName(learnLang)} text in this catalogue.
           </p>
           {onAuthors && (
             <button
@@ -63,21 +87,6 @@ export function CatalogueCoverage({
               Browse all authors
             </button>
           )}
-        </>
-      ) : (
-        <>
-          <p>
-            {hiddenByTranslation.length} English classics lack{" "}
-            {languageName(knownLang)} translations and are hidden by the
-            translation filter.
-          </p>
-          <button
-            type="button"
-            className="min-h-11 text-accent underline"
-            onClick={onIncludeUntranslated}
-          >
-            Include English-only texts
-          </button>
         </>
       )}
     </aside>

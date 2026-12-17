@@ -309,3 +309,55 @@ it("records real generated audio playback and ignores cancelled callbacks", asyn
   await action(() => old?.());
   expect(started).toHaveBeenCalledTimes(1);
 });
+
+it.each(["alternating", "reversed", "learnOnly"] as const)(
+  "applies role-specific TTS speeds in %s order and individual replay",
+  async (mode) => {
+    options = { ...options, mode, learningRate: 0.65, knownRate: 1.15 };
+    await action(() => root.render(<Harness />));
+    await action(() => session.play());
+    expect(spoken[0].rate).toBe(mode === "reversed" ? 1.15 : 0.65);
+    await end();
+    await tick();
+    expect(spoken[1].rate).toBe(mode === "alternating" ? 1.15 : 0.65);
+    await action(() => session.replaySentence(0, "known"));
+    expect(spoken.at(-1)?.rate).toBe(1.15);
+    await action(() => session.replaySentence(0, "learn"));
+    expect(spoken.at(-1)?.rate).toBe(0.65);
+  },
+);
+
+it.each(["alternating", "reversed", "learnOnly"] as const)(
+  "applies role-specific generated-audio speeds in %s order and replay",
+  async (mode) => {
+    GeneratedAudio.instances = [];
+    vi.stubGlobal("Audio", GeneratedAudio);
+    options = {
+      ...options,
+      mode,
+      learningRate: 0.7,
+      knownRate: 1.2,
+      audioClips: {
+        "fr\u0000Bonjour": "https://example.com/fr-1.mp4",
+        "en\u0000Hello": "https://example.com/en-1.mp4",
+        "fr\u0000Salut": "https://example.com/fr-2.mp4",
+        "en\u0000Hi": "https://example.com/en-2.mp4",
+      },
+    };
+    await action(() => root.render(<Harness />));
+    await action(() => session.play());
+    expect(GeneratedAudio.instances[0].playbackRate).toBe(
+      mode === "reversed" ? 1.2 : 0.7,
+    );
+    await action(() => GeneratedAudio.instances[0].onended?.());
+    await tick();
+    expect(GeneratedAudio.instances[1].playbackRate).toBe(
+      mode === "alternating" ? 1.2 : 0.7,
+    );
+    await action(() => session.replaySentence(0, "known"));
+    expect(GeneratedAudio.instances.at(-1)?.playbackRate).toBe(1.2);
+    await action(() => session.replaySentence(0, "learn"));
+    expect(GeneratedAudio.instances.at(-1)?.playbackRate).toBe(0.7);
+    expect(spoken).toHaveLength(0);
+  },
+);

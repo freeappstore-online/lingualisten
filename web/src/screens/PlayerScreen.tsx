@@ -1,3 +1,4 @@
+import { readingPlaybackRates } from "../hooks/readingPlaybackRates";
 import { useCallback, useEffect, useMemo, useRef } from "react";
 import { PageHeader, useSetting, useToast } from "@freeappstore/sdk/ui";
 import { getPreference, setPreference } from "@freeappstore/sdk/persist";
@@ -7,6 +8,7 @@ import {
   buildBilingualText,
   type BilingualText,
 } from "../data/texts";
+import { usePlaybackRateMigration } from "../hooks/usePlaybackRateMigration";
 import { StoryDetails } from "../components/StoryDetails";
 import { readingLanguages } from "../data/readingLanguages";
 import { StoryFavouriteButton } from "../components/StoryFavouriteButton";
@@ -69,7 +71,19 @@ export function PlayerScreen({
   const toast = useToast();
 
   const [playMode] = useSetting<PlayMode>("playbackOrder");
-  const [rate] = useSetting<number>("playbackRate");
+  const [learningRate] = useSetting<number>("learningPlaybackRate");
+  const [knownRate] = useSetting<number>("knownPlaybackRate");
+  const speedError = usePlaybackRateMigration();
+  const { learningRate: sessionLearningRate, knownRate: sessionKnownRate } =
+    readingPlaybackRates({
+      sourceReading,
+      learnLang,
+      knownLang,
+      preferredLearn,
+      preferredKnown,
+      learningRate,
+      knownRate,
+    });
   const [pauseMs] = useSetting<number>("playbackPause");
   const [showPinyin] = useSetting<boolean>("showPinyin");
   const [pinyinFontSize] = useSetting<number>("pinyinFontSize");
@@ -121,7 +135,8 @@ export function PlayerScreen({
     mode: effectiveMode,
     audioClips: narration.clips,
     voiceChoices,
-    rate,
+    learningRate: sessionLearningRate,
+    knownRate: sessionKnownRate,
     pauseMs,
     onPlaybackStarted: () => recordPlayed(templateId),
   });
@@ -213,6 +228,11 @@ export function PlayerScreen({
         </div>
         <StoryFavouriteButton templateId={templateId} />
       </div>
+      {speedError && (
+        <p role="alert" className="mx-4 mb-3 text-sm text-danger">
+          {speedError}
+        </p>
+      )}
       {collectionsError && (
         <p role="alert" className="mx-4 mb-3 text-sm text-danger">
           {collectionsError}
@@ -235,6 +255,13 @@ export function PlayerScreen({
       {!hasKnownTranslation && (
         <p className="mx-4 mb-3 text-sm text-muted">
           Translation unavailable in {knownLabel}; listen in {learnLabel}.
+        </p>
+      )}
+      {template?.id.startsWith("aesop-linshu-") && (
+        <p role="note" className="mx-4 mb-3 text-sm text-muted">
+          Historical Classical Chinese in simplified characters. This source
+          edition has no aligned English version here; it is not a modern
+          Mandarin translation. Translator notes are in Story details.
         </p>
       )}
       <details className="mx-4 mb-3 text-sm text-muted">
@@ -374,7 +401,7 @@ export function PlayerScreen({
 
       {/* ── Sticky playback bar ───────────────────────────────────────────── */}
       <div className="fixed bottom-0 left-0 right-0 z-30 flex justify-center border-t border-line bg-paper px-4 pb-[env(safe-area-inset-bottom,0px)]">
-        <div className="w-full max-w-3xl py-3 flex items-center gap-3">
+        <div className="w-full max-w-3xl py-3 flex flex-wrap items-center gap-3">
           {/* Stop button */}
           {(isPlaying || isPaused || isDone) && (
             <button
@@ -460,8 +487,19 @@ export function PlayerScreen({
           </div>
 
           {/* Speed badge */}
-          <span className="text-xs font-semibold text-[var(--muted)] shrink-0 tabular-nums">
-            {Number(rate.toFixed(2))}×
+          <span
+            className="order-last flex basis-full justify-center gap-4 text-xs font-semibold text-muted tabular-nums sm:order-none sm:basis-auto sm:flex-col sm:gap-0"
+            aria-label={`${sourceReading ? "Source-text" : "Learning-language"} speed ${sessionLearningRate} times${effectiveMode !== "learnOnly" ? `; known-language speed ${sessionKnownRate} times` : ""}`}
+          >
+            <span>
+              {learnLang.toUpperCase()} {Number(sessionLearningRate.toFixed(2))}
+              ×
+            </span>
+            {effectiveMode !== "learnOnly" && (
+              <span>
+                {knownLang.toUpperCase()} {Number(sessionKnownRate.toFixed(2))}×
+              </span>
+            )}
           </span>
 
           {!ttsSupported && (
