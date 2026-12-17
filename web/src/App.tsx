@@ -104,7 +104,7 @@ export default function App() {
   // Warn if same language selected
   useEffect(() => {
     if (learnLang !== "" && learnLang === knownLang) {
-      toast.show("Learning and known languages should be different", { variant: "warning" });
+      toast.show("Learning and known languages should be different", { variant: "error" });
     }
   }, [learnLang, knownLang, toast]);
 

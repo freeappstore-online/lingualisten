@@ -87,7 +87,7 @@ export function PlayerScreen({ templateId, onBack }: PlayerScreenProps) {
   }, [session.state, templateId]);
 
   // Auto-scroll active sentence into view
-  const sentenceRefs = useRef<(HTMLDivElement | null)[]>([]);
+  const sentenceRefs = useRef<(HTMLLIElement | null)[]>([]);
   useEffect(() => {
     const el = sentenceRefs.current[session.activeSentenceIndex];
     if (el && session.state === "playing") {
@@ -291,7 +291,7 @@ export function PlayerScreen({ templateId, onBack }: PlayerScreenProps) {
           return (
             <li
               key={i}
-              ref={(el: HTMLDivElement | null) => {
+              ref={(el: HTMLLIElement | null) => {
                 sentenceRefs.current[i] = el;
               }}
               className={[
