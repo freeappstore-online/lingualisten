@@ -114,7 +114,7 @@ it("exposes both language roles in the header and preserves the player URL throu
   window.history.replaceState(
     {},
     "",
-    "/player/asp-0001?mode=practice#passage-2",
+    "/player/classic-russian-tolstoy-en-fc5442dc?mode=practice#passage-2",
   );
   await render();
   const control = () =>
@@ -127,7 +127,7 @@ it("exposes both language roles in the header and preserves the player URL throu
   await act(async () => control().click());
   expect(window.location.pathname).toBe("/settings");
   expect(new URLSearchParams(window.location.search).get("returnTo")).toBe(
-    "/player/asp-0001?mode=practice#passage-2",
+    "/player/classic-russian-tolstoy-en-fc5442dc?mode=practice#passage-2",
   );
   const learningGroup = () =>
     [...host.querySelectorAll("fieldset")].find(
@@ -154,7 +154,7 @@ it("exposes both language roles in the header and preserves the player URL throu
   await click("Close settings");
   expect(
     window.location.pathname + window.location.search + window.location.hash,
-  ).toBe("/player/asp-0001?mode=practice#passage-2");
+  ).toBe("/player/classic-russian-tolstoy-en-fc5442dc?mode=practice#passage-2");
   expect(host.querySelector('[aria-label="Text passages"]')).not.toBeNull();
   await act(async () => root.render(null));
   await render();

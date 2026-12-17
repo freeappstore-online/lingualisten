@@ -1,5 +1,9 @@
 # Authors, labels and origins
 
+The Storybook import and untitled Lin Shu editions are archived and excluded from
+the active classics selection as of 2026-12-18 (#27). Definitions and source
+evidence below also document those retired imports.
+
 The Library opens the **full catalogue across all source languages**, with recognizable
 classics first and a **Famous classics** shortcut. **Translated for me** explicitly
 limits results to the selected language pair; Filters also offers **In my learning

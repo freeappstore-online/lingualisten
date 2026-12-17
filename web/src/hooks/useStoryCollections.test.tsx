@@ -21,24 +21,24 @@ it("shares favourites between views and stores deduplicated history newest first
   try {
     await act(async () => root.render(<Harness />));
     expect(first.history).toEqual([]);
-    await act(async () => first.toggleFavourite("asp-0001"));
-    expect(second.favourites).toEqual(["asp-0001"]);
+    await act(async () => first.toggleFavourite("road-not-taken"));
+    expect(second.favourites).toEqual(["road-not-taken"]);
     vi.spyOn(Date, "now")
       .mockReturnValueOnce(1000)
       .mockReturnValueOnce(2000)
       .mockReturnValueOnce(3000);
-    await act(async () => first.recordPlayed("asp-0001"));
+    await act(async () => first.recordPlayed("road-not-taken"));
     await act(async () => first.recordPlayed("tortoise-hare"));
-    await act(async () => first.recordPlayed("asp-0001"));
+    await act(async () => first.recordPlayed("road-not-taken"));
     expect(second.history).toEqual([
-      { id: "asp-0001", playedAt: 3000 },
+      { id: "road-not-taken", playedAt: 3000 },
       { id: "tortoise-hare", playedAt: 2000 },
     ]);
     await act(async () => root.render(null));
     await act(async () => root.render(<Harness />));
-    expect(first.favourites).toEqual(["asp-0001"]);
+    expect(first.favourites).toEqual(["road-not-taken"]);
     expect(first.history).toHaveLength(2);
-    await act(async () => first.toggleFavourite("asp-0001"));
+    await act(async () => first.toggleFavourite("road-not-taken"));
     expect(second.favourites).toEqual([]);
   } finally {
     await act(async () => root.unmount());
@@ -58,8 +58,8 @@ it("preserves corrupt collection data instead of overwriting it", async () => {
   try {
     await act(async () => root.render(<Harness />));
     await act(async () => {
-      state.toggleFavourite("asp-0001");
-      state.recordPlayed("asp-0001");
+      state.toggleFavourite("road-not-taken");
+      state.recordPlayed("road-not-taken");
     });
     expect(state.error).toContain("preserved");
     expect(localStorage.getItem("fas:lingualisten:favourites")).toBe(

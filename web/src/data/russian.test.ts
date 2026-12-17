@@ -1,11 +1,12 @@
 import { createHash } from "node:crypto";
 import { expect, it } from "vitest";
-import catalogue from "./catalogue.json";
+import archivedData from "./catalogue.json";
 import { LANG_TO_LOCALE, SUPPORTED_LANGUAGES } from "./languages";
 import { buildBilingualText, TEXT_TEMPLATES } from "./texts";
 import { PREFERENCES } from "../settings";
 import { selectDeviceVoice, voiceUnavailableMessage } from "../hooks/useDeviceVoices";
 
+const catalogue = archivedData as import("./texts").TextTemplate[];
 it("offers Russian in either language role and preserves page correspondence in both directions", () => {
   expect(SUPPORTED_LANGUAGES.find((l) => l.code === "ru")?.nativeName).toBe("Русский");
   expect(LANG_TO_LOCALE.ru).toBe("ru-RU");
@@ -14,7 +15,7 @@ it("offers Russian in either language role and preserves page correspondence in 
     expect(setting?.type).toBe("select");
     expect(setting?.type === "select" ? setting.options : []).toContainEqual({ value: "ru", label: "Русский" });
   }
-  const russian = TEXT_TEMPLATES.filter((t) => t.id.startsWith("asp-") && t.translations.ru);
+  const russian = catalogue.filter((t) => t.translations.ru);
   expect(russian).toHaveLength(19);
   for (const story of russian) {
     expect(story.translations.ru?.length).toBe(story.translations.en?.length);
@@ -38,7 +39,7 @@ it("does not change any previously imported story, translation, or source credit
   const original = catalogue.map((story) => ({
     ...story,
     translations: Object.fromEntries(Object.entries(story.translations).filter(([lang]) => lang !== "ru")),
-    translationCredits: Object.fromEntries(Object.entries(story.translationCredits).filter(([lang]) => lang !== "ru")),
+    translationCredits: Object.fromEntries(Object.entries(story.translationCredits!).filter(([lang]) => lang !== "ru")),
   }));
   expect(createHash("sha256").update(JSON.stringify(original)).digest("hex")).toBe("e6e7c345b68bfb3ebc01ecf7623a3c335d27c1e3a2b6259cd47fbafcfe9f0771");
 });

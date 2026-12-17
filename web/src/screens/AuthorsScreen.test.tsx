@@ -117,7 +117,7 @@ it("browses countries, searches author names and countries, and opens their prof
   }
 });
 
-it("loads every author in a selected country group without the old 24-author limit", async () => {
+it("loads every remaining classic author in a selected country group", async () => {
   vi.stubGlobal("IS_REACT_ACT_ENVIRONMENT", true);
   const { authorCountryGroups } = await import("../data/authors");
   const unknown = authorCountryGroups().find((g) => g.code === "unrecorded")!;
@@ -133,7 +133,7 @@ it("loads every author in a selected country group without the old 24-author lim
         />,
       ),
     );
-    expect(unknown.authors.length).toBeGreaterThan(24);
+    expect(unknown.authors.length).toBeGreaterThan(0);
     expect(host.querySelectorAll("li")).toHaveLength(unknown.authors.length);
     expect(host.textContent).toContain(unknown.authors.at(-1)!.name);
     expect(host.textContent).not.toContain("Show more authors");

@@ -7,7 +7,7 @@ import provenance from "../../../scripts/sources/linshu-provenance.json";
 import { TEXT_TEMPLATES, buildBilingualText } from "./texts";
 import { catalogueMetadata } from "./catalogueMetadata";
 
-it("ships complete historical Chinese editions with pinned evidence and honest coverage", () => {
+it("archives complete historical Chinese editions with pinned evidence and honest coverage", () => {
   expect(texts).toHaveLength(298);
   expect(new Set(texts.map((t) => t.id)).size).toBe(298);
   for (const source of provenance.snapshots) {
@@ -24,7 +24,8 @@ it("ships complete historical Chinese editions with pinned evidence and honest c
   expect(provenance.excluded).toHaveLength(1);
   expect(provenance.excluded[0].text).toContain("□");
   for (const entry of texts) {
-    const text = TEXT_TEMPLATES.find((t) => t.id === entry.id)!;
+    const text = entry as import("./texts").TextTemplate;
+    expect(TEXT_TEMPLATES.some(t => t.id === entry.id)).toBe(false);
     expect(text.translations.en).toBeUndefined();
     expect(text.translations.zh!.join("")).not.toMatch(/[□�]/);
     expect(text.translationCredits?.zh.translator).toBe("林纾、严培南、严璩");

@@ -157,3 +157,22 @@ it("retains saved source-only stories in favourites and history even with anothe
   await act(async()=>root.render(<LibraryScreen onSelect={onSelect} collection="history"/>));
   expect(storyButtons()).toHaveLength(1);
 });
+
+it("clears removed catalogue filters while preserving valid preferences", async () => {
+  Object.assign(store.prefs, {filterAuthor: "Cornelius Gulere", filterLabel: "African Storybook", filterOrigin: "ghana", filterType: "fable", filterLength: "tiny"});
+  await act(async () => root.render(<LibraryScreen onSelect={vi.fn()} />));
+  expect(store.prefs).toMatchObject({filterAuthor: "all", filterLabel: "all", filterOrigin: "all", filterType: "fable", filterLength: "tiny"});
+  expect(storyButtons().length).toBeGreaterThan(0);
+  Object.assign(store.prefs, {filterAuthor: "Brothers Grimm", filterLabel: "Classics", filterOrigin: "author-country:de"});
+  await act(async () => store.listeners.forEach(listener => listener()));
+  expect(store.prefs).toMatchObject({filterAuthor: "Brothers Grimm", filterLabel: "Classics", filterOrigin: "author-country:de"});
+});
+it("excludes retired saved entries from collection contents and empty states", async () => {
+  store.favourites = ["asp-0001", "aesop-linshu-001-71277c1b"];
+  store.history = [{id:"asp-0001",playedAt:1000}];
+  for (const collection of ["favourites", "history"] as const) {
+    await act(async () => root.render(<LibraryScreen onSelect={vi.fn()} collection={collection} />));
+    expect(storyButtons()).toHaveLength(0);
+    expect(host.textContent).toContain(collection === "favourites" ? "No favourites yet." : "No listening history yet.");
+  }
+});

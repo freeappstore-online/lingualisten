@@ -1,8 +1,10 @@
 import { expect, it } from 'vitest';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { TEXT_TEMPLATES, type TextTemplate } from '../data/texts';
+import archivedData from '../data/catalogue.json';
 import { readingEdition, workMetadata } from './workMetadata';
 import { StoryDetails } from '../components/StoryDetails';
+const archivedStorybooks = archivedData as import("../data/texts").TextTemplate[];
 const find = (test: (text: TextTemplate) => boolean) => TEXT_TEMPLATES.find(test)!;
 it('separates the German original from Hunt English and anonymous Classical Chinese Snow White editions', () => {
   const en = find(t => t.title === 'Snow White' && !!t.translations.en);
@@ -17,7 +19,7 @@ it('separates the German original from Hunt English and anonymous Classical Chin
   expect(readingEdition(zh, 'zh').translator).toContain('Anonymous');
 });
 it('does not infer an African Storybook original from import order, culture, or selected language', () => {
-  const text = find(t => t.id.startsWith('asp-') && !!t.translations.zh);
+  const text = archivedStorybooks.find(t => !!t.translations.zh)!;
   expect(workMetadata(text).originalLanguage).toBe('Not recorded');
   expect(workMetadata(text).firstPublished).toBeUndefined();
   expect(readingEdition(text, 'zh').translator).toBe(text.translationCredits!.zh.translator);

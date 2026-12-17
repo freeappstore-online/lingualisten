@@ -1,4 +1,5 @@
 import { expect, it } from "vitest";
+import archivedData from "./catalogue.json";
 import { TEXT_TEMPLATES } from "./texts";
 import { catalogueMetadata } from "./catalogueMetadata";
 
@@ -26,8 +27,9 @@ it("preserves narrator input while adding evidence-backed browsing metadata", ()
   ).toBe(true);
 });
 it("uses explicit cultural attribution rather than language, nationality or setting", () => {
+  const archivedStorybooks = archivedData as import("./texts").TextTemplate[];
   const find = (id: string) =>
-    catalogueMetadata(TEXT_TEMPLATES.find((t) => t.id === id)!);
+    catalogueMetadata([...TEXT_TEMPLATES, ...archivedStorybooks].find((t) => t.id === id)!);
   expect(find("asp-0006").origin?.label).toBe("Ghana");
   expect(find("asp-0024").origin?.label).toBe("Mozambique");
   expect(find("asp-0039").origin?.kind).toBe("region");

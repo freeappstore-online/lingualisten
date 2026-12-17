@@ -5,9 +5,7 @@ import { TEXT_TEMPLATES, buildBilingualText } from "./texts";
 
 it("imports only two complete existing proverbs with exact Chinese pairs and attribution", () => {
   expect(proverbs).toHaveLength(2);
-  const anthology = TEXT_TEMPLATES.find(
-    (text) => text.id === "proverbs-wisdom",
-  )!;
+  expect(TEXT_TEMPLATES.some(text => text.id === "proverbs-wisdom")).toBe(false);
   for (const story of proverbs) {
     const pair = snapshot.pairs.find(
       (pair) =>
@@ -17,7 +15,6 @@ it("imports only two complete existing proverbs with exact Chinese pairs and att
       en: [pair.sourceText],
       zh: [pair.targetText],
     });
-    expect(anthology.translations.en).toContain(pair.sourceText);
     expect(story.translationCredits.en.note).toContain(
       pair.sourceAttribution.author,
     );
@@ -34,5 +31,4 @@ it("imports only two complete existing proverbs with exact Chinese pairs and att
       )?.hasKnownTranslation,
     ).toBe(true);
   }
-  expect(anthology.translations.zh).toBeUndefined();
 });

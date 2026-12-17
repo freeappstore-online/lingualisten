@@ -1,5 +1,12 @@
 # Short stories and small texts
 
+**Current selection (2026-12-18, #27):** only established classical-author works,
+familiar named tales/fables and the two famous standalone proverbs are active.
+The 310 Storybook entries, 298 untitled numbered Lin Shu fables and generic
+proverb anthology are retired from the app. The source inventories below retain
+historical import and rights evidence; they are not the current shipped counts.
+See [README](../README.md) for the active inventory.
+
 The library contains standalone works rather than chapters or audiobook volumes.
 African Storybook and Aesop imports contain at most 1,000 words per language;
 complete short classics allow up to 3,000 words. Imported source texts are not

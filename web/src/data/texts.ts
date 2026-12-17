@@ -1,7 +1,5 @@
-import catalogue from "./catalogue.json" with { type: "json" };
 import aesop from "./aesop.json" with { type: "json" };
 import classics from "./classics.json" with { type: "json" };
-import linshu from "./linshu.json" with { type: "json" };
 import publicProverbs from "./publicProverbs.json" with { type: "json" };
 import russianClassics from "./russianClassics.json" with { type: "json" };
 import famousFairyTales from "./famousFairyTales.json" with { type: "json" };
@@ -236,95 +234,17 @@ const ORIGINAL_TEMPLATES: TextTemplate[] = [
       ],
     },
   },
-  {
-    id: "proverbs-wisdom",
-    title: "Proverbs of the World",
-    author: "Traditional",
-    category: "proverb",
-    translations: {
-      en: [
-        "A journey of a thousand miles begins with a single step.",
-        "Actions speak louder than words.",
-        "Every cloud has a silver lining.",
-        "The early bird catches the worm.",
-        "Where there is a will, there is a way.",
-        "Better late than never.",
-        "Two heads are better than one.",
-        "Practice makes perfect.",
-        "Honesty is the best policy.",
-        "Time heals all wounds.",
-      ],
-      fr: [
-        "Un voyage de mille lieues commence par un seul pas.",
-        "Les actes parlent plus fort que les mots.",
-        "Après la pluie, le beau temps.",
-        "L'avenir appartient à ceux qui se lèvent tôt.",
-        "Vouloir, c'est pouvoir.",
-        "Mieux vaut tard que jamais.",
-        "Deux avis valent mieux qu'un.",
-        "C'est en forgeant qu'on devient forgeron.",
-        "L'honnêteté est la meilleure politique.",
-        "Le temps guérit toutes les blessures.",
-      ],
-      es: [
-        "Un viaje de mil millas comienza con un solo paso.",
-        "Las acciones hablan más que las palabras.",
-        "No hay mal que por bien no venga.",
-        "Al que madruga, Dios le ayuda.",
-        "Querer es poder.",
-        "Más vale tarde que nunca.",
-        "Dos cabezas piensan mejor que una.",
-        "La práctica hace al maestro.",
-        "La honestidad es la mejor política.",
-        "El tiempo cura todas las heridas.",
-      ],
-      de: [
-        "Eine Reise von tausend Meilen beginnt mit einem einzigen Schritt.",
-        "Taten sprechen lauter als Worte.",
-        "Auf Regen folgt Sonnenschein.",
-        "Der frühe Vogel fängt den Wurm.",
-        "Wo ein Wille ist, ist auch ein Weg.",
-        "Besser spät als nie.",
-        "Zwei Köpfe denken besser als einer.",
-        "Übung macht den Meister.",
-        "Ehrlichkeit ist die beste Politik.",
-        "Die Zeit heilt alle Wunden.",
-      ],
-      pt: [
-        "Uma jornada de mil milhas começa com um único passo.",
-        "Ações falam mais alto que palavras.",
-        "Depois da tempestade vem a bonança.",
-        "Deus ajuda quem cedo madruga.",
-        "Querer é poder.",
-        "Antes tarde do que nunca.",
-        "Duas cabeças pensam melhor do que uma.",
-        "A prática leva à perfeição.",
-        "A honestidade é a melhor política.",
-        "O tempo cura todas as feridas.",
-      ],
-      it: [
-        "Un viaggio di mille miglia inizia con un solo passo.",
-        "I fatti parlano più delle parole.",
-        "Dopo la pioggia viene il sereno.",
-        "Il mattino ha l'oro in bocca.",
-        "Volere è potere.",
-        "Meglio tardi che mai.",
-        "Due teste pensano meglio di una.",
-        "La pratica rende perfetti.",
-        "L'onestà è la migliore politica.",
-        "Il tempo guarisce tutte le ferite.",
-      ],
-    },
-  },
+
 ];
 
-// Short standalone works only: the former book chapter stays out of the catalogue.
+// Active editorial selection (#27): established literary classics and familiar sayings.
+// Archived Storybook imports, untitled Lin Shu fables and the generic proverb
+// anthology are excluded here, so readers, collections and generation jobs
+// use the same selection. Source archives retain their original credits.
 export const TEXT_TEMPLATES: TextTemplate[] = [
   ...ORIGINAL_TEMPLATES,
-  ...(catalogue as TextTemplate[]),
   ...(aesop as TextTemplate[]),
   ...(classics as TextTemplate[]),
-  ...(linshu as TextTemplate[]),
   ...(publicProverbs as TextTemplate[]),
   ...(shixie as TextTemplate[]),
   ...(russianClassics as unknown as TextTemplate[]),

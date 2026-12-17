@@ -1,4 +1,4 @@
-import { useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { PageHeader, useSetting } from "@freeappstore/sdk/ui";
 import { authorProfile } from "../data/authors";
 import { catalogueSearchText, classicDiscoveryRank, normalizeCatalogueSearch } from "../data/classicDiscovery";
@@ -65,9 +65,23 @@ export function LibraryScreen({
   const [category, setCategory] = useSetting<string>("filterType");
   const [coverage, setCoverage] = useSetting<string>("filterCatalogueCoverage");
   const [length, setLength] = useSetting<string>("filterLength");
-  const [author, setAuthor] = useSetting<string>("filterAuthor");
-  const [label, setLabel] = useSetting<string>("filterLabel");
-  const [origin, setOrigin] = useSetting<string>("filterOrigin");
+  const [savedAuthor, setAuthor] = useSetting<string>("filterAuthor");
+  const [savedLabel, setLabel] = useSetting<string>("filterLabel");
+  const [savedOrigin, setOrigin] = useSetting<string>("filterOrigin");
+  // Saved selections from removed collections must not strand existing installs.
+  // Validate against the whole active catalogue, not a language or collection subset.
+  const metadata = useMemo(() => TEXT_TEMPLATES.map(catalogueMetadata), []);
+  const author = savedAuthor === "all" || metadata.some(m => m.author === savedAuthor) ? savedAuthor : "all";
+  const label = savedLabel === "all" || metadata.some(m => m.labels.includes(savedLabel)) ? savedLabel : "all";
+  const origin = savedOrigin === "all" || metadata.some(m =>
+    savedOrigin.startsWith("author-country:")
+      ? authorProfile(m.author).countries?.some(c => `author-country:${c.code}` === savedOrigin)
+      : (m.origin?.id ?? "unknown") === savedOrigin) ? savedOrigin : "all";
+  useEffect(() => {
+    if (savedAuthor !== author) setAuthor(author);
+    if (savedLabel !== label) setLabel(label);
+    if (savedOrigin !== origin) setOrigin(origin);
+  }, [savedAuthor, author, savedLabel, label, savedOrigin, origin, setAuthor, setLabel, setOrigin]);
   const filters: LibraryFilterValues = {
     type: category,
     coverage,
@@ -205,10 +219,7 @@ export function LibraryScreen({
   ]
     .filter(Boolean)
     .join(" · ");
-  const emptyCollection =
-    collection === "favourites"
-      ? collections.favourites.length === 0
-      : collection === "history" && collections.history.length === 0;
+  const emptyCollection = collection !== "all" && collectionTexts.length === 0;
   const collectionTitle =
     collection === "favourites"
       ? "My favourites"

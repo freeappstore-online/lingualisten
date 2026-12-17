@@ -1,7 +1,9 @@
 import { describe, expect, it } from "vitest";
 import { TEXT_TEMPLATES, buildBilingualText } from "./texts";
+import archivedData from "./catalogue.json";
 import { LANG_TO_LOCALE, SUPPORTED_LANGUAGES } from "./languages";
 import mandarinBacklog from "../../../docs/mandarin-translation-backlog.json";
+const archivedStorybooks = archivedData as import("./texts").TextTemplate[];
 const generationPriority = (item: object): number => 'generationPriority' in item ? Number(item.generationPriority) : 0;
 
 describe("short-text catalogue", () => {
@@ -10,21 +12,14 @@ describe("short-text catalogue", () => {
       (text) => text.translations.zh && text.translations.en,
     );
     expect(paired).toHaveLength(mandarinBacklog.alignedMandarinWorks);
-    expect(paired.length).toBeGreaterThanOrEqual(56);
+    expect(paired).toHaveLength(8);
     expect(
       SUPPORTED_LANGUAGES.find((language) => language.code === "zh")?.name,
     ).toContain("Mandarin");
     expect(LANG_TO_LOCALE.zh).toBe("zh-CN");
-    const tall = paired.find((text) => text.id === "asp-0001")!;
-    expect(tall.translations.zh?.[0]).toBe("他的锄头太短了。");
-    expect(tall.translationCredits?.zh.license).toBe("CC BY 3.0");
-    expect(tall.translationCredits?.zh.translator).toBeTruthy();
-    expect(buildBilingualText(tall, "zh", "en")?.hasKnownTranslation).toBe(
-      true,
-    );
-    expect(buildBilingualText(tall, "en", "zh")?.hasKnownTranslation).toBe(
-      true,
-    );
+    const sample = paired.find(text => text.id === "classic-russian-tolstoy-en-fc5442dc")!;
+    expect(buildBilingualText(sample, "zh", "en")?.hasKnownTranslation).toBe(true);
+    expect(buildBilingualText(sample, "en", "zh")?.hasKnownTranslation).toBe(true);
     expect(mandarinBacklog.readyIds).toEqual(
       paired.map((text) => text.id).sort(),
     );
@@ -53,7 +48,8 @@ describe("short-text catalogue", () => {
     });
   });
   it("contains hundreds of distinct, complete short works with honest language coverage", () => {
-    expect(TEXT_TEMPLATES.length).toBeGreaterThan(600);
+    expect(TEXT_TEMPLATES).toHaveLength(606);
+    expect(TEXT_TEMPLATES.some(t => t.id.startsWith("asp-") || t.id.startsWith("aesop-linshu-") || t.id === "proverbs-wisdom")).toBe(false);
     expect(new Set(TEXT_TEMPLATES.map((t) => t.id)).size).toBe(
       TEXT_TEMPLATES.length,
     );
@@ -61,7 +57,7 @@ describe("short-text catalogue", () => {
     expect(
       TEXT_TEMPLATES.filter((t) => t.translations.fr && t.translations.en)
         .length,
-    ).toBeGreaterThanOrEqual(90);
+    ).toBeGreaterThanOrEqual(2);
     for (const text of TEXT_TEMPLATES) {
       const translations = Object.values(text.translations).filter(
         (value): value is string[] => !!value,
@@ -86,21 +82,21 @@ describe("short-text catalogue", () => {
     }
   });
   it("preserves per-language source license versions and excludes conflicting NC entries", () => {
-    const tall = TEXT_TEMPLATES.find((t) => t.id === "asp-0001")!;
+    const tall = archivedStorybooks.find((t) => t.id === "asp-0001")!;
     expect(tall.translationCredits?.en.license).toBe("CC BY 3.0");
     expect(tall.translationCredits?.en.licenseUrl).toBe(
       "https://creativecommons.org/licenses/by/3.0/",
     );
     expect(tall.translationCredits?.fr.license).toBe("CC BY 4.0");
     expect(
-      TEXT_TEMPLATES.find((t) => t.id === "asp-0010")?.translationCredits?.en
+      archivedStorybooks.find((t) => t.id === "asp-0010")?.translationCredits?.en
         .license,
     ).toBe("CC BY 4.0");
     expect(
-      TEXT_TEMPLATES.find((t) => t.id === "asp-0319")?.translations.en,
+      archivedStorybooks.find((t) => t.id === "asp-0319")?.translations.en,
     ).toBeUndefined();
     expect(
-      TEXT_TEMPLATES.find((t) => t.id === "asp-0360")?.translations.en,
+      archivedStorybooks.find((t) => t.id === "asp-0360")?.translations.en,
     ).toBeUndefined();
   });
   it("never invents a translation for a monolingual story", () => {
