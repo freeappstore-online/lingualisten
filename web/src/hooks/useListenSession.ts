@@ -11,6 +11,8 @@ export interface ListenSessionOptions {
   mode: PlayMode;
   rate: number;
   pauseMs: number;
+  /** Optional pre-recorded audio clips keyed by sentence index + half */
+  audioClips?: Record<string, string>;
 }
 
 export type SessionState = "idle" | "playing" | "paused" | "done";
@@ -21,6 +23,8 @@ export interface ListenSession {
   activeSentenceIndex: number;
   /** Which "half" of the pair is active: learn or known */
   activeHalf: "learn" | "known";
+  /** Non-null when the session encountered a recoverable error */
+  error: string | null;
   play: () => void;
   pause: () => void;
   resume: () => void;
@@ -32,6 +36,7 @@ export function useListenSession(opts: ListenSessionOptions): ListenSession {
   const [state, setState] = useState<SessionState>("idle");
   const [activeSentenceIndex, setActiveSentenceIndex] = useState<number>(0);
   const [activeHalf, setActiveHalf] = useState<"learn" | "known">("learn");
+  const [error, setError] = useState<string | null>(null);
 
   // Keep opts in a ref so the sequencer always uses latest values
   const optsRef = useRef<ListenSessionOptions>(opts);
@@ -175,11 +180,15 @@ export function useListenSession(opts: ListenSessionOptions): ListenSession {
   );
 
   const play = useCallback(() => {
+    setError(null);
     if (typeof window !== "undefined" && "speechSynthesis" in window) {
       window.speechSynthesis.cancel();
     }
     clearTimer();
-    runSequence(0);
+    runSequence(0).catch((e: unknown) => {
+      setError(e instanceof Error ? e.message : String(e));
+      setState("idle");
+    });
   }, [runSequence]);
 
   const pause = useCallback(() => {
@@ -254,6 +263,7 @@ export function useListenSession(opts: ListenSessionOptions): ListenSession {
     state,
     activeSentenceIndex,
     activeHalf,
+    error,
     play,
     pause,
     resume,
