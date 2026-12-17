@@ -1,0 +1,60 @@
+# LinguaListen
+
+Short stories, fables, poems and small texts for brief language-listening sessions.
+Each work stands on its own; the library does not contain serialized audiobook
+chapters. Listen to aligned passages in the language you are learning and a
+language you know, or use learning-language-only playback when a translation is
+not available.
+
+Live: https://lingualisten.freeappstore.online/
+
+```sh
+pnpm install
+pnpm dev
+```
+
+Checks: `pnpm typecheck`, `pnpm test`, `pnpm build`, `fas check`, and
+`fas screencheck`. Push to `main` deploys through GitHub Actions.
+
+The catalogue currently contains 624 standalone short texts: 310 African
+Storybook / Global Storybooks works, 311 public-domain Aesop fables and three
+existing brief texts. There are 622 English, 96 French, 39 Spanish, 38 German,
+93 Portuguese and 33 Italian versions. Counts overlap across languages; not every
+work has every translation. New imports contain no more than 1,000 words per
+language. Search by title or author, filter by type, translation or word count,
+and use **Show more texts** to browse the entire selection.
+
+Text, author, translator, source and license credits are available in each
+work's **Source & credits** section. The code's MIT license does not replace
+those content licenses. See [content sources and reproduction](docs/CONTENT-SOURCES.md).
+
+Rebuild the Aesop selection from its bundled source snapshot with
+`node scripts/import-aesop.mjs`; rebuild Storybooks with
+`python3 scripts/import-storybooks.py`. The latter checks out pinned source
+revisions and preserves the individual language's license.
+
+FAS community narration is registered by
+[Register short-text narration](.github/workflows/community-narration.yml)
+when the catalogue changes on `main`, or by manual workflow dispatch. The
+workflow uses the repository's GitHub OIDC identity, creates or reuses one
+Kokoro v1.0 voice set per supported language, and queues unique public passages
+under stable content hashes. It publishes the set identifiers in
+`web/public/narration.json` and starts a deployment. Re-running it is idempotent.
+Preview the request counts locally without authentication or writes:
+
+```sh
+node --experimental-strip-types web/scripts/register-narration.mjs --dry-run
+```
+
+Registration queues work for contributing devices; it does not mean every
+recording is ready. Playback reads the public accepted-audio manifests and
+prefers generated narration when available. Missing or failed audio falls back
+to the device's speech engine. FAS currently supplies generator voices for
+English, French, Spanish, Portuguese and Italian; German uses device speech.
+The screen shows which recordings are available. Listeners need no account,
+model download or API key.
+
+Listening progress and preferences stay on the device. The app shell and bundled
+texts support offline use after the service worker finishes caching; generated
+audio is fetched online, with device speech available offline when the browser
+has an installed voice.

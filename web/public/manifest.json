@@ -1,7 +1,7 @@
 {
   "name": "LinguaListen",
   "short_name": "LinguaListen",
-  "description": "Listen to texts in two languages — sentence by sentence. Perfect for language learners.",
+  "description": "Short stories, fables and small texts in two languages. Listen in brief passages at your own pace.",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#ffffff",

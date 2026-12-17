@@ -1,4 +1,4 @@
-import { useMemo } from "react";
+import { useMemo, useState } from "react";
 import { PageHeader, useSetting } from "@freeappstore/sdk/ui";
 import { getPreference } from "@freeappstore/sdk/persist";
 import { TEXT_TEMPLATES, SUPPORTED_LANGUAGES } from "../data/texts";
@@ -8,6 +8,7 @@ function isStringArray(v: unknown): v is string[] {
 }
 
 export function ProgressScreen() {
+  const [limit, setLimit] = useState(24);
   const [learnLang] = useSetting<string>("learnLang");
   const [knownLang] = useSetting<string>("knownLang");
 
@@ -25,8 +26,7 @@ export function ProgressScreen() {
     () =>
       TEXT_TEMPLATES.filter(
         (t) =>
-          t.translations[learnLang] !== undefined &&
-          t.translations[knownLang] !== undefined
+          t.translations[learnLang] !== undefined
       ),
     [learnLang, knownLang]
   );
@@ -77,7 +77,7 @@ export function ProgressScreen() {
           </p>
         ) : (
           <ul className="flex flex-col gap-2" role="list">
-            {availableTexts.map((t) => {
+            {availableTexts.slice(0, limit).map((t) => {
               const listened = listenedIds.includes(t.id);
               return (
                 <li
@@ -111,6 +111,7 @@ export function ProgressScreen() {
         )}
       </div>
 
+      {availableTexts.length > limit && <button type="button" className="mx-4 min-h-11 rounded-xl border border-line bg-panel px-4 py-2" onClick={() => setLimit(value => value + 24)}>Show more progress</button>}
       <div className="mx-4 rounded-xl bg-[var(--panel)] border border-[var(--line)] p-4 text-sm text-[var(--muted)]">
         <p>
           Progress is saved on this device. Listen to a text all the way through to mark it as

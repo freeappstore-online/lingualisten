@@ -1,0 +1,15 @@
+{
+  "source": "https://www.gutenberg.org/ebooks/21",
+  "download": "https://www.gutenberg.org/cache/epub/21/pg21.txt",
+  "snapshot": "scripts/sources/aesop-pg21.txt",
+  "sha256": "48f2d310226e175250988747ba4c81ff832a218b83c141b38c6dc047a25c1958",
+  "translator": "George Fyler Townsend (1814–1900)",
+  "digitizer": "David Widger",
+  "sourceFables": 313,
+  "importedFables": 311,
+  "excluded": {
+    "The Æthiop": "An obsolete racial stereotype; omitted from this learning selection.",
+    "The Hare and the Tortoise": "The same fable is already in the bilingual starter collection."
+  },
+  "transformations": "Strip source front/back matter and footnote markers; normalize whitespace; split English sentences with Intl.Segmenter. Each item is a complete fable."
+}

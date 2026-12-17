@@ -1,102 +1,73 @@
-import { useMemo } from "react";
+import { useMemo, useState } from "react";
 import { PageHeader, useSetting } from "@freeappstore/sdk/ui";
 import { TEXT_TEMPLATES, SUPPORTED_LANGUAGES, type TextCategory } from "../data/texts";
 
-const CATEGORY_LABELS: Record<TextCategory, string> = {
-  poem: "Poem",
-  story: "Story",
-  fable: "Fable",
-  proverb: "Proverbs",
+export const CATEGORY_LABELS: Record<TextCategory, string> = {
+  poem: "Poem", story: "Short story", fable: "Fable", proverb: "Proverbs",
 };
-
-const CATEGORY_ICONS: Record<TextCategory, string> = {
-  poem: "🎭",
-  story: "📖",
-  fable: "🦊",
-  proverb: "💡",
-};
-
-interface LibraryScreenProps {
-  onSelect: (templateId: string) => void;
-}
-
-export function LibraryScreen({ onSelect }: LibraryScreenProps) {
+const PAGE_SIZE = 24;
+export function LibraryScreen({ onSelect }: { onSelect: (id: string) => void }) {
   const [learnLang] = useSetting<string>("learnLang");
   const [knownLang] = useSetting<string>("knownLang");
-
-  const availableTexts = useMemo(() => {
-    return TEXT_TEMPLATES.filter(
-      (t) =>
-        t.translations[learnLang] !== undefined &&
-        t.translations[knownLang] !== undefined
-    );
-  }, [learnLang, knownLang]);
-
-  const learnLabel =
-    SUPPORTED_LANGUAGES.find((l) => l.code === learnLang)?.nativeName ?? learnLang;
-  const knownLabel =
-    SUPPORTED_LANGUAGES.find((l) => l.code === knownLang)?.nativeName ?? knownLang;
-
-  return (
-    <div className="flex flex-col gap-6 pb-8">
-      <PageHeader title="Library" />
-
-      {/* Language pair badge */}
-      <div className="flex flex-wrap items-center gap-2 px-4">
-        <span className="inline-flex items-center gap-1.5 rounded-full bg-[var(--accent-soft)] text-[var(--accent-deep)] px-3 py-1 text-sm font-semibold">
-          <span>{learnLabel}</span>
-          <span aria-hidden="true">→</span>
-          <span>{knownLabel}</span>
-        </span>
-        <span className="text-[var(--muted)] text-sm">
-          {availableTexts.length} text{availableTexts.length !== 1 ? "s" : ""} available
-        </span>
-      </div>
-
-      {availableTexts.length === 0 ? (
-        <div className="mx-4 rounded-2xl border border-[var(--line)] bg-[var(--panel)] p-8 text-center">
-          <p className="text-[var(--muted)] text-sm">
-            No texts available for this language pair yet.
-            <br />
-            Try changing your languages in Settings.
-          </p>
-        </div>
-      ) : (
-        <ul className="flex flex-col gap-3 px-4" role="list">
-          {availableTexts.map((t) => (
-            <li key={t.id}>
-              <button
-                type="button"
-                onClick={() => onSelect(t.id)}
-                className="w-full text-left rounded-2xl border border-[var(--line)] bg-[var(--panel)] p-4 hover:border-[var(--accent)] hover:bg-[var(--accent-soft)] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
-              >
-                <div className="flex items-start justify-between gap-3">
-                  <div className="flex flex-col gap-1 min-w-0">
-                    <span className="font-semibold text-[var(--ink)] leading-snug">
-                      {t.title}
-                    </span>
-                    <span className="text-sm text-[var(--muted)]">{t.author}</span>
-                  </div>
-                  <span
-                    className="shrink-0 text-xl"
-                    aria-label={CATEGORY_LABELS[t.category]}
-                  >
-                    {CATEGORY_ICONS[t.category]}
-                  </span>
-                </div>
-                <div className="mt-2 flex items-center gap-2">
-                  <span className="text-xs rounded-full bg-[var(--paper)] border border-[var(--line)] px-2 py-0.5 text-[var(--muted)]">
-                    {CATEGORY_LABELS[t.category]}
-                  </span>
-                  <span className="text-xs text-[var(--muted)]">
-                    {(t.translations[learnLang] ?? []).length} sentences
-                  </span>
-                </div>
-              </button>
-            </li>
-          ))}
-        </ul>
-      )}
+  const [query, setQuery] = useState("");
+  const [category, setCategory] = useState("all");
+  const [coverage, setCoverage] = useState("all");
+  const [length, setLength] = useState("all");
+  const [limit, setLimit] = useState(PAGE_SIZE);
+  const available = useMemo(() => TEXT_TEMPLATES.filter(t => t.translations[learnLang]), [learnLang]);
+  const bilingualCount = available.filter(t => t.translations[knownLang]?.length === t.translations[learnLang]?.length).length;
+  const texts = useMemo(() => available.filter(t => {
+    const words = t.translations[learnLang]!.join(" ").split(/\s+/).length;
+    const searchable = `${t.title} ${t.author} ${t.translationCredits?.[learnLang]?.title ?? ""}`.toLocaleLowerCase();
+    return searchable.includes(query.trim().toLocaleLowerCase()) &&
+      (category === "all" || t.category === category) &&
+      (coverage === "all" || t.translations[knownLang]?.length === t.translations[learnLang]?.length) &&
+      (length === "all" || (length === "tiny" ? words <= 100 : words > 100 && words <= 300));
+  }), [available, category, coverage, length, query, knownLang, learnLang]);
+  const learnLabel = SUPPORTED_LANGUAGES.find(l => l.code === learnLang)?.nativeName ?? learnLang;
+  const knownLabel = SUPPORTED_LANGUAGES.find(l => l.code === knownLang)?.nativeName ?? knownLang;
+  const reset = () => setLimit(PAGE_SIZE);
+  const fieldClass = "min-h-11 w-full min-w-0 rounded-xl border border-line bg-paper px-3 py-2 text-ink";
+  return <div className="flex min-w-0 flex-col gap-4 px-4 pb-8">
+    <PageHeader title="Short stories & small texts" />
+    <p className="text-sm text-muted">{TEXT_TEMPLATES.length} short texts in the catalogue · {available.length} in {learnLabel} · {bilingualCount} with {knownLabel} translations</p>
+    <label className="flex flex-col gap-1 text-sm font-semibold">Search stories and authors
+      <input type="search" value={query} onChange={e => {setQuery(e.target.value); reset();}} className={fieldClass} />
+    </label>
+    <div className="grid min-w-0 grid-cols-1 gap-3 sm:grid-cols-3">
+      <label className="flex min-w-0 flex-col gap-1 text-sm">Type
+        <select value={category} onChange={e => {setCategory(e.target.value);reset();}} className={fieldClass}>
+          <option value="all">All types</option>{Object.entries(CATEGORY_LABELS).map(([key,value])=><option key={key} value={key}>{value}</option>)}
+        </select>
+      </label>
+      <label className="flex min-w-0 flex-col gap-1 text-sm">Translation
+        <select value={coverage} onChange={e => {setCoverage(e.target.value);reset();}} className={fieldClass}>
+          <option value="all">All in {learnLabel}</option><option value="bilingual">With {knownLabel}</option>
+        </select>
+      </label>
+      <label className="flex min-w-0 flex-col gap-1 text-sm">Length
+        <select value={length} onChange={e => {setLength(e.target.value);reset();}} className={fieldClass}>
+          <option value="all">All short texts</option><option value="tiny">Up to 100 words</option><option value="brief">101–300 words</option>
+        </select>
+      </label>
     </div>
-  );
+    <p role="status" className="text-sm text-muted">{texts.length} text{texts.length === 1 ? "" : "s"} available · showing {Math.min(limit,texts.length)}</p>
+    {texts.length === 0 ? <div className="rounded-2xl border border-line bg-panel p-6"><p>No texts match these filters. Change the filters or your learning language in Settings.</p><button type="button" className="mt-3 min-h-11 rounded-xl border border-line px-4" onClick={()=>{setQuery("");setCategory("all");setLength("all");setCoverage("all");reset();}}>Clear filters</button></div> :
+      <ul className="flex flex-col gap-3" aria-label="Short texts">
+      {texts.slice(0,limit).map(t => {
+        const paired = t.translations[knownLang]?.length === t.translations[learnLang]?.length;
+        const words = t.translations[learnLang]!.join(" ").split(/\s+/).length;
+        return <li key={t.id} className="min-w-0 rounded-2xl border border-line bg-panel">
+          <button type="button" onClick={()=>onSelect(t.id)} className="flex min-h-11 w-full min-w-0 flex-col gap-1 rounded-2xl p-4 text-left hover:bg-accent-soft focus-visible:outline-2 focus-visible:outline-accent">
+            <span className="break-words font-semibold text-ink">{t.translationCredits?.[learnLang]?.title ?? t.title}</span>
+            {t.translationCredits?.[learnLang]?.title && t.translationCredits[learnLang].title !== t.title && <span className="text-sm text-muted">{t.title}</span>}
+            <span className="text-sm text-muted">{t.author}</span>
+            <span className="text-sm text-muted">{CATEGORY_LABELS[t.category]} · {words} words · {paired ? `${learnLabel} / ${knownLabel}` : `${learnLabel} only`}</span>
+          </button>
+          {t.source && <details className="mx-4 mb-3 text-sm text-muted"><summary className="min-h-11 cursor-pointer py-3">Source & credits</summary><p className="break-words">{t.source.name} · {t.author}{t.translationCredits?.[learnLang]?.translator ? ` · Translation: ${t.translationCredits[learnLang].translator}` : ""}</p><p><a className="underline" href={t.translationCredits?.[learnLang]?.url ?? t.source.url} target="_blank" rel="noreferrer">Source text</a> · <a className="underline" href={t.translationCredits?.[learnLang]?.licenseUrl ?? t.source.licenseUrl} target="_blank" rel="noreferrer">{t.translationCredits?.[learnLang]?.license ?? t.source.license}</a></p>{t.source.note && <p>{t.source.note}</p>}</details>}
+        </li>;
+      })}
+      </ul>}
+    {texts.length > limit && <button type="button" onClick={()=>setLimit(v=>v+PAGE_SIZE)} className="min-h-11 rounded-xl border border-line bg-panel px-4 py-2 font-semibold">Show more texts</button>}
+  </div>;
 }
