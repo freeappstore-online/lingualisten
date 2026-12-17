@@ -89,6 +89,13 @@ export function SettingsScreen({
           Installed device voices are used while shared recordings are pending.
           Try another voice if pronunciation is unclear.
         </p>
+        {(learn === "ru" || known === "ru") && (
+          <p className="text-sm text-muted">
+            Russian currently uses an installed device voice. Shared Russian
+            narration is not yet supported. If no Russian voice is listed,
+            install one in your device’s language settings, then reload.
+          </p>
+        )}
       </section>
     </ProfilePage>
   );

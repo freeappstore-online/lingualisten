@@ -26,7 +26,7 @@ rewritten. A page can contain multiple sentences. Matching page counts are requi
 for bilingual playback; translations with mismatched counts are excluded.
 
 Included language versions: English 308, French 93, Spanish 36, German 35,
-Portuguese 90, Italian 30, Simplified Mandarin 54. Coverage varies by story. This is source correspondence,
+Portuguese 90, Italian 30, Simplified Mandarin 54, Russian 19. Coverage varies by story. This is source correspondence,
 not a claim that translations have undergone an independent linguistic review.
 
 Reproduce with Python 3 and git:
@@ -111,3 +111,9 @@ Reproduce with `node scripts/import-linshu.mjs`, then regenerate pinyin with `pn
 Two entire proverbs already present in the starter anthology are also available as separate English–Chinese entries: **The early bird catches the worm.** and **Better late than never.** They use direct Tatoeba pairs from the [FAS public translation library](https://docs.freeappstore.online/public-translations/), not newly generated translations. Their separate English and Chinese sentence-owner names, source IDs/URLs and CC BY 2.0 FR license are preserved in each language's credits. Current upstream sentence owners are credited as contributors, not asserted to be the original authors of traditional proverbs. FAS marks the imported pairs unreviewed; no extra human review is claimed. No third-party audio is imported.
 
 The selected text records are pinned in `scripts/sources/public-proverbs-pairs.json`; reproduce with `node scripts/import-public-proverbs.mjs`. A complete search of the current 970 English–Mandarin pairs found three exact existing passage matches and no fully covered multi-passage works. The third match was one line in Rain, which already has Chinese, and was not substituted. The original ten-proverb anthology is unchanged and is not falsely marked fully translated.
+
+## Russian
+
+Russian (`ru`, device locale `ru-RU`, selector **Русский**) adds 19 existing-page-aligned translations to the same 310 story entries; no new story IDs or existing language arrays change. Eleven translations carry explicit CC BY 3.0 index links; eight Russian files absent from the language index use the pinned repository’s explicit CC BY 4.0 default. Translator names (including Ania Voznaia, Elena León, Eve Mekhlis, Eve Mekhlis-Voyna and @_balyasnikova where credited), localized titles and exact source URLs remain in the per-language credits. Files marked non-commercial in the Russian README are excluded, including 0002, 0003, 0009, 0030 and 0067. This is source page correspondence, not an independent linguistic review. All 19 have English counterparts, so both learning directions work.
+
+The approved public [FAS model catalogue](https://api.freeappstore.online/v1/generation/models), checked 2026-12-17, lists Piper `ru_RU-denis-medium` / `denis` (CC0 dataset) but marks Android, iOS, desktop and browser runners unsupported. Kokoro has no Russian voice. Russian therefore uses installed device speech, and no unusable Russian generation set is registered. The existing platform [#878](https://github.com/freeappstore-online/platform/issues/878) tracks the Russian runner/phonemizer gap; approval of a model package alone does not make narration runnable. English shared recordings remain reusable when Russian is paired with English.

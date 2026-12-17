@@ -7,7 +7,7 @@ SOURCES = {
     'asp-source': 'b5c3d5b2266ad936e5f20fa878e839b32b02b4ba',
     'global-asp': '37aa41c3bf929b09adaebbefb763d8c6770ff2bf',
 }
-LANGUAGES = ('en', 'fr', 'es', 'de', 'pt', 'it', 'zh')
+LANGUAGES = ('en', 'fr', 'es', 'de', 'pt', 'it', 'zh', 'ru')
 MAX_WORDS = 1000
 
 def parse(path, repo, revision):
