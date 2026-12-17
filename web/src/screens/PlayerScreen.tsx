@@ -150,6 +150,8 @@ export function PlayerScreen({
     SUPPORTED_LANGUAGES.find((item) => item.code === language)?.name ??
     language;
   const session = useListenSession({
+    title: template?.title,
+    author: template?.author,
     sentences,
     learnLang,
     knownLang,
@@ -303,6 +305,7 @@ export function PlayerScreen({
                 ? "Generated narration when available; device voice for other passages."
                 : `Device voices: ${requiredLanguages.map((language) => `${languageName(language)} — ${selectDeviceVoice(deviceVoices.voices, language, voiceChoices[language])?.name}`).join("; ")}. Shared narration is still pending.`}
         </p>
+        <p className="mt-2 text-sm text-muted">Ready recordings can continue with the screen locked, with play/pause controls where supported. Device speech needs the screen open; a missing recording stops background listening without skipping a passage.</p>
         {requiredLanguages.includes("ru") && <p className="mt-2 text-sm text-muted">Russian uses an installed device voice. Shared Russian narration is not currently supported.</p>}
       </details>
       {session.error && (
