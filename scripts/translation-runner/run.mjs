@@ -139,7 +139,7 @@ try {
     // The same approved runner publishes translations of explicit source clauses.
     // A separately translated paragraph is never cut proportionally or paired by punctuation.
     if (translations.length === en.length) {
-      const alignedWork = aligned.works[spec.id] ??= { sourceSha256: spec.sourceSha256, passages: {} };
+      const alignedWork = aligned.works[spec.id] ??= { sourceSha256: spec.sourceSha256, sourcePassages: en, passages: {} };
       if (alignedWork.sourceSha256 !== spec.sourceSha256) throw new Error('Aligned source edition drift');
       for (let index = 0; index < en.length; index++) {
         if (alignedWork.passages[index]?.provenance.origin === 'assistant-correction') continue;
@@ -174,7 +174,7 @@ try {
             runUrl: item.provenance?.generation?.runUrl ?? item.generation?.runUrl ?? runUrl } });
         }
         if (parts.length !== sources.length) break;
-        alignedWork.passages[index] = { sourceText: en[index], targetText: translations[index], parts,
+        alignedWork.passages[index] = { sourceText: en[index], targetText: parts.map(part => part.target).join(''), supersededTargetText: translations[index], parts,
           provenance: { origin: 'model', profileId: manifest.profileId, segmentation: 'source-clauses-v1', review: 'unreviewed',
             sourceSha256: digest(en[index]), sourceEditionSha256: spec.sourceSha256,
             targetSha256: digest(parts.map(part => part.target).join('')), runUrl } };
