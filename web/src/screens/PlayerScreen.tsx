@@ -8,6 +8,7 @@ import {
   type BilingualText,
 } from "../data/texts";
 import { SourceCredits } from "../components/SourceCredits";
+import transcripts from "../reading/pinyin.json";
 import { useNarration } from "../narration/useNarration";
 import {
   selectDeviceVoice,
@@ -58,6 +59,8 @@ export function PlayerScreen({
   const [playMode] = useSetting<PlayMode>("playbackOrder");
   const [rate] = useSetting<number>("playbackRate");
   const [pauseMs] = useSetting<number>("playbackPause");
+  const [showPinyin] = useSetting<boolean>("showPinyin");
+  const [pinyinFontSize] = useSetting<number>("pinyinFontSize");
   const { choices: voiceChoices } = useDeviceVoicePreferences();
 
   const template = useMemo(
@@ -231,6 +234,12 @@ export function PlayerScreen({
             session.activeSentenceIndex === i && (isPlaying || isPaused);
           const learnActive = isActive && session.activeHalf === "learn";
           const knownActive = isActive && session.activeHalf === "known";
+          const pinyin =
+            showPinyin && learnLang === "zh"
+              ? (transcripts as Record<string, string>)[
+                  sentence.learn.normalize("NFC").trim()
+                ]
+              : undefined;
 
           return (
             <li
@@ -277,6 +286,18 @@ export function PlayerScreen({
                       <span lang={learnLang}>{sentence.learn}</span>
                     </span>
                   </button>
+
+                  {pinyin && (
+                    <p
+                      lang="zh-Latn-pinyin"
+                      className="px-3 text-muted leading-relaxed break-words"
+                      style={{
+                        fontSize: `${Math.max(12, Math.min(32, pinyinFontSize)) / 16}rem`,
+                      }}
+                    >
+                      {pinyin}
+                    </p>
+                  )}
 
                   {/* Known language — hidden in learnOnly mode */}
                   {effectiveMode !== "learnOnly" && (

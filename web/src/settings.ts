@@ -22,6 +22,24 @@ export const PREFERENCES: SettingDefinition[] = [
     default: "en",
   },
   {
+    key: "showPinyin",
+    label: "Show Mandarin pinyin",
+    description:
+      "Show a tone-marked transcript below Mandarin learning passages.",
+    type: "toggle",
+    default: false,
+  },
+  {
+    key: "pinyinFontSize",
+    label: "Pinyin font size",
+    description: "Base size in pixels; follows your app text-size preference.",
+    type: "number",
+    min: 12,
+    max: 32,
+    step: 1,
+    default: 16,
+  },
+  {
     key: "playbackOrder",
     label: "Playback order",
     type: "select",

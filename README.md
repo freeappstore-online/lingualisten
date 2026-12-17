@@ -86,6 +86,17 @@ per-language voice selection overrides Automatic. Device voice quality depends
 on installed voices; generated Kokoro narration is a separate audio source and
 is preferred whenever an accepted recording exists.
 
+Settings also offers **Show Mandarin pinyin** and **Pinyin font size** (12–32px,
+16px by default). Tone-marked pinyin appears below Mandarin learning passages,
+before their translations, and follows the app's overall text-size preference.
+All 510 distinct Mandarin transcripts are bundled for offline reading. The pinned
+development dependency [pinyin-pro](https://pinyin-pro.cn/en/use/pinyin.html)
+generates them during builds; no pronunciation dictionary or conversion service
+is loaded in the browser. Regenerate with
+`pnpm --filter @lingualisten/web generate:pinyin`, or verify with
+`pnpm --filter @lingualisten/web generate:pinyin --check`. Source text and narration keys
+remain unchanged.
+
 Labels include Classics, Folklore, African Storybook
 and Sayings. Origin evidence is available in each work’s **Source & credits**;
 unknown provenance stays explicitly unrecorded. See [label definitions and sources](docs/CATALOGUE-LABELS.md).
