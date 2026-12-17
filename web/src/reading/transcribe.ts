@@ -1,4 +1,4 @@
-// Build-time only: the reader ships the generated transcripts, not this dictionary.
+// Used at build time and lazily for custom-sized Mandarin passages in the reader.
 import { pinyin } from "pinyin-pro";
 
 export function transcribeMandarin(text: string): string {

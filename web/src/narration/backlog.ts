@@ -1,5 +1,6 @@
 import type { TextTemplate } from "../data/texts.ts";
 import { narrationText } from "./identity.ts";
+import { splitVoicedPassage } from "../reading/passageChunks.ts";
 
 export const MANDARIN_PRIORITY = 1000;
 export const PAIRED_ENGLISH_PRIORITY = 900;
@@ -24,6 +25,14 @@ export function narrationBacklog(templates: TextTemplate[], language: string) {
     for (const passage of passages) {
       const text = narrationText(passage);
       if (text) clips.set(text, Math.max(clips.get(text) ?? 0, priority));
+      const chunks = splitVoicedPassage(passage);
+      // Retain legacy recording identities; default-size chunks are reusable by
+      // everyone and take precedence over long legacy jobs within their tier.
+      for (const chunk of chunks) {
+        const normalized = narrationText(chunk);
+        const chunkPriority = priority + Number(chunks.length > 1);
+        clips.set(normalized, Math.max(clips.get(normalized) ?? 0, chunkPriority));
+      }
     }
   }
   return [...clips].map(([text, priority]) => ({ text, priority }));

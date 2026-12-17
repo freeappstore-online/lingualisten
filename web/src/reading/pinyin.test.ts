@@ -2,10 +2,11 @@ import { expect, it } from "vitest";
 import { TEXT_TEMPLATES } from "../data/texts";
 import transcripts from "./pinyin.json";
 import { transcribeMandarin } from "./transcribe";
+import { splitVoicedPassage } from "./passageChunks";
 
 it("ships a complete reproducible offline transcript for every Mandarin passage", () => {
   const passages = new Set(
-    TEXT_TEMPLATES.flatMap((t) => t.translations.zh ?? []).map((text) =>
+    TEXT_TEMPLATES.flatMap((t) => t.translations.zh ?? []).flatMap((text) => [text, ...splitVoicedPassage(text)]).map((text) =>
       text.normalize("NFC").trim(),
     ),
   );
