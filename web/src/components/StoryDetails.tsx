@@ -1,3 +1,4 @@
+import { storyIllustration } from "../data/storyIllustrations";
 import type { TextTemplate } from "../data/texts";
 import { SUPPORTED_LANGUAGES } from "../data/languages";
 import { authorId, authorProfile, storyAuthorName } from "../data/authors";
@@ -16,6 +17,7 @@ export function StoryDetails({
   knownLang: string;
   onAuthor?: (id: string) => void;
 }) {
+  const illustration = storyIllustration(template.id);
   const author = authorProfile(storyAuthorName(template));
   const meta = catalogueMetadata(template);
   const work = workMetadata(template);
@@ -109,6 +111,7 @@ export function StoryDetails({
             <dd>{meta.labels.join(" · ") || "Not recorded"}</dd>
           </div>
         </dl>
+        {illustration && <p className="text-sm text-muted">Story image: {illustration.credit}. <a className="inline-block min-h-11 py-3 underline" href={illustration.provenanceUrl} target="_blank" rel="noreferrer">Image provenance</a></p>}
         {author.portrait && (
           <p className="text-sm text-muted">
             Author image: {author.portrait.credit}{" "}
