@@ -101,3 +101,18 @@ it('does not reload after a timed-out attempt later activates without another ac
   expect(reload).not.toHaveBeenCalled();
   expect(pwa.reload()).toBe(true);
 });
+
+
+it('clears a stale timeout when the worker later activates without an unsolicited reload', async () => {
+  vi.useFakeTimers();
+  const { pwa, worker, reload } = await setup();
+  pwa.activate();
+  vi.advanceTimersByTime(10_000);
+  expect(document.body.textContent).toContain('The update did not start');
+  worker.state = 'activated';
+  worker.dispatchEvent(new Event('statechange'));
+  expect(reload).not.toHaveBeenCalled();
+  expect(document.body.textContent).not.toContain('The update did not start');
+  expect(document.querySelector('button')?.textContent).toBe('Reload app');
+  expect(pwa.reload()).toBe(true);
+});
