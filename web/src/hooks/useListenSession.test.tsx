@@ -361,3 +361,41 @@ it.each(["alternating", "reversed", "learnOnly"] as const)(
     expect(spoken).toHaveLength(0);
   },
 );
+
+it('splits within original bilingual groups, keeps role order, and replays one selected chunk', async () => {
+  const long = 'First short clause; second short clause; third short clause; fourth short clause;';
+  options = { ...options, pauseMs: 0, sentences:[{learn:long,known:'The translation remains one group.'}], passageLimits:{maxWords:5,maxCharacters:40} };
+  await action(() => root.render(<Harness />));
+  await action(() => session.play());
+  for (let i=0;i<4;i++) { await end(); await tick(0); }
+  expect(spoken.map(s=>s.text)).toEqual(['First short clause;', 'second short clause;', 'third short clause;', 'fourth short clause;', 'The translation remains one group.']);
+  expect(session.activeSentenceIndex).toBe(0);
+  await action(() => session.replaySentence(0,'learn',2));
+  expect(spoken.at(-1)?.text).toBe('third short clause;');
+  await end();
+  expect(session.state).toBe('idle');
+});
+it('stops a stale run when passage limits change, including paused playback', async () => {
+  await action(() => session.play());
+  await action(() => session.pause());
+  options = { ...options, passageLimits:{maxWords:5,maxCharacters:40} };
+  await action(() => root.render(<Harness />));
+  expect(session.state).toBe('idle');
+  await end(); await tick();
+  expect(spoken).toHaveLength(1);
+});
+it('uses a matching shared chunk without playing an over-limit original recording', async () => {
+  GeneratedAudio.instances = [];
+  vi.stubGlobal('Audio', GeneratedAudio);
+  const original = 'First short clause; second short clause; third short clause;';
+  options = { ...options, mode:'learnOnly', learningRate:0.7, pauseMs:0, passageLimits:{maxWords:5,maxCharacters:40}, sentences:[{learn:original,known:''}], audioClips:{ ['fr\u0000'+original]:'https://example.com/whole.mp4', 'fr\u0000First short clause;':'https://example.com/chunk.mp4' } };
+  await action(() => root.render(<Harness />));
+  await action(() => session.play());
+  expect(GeneratedAudio.instances.map(a=>a.src)).toEqual(['https://example.com/chunk.mp4']);
+  expect(GeneratedAudio.instances[0].playbackRate).toBe(0.7);
+  await action(() => GeneratedAudio.instances[0].onended?.());
+  await tick(0);
+  expect(spoken.at(-1)?.text).toBe('second short clause;');
+  expect(spoken.at(-1)?.rate).toBe(0.7);
+  expect(session.activeChunkIndex).toBe(1);
+});

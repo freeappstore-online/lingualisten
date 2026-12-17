@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
+import { splitVoicedPassage, type PassageLimits } from "../reading/passageChunks";
 import { clipIdentity } from "../narration/useNarration";
 import type { BilingualSentence } from "../data/texts";
 import {
@@ -18,6 +19,7 @@ export interface ListenSessionOptions {
   learningRate?: number;
   knownRate?: number;
   pauseMs: number;
+  passageLimits?: PassageLimits;
   audioClips?: Record<string, string>;
   voiceChoices?: Record<string, string>;
   /** Called only when audio actually starts, including a passage replay. */
@@ -29,11 +31,12 @@ export interface ListenSession {
   error: string | null;
   activeSentenceIndex: number;
   activeHalf: "learn" | "known";
+  activeChunkIndex: number;
   play: () => void;
   pause: () => void;
   resume: () => void;
   stop: () => void;
-  replaySentence: (index: number, half: "learn" | "known") => void;
+  replaySentence: (index: number, half: "learn" | "known", chunkIndex?: number) => void;
 }
 
 const supported = () =>
@@ -46,6 +49,7 @@ export function useListenSession(opts: ListenSessionOptions): ListenSession {
   const [error, setError] = useState<string | null>(null);
   const [activeSentenceIndex, setActiveSentenceIndex] = useState(0);
   const [activeHalf, setActiveHalf] = useState<"learn" | "known">("learn");
+  const [activeChunkIndex, setActiveChunkIndex] = useState(0);
   const optsRef = useRef(opts);
   optsRef.current = opts;
   // A new run invalidates all callbacks and continuations from the previous one.
@@ -186,7 +190,7 @@ export function useListenSession(opts: ListenSessionOptions): ListenSession {
     });
 
   const start = useCallback(
-    (replay?: { index: number; half: "learn" | "known" }) => {
+    (replay?: { index: number; half: "learn" | "known"; chunkIndex?: number }) => {
       cancel();
       setError(null);
       const run = generation.current;
@@ -208,8 +212,13 @@ export function useListenSession(opts: ListenSessionOptions): ListenSession {
             const current = optsRef.current;
             setActiveSentenceIndex(i);
             setActiveHalf(half);
+            const chunks = splitVoicedPassage(sentences[i][half], current.passageLimits);
+            for (let chunkIndex = replay?.chunkIndex ?? 0; chunkIndex < chunks.length; chunkIndex++) {
+            await waitForResume(run);
+            if (generation.current !== run) return;
+            setActiveChunkIndex(chunkIndex);
             await playPassage(
-              sentences[i][half],
+              chunks[chunkIndex],
               half === "learn" ? current.learnLang : current.knownLang,
               half === "learn"
                 ? (current.learningRate ?? current.rate ?? 0.85)
@@ -220,6 +229,8 @@ export function useListenSession(opts: ListenSessionOptions): ListenSession {
             await waitForResume(run);
             if (generation.current !== run) return;
             if (!replay) await delay(optsRef.current.pauseMs, run);
+            if (replay?.chunkIndex !== undefined) break;
+            }
           }
           if (replay) break;
         }
@@ -237,8 +248,8 @@ export function useListenSession(opts: ListenSessionOptions): ListenSession {
 
   const play = useCallback(() => start(), [start]);
   const replaySentence = useCallback(
-    (index: number, half: "learn" | "known") => {
-      if (optsRef.current.sentences[index]) start({ index, half });
+    (index: number, half: "learn" | "known", chunkIndex?: number) => {
+      if (optsRef.current.sentences[index]) start({ index, half, chunkIndex });
     },
     [start],
   );
@@ -266,19 +277,21 @@ export function useListenSession(opts: ListenSessionOptions): ListenSession {
     setError(null);
     setActiveSentenceIndex(0);
     setActiveHalf("learn");
+    setActiveChunkIndex(0);
   }, [cancel]);
 
   useEffect(() => cancel, [cancel]);
   // Content/language changes cannot continue a sequence using the old text.
   useEffect(() => {
     stop();
-  }, [opts.sentences, opts.learnLang, opts.knownLang, stop]);
+  }, [opts.sentences, opts.learnLang, opts.knownLang, opts.passageLimits?.maxWords, opts.passageLimits?.maxCharacters, stop]);
 
   return {
     state,
     error,
     activeSentenceIndex,
     activeHalf,
+    activeChunkIndex,
     play,
     pause,
     resume,
