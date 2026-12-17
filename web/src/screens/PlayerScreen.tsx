@@ -276,11 +276,11 @@ export function PlayerScreen({
           Translation unavailable in {knownLabel}; listen in {learnLabel}.
         </p>
       )}
-      {template?.id.startsWith("aesop-linshu-") && (
+      {(template?.id.startsWith("aesop-linshu-") || template?.id.startsWith("classic-grimm-shixie-")) && (
         <p role="note" className="mx-4 mb-3 text-sm text-muted">
           Historical Classical Chinese in simplified characters. This source
           edition has no aligned English version here; it is not a modern
-          Mandarin translation. Translator notes are in Story details.
+          Mandarin translation. Translator and edition notes are in Story details.
         </p>
       )}
       <details className="mx-4 mb-3 text-sm text-muted">

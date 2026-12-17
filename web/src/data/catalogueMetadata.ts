@@ -51,6 +51,15 @@ const traditions: Record<
 
 /** Editorial annotations stay separate from reproducible source imports and narration input. */
 export function catalogueMetadata(text: TextTemplate): CatalogueMetadata {
+  if (text.id.startsWith("classic-grimm-shixie-")) return {
+    author: "Brothers Grimm",
+    labels: ["Classics", "European classics", "Fairy tales", "Classical Chinese", "Historical translations"],
+    origin: {
+      id: "german-literature", label: "German literary tradition", kind: "culture",
+      basis: "A Grimm tale in a separately credited historical Chinese edition; this is the original literary tradition, not the translation language or story setting.",
+      sourceUrl: text.source!.url,
+    },
+  };
   if (text.id.startsWith("classic-russian-")) {
     const grimm = text.author === "Brothers Grimm";
     return {

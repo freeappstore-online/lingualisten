@@ -1,0 +1,56 @@
+[
+  {
+    "slug": "index",
+    "title": "時諧",
+    "revision": 2296624,
+    "variant": "original",
+    "path": "scripts/sources/shixie-index-2296624-original.html.snapshot",
+    "sha256": "30398a0728127872185bd427a3df20d563d1d3c9e3de9e81ab557732b721711d",
+    "url": "https://zh.wikisource.org/w/index.php?title=%E6%99%82%E8%AB%A7&oldid=2296624"
+  },
+  {
+    "slug": "index",
+    "title": "時諧",
+    "revision": 2296624,
+    "variant": "zh-hans",
+    "path": "scripts/sources/shixie-index-2296624-zh-hans.html.snapshot",
+    "sha256": "4dde6b220995e19d6af888082aef8b4b323daa4420011bf67a4d7a21672446c1",
+    "url": "https://zh.wikisource.org/w/index.php?title=%E6%99%82%E8%AB%A7&oldid=2296624&variant=zh-hans"
+  },
+  {
+    "slug": "snow-white",
+    "title": "時諧/雪霙",
+    "revision": 1341071,
+    "variant": "original",
+    "path": "scripts/sources/shixie-snow-white-1341071-original.html.snapshot",
+    "sha256": "7568d44c615beb6955ff4275d5c57e20a7c56d20e0e536cdd57e6e6eef0cec41",
+    "url": "https://zh.wikisource.org/w/index.php?title=%E6%99%82%E8%AB%A7%2F%E9%9B%AA%E9%9C%99&oldid=1341071"
+  },
+  {
+    "slug": "snow-white",
+    "title": "時諧/雪霙",
+    "revision": 1341071,
+    "variant": "zh-hans",
+    "path": "scripts/sources/shixie-snow-white-1341071-zh-hans.html.snapshot",
+    "sha256": "fc77d13f30bd93cf5fe81a1a9cdc5886a74225c9e063ab8ee130a9452a427132",
+    "url": "https://zh.wikisource.org/w/index.php?title=%E6%99%82%E8%AB%A7%2F%E9%9B%AA%E9%9C%99&oldid=1341071&variant=zh-hans"
+  },
+  {
+    "slug": "sleeping-beauty",
+    "title": "時諧/玫瑰花萼",
+    "revision": 1341081,
+    "variant": "original",
+    "path": "scripts/sources/shixie-sleeping-beauty-1341081-original.html.snapshot",
+    "sha256": "5ca741f5a315d1edf7aca3127ee63a861ad8ed58aa6c1ab80f3ae50a62c80a32",
+    "url": "https://zh.wikisource.org/w/index.php?title=%E6%99%82%E8%AB%A7%2F%E7%8E%AB%E7%91%B0%E8%8A%B1%E8%90%BC&oldid=1341081"
+  },
+  {
+    "slug": "sleeping-beauty",
+    "title": "時諧/玫瑰花萼",
+    "revision": 1341081,
+    "variant": "zh-hans",
+    "path": "scripts/sources/shixie-sleeping-beauty-1341081-zh-hans.html.snapshot",
+    "sha256": "a674d554c947589419ddaa7d31c555f83cc95e63e2fa079772be4fa946a093bc",
+    "url": "https://zh.wikisource.org/w/index.php?title=%E6%99%82%E8%AB%A7%2F%E7%8E%AB%E7%91%B0%E8%8A%B1%E8%90%BC&oldid=1341081&variant=zh-hans"
+  }
+]
