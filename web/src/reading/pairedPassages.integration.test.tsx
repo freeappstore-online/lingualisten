@@ -47,3 +47,12 @@ it('registers every exact atomic and default merged bilingual recording for shar
   }
 });
 import { narrationBacklog } from '../narration/backlog';
+
+it('withholds subpassage bindings when neighbouring source context changes',()=>{
+  const template=TEXT_TEMPLATES.find(t=>t.id===id)!;
+  const changed={...template,translations:{...template.translations,en:[...template.translations.en!]}};
+  changed.translations.en[0]+=' A new context sentence.';
+  expect(buildBilingualText(changed,'en','zh')!.sentences[1].alignedParts).toBeUndefined();
+  const atomic=buildBilingualText(template,'en','zh')!.sentences[1].alignedParts![0].learn;
+  expect(narrationBacklog([changed],'en').some(c=>c.text===atomic)).toBe(false);
+});

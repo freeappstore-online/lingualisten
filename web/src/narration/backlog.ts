@@ -1,5 +1,5 @@
 import type { TextTemplate } from "../data/texts.ts";
-import { getAlignedPassageParts } from "../data/alignedPassages.ts";
+import { getAlignedPassageParts, matchesAlignedSource } from "../data/alignedPassages.ts";
 import { planPairedPassage } from "../reading/pairedPassages.ts";
 import { narrationText } from "./identity.ts";
 import { splitVoicedPassage } from "../reading/passageChunks.ts";
@@ -26,7 +26,7 @@ export function narrationBacklog(templates: TextTemplate[], language: string) {
           : 0;
     // Register source-bound atomic parts and the exact default-size merged pairs.
     // Original identities below remain reusable for advanced/monolingual reading.
-    if (paired && (language === "en" || language === "zh")) {
+    if (paired && (language === "en" || language === "zh") && matchesAlignedSource(template.id, template.translations.en ?? [])) {
       template.translations.en!.forEach((learn, index) => {
         const known = template.translations.zh![index];
         const alignedParts = getAlignedPassageParts(template.id, index, "en", "zh", learn, known);

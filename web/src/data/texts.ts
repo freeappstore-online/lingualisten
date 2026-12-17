@@ -8,7 +8,7 @@ import famousFairyTales from "./famousFairyTales.json" with { type: "json" };
 import shixie from "./shixie.json" with { type: "json" };
 import generatedMandarin from "./generatedMandarin.json" with { type: "json" };
 import { applyGeneratedMandarin, type GeneratedMandarinOverlay } from './generatedMandarin.ts';
-import { getAlignedPassageParts } from "./alignedPassages.ts";
+import { getAlignedPassageParts, matchesAlignedSource } from "./alignedPassages.ts";
 export { SUPPORTED_LANGUAGES, LANG_TO_LOCALE } from "./languages.ts";
 
 export type TextCategory = "poem" | "story" | "proverb" | "fable";
@@ -345,7 +345,7 @@ export function buildBilingualText(
   const sentences: BilingualSentence[] = learnSentences.map((learn, i) => ({
     learn,
     known: hasKnownTranslation ? knownSentences![i] : "",
-    alignedParts: hasKnownTranslation ? getAlignedPassageParts(template.id, i, learnLang, knownLang, learn, knownSentences![i]) : undefined,
+    alignedParts: hasKnownTranslation && matchesAlignedSource(template.id, template.translations.en ?? []) ? getAlignedPassageParts(template.id, i, learnLang, knownLang, learn, knownSentences![i]) : undefined,
   }));
 
   return {
