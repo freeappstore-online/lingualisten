@@ -1,5 +1,7 @@
 # Priority Mandarin translation batch
 
+Issue #28 adds three owner-requested complete direct-assistant fables in `web/src/data/directMandarin.json`, with [separate full model review](DIRECT-MANDARIN-FABLES-REVIEW.md). Their source-bound targets take precedence after generated overlays; their matching groups take precedence in the runtime alignment registry. The scheduled runner skips clause replacements for these exact source editions; original shared contributions remain unchanged. All 13 passages support default 35-word/200-character paired playback in both directions. Smaller custom caps may need larger minimum groups. This is model-only review, not human verification or an accuracy guarantee.
+
 Issue #4 tracks English→Simplified Chinese text for spoken Mandarin. This batch
 prioritizes recognizable familiar works, with Little Red-Cap first because the
 owner explicitly requested it. It is an editorial choice, not measured reader

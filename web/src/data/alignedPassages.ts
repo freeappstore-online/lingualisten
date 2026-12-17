@@ -1,4 +1,5 @@
 import data from './alignedPassages.json' with { type: 'json' };
+import { DIRECT_MANDARIN } from './directMandarin.ts';
 import type { TextTemplate } from './texts.ts';
 
 export interface AlignedPassage {
@@ -12,7 +13,7 @@ export interface AlignedPassageData {
   version: number;
   works: Record<string, { sourceSha256: string; sourcePassages: string[]; passages: Record<string, AlignedPassage> }>;
 }
-export const ALIGNED_PASSAGES = data as AlignedPassageData;
+export const ALIGNED_PASSAGES = { version: data.version, works: { ...data.works, ...DIRECT_MANDARIN.works } } as AlignedPassageData;
 export function matchesAlignedSource(id: string, source: readonly string[] | undefined): boolean {
   return !!source && JSON.stringify(ALIGNED_PASSAGES.works[id]?.sourcePassages) === JSON.stringify(source);
 }

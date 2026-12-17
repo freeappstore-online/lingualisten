@@ -13,6 +13,7 @@ const overlayPath = new URL('web/src/data/generatedMandarin.json', ROOT);
 const overlay = JSON.parse(await readFile(overlayPath, 'utf8'));
 const alignedPath = new URL('web/src/data/alignedPassages.json', ROOT);
 const aligned = JSON.parse(await readFile(alignedPath, 'utf8'));
+const direct = JSON.parse(await readFile(new URL('web/src/data/directMandarin.json', ROOT), 'utf8'));
 const { sourceClauses } = await import('./source-clauses.mjs');
 const statePath = new URL('docs/mandarin-generation-state.json', ROOT);
 const state = { version: 1, checkedAt: new Date().toISOString(), profileId: manifest.profileId,
@@ -139,7 +140,7 @@ try {
     } else progress.state = 'partially_published';
     // The same approved runner publishes translations of explicit source clauses.
     // A separately translated paragraph is never cut proportionally or paired by punctuation.
-    if (translations.length === en.length) {
+    if (translations.length === en.length && JSON.stringify(direct.works[spec.id]?.sourcePassages) !== JSON.stringify(en)) {
       const alignedWork = aligned.works[spec.id] ??= { sourceSha256: spec.sourceSha256, sourcePassages: en, passages: {} };
       if (alignedWork.sourceSha256 !== spec.sourceSha256) throw new Error('Aligned source edition drift');
       // Unblock the default learner limits before spending the budget on already short pairs.

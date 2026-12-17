@@ -1,4 +1,5 @@
 import { applyMandarinPassageCorrections } from './alignedPassages.ts';
+import { applyDirectMandarin } from './directMandarin.ts';
 import type { TextTemplate } from './texts.ts';
 
 export interface GeneratedMandarinWork {
@@ -30,5 +31,5 @@ function applyOverlay(text: TextTemplate, overlay: GeneratedMandarinOverlay): Te
 }
 
 export function applyGeneratedMandarin(text: TextTemplate, overlay: GeneratedMandarinOverlay): TextTemplate {
-  return applyMandarinPassageCorrections(applyOverlay(text, overlay));
+  return applyDirectMandarin(applyMandarinPassageCorrections(applyOverlay(text, overlay)));
 }

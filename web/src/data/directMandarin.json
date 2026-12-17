@@ -1,0 +1,343 @@
+{
+  "version": 1,
+  "works": {
+    "aesop-the-lion-and-the-mouse-6913dde9": {
+      "sourceSha256": "ad026e961dcfb0cafa113ae2e9d6beb1fb0e201cc03778826ff22dc8425677c1",
+      "sourcePassages": [
+        "A LION was awakened from sleep by a Mouse running over his face.",
+        "Rising up angrily, he caught him and was about to kill him, when the Mouse piteously entreated, saying: “If you would only spare my life, I would be sure to repay your kindness.”",
+        "The Lion laughed and let him go.",
+        "It happened shortly after this that the Lion was caught by some hunters, who bound him by strong ropes to the ground.",
+        "The Mouse, recognizing his roar, came and gnawed the rope with his teeth, and set him free, exclaiming: “You ridiculed the idea of my ever being able to help you, not expecting to receive from me any repayment of your favour; now you know that it is possible for even a Mouse to confer benefits on a Lion.”"
+      ],
+      "targetSha256": "bb02d17716e26c296a182490e92d500d2e486bb81ca7d2ff91c90d80d3cf318f",
+      "translations": [
+        "一只狮子正在睡觉，一只老鼠从他脸上跑过，把他吵醒了。",
+        "狮子怒气冲冲地站起来，抓住老鼠，正要杀死他。这时，老鼠可怜巴巴地哀求道：“只要你饶我一命，我一定会报答你的恩情。”",
+        "狮子笑了，放走了老鼠。",
+        "过了不久，狮子被几个猎人抓住了，他们用结实的绳子把他捆在地上。",
+        "老鼠听出那是狮子的吼声，就赶了过来，用牙齿咬断绳子，把狮子救了出来，并大声说道：“你曾嘲笑我能帮助你的想法，没指望我会报答你的恩情；现在你知道了，即使是一只老鼠，也能给狮子带来帮助。”"
+      ],
+      "passages": {
+        "0": {
+          "sourceText": "A LION was awakened from sleep by a Mouse running over his face.",
+          "targetText": "一只狮子正在睡觉，一只老鼠从他脸上跑过，把他吵醒了。",
+          "parts": [
+            {
+              "source": "A LION was awakened from sleep by a Mouse running over his face.",
+              "target": "一只狮子正在睡觉，一只老鼠从他脸上跑过，把他吵醒了。"
+            }
+          ],
+          "provenance": {
+            "origin": "assistant-direct",
+            "review": "model-reviewed; not independently human-reviewed",
+            "sourceSha256": "9fd4c966e5809f864202484118e70c925df3dbd419cee64a8f0ff59c8c2cabef",
+            "targetSha256": "a4c135c4ff75ccfa5e6e116107d574c4e1f8dbbeb3d40fb1d2622bf4680628dd"
+          }
+        },
+        "1": {
+          "sourceText": "Rising up angrily, he caught him and was about to kill him, when the Mouse piteously entreated, saying: “If you would only spare my life, I would be sure to repay your kindness.”",
+          "targetText": "狮子怒气冲冲地站起来，抓住老鼠，正要杀死他。这时，老鼠可怜巴巴地哀求道：“只要你饶我一命，我一定会报答你的恩情。”",
+          "parts": [
+            {
+              "source": "Rising up angrily, he caught him and was about to kill him,",
+              "target": "狮子怒气冲冲地站起来，抓住老鼠，正要杀死他。"
+            },
+            {
+              "source": "when the Mouse piteously entreated, saying:",
+              "target": "这时，老鼠可怜巴巴地哀求道："
+            },
+            {
+              "source": "“If you would only spare my life, I would be sure to repay your kindness.”",
+              "target": "“只要你饶我一命，我一定会报答你的恩情。”"
+            }
+          ],
+          "provenance": {
+            "origin": "assistant-direct",
+            "review": "model-reviewed; not independently human-reviewed",
+            "sourceSha256": "c36353ceb080b118106588df64cbc810c102ac28073b058680b5226495e5b0ab",
+            "targetSha256": "1b66ae022643a8ecb4ea85e24264c22f3010fbcc51423ae2155c6f475a1acdc1"
+          }
+        },
+        "2": {
+          "sourceText": "The Lion laughed and let him go.",
+          "targetText": "狮子笑了，放走了老鼠。",
+          "parts": [
+            {
+              "source": "The Lion laughed and let him go.",
+              "target": "狮子笑了，放走了老鼠。"
+            }
+          ],
+          "provenance": {
+            "origin": "assistant-direct",
+            "review": "model-reviewed; not independently human-reviewed",
+            "sourceSha256": "e2291d4dec7e12afdf16dde02eea014451cdd0edd765d71c25150c59647a8e81",
+            "targetSha256": "fab25599256ef831ab12afb7391d00572cf61e3f31d2cb6d89f5d89f20461f00"
+          }
+        },
+        "3": {
+          "sourceText": "It happened shortly after this that the Lion was caught by some hunters, who bound him by strong ropes to the ground.",
+          "targetText": "过了不久，狮子被几个猎人抓住了，他们用结实的绳子把他捆在地上。",
+          "parts": [
+            {
+              "source": "It happened shortly after this that the Lion was caught by some hunters, who bound him by strong ropes to the ground.",
+              "target": "过了不久，狮子被几个猎人抓住了，他们用结实的绳子把他捆在地上。"
+            }
+          ],
+          "provenance": {
+            "origin": "assistant-direct",
+            "review": "model-reviewed; not independently human-reviewed",
+            "sourceSha256": "7bbbce73ebec619118e4cf4b987dd884e4ecf7f305eb6c365c9c7f3822c2e728",
+            "targetSha256": "08650a0ca6e6bc86f593c3c053fdfcedd42bc1bb2ad44e441f8bb558cf27dc37"
+          }
+        },
+        "4": {
+          "sourceText": "The Mouse, recognizing his roar, came and gnawed the rope with his teeth, and set him free, exclaiming: “You ridiculed the idea of my ever being able to help you, not expecting to receive from me any repayment of your favour; now you know that it is possible for even a Mouse to confer benefits on a Lion.”",
+          "targetText": "老鼠听出那是狮子的吼声，就赶了过来，用牙齿咬断绳子，把狮子救了出来，并大声说道：“你曾嘲笑我能帮助你的想法，没指望我会报答你的恩情；现在你知道了，即使是一只老鼠，也能给狮子带来帮助。”",
+          "parts": [
+            {
+              "source": "The Mouse, recognizing his roar, came and gnawed the rope with his teeth, and set him free, exclaiming:",
+              "target": "老鼠听出那是狮子的吼声，就赶了过来，用牙齿咬断绳子，把狮子救了出来，并大声说道："
+            },
+            {
+              "source": "“You ridiculed the idea of my ever being able to help you, not expecting to receive from me any repayment of your favour;",
+              "target": "“你曾嘲笑我能帮助你的想法，没指望我会报答你的恩情；"
+            },
+            {
+              "source": "now you know that it is possible for even a Mouse to confer benefits on a Lion.”",
+              "target": "现在你知道了，即使是一只老鼠，也能给狮子带来帮助。”"
+            }
+          ],
+          "provenance": {
+            "origin": "assistant-direct",
+            "review": "model-reviewed; not independently human-reviewed",
+            "sourceSha256": "050148d859390f0d31fa5abff3a7511cb7cc7e1acba0eb31e3c26418ce24f4c5",
+            "targetSha256": "bf35ad538bded1dbc73dda67d054a09ca8c453b328ee7962128143a2f8acbea9"
+          }
+        }
+      },
+      "provenance": {
+        "method": "Direct English-to-modern-Mandarin translation by the OpenAI assistant, authorized in issue #28.",
+        "model": "GPT-6",
+        "provider": "OpenAI",
+        "translator": "GPT-6 / OpenAI assistant",
+        "createdDate": "2026-12-18",
+        "sourceEdition": "Aesop, George Fyler Townsend English translation, Project Gutenberg #21",
+        "sourceUrl": "https://www.gutenberg.org/ebooks/21",
+        "license": "CC0 1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "humanReviewed": false,
+        "reviewStatus": "Semantically reviewed by a separate GPT-6 model agent; not independently human-reviewed.",
+        "reviewDocument": "docs/DIRECT-MANDARIN-FABLES-REVIEW.md"
+      }
+    },
+    "aesop-the-fox-and-the-grapes-f5ee9a14": {
+      "sourceSha256": "931808a16cb5c9de215fd2737427dc7f8fe4206a2b2ba61b0e67760d12b3b19b",
+      "sourcePassages": [
+        "A FAMISHED FOX saw some clusters of ripe black grapes hanging from a trellised vine.",
+        "She resorted to all her tricks to get at them, but wearied herself in vain, for she could not reach them.",
+        "At last she turned away, hiding her disappointment and saying: “The Grapes are sour, and not ripe as I thought.”"
+      ],
+      "targetSha256": "306a6380003a784fef4b476f0f3098233f592b6188c2d85813e1cb85bc66419b",
+      "translations": [
+        "一只饥肠辘辘的狐狸看见几串成熟的黑葡萄，挂在搭着架子的葡萄藤上。",
+        "她使尽各种办法去够葡萄，却只是白白累坏了自己，因为她够不着。",
+        "最后，她转身离开，掩饰着失望，说道：“这些葡萄是酸的，并不像我以为的那样熟。”"
+      ],
+      "passages": {
+        "0": {
+          "sourceText": "A FAMISHED FOX saw some clusters of ripe black grapes hanging from a trellised vine.",
+          "targetText": "一只饥肠辘辘的狐狸看见几串成熟的黑葡萄，挂在搭着架子的葡萄藤上。",
+          "parts": [
+            {
+              "source": "A FAMISHED FOX saw some clusters of ripe black grapes hanging from a trellised vine.",
+              "target": "一只饥肠辘辘的狐狸看见几串成熟的黑葡萄，挂在搭着架子的葡萄藤上。"
+            }
+          ],
+          "provenance": {
+            "origin": "assistant-direct",
+            "review": "model-reviewed; not independently human-reviewed",
+            "sourceSha256": "5ae995fd25b40d2eaf604a3faf30db106b744d760ce58f9e04da1575ee44e0c1",
+            "targetSha256": "35443ca3af2c078bcef29f9f10ba1c490e0203404c61d3736f3eb600d87f8c3a"
+          }
+        },
+        "1": {
+          "sourceText": "She resorted to all her tricks to get at them, but wearied herself in vain, for she could not reach them.",
+          "targetText": "她使尽各种办法去够葡萄，却只是白白累坏了自己，因为她够不着。",
+          "parts": [
+            {
+              "source": "She resorted to all her tricks to get at them, but wearied herself in vain, for she could not reach them.",
+              "target": "她使尽各种办法去够葡萄，却只是白白累坏了自己，因为她够不着。"
+            }
+          ],
+          "provenance": {
+            "origin": "assistant-direct",
+            "review": "model-reviewed; not independently human-reviewed",
+            "sourceSha256": "4e1c80b59a3f773918c89e3bf252c71308cc0cb2cb669fd2ebca44caa49816d3",
+            "targetSha256": "1c275abc9de2a56c0c3fcb2b0ff917b2b5626db1cff2cd93cd411eb81848dfc8"
+          }
+        },
+        "2": {
+          "sourceText": "At last she turned away, hiding her disappointment and saying: “The Grapes are sour, and not ripe as I thought.”",
+          "targetText": "最后，她转身离开，掩饰着失望，说道：“这些葡萄是酸的，并不像我以为的那样熟。”",
+          "parts": [
+            {
+              "source": "At last she turned away, hiding her disappointment and saying: “The Grapes are sour, and not ripe as I thought.”",
+              "target": "最后，她转身离开，掩饰着失望，说道：“这些葡萄是酸的，并不像我以为的那样熟。”"
+            }
+          ],
+          "provenance": {
+            "origin": "assistant-direct",
+            "review": "model-reviewed; not independently human-reviewed",
+            "sourceSha256": "b6830a43cbe60ca574baf5c8969a42282aac9005eb2e61a3dfce0998ae51d70a",
+            "targetSha256": "44b5ea90d99b82fe865ddc000f38cdbb525f01fc1f7d09fc1b5c00e828c2ffe0"
+          }
+        }
+      },
+      "provenance": {
+        "method": "Direct English-to-modern-Mandarin translation by the OpenAI assistant, authorized in issue #28.",
+        "model": "GPT-6",
+        "provider": "OpenAI",
+        "translator": "GPT-6 / OpenAI assistant",
+        "createdDate": "2026-12-18",
+        "sourceEdition": "Aesop, George Fyler Townsend English translation, Project Gutenberg #21",
+        "sourceUrl": "https://www.gutenberg.org/ebooks/21",
+        "license": "CC0 1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "humanReviewed": false,
+        "reviewStatus": "Semantically reviewed by a separate GPT-6 model agent; not independently human-reviewed.",
+        "reviewDocument": "docs/DIRECT-MANDARIN-FABLES-REVIEW.md"
+      }
+    },
+    "aesop-the-north-wind-and-the-sun-220d9885": {
+      "sourceSha256": "aeb6b2e939e63c118898743ae52e6ed6a4b730aa6027cb2ac93bda5c850925cc",
+      "sourcePassages": [
+        "THE NORTH WIND and the Sun disputed as to which was the most powerful, and agreed that he should be declared the victor who could first strip a wayfaring man of his clothes.",
+        "The North Wind first tried his power and blew with all his might, but the keener his blasts, the closer the Traveler wrapped his cloak around him, until at last, resigning all hope of victory, the Wind called upon the Sun to see what he could do.",
+        "The Sun suddenly shone out with all his warmth.",
+        "The Traveler no sooner felt his genial rays than he took off one garment after another, and at last, fairly overcome with heat, undressed and bathed in a stream that lay in his path.",
+        "Persuasion is better than Force."
+      ],
+      "targetSha256": "f19e7c760696e38a0f9d817ab7b7d3ba648880ebe587e5d796aae19f608141c8",
+      "translations": [
+        "北风和太阳争论谁的力量最强，并约定：谁能先让一个过路人脱掉衣服，谁就是胜者。",
+        "北风先试了试自己的本领，使出全力猛吹。可是，风刮得越猛烈，过路人就把斗篷裹得越紧。最后，北风放弃了获胜的一切希望，便请太阳试试，看他能做些什么。",
+        "太阳突然放射出光芒，尽情地散发着温暖。",
+        "过路人一感受到那和煦的阳光，就一件接一件地脱下衣服。最后，他实在热得受不了，便脱光衣服，在他途中遇到的一条溪流里洗起澡来。",
+        "劝说胜过强迫。"
+      ],
+      "passages": {
+        "0": {
+          "sourceText": "THE NORTH WIND and the Sun disputed as to which was the most powerful, and agreed that he should be declared the victor who could first strip a wayfaring man of his clothes.",
+          "targetText": "北风和太阳争论谁的力量最强，并约定：谁能先让一个过路人脱掉衣服，谁就是胜者。",
+          "parts": [
+            {
+              "source": "THE NORTH WIND and the Sun disputed as to which was the most powerful,",
+              "target": "北风和太阳争论谁的力量最强，"
+            },
+            {
+              "source": "and agreed that he should be declared the victor who could first strip a wayfaring man of his clothes.",
+              "target": "并约定：谁能先让一个过路人脱掉衣服，谁就是胜者。"
+            }
+          ],
+          "provenance": {
+            "origin": "assistant-direct",
+            "review": "model-reviewed; not independently human-reviewed",
+            "sourceSha256": "ed71513c673f946b839c21f1248fc9151a1a3e8cc19f4c4e1b7e8f0ed1a3669e",
+            "targetSha256": "7896b274f332ab8c5ee6c556391c1ef81cad11f9ca72732b5a1da12d7eecd166"
+          }
+        },
+        "1": {
+          "sourceText": "The North Wind first tried his power and blew with all his might, but the keener his blasts, the closer the Traveler wrapped his cloak around him, until at last, resigning all hope of victory, the Wind called upon the Sun to see what he could do.",
+          "targetText": "北风先试了试自己的本领，使出全力猛吹。可是，风刮得越猛烈，过路人就把斗篷裹得越紧。最后，北风放弃了获胜的一切希望，便请太阳试试，看他能做些什么。",
+          "parts": [
+            {
+              "source": "The North Wind first tried his power and blew with all his might,",
+              "target": "北风先试了试自己的本领，使出全力猛吹。"
+            },
+            {
+              "source": "but the keener his blasts, the closer the Traveler wrapped his cloak around him,",
+              "target": "可是，风刮得越猛烈，过路人就把斗篷裹得越紧。"
+            },
+            {
+              "source": "until at last, resigning all hope of victory, the Wind called upon the Sun to see what he could do.",
+              "target": "最后，北风放弃了获胜的一切希望，便请太阳试试，看他能做些什么。"
+            }
+          ],
+          "provenance": {
+            "origin": "assistant-direct",
+            "review": "model-reviewed; not independently human-reviewed",
+            "sourceSha256": "a919283acef0b3e593a2a69abba0e2d59f24aa724db1e416446c86c684ad42a5",
+            "targetSha256": "76f9cdd889dc302bfe57ee70f934afeb0cf541913dd011d5ea88eb207de0d58a"
+          }
+        },
+        "2": {
+          "sourceText": "The Sun suddenly shone out with all his warmth.",
+          "targetText": "太阳突然放射出光芒，尽情地散发着温暖。",
+          "parts": [
+            {
+              "source": "The Sun suddenly shone out with all his warmth.",
+              "target": "太阳突然放射出光芒，尽情地散发着温暖。"
+            }
+          ],
+          "provenance": {
+            "origin": "assistant-direct",
+            "review": "model-reviewed; not independently human-reviewed",
+            "sourceSha256": "55c76cdd8ede8453363e1eba3d82ae73a5b0e05dc0bd92fb607705d267ad733d",
+            "targetSha256": "ccc6efdae0d8eaaaac17bd69d94c562f24bfd0aff05e31ab0d2c93cc7294251e"
+          }
+        },
+        "3": {
+          "sourceText": "The Traveler no sooner felt his genial rays than he took off one garment after another, and at last, fairly overcome with heat, undressed and bathed in a stream that lay in his path.",
+          "targetText": "过路人一感受到那和煦的阳光，就一件接一件地脱下衣服。最后，他实在热得受不了，便脱光衣服，在他途中遇到的一条溪流里洗起澡来。",
+          "parts": [
+            {
+              "source": "The Traveler no sooner felt his genial rays than he took off one garment after another,",
+              "target": "过路人一感受到那和煦的阳光，就一件接一件地脱下衣服。"
+            },
+            {
+              "source": "and at last, fairly overcome with heat, undressed and bathed in a stream that lay in his path.",
+              "target": "最后，他实在热得受不了，便脱光衣服，在他途中遇到的一条溪流里洗起澡来。"
+            }
+          ],
+          "provenance": {
+            "origin": "assistant-direct",
+            "review": "model-reviewed; not independently human-reviewed",
+            "sourceSha256": "4659f40349bc042c0ba6fdc441f232c99ec4d3a6f62a6700e2b326d4967e3459",
+            "targetSha256": "4cbdea621f228ddac71c5a48ac6ddfc1bbc0803c1837aa2675f3bea0053aa220"
+          }
+        },
+        "4": {
+          "sourceText": "Persuasion is better than Force.",
+          "targetText": "劝说胜过强迫。",
+          "parts": [
+            {
+              "source": "Persuasion is better than Force.",
+              "target": "劝说胜过强迫。"
+            }
+          ],
+          "provenance": {
+            "origin": "assistant-direct",
+            "review": "model-reviewed; not independently human-reviewed",
+            "sourceSha256": "96e1dc9852e9a66bea4933305409e52f912bc171db335bf390192ab982f3c981",
+            "targetSha256": "e45bc8c133c21e6044031248fa6d146c8b8e48a0b185c878ca8856c9d9ce749c"
+          }
+        }
+      },
+      "provenance": {
+        "method": "Direct English-to-modern-Mandarin translation by the OpenAI assistant, authorized in issue #28.",
+        "model": "GPT-6",
+        "provider": "OpenAI",
+        "translator": "GPT-6 / OpenAI assistant",
+        "createdDate": "2026-12-18",
+        "sourceEdition": "Aesop, George Fyler Townsend English translation, Project Gutenberg #21",
+        "sourceUrl": "https://www.gutenberg.org/ebooks/21",
+        "license": "CC0 1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "humanReviewed": false,
+        "reviewStatus": "Semantically reviewed by a separate GPT-6 model agent; not independently human-reviewed.",
+        "reviewDocument": "docs/DIRECT-MANDARIN-FABLES-REVIEW.md"
+      }
+    }
+  }
+}

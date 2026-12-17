@@ -71,7 +71,7 @@ texts support offline use after the service worker finishes caching; generated
 audio is fetched online, with device speech available offline when the browser
 has an installed voice.
 
-English–Mandarin is the current P1 content pair. There are five generated priority works, one directly translated Tolstoy sample
+English–Mandarin is the current P1 content pair. Three priority fables now use direct-assistant Mandarin renditions with complete separate model review: **The Lion and the Mouse**, **The Fox and the Grapes** (Townsend), and **The North Wind and the Sun**. See [the complete review and exact text](docs/DIRECT-MANDARIN-FABLES-REVIEW.md). These are model-reviewed, not human-verified or guaranteed translations. The five original platform-generated works remain in their immutable manifest; two still use largely unreviewed model output. There is also one directly translated Tolstoy sample
 and two complete bilingual proverbs reused from the
 FAS public translation library with separate CC BY 2.0 FR source credits.
 [The translation backlog](docs/mandarin-translation-backlog.json) separately

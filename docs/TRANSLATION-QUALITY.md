@@ -14,7 +14,7 @@ For English–Mandarin learning pairs based on the current English catalogue, fi
 
 For a Chinese-authored work selected from its Chinese source edition, the direction can instead be Chinese → English. Record that choice before translation, preserve that edition's meaning and identify both source and target. A listener's choice of learning language does not reverse editorial provenance: either playback direction uses the same reviewed pair. A new canonical edition or deliberate adaptation needs its own identity and review.
 
-The owner-authorized direct-assistant translation is limited to [one sample](MANDARIN-SAMPLE-REVIEW.md). Remaining translations use the existing platform workflow; this policy does not authorize further sample generation or another source-search campaign.
+The initial owner authorization covered [one sample](MANDARIN-SAMPLE-REVIEW.md). On 2026-12-18, the owner expanded it in [#28](https://github.com/freeappstore-online/lingualisten/issues/28) to three complete Townsend fables: Lion and Mouse, Fox and Grapes, and North Wind and Sun. Their [separate model review](DIRECT-MANDARIN-FABLES-REVIEW.md) records exact versions and limitations. This bounded batch does not authorize broader replacement or a source-search campaign. Human verification remains a separate requirement.
 
 ## Hard rejection gates
 
