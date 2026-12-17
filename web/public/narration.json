@@ -35,6 +35,13 @@
       "modelVersion": "v1.0",
       "voice": "if_sara",
       "requestedClips": 373
+    },
+    "zh": {
+      "id": "92338305-581b-4be4-8d7a-e347ba315525",
+      "model": "kokoro",
+      "modelVersion": "v1.0",
+      "voice": "zm_yunxi",
+      "requestedClips": 510
     }
   }
 }
