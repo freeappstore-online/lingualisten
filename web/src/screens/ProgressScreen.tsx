@@ -8,18 +8,18 @@ function isStringArray(v: unknown): v is string[] {
 }
 
 export function ProgressScreen() {
-  const learnLang = useSetting<string>("learnLang");
-  const knownLang = useSetting<string>("knownLang");
+  const [learnLang] = useSetting<string>("learnLang");
+  const [knownLang] = useSetting<string>("knownLang");
 
   const listenedIds = useMemo<string[]>(() => {
     const result = getPreference<string[]>("lingualisten", "listenedIds", isStringArray);
-    return result.ok ? result.value : [];
+    return result.ok ? (result.value ?? []) : [];
   }, []);
 
   const learnLabel =
-    SUPPORTED_LANGUAGES.find((l) => l.code === learnLang)?.name ?? learnLang;
+    SUPPORTED_LANGUAGES.find((l) => l.code === learnLang)?.nativeName ?? learnLang;
   const knownLabel =
-    SUPPORTED_LANGUAGES.find((l) => l.code === knownLang)?.name ?? knownLang;
+    SUPPORTED_LANGUAGES.find((l) => l.code === knownLang)?.nativeName ?? knownLang;
 
   const availableTexts = useMemo(
     () =>
@@ -88,7 +88,7 @@ export function ProgressScreen() {
                     className={[
                       "w-6 h-6 rounded-full flex items-center justify-center shrink-0 text-xs",
                       listened
-                        ? "bg-[var(--mint)] text-white"
+                        ? "bg-[var(--accent)] text-white"
                         : "bg-[var(--line)] text-[var(--muted)]",
                     ].join(" ")}
                     aria-hidden="true"
@@ -100,7 +100,7 @@ export function ProgressScreen() {
                     <p className="text-xs text-[var(--muted)]">{t.author}</p>
                   </div>
                   {listened && (
-                    <span className="text-xs text-[var(--mint-deep)] font-semibold shrink-0">
+                    <span className="text-xs text-[var(--accent)] font-semibold shrink-0">
                       Done
                     </span>
                   )}

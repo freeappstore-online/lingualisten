@@ -2,29 +2,27 @@ import { type ReactNode, useEffect, useState, useCallback } from "react";
 import { initApp } from "@freeappstore/sdk";
 import {
   type NavItem,
-  type SettingSpec,
-  PageHeader,
+  type SettingDefinition,
   Shell,
   useSetting,
   useToast,
 } from "@freeappstore/sdk/ui";
-import { setPreference, getPreference } from "@freeappstore/sdk/persist";
 import { LibraryScreen } from "./screens/LibraryScreen";
 import { PlayerScreen } from "./screens/PlayerScreen";
 import { ProgressScreen } from "./screens/ProgressScreen";
-import { TEXT_TEMPLATES, SUPPORTED_LANGUAGES } from "./data/texts";
+import { SUPPORTED_LANGUAGES } from "./data/texts";
 
 // "lingualisten" is replaced by the CLI scaffold or deployment flow with this app's id.
 export const fas = initApp({ appId: "lingualisten" });
 
 // ── Icons ─────────────────────────────────────────────────────────────────────
-function Icon({ d, fill = false }: { d: string; fill?: boolean }) {
+function Icon({ d }: { d: string }) {
   return (
     <svg
       aria-hidden="true"
       viewBox="0 0 24 24"
-      fill={fill ? "currentColor" : "none"}
-      stroke={fill ? "none" : "currentColor"}
+      fill="none"
+      stroke="currentColor"
       strokeWidth="2"
       strokeLinecap="round"
       strokeLinejoin="round"
@@ -47,17 +45,16 @@ const NAV: NavItem[] = [
     label: "Progress",
     href: "/progress",
     title: "Progress — LinguaListen",
-    icon: <Icon d="M4 20V10M10 20V4M16 20v-7M22 20H2" />,
+    icon: <Icon d="M22 12h-4l-3 9L9 3l-3 9H2" />,
   },
 ];
 
-// ── Settings specs ────────────────────────────────────────────────────────────
 const LANG_OPTIONS = SUPPORTED_LANGUAGES.map((l) => ({
   value: l.code,
-  label: `${l.nativeName} (${l.name})`,
+  label: l.nativeName,
 }));
 
-const SETTINGS: SettingSpec[] = [
+const SETTINGS: SettingDefinition[] = [
   {
     key: "learnLang",
     label: "Language I'm learning",
@@ -74,23 +71,25 @@ const SETTINGS: SettingSpec[] = [
   },
 ];
 
-// ── About text ────────────────────────────────────────────────────────────────
-const ABOUT = `LinguaListen plays texts — poems, stories, fables and proverbs — sentence by sentence in two languages: the one you're learning and the one you know. Tap any sentence to replay it, adjust speed (0.6×–1.2×) and the pause between sentences. All content and progress are stored on your device.`;
+const ABOUT =
+  `LinguaListen plays texts — poems, stories, fables and proverbs — sentence by sentence ` +
+  `in two languages: the one you're learning and the one you know. Tap any sentence to replay ` +
+  `it, adjust speed (0.6×–1.2×) and the pause between sentences. All content and progress are ` +
+  `stored on your device.`;
 
-// ── Validator ─────────────────────────────────────────────────────────────────
-function isStringArray(v: unknown): v is string[] {
-  return Array.isArray(v) && v.every((x) => typeof x === "string");
-}
-
-// ── Root App ──────────────────────────────────────────────────────────────────
+// ── App ───────────────────────────────────────────────────────────────────────
 export default function App() {
-  const [path, setPath] = useState(() => window.location.pathname);
+  const [path, setPath] = useState<string>(window.location.pathname);
   const [playerTemplateId, setPlayerTemplateId] = useState<string | null>(null);
+  const toast = useToast();
+
+  const [learnLang] = useSetting<string>("learnLang");
+  const [knownLang] = useSetting<string>("knownLang");
 
   const navigate = useCallback((href: string) => {
-    window.history.pushState({}, "", href);
     setPath(href);
     setPlayerTemplateId(null);
+    window.history.pushState({}, "", href);
   }, []);
 
   useEffect(() => {
@@ -102,21 +101,28 @@ export default function App() {
     return () => window.removeEventListener("popstate", onPop);
   }, []);
 
+  // Warn if same language selected
+  useEffect(() => {
+    if (learnLang !== "" && learnLang === knownLang) {
+      toast.show("Learning and known languages should be different", { variant: "warning" });
+    }
+  }, [learnLang, knownLang, toast]);
+
   const handleSelectText = useCallback((templateId: string) => {
     setPlayerTemplateId(templateId);
+    window.history.pushState({}, "", `/player/${templateId}`);
   }, []);
 
-  const handleBackFromPlayer = useCallback(() => {
+  const handleBack = useCallback(() => {
     setPlayerTemplateId(null);
+    setPath("/");
+    window.history.pushState({}, "", "/");
   }, []);
 
   const SCREENS: Record<string, () => ReactNode> = {
     "/": () =>
       playerTemplateId !== null ? (
-        <PlayerScreen
-          templateId={playerTemplateId}
-          onBack={handleBackFromPlayer}
-        />
+        <PlayerScreen templateId={playerTemplateId} onBack={handleBack} />
       ) : (
         <LibraryScreen onSelect={handleSelectText} />
       ),
@@ -134,34 +140,7 @@ export default function App() {
       settings={SETTINGS}
       about={ABOUT}
     >
-      <Screen />
+      {Screen?.() ?? null}
     </Shell>
   );
 }
-
-// ── Progress tracker (inner component used in PlayerScreen via context) ───────
-// Exported so PlayerScreen can call it after a session finishes.
-export function useMarkListened() {
-  const learnLang = useSetting<string>("learnLang");
-  const knownLang = useSetting<string>("knownLang");
-  const toast = useToast();
-
-  return useCallback(
-    (templateId: string) => {
-      const result = getPreference<string[]>("lingualisten", "listenedIds", isStringArray);
-      const current: string[] = result.ok ? result.value : [];
-      if (current.includes(templateId)) return;
-      const updated = [...current, templateId];
-      const saveResult = setPreference("lingualisten", "listenedIds", updated, isStringArray);
-      if (!saveResult.ok) {
-        toast.show("Could not save progress: " + saveResult.reason, { variant: "error" });
-      }
-      void learnLang; // consumed via settings
-      void knownLang;
-    },
-    [learnLang, knownLang, toast]
-  );
-}
-
-// ── Template list helper (re-export for screens) ──────────────────────────────
-export { TEXT_TEMPLATES, SUPPORTED_LANGUAGES };

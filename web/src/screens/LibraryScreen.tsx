@@ -21,8 +21,8 @@ interface LibraryScreenProps {
 }
 
 export function LibraryScreen({ onSelect }: LibraryScreenProps) {
-  const learnLang = useSetting<string>("learnLang");
-  const knownLang = useSetting<string>("knownLang");
+  const [learnLang] = useSetting<string>("learnLang");
+  const [knownLang] = useSetting<string>("knownLang");
 
   const availableTexts = useMemo(() => {
     return TEXT_TEMPLATES.filter(
@@ -45,28 +45,20 @@ export function LibraryScreen({ onSelect }: LibraryScreenProps) {
       <div className="flex items-center gap-2 px-4">
         <span className="inline-flex items-center gap-1.5 rounded-full bg-[var(--accent-soft)] text-[var(--accent-deep)] px-3 py-1 text-sm font-semibold">
           <span>{learnLabel}</span>
-          <svg
-            aria-hidden="true"
-            className="w-3.5 h-3.5"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2.5"
-          >
-            <path d="M5 12h14M13 6l6 6-6 6" />
-          </svg>
+          <span aria-hidden="true">→</span>
           <span>{knownLabel}</span>
         </span>
-        <span className="text-[var(--muted)] text-xs">Change in Settings</span>
+        <span className="text-[var(--muted)] text-sm">
+          {availableTexts.length} text{availableTexts.length !== 1 ? "s" : ""} available
+        </span>
       </div>
 
       {availableTexts.length === 0 ? (
-        <div className="mx-4 rounded-2xl bg-[var(--panel)] border border-[var(--line)] p-8 text-center">
-          <div className="text-4xl mb-3">📚</div>
-          <p className="font-semibold text-[var(--ink)]">No texts for this language pair</p>
-          <p className="text-sm text-[var(--muted)] mt-1">
-            Try a different pair in Settings — currently supporting English, French, Spanish,
-            German, Portuguese and Italian.
+        <div className="mx-4 rounded-2xl border border-[var(--line)] bg-[var(--panel)] p-8 text-center">
+          <p className="text-[var(--muted)] text-sm">
+            No texts available for this language pair yet.
+            <br />
+            Try changing your languages in Settings.
           </p>
         </div>
       ) : (
@@ -74,37 +66,31 @@ export function LibraryScreen({ onSelect }: LibraryScreenProps) {
           {availableTexts.map((t) => (
             <li key={t.id}>
               <button
+                type="button"
                 onClick={() => onSelect(t.id)}
-                className="w-full text-left rounded-2xl bg-[var(--panel)] border border-[var(--line)] p-4 hover:border-[var(--accent)] hover:bg-[var(--accent-soft)] transition-colors focus-visible:outline-2 focus-visible:outline-[var(--accent)] focus-visible:outline-offset-2 group"
+                className="w-full text-left rounded-2xl border border-[var(--line)] bg-[var(--panel)] p-4 hover:border-[var(--accent)] hover:bg-[var(--accent-soft)] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
               >
-                <div className="flex items-start gap-3">
-                  <span className="text-2xl mt-0.5" aria-hidden="true">
+                <div className="flex items-start justify-between gap-3">
+                  <div className="flex flex-col gap-1 min-w-0">
+                    <span className="font-semibold text-[var(--ink)] leading-snug">
+                      {t.title}
+                    </span>
+                    <span className="text-sm text-[var(--muted)]">{t.author}</span>
+                  </div>
+                  <span
+                    className="shrink-0 text-xl"
+                    aria-label={CATEGORY_LABELS[t.category]}
+                  >
                     {CATEGORY_ICONS[t.category]}
                   </span>
-                  <div className="flex-1 min-w-0">
-                    <p className="font-semibold text-[var(--ink)] group-hover:text-[var(--accent-deep)] truncate">
-                      {t.title}
-                    </p>
-                    <p className="text-sm text-[var(--muted)] mt-0.5">{t.author}</p>
-                    <div className="flex items-center gap-2 mt-2">
-                      <span className="text-xs rounded-full bg-[var(--paper)] border border-[var(--line)] px-2 py-0.5 text-[var(--muted)]">
-                        {CATEGORY_LABELS[t.category]}
-                      </span>
-                      <span className="text-xs text-[var(--muted)]">
-                        {t.translations[learnLang]?.length ?? 0} sentences
-                      </span>
-                    </div>
-                  </div>
-                  <svg
-                    aria-hidden="true"
-                    className="w-5 h-5 text-[var(--muted)] group-hover:text-[var(--accent)] mt-1 shrink-0"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                  >
-                    <path d="M9 18l6-6-6-6" />
-                  </svg>
+                </div>
+                <div className="mt-2 flex items-center gap-2">
+                  <span className="text-xs rounded-full bg-[var(--paper)] border border-[var(--line)] px-2 py-0.5 text-[var(--muted)]">
+                    {CATEGORY_LABELS[t.category]}
+                  </span>
+                  <span className="text-xs text-[var(--muted)]">
+                    {(t.translations[learnLang] ?? []).length} sentences
+                  </span>
                 </div>
               </button>
             </li>

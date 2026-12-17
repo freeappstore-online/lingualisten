@@ -16,7 +16,7 @@ function isStringArray(v: unknown): v is string[] {
 
 function markListened(templateId: string): void {
   const result = getPreference<string[]>("lingualisten", "listenedIds", isStringArray);
-  const current: string[] = result.ok ? result.value : [];
+  const current: string[] = result.ok ? (result.value ?? []) : [];
   if (current.includes(templateId)) return;
   setPreference("lingualisten", "listenedIds", [...current, templateId], isStringArray);
 }
@@ -26,15 +26,13 @@ function SpeedLabel({ rate }: { rate: number }) {
   return <span className="tabular-nums">{rate.toFixed(1)}×</span>;
 }
 
-type PlayMode3 = PlayMode;
-
-const PLAY_MODE_LABELS: Record<PlayMode3, string> = {
+const PLAY_MODE_LABELS: Record<PlayMode, string> = {
   alternating: "Learning → Native",
   reversed: "Native → Learning",
   learnOnly: "Learning only",
 };
 
-const PLAY_MODE_ICONS: Record<PlayMode3, string> = {
+const PLAY_MODE_ICONS: Record<PlayMode, string> = {
   alternating: "🔁",
   reversed: "🔄",
   learnOnly: "🎯",
@@ -47,8 +45,8 @@ interface PlayerScreenProps {
 }
 
 export function PlayerScreen({ templateId, onBack }: PlayerScreenProps) {
-  const learnLang = useSetting<string>("learnLang");
-  const knownLang = useSetting<string>("knownLang");
+  const [learnLang] = useSetting<string>("learnLang");
+  const [knownLang] = useSetting<string>("knownLang");
   const toast = useToast();
 
   const [playMode, setPlayMode] = useState<PlayMode>("alternating");
@@ -131,7 +129,7 @@ export function PlayerScreen({ templateId, onBack }: PlayerScreenProps) {
           <p className="text-[var(--muted)]">Text not available for this language pair.</p>
           <button
             onClick={onBack}
-            className="mt-4 rounded-xl bg-[var(--accent)] text-white px-5 py-2 font-semibold text-sm hover:bg-[var(--accent-hover)] transition-colors"
+            className="mt-4 rounded-xl bg-[var(--accent)] text-white px-5 py-2 font-semibold text-sm hover:opacity-90 transition-opacity"
           >
             ← Back to Library
           </button>
@@ -224,7 +222,10 @@ export function PlayerScreen({ templateId, onBack }: PlayerScreenProps) {
               className="w-full accent-[var(--accent)] h-2 rounded-full cursor-pointer"
               aria-valuetext={`${rate.toFixed(1)} times speed`}
             />
-            <div className="flex justify-between text-xs text-[var(--muted)] mt-1" aria-hidden="true">
+            <div
+              className="flex justify-between text-xs text-[var(--muted)] mt-1"
+              aria-hidden="true"
+            >
               <span>0.6×</span>
               <span>1.2×</span>
             </div>
@@ -250,7 +251,10 @@ export function PlayerScreen({ templateId, onBack }: PlayerScreenProps) {
               className="w-full accent-[var(--accent)] h-2 rounded-full cursor-pointer"
               aria-valuetext={`${(pauseMs / 1000).toFixed(1)} seconds pause`}
             />
-            <div className="flex justify-between text-xs text-[var(--muted)] mt-1" aria-hidden="true">
+            <div
+              className="flex justify-between text-xs text-[var(--muted)] mt-1"
+              aria-hidden="true"
+            >
               <span>0s</span>
               <span>3s</span>
             </div>
@@ -268,7 +272,8 @@ export function PlayerScreen({ templateId, onBack }: PlayerScreenProps) {
           </span>
           <span className="flex items-center gap-1.5">
             <span
-              className="inline-block w-2.5 h-2.5 rounded-full bg-[var(--mint)]"
+              className="inline-block w-2.5 h-2.5 rounded-full bg-[var(--accent)]"
+              style={{ opacity: 0.45 }}
               aria-hidden="true"
             />
             {knownLabel} (known)
@@ -338,16 +343,16 @@ export function PlayerScreen({ templateId, onBack }: PlayerScreenProps) {
                       className={[
                         "text-left w-full rounded-xl px-3 py-2 text-sm transition-colors",
                         knownActive
-                          ? "bg-[var(--mint)] text-white font-semibold shadow-sm"
-                          : "bg-[var(--paper)] text-[var(--muted)] border border-[var(--line)] hover:border-[var(--mint)] hover:bg-[var(--mint-soft)] hover:text-[var(--mint-deep)]",
+                          ? "bg-[var(--accent)] text-white font-semibold shadow-sm"
+                          : "bg-[var(--paper)] text-[var(--muted)] border border-[var(--line)] hover:border-[var(--accent)] hover:bg-[var(--accent-soft)] hover:text-[var(--ink)]",
                         !ttsSupported ? "cursor-default opacity-70" : "cursor-pointer",
                       ].join(" ")}
                     >
                       <span className="flex items-start gap-2">
                         <span
                           className={[
-                            "inline-block w-2 h-2 rounded-full shrink-0 mt-1",
-                            knownActive ? "bg-white" : "bg-[var(--mint)]",
+                            "inline-block w-2 h-2 rounded-full shrink-0 mt-1 opacity-50",
+                            knownActive ? "bg-white opacity-100" : "bg-[var(--accent)]",
                           ].join(" ")}
                           aria-hidden="true"
                         />
@@ -370,7 +375,7 @@ export function PlayerScreen({ templateId, onBack }: PlayerScreenProps) {
             <button
               onClick={session.stop}
               aria-label="Stop playback"
-              className="flex items-center justify-center w-10 h-10 rounded-xl bg-[var(--panel)] border border-[var(--line)] text-[var(--ink)] hover:bg-[var(--danger-soft)] hover:text-[var(--danger)] transition-colors shrink-0"
+              className="flex items-center justify-center w-10 h-10 rounded-xl bg-[var(--panel)] border border-[var(--line)] text-[var(--ink)] hover:opacity-80 transition-opacity shrink-0"
             >
               <svg
                 aria-hidden="true"
@@ -393,15 +398,9 @@ export function PlayerScreen({ templateId, onBack }: PlayerScreenProps) {
                 : handlePlay
             }
             aria-label={
-              isPlaying
-                ? "Pause"
-                : isPaused
-                ? "Resume"
-                : isDone
-                ? "Play again"
-                : "Play"
+              isPlaying ? "Pause" : isPaused ? "Resume" : isDone ? "Play again" : "Play"
             }
-            className="flex items-center justify-center w-12 h-12 rounded-xl bg-[var(--accent)] text-white hover:bg-[var(--accent-hover)] transition-colors shadow shrink-0"
+            className="flex items-center justify-center w-12 h-12 rounded-xl bg-[var(--accent)] text-white hover:opacity-90 transition-opacity shadow shrink-0"
           >
             {isPlaying ? (
               <svg
@@ -439,7 +438,7 @@ export function PlayerScreen({ templateId, onBack }: PlayerScreenProps) {
               <p className="text-sm font-medium text-[var(--muted)] truncate">Paused</p>
             )}
             {isDone && (
-              <p className="text-sm font-semibold text-[var(--mint-deep)] truncate">
+              <p className="text-sm font-semibold text-[var(--accent)] truncate">
                 ✓ Finished!
               </p>
             )}
@@ -456,7 +455,7 @@ export function PlayerScreen({ templateId, onBack }: PlayerScreenProps) {
           </span>
 
           {!ttsSupported && (
-            <span className="text-xs text-[var(--warning)] font-medium shrink-0">
+            <span className="text-xs text-[var(--muted)] font-medium shrink-0">
               No TTS
             </span>
           )}
