@@ -193,18 +193,19 @@ export function LibraryScreen({
           .map(catalogueMetadata)
           .find((metadata) => metadata.origin?.id === origin)?.origin?.label ??
         origin);
-  const summary = [
-    category !== "all" && CATEGORY_LABELS[category as TextCategory],
-    author !== "all" && author,
-    label !== "all" && label,
-    origin !== "all" && originLabel,
-    length !== "all" &&
-      (length === "tiny" ? `Up to 100 ${lengthUnit}` : `101–300 ${lengthUnit}`),
-    coverage === "all" && "In learning language",
-    coverage === "bilingual" && "Translated for my language pair",
-  ]
-    .filter(Boolean)
-    .join(" · ");
+  const activeFacets = ([
+    ["type", CATEGORY_LABELS[category as TextCategory]],
+    ["author", author],
+    ["label", label],
+    ["origin", originLabel],
+    ["length", length === "tiny" ? `Up to 100 ${lengthUnit}` : `101–300 ${lengthUnit}`],
+    ["coverage", coverage === "all" ? "In learning language" : "Translations"],
+  ] as [LibraryFilterKey, string][]).filter(([key]) => filters[key] !== DEFAULT_LIBRARY_FILTERS[key]);
+  // Coverage alone does not mean the complete translated collection is shown.
+  // A saved Story/Grimm facet or search can legitimately leave just one result.
+  const showingAllTranslations = coverage === "bilingual" && !query.trim() &&
+    (Object.keys(DEFAULT_LIBRARY_FILTERS) as LibraryFilterKey[]).every(key =>
+      key === "coverage" || filters[key] === DEFAULT_LIBRARY_FILTERS[key]);
   const emptyCollection = collection !== "all" && collectionTexts.length === 0;
   const matchingPairs = texts.filter(text => hasTranslationPair(text, learnLang, knownLang)).length;
   const collectionTitle =
@@ -246,13 +247,15 @@ export function LibraryScreen({
           </button>
         </div>
         <p role="status" className="mt-2 text-sm text-muted">
-          {texts.length} texts available · {coverage === "catalogue" ? `${learnLabel} / ${knownLabel}` : `${learnLabel} → ${knownLabel}`}
+          {collection === "all" && coverage === "bilingual"
+            ? matchingPairs < pairCount ? `${matchingPairs} of ${pairCount} translations` : `${pairCount} translations`
+            : `${texts.length} texts available`}
         </p>
       </div>
       {collection === "all" && <div className="flex flex-wrap gap-2 border-b border-line px-4 py-2" aria-label="Browse catalogue">
         <button type="button" className="min-h-11 rounded-xl border border-line px-3" onClick={resetFilters}>All texts</button>
         <button type="button" aria-pressed={label === "Classics" && coverage === "catalogue"} className="min-h-11 rounded-xl border border-line px-3" onClick={() => { resetFilters(); setLabel("Classics"); setQuery(""); }}>Famous classics</button>
-        <button type="button" aria-pressed={coverage === "bilingual"} className="min-h-11 rounded-xl border border-line px-3" onClick={showAllTranslations}>Translated for me</button>
+        <button type="button" aria-label={`Show all ${pairCount} translations`} aria-pressed={showingAllTranslations} className={`min-h-11 rounded-xl border px-3 ${showingAllTranslations ? "border-accent bg-accent-soft text-accent" : "border-line"}`} onClick={showAllTranslations}>Translations · {pairCount}</button>
       </div>}
       <div id="library-filter-panel" ref={panel} hidden={!filtersOpen}>
         {filtersOpen && (
@@ -268,16 +271,15 @@ export function LibraryScreen({
         )}
       </div>
       {adjustment && <p role="status" className="border-b border-line px-4 py-2 text-sm text-muted">{adjustment}</p>}
-      {summary && (
-        <p className="border-b border-line px-4 py-2 text-sm text-muted">
-          {summary}
-        </p>
-      )}
-      {collection === "all" && matchingPairs < pairCount && (
-        <aside aria-label="More matching translations" className="border-b border-line px-4 py-2 text-sm">
-          <p>Your search or filters show {matchingPairs} of {pairCount} matching translations for {learnLabel} / {knownLabel}.</p>
-          <button type="button" onClick={showAllTranslations} className="min-h-11 text-accent underline">Show all {pairCount} translations</button>
-        </aside>
+      {activeFacets.length > 0 && (
+        <div aria-label="Active filters" className="flex flex-wrap gap-1 border-b border-line px-4 py-1">
+          {activeFacets.map(([key, text]) => <button key={key} type="button"
+            aria-label={`Remove ${FILTER_NAMES[key]} filter: ${text}`}
+            className="min-h-11 max-w-full break-words rounded-full border border-line bg-panel px-3 text-left text-xs text-muted"
+            onClick={() => changeFilter(key, DEFAULT_LIBRARY_FILTERS[key])}>
+            {text} <span aria-hidden="true">×</span>
+          </button>)}
+        </div>
       )}
       {collection === "all" && (
         <CatalogueCoverage

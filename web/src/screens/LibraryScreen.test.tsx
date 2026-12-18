@@ -75,7 +75,7 @@ const storyButtons = () => [
 const status = () => host.querySelector('[role="status"]')?.textContent;
 async function click(text: string) {
   const button = [...host.querySelectorAll<HTMLButtonElement>("button")].find(
-    (node) => node.textContent?.startsWith(text),
+    (node) => node.getAttribute("aria-label") === text || node.textContent?.startsWith(text),
   );
   expect(button, text).toBeDefined();
   await act(async () => button!.click());
@@ -113,7 +113,7 @@ it("shows classics and global origins to Mandarin, Russian and French learners, 
 it("offers explicit translated-only mode and a classics action which clears restrictive old filters",async()=>{
   Object.assign(store.prefs,{learnLang:"zh",knownLang:"en",filterCatalogueCoverage:"bilingual"});
   await act(async()=>root.render(<LibraryScreen onSelect={vi.fn()}/>));
-  expect(status()).toContain(`${TEXT_TEMPLATES.filter(text => text.translations.zh && text.translations.en).length} texts available`);
+  expect(status()).toContain(`${TEXT_TEMPLATES.filter(text => text.translations.zh && text.translations.en).length} translations`);
   await click("Filters"); await select("Author","Brothers Grimm");
   expect(storyButtons().some(button => button.textContent?.includes('Little Red-Cap'))).toBe(true);
   await click("Famous classics");
@@ -234,14 +234,21 @@ it('puts available Chinese-English pairs before untranslated classics on the fir
     expect(storyButtons().some(button=>button.textContent?.toLowerCase().includes(name.toLowerCase()))).toBe(true);
 });
 
-it('offers all translations while Grimm story filtering exposes the expanded fairy-tale sample', async () => {
+it('shows the full translated collection count when saved Grimm and story filters restrict it', async () => {
   Object.assign(store.prefs,{learnLang:'zh',knownLang:'en',filterAuthor:'Brothers Grimm',filterType:'story',filterCatalogueCoverage:'bilingual'});
   await act(async()=>root.render(<LibraryScreen onSelect={vi.fn()}/>));
-  expect(storyButtons()).toHaveLength(3);
+  const restricted = chineseEnglishPairs().filter(text => text.author === 'Brothers Grimm' && text.category === 'story').length;
+  expect(storyButtons()).toHaveLength(restricted);
   for (const title of ['Little Red-Cap', 'The Elves', 'Sweet Porridge'])
     expect(storyButtons().some(button => button.textContent?.includes(title))).toBe(true);
+  expect(status()).toContain(`${restricted} of ${chineseEnglishPairs().length} translations`);
+  const shortcut = host.querySelector<HTMLButtonElement>(`button[aria-label="Show all ${chineseEnglishPairs().length} translations"]`)!;
+  expect(shortcut.textContent).toBe(`Translations · ${chineseEnglishPairs().length}`);
+  expect(shortcut.getAttribute('aria-pressed')).toBe('false');
+  expect(host.querySelector('[aria-label="Active filters"]')?.textContent).toContain('Short story');
   expect(store.prefs.filterAuthor).toBe('Brothers Grimm');
   await click(`Show all ${chineseEnglishPairs().length} translations`);
+  expect(shortcut.getAttribute('aria-pressed')).toBe('true');
   expect(visibleChinesePairs()).toHaveLength(chineseEnglishPairs().length);
   expect(store.prefs).toMatchObject({filterAuthor:'all',filterType:'all',filterCatalogueCoverage:'bilingual'});
 });
@@ -251,10 +258,25 @@ it('explicit translated browsing clears a restrictive search while ordinary filt
   const onState=vi.fn();
   await act(async()=>root.render(<LibraryScreen onSelect={vi.fn()} state={{query:'Little Red-Cap',limit:48}} onState={onState}/>));
   expect(storyButtons()).toHaveLength(1);
-  await click('Translated for me');
+  await click(`Show all ${chineseEnglishPairs().length} translations`);
   expect(onState).toHaveBeenLastCalledWith({query:'',limit:24});
   await act(async()=>root.render(<LibraryScreen onSelect={vi.fn()} state={onState.mock.lastCall![0]} onState={onState}/>));
   expect(visibleChinesePairs()).toHaveLength(chineseEnglishPairs().length);
+});
+
+it('lets either language direction remove saved facets without changing language preferences', async () => {
+  for (const [learnLang, knownLang] of [['zh', 'en'], ['en', 'zh']]) {
+    Object.assign(store.prefs, { learnLang, knownLang, filterAuthor: 'Brothers Grimm', filterType: 'story', filterCatalogueCoverage: 'bilingual' });
+    await act(async () => root.render(<LibraryScreen onSelect={vi.fn()} />));
+    expect(store.prefs.filterAuthor).toBe('Brothers Grimm');
+    await click('Remove Author filter: Brothers Grimm');
+    expect(store.prefs.filterAuthor).toBe('all');
+    expect(store.prefs.filterType).toBe('story');
+    await click('Remove Type filter: Short story');
+    expect(storyButtons()).toHaveLength(chineseEnglishPairs().length);
+    expect(store.prefs).toMatchObject({ learnLang, knownLang, filterType: 'all', filterAuthor: 'all', filterCatalogueCoverage: 'bilingual' });
+    expect(host.querySelector('button[aria-label^="Show all"]')?.getAttribute('aria-pressed')).toBe('true');
+  }
 });
 
 it('keeps history playback order when only some saved works have translations', async()=>{
