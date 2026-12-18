@@ -127,3 +127,10 @@ that missing recordings disable primary Play and expose the explicit foreground
 fallback. These simulated checks are not physical OS certification.
 
 References inspected: Books e7c26b2 and Sayback c8c52ab. No reference app files were changed.
+
+When recordings are incomplete, **Check recordings again** re-reads the public
+registration and accepted manifests without remounting the reader. Requests use
+cache revalidation, older in-flight results are aborted/ignored, and newly
+complete plans automatically begin whole-story preparation. Checking is manual;
+there is no repeating background poll. Private local translations never query
+these public manifests, including through the refresh callback.

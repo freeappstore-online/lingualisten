@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { narrationKey } from "./identity";
 import type { BilingualSentence } from "../data/texts";
 
@@ -9,6 +9,10 @@ interface SetConfig { id: string }
 /** Read accepted public clips; never queue jobs or upload listener-entered content. */
 export function useNarration(sentences: BilingualSentence[], learnLang: string, knownLang: string, enabled = true) {
   const [result, setResult] = useState<{ clips: Record<string, string>; loading: boolean }>({ clips: {}, loading: true });
+  const [revision, setRevision] = useState(0);
+  const refresh = useCallback(() => {
+    if (enabled) setRevision(value => value + 1);
+  }, [enabled]);
   useEffect(() => {
     if (!enabled) { setResult({ clips: {}, loading: false }); return; }
     const controller = new AbortController();
@@ -22,7 +26,7 @@ export function useNarration(sentences: BilingualSentence[], learnLang: string, 
         const set = config.sets?.[language];
         if (!set?.id) return;
         try {
-          const manifest = await fetch(`${API}/v1/apps/lingualisten/generation/sets/${encodeURIComponent(set.id)}/manifest`, { signal: controller.signal });
+          const manifest = await fetch(`${API}/v1/apps/lingualisten/generation/sets/${encodeURIComponent(set.id)}/manifest`, { signal: controller.signal, cache: "no-cache" });
           if (!manifest.ok) return;
           const data = await manifest.json() as { artifacts?: { key: string; url: string }[] };
           const available = new Map((data.artifacts ?? []).map(a => [a.key, a.url]));
@@ -39,6 +43,6 @@ export function useNarration(sentences: BilingualSentence[], learnLang: string, 
     };
     void load().catch(() => { if (!controller.signal.aborted) setResult({ clips: {}, loading: false }); });
     return () => controller.abort();
-  }, [sentences, learnLang, knownLang, enabled]);
-  return result;
+  }, [sentences, learnLang, knownLang, enabled, revision]);
+  return { ...result, refresh };
 }

@@ -16,6 +16,10 @@ it('does not advertise normal Play as locked-screen playback when recordings are
     const primary = host.querySelector<HTMLButtonElement>('button[aria-label="Play"]');
     expect(primary).not.toBeNull(); expect(primary?.disabled).toBe(true);
     expect(host.textContent).toContain('Device speech cannot continue when an iPhone locks');
+    const refresh = [...host.querySelectorAll<HTMLButtonElement>('button')].find(button => button.textContent === 'Check recordings again');
+    expect(refresh?.disabled).toBe(false);
+    await act(async () => refresh!.click());
+    expect(primary?.disabled).toBe(true);
     expect([...host.querySelectorAll('button')].some(button => button.textContent === 'Listen with screen open')).toBe(true);
   } finally {
     await act(async () => root.unmount()); host.remove(); localStorage.clear(); vi.unstubAllGlobals();

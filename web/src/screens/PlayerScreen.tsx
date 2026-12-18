@@ -311,6 +311,7 @@ export function PlayerScreen({
       )}
       {!localTranslation && <section aria-label="Whole-story locked-screen audio" className="mx-4 mb-3 text-sm text-muted">
         <p role="status">{wholeStory.prepared ? 'Entire story prepared on this device. Tap Play, then lock the screen.' : wholeStory.busy ? `Preparing whole-story audio ${wholeStory.progress}… Keep the screen open.` : narration.loading ? 'Checking recordings for the entire story…' : wholeStoryPlan.error ?? 'Whole-story recordings are required to listen with the screen locked.'}</p>
+        {!wholeStory.prepared && !wholeStoryPlan.segments && <button type="button" className="min-h-11 underline text-accent disabled:opacity-50" disabled={narration.loading || wholeStory.busy} onClick={()=>{session.stop();narration.refresh();}}>Check recordings again</button>}
         {!wholeStory.prepared && !wholeStory.busy && wholeStoryPlan.segments && <button type="button" className="min-h-11 underline text-accent" onClick={()=>{session.stop();void wholeStory.prepare();}}>Retry whole-story preparation</button>}
         {!wholeStory.prepared && !narration.loading && <p>Device speech cannot continue when an iPhone locks. Keep this screen open until the entire recording is ready.</p>}
         {!wholeStory.prepared && !wholeStory.busy && !narration.loading && <button type="button" className="min-h-11 underline text-accent" onClick={handlePlay}>Listen with screen open</button>}
