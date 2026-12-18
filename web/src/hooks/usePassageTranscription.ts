@@ -7,16 +7,20 @@ export function usePassageTranscription(texts: readonly string[], language: stri
   useEffect(()=>{
     let active=true;
     if (!enabled || language==='zh') return;
+    const transcripts:Record<string,string>={};
     void import('../reading/transcription').then(async ({transcribePassage})=> {
-      const transcripts:Record<string,string>={};
       for (let i=0;i<keys.length;i++) {
         if(!active)return;
         transcripts[keys[i]]=await transcribePassage(keys[i],language);
+        // Navigation or a language switch can happen while the engine loads.
+        // An obsolete request must not replace the current language's guides.
+        if(!active)return;
         // Allow navigation and playback to respond during long stories.
         if(i%8===0) {setResult({language,transcripts:{...transcripts}}); await new Promise(resolve=>setTimeout(resolve,0));}
       }
       if(active)setResult({language,transcripts});
-    }).catch(()=>{if(active)setResult({language,transcripts:{}});});
+    // A later failure must not erase guides that were already generated.
+    }).catch(()=>{if(active)setResult({language,transcripts});});
     return ()=>{active=false;};
   },[keys,language,enabled]);
   return language==='zh' ? pinyin.transcripts : enabled && result.language===language ? result.transcripts : {};
