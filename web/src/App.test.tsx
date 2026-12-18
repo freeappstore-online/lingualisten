@@ -61,7 +61,7 @@ it("keeps the mobile menu in the header and only the reader transport at the bot
     expect(host.querySelector("header button[aria-label='Menu']")).not.toBeNull();
     expect(host.querySelector("[data-fas-bottom-nav]")).toBeNull();
     expect(host.querySelector("[data-fas-bottom-nav-frame]")).toBeNull();
-    expect(host.querySelector("header a[href='/translations']")).not.toBeNull();
+    expect(host.querySelector("header a[href='/translations']")).toBeNull();
     window.history.replaceState({}, "", "/player/tortoise-hare");
     await act(async () => window.dispatchEvent(new PopStateEvent("popstate")));
     expect(host.querySelector("header [data-reader-title]")?.textContent).toBe("The Tortoise and the Hare");
@@ -373,4 +373,22 @@ it("opens a completed private translation in the reader without changing languag
   expect(fetch.mock.calls.some(call => String((call as unknown[])[0]).includes("narration.json"))).toBe(false);
   const saved = getPreference("lingualisten.settings", "learnLang");
   expect(saved.ok && saved.value).toBe("fr");
+});
+
+
+it("keeps optional translations in Settings and preserves the reader return URL", async () => {
+  const reader = "/player/classic-russian-tolstoy-en-fc5442dc?readLanguage=en#passage-2";
+  window.history.replaceState({}, "", reader);
+  await render();
+  expect(host.querySelector("nav a[href='/translations']")).toBeNull();
+  await click("Settings");
+  await click("Local translations");
+  expect(window.location.pathname).toBe("/settings/local-translations");
+  expect(new URLSearchParams(window.location.search).get("returnTo")).toBe(reader);
+  expect(host.querySelector("nav[aria-label='Main']")).toBeNull();
+  await click("Back to settings");
+  expect(window.location.pathname).toBe("/settings");
+  await click("Close settings");
+  expect(window.location.pathname + window.location.search + window.location.hash).toBe(reader);
+  expect(host.querySelector("header [data-reader-title]")).not.toBeNull();
 });

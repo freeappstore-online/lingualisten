@@ -44,62 +44,13 @@ const AuthorsScreen = lazy(() =>
 // "lingualisten" is replaced by the CLI scaffold or deployment flow with this app's id.
 export const fas = initApp({ appId: "lingualisten" });
 
-// ── Icons ─────────────────────────────────────────────────────────────────────
-function Icon({ d }: { d: string }) {
-  return (
-    <svg
-      aria-hidden="true"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      style={{ width: "1.25rem", height: "1.25rem" }}
-    >
-      <path d={d} />
-    </svg>
-  );
-}
-
-// ── Navigation ────────────────────────────────────────────────────────────────
+// Text menu items keep Shell's compact phone menu; the library icon also gives All a full-size target.
 const NAV: NavItem[] = [
-  {
-    label: "Translate",
-    href: "/translations",
-    title: "Local translations — LinguaListen",
-    icon: <Icon d="M4 5h12M10 3v2M6 5c0 6 6 10 6 10M14 5c0 6-6 10-6 10M14 21l4-10 4 10M16 17h4" />,
-  },
-  {
-    label: "All",
-    href: "/",
-    title: "All stories — LinguaListen",
-    icon: (
-      <Icon d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20M4 19.5A2.5 2.5 0 0 0 6.5 22H20V2H6.5A2.5 2.5 0 0 0 4 4.5v15z" />
-    ),
-  },
-  {
-    label: "My favourites",
-    href: "/favourites",
-    title: "My favourites — LinguaListen",
-    icon: (
-      <Icon d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z" />
-    ),
-  },
-  {
-    label: "History",
-    href: "/history",
-    title: "History — LinguaListen",
-    icon: <Icon d="M3 12a9 9 0 1 0 2.6-6.4M3 3v5h5M12 7v5l3 2" />,
-  },
-  {
-    label: "Authors",
-    href: "/authors",
-    title: "Authors — LinguaListen",
-    icon: (
-      <Icon d="M20 21v-2a7 7 0 0 0-14 0v2M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8" />
-    ),
-  },
+  { label: "All", href: "/", title: "All stories — LinguaListen",
+    icon: <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V2H6.5A2.5 2.5 0 0 0 4 4.5v15zM4 19.5A2.5 2.5 0 0 0 6.5 22H20" /></svg> },
+  { label: "My favourites", href: "/favourites", title: "My favourites — LinguaListen" },
+  { label: "History", href: "/history", title: "History — LinguaListen" },
+  { label: "Authors", href: "/authors", title: "Authors — LinguaListen" },
 ];
 
 const ABOUT =
@@ -143,8 +94,10 @@ export default function App() {
   const readerReturn = useRef("/");
   const [location, setLocation] = useState(() => window.location.href);
   const path = new URL(location).pathname;
+  const localTranslationsRoute = path === "/settings/local-translations" || path === "/translations";
+  const settingsArea = path === "/settings" || localTranslationsRoute;
   const navigate = useCallback((href: string) => {
-    if (window.location.pathname !== "/settings")
+    if (!window.location.pathname.startsWith("/settings") && window.location.pathname !== "/translations")
       positions.current[window.location.pathname] = window.scrollY;
     window.history.pushState({}, "", href);
     setLocation(window.location.href);
@@ -157,7 +110,7 @@ export default function App() {
   }, []);
 
   useEffect(() => {
-    if (path === "/settings") return;
+    if (settingsArea) return;
     const frame = requestAnimationFrame(() =>
       window.scrollTo({
         top: positions.current[path] ?? 0,
@@ -165,17 +118,17 @@ export default function App() {
       }),
     );
     return () => cancelAnimationFrame(frame);
-  }, [path]);
+  }, [path, settingsArea]);
 
   const returnPath =
-    path === "/settings"
+    settingsArea
       ? new URL(settingsReturn(), window.location.origin).pathname
       : path;
   const templateId = returnPath.startsWith("/player/")
     ? returnPath.slice("/player/".length)
     : null;
   const readerUrl =
-    path === "/settings"
+    settingsArea
       ? new URL(settingsReturn(), window.location.origin)
       : new URL(window.location.href);
   const readingLanguage = templateId
@@ -186,7 +139,9 @@ export default function App() {
     ? path.slice("/authors/".length)
     : undefined;
   const returnHref = settingsReturn;
+  const settingsHref = `/settings?returnTo=${encodeURIComponent(settingsReturn())}`;
   const openLanguages = () => {
+    if (localTranslationsRoute) { navigate(settingsHref); return; }
     if (window.location.pathname === "/settings") return;
     const returnTo =
       window.location.pathname + window.location.search + window.location.hash;
@@ -197,8 +152,8 @@ export default function App() {
       app={fas}
       appName="LinguaListen"
       pinnedHeader
-      nav={path === "/settings" ? [] : templateId ? [{ label: "Reader", href: returnPath }] : NAV}
-      renderNav={templateId && path !== "/settings" ? () => (
+      nav={settingsArea ? [] : templateId ? [{ label: "Reader", href: returnPath }] : NAV}
+      renderNav={templateId && !settingsArea ? () => (
         <Suspense fallback={<span className="min-w-0 flex-1" />}>
           <ReaderNavbar templateId={templateId} readingLanguage={readingLanguage}
             onBack={() => navigate(readerReturn.current)} />
@@ -211,11 +166,11 @@ export default function App() {
       profileHref="/settings"
       headerAppearance={false}
       headerActions={
-        path === "/settings" ? (
+        settingsArea ? (
           <button
             className="grid size-[44px] place-items-center rounded-full text-ink"
-            aria-label="Close settings"
-            onClick={() => navigate(returnHref())}
+            aria-label={localTranslationsRoute ? "Back to settings" : "Close settings"}
+            onClick={() => navigate(localTranslationsRoute ? settingsHref : returnHref())}
           >
             ✕
           </button>
@@ -254,11 +209,11 @@ export default function App() {
         }
       >
         {templateId !== null && (
-          <div hidden={path === "/settings"}>
+          <div hidden={settingsArea}>
             <PlayerScreen
               key={templateId}
               templateId={templateId}
-              active={path !== "/settings"}
+              active={!settingsArea}
               readingLanguage={readingLanguage}
               onAuthor={(id) => navigate(`/authors/${id}`)}
               onEdition={(id, language) => navigate(`/player/${id}?readLanguage=${encodeURIComponent(language)}`)}
@@ -266,8 +221,11 @@ export default function App() {
             />
           </div>
         )}
-        {path === "/settings" ? (
-          <SettingsScreen app={fas} about={ABOUT} />
+        {localTranslationsRoute ? (
+          <LocalTranslationsScreen />
+        ) : path === "/settings" ? (
+          <SettingsScreen app={fas} about={ABOUT}
+            onLocalTranslations={() => navigate(`/settings/local-translations?returnTo=${encodeURIComponent(settingsReturn())}`)} />
         ) : templateId !== null ? null : authorRoute ? (
           <AuthorsScreen
             key={path}
@@ -284,8 +242,6 @@ export default function App() {
               );
             }}
           />
-        ) : path === "/translations" ? (
-          <LocalTranslationsScreen />
         ) : path === "/progress" ? (
           <ProgressScreen />
         ) : (

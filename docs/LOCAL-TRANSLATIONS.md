@@ -25,3 +25,7 @@ the task languages without changing your saved learning languages. Private text
 uses offline device voices only (install an offline voice if unavailable); it is never submitted for public narration. File import and
 adding private tasks to the public library are not supported yet.
 Existing library stories and their translations are unchanged.
+
+## Optional Settings feature
+
+Open **Settings → Optional features → Local translations**. This desktop feature is not part of the main story menu. **Back to settings** returns to Settings, and closing Settings returns to the original reading or library URL. Existing `/translations` links remain usable and return through Settings.

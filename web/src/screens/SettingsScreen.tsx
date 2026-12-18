@@ -14,9 +14,11 @@ const field =
 export function SettingsScreen({
   app,
   about,
+  onLocalTranslations,
 }: {
   app: FreeAppStore;
   about: string;
+  onLocalTranslations?: () => void;
 }) {
   const speedError = usePlaybackRateMigration();
   const [learn] = useSetting<string>("learnLang");
@@ -30,6 +32,13 @@ export function SettingsScreen({
       settings={PREFERENCES}
       about={about}
     >
+      {onLocalTranslations && (
+        <section className="mb-4 rounded-xl border border-line bg-panel p-4" aria-labelledby="optional-features-heading">
+          <h2 id="optional-features-heading" className="font-semibold">Optional features</h2>
+          <p className="mt-2 text-sm text-muted">Create private machine translations with a model on your computer.</p>
+          <button type="button" className="mt-2 min-h-11 text-accent underline" onClick={onLocalTranslations}>Local translations</button>
+        </section>
+      )}
       {speedError && (
         <p role="alert" className="mb-4 text-danger">
           {speedError}
