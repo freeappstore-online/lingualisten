@@ -5,6 +5,8 @@ import {
   type StorySegment,
   type StoryTimeline,
 } from "./storyAudio";
+import { preparedStoryKey } from "./preparedStoryIdentity";
+import { readPreparedStory, writePreparedStory } from "./preparedStoryCache";
 import { stretchRecording } from "./stretchRecording";
 const RATE = 24000,
   MAX_BYTES = 128 * 1024 * 1024,
@@ -14,43 +16,58 @@ export async function prepareStoryAudio(
   signal: AbortSignal,
   onProgress: (done: number, total: number) => void,
 ): Promise<PreparedStory> {
-  const decoder = new OfflineAudioContext(1, 1, RATE),
-    decoded = new Map<string, AudioBuffer>();
-  let downloaded = 0,
-    expectedSeconds = 0;
-  for (const [i, segment] of segments.entries()) {
+  signal.throwIfAborted();
+  for (const s of segments) {
+    if (!Number.isFinite(s.rate) || s.rate < .5 || s.rate > 2) throw Error("Choose a playback speed between 0.5× and 2×.");
+    if (!Number.isFinite(s.pauseMs) || s.pauseMs < 0) throw Error("Choose a valid passage pause.");
+  }
+  let key: string | null = null;
+  try { key = await preparedStoryKey(segments); } catch { /* No WebCrypto: prepare normally. */ }
+  signal.throwIfAborted();
+  const cached = key ? await readPreparedStory(key) : null;
+  signal.throwIfAborted();
+  if (cached && cached.timeline.length === segments.length && cached.timeline.every((p,i) =>
+    p.start === (i ? cached.timeline[i-1].end : 0) && p.end > p.start &&
+    p.recordingUrl === segments[i].url && p.rate === segments[i].rate &&
+    p.index === segments[i].index && p.chunk === segments[i].chunk && p.half === segments[i].half) &&
+    cached.timeline.at(-1)?.end === cached.duration) {
+    onProgress(segments.length, segments.length);
+    return {url:URL.createObjectURL(cached.blob),duration:cached.duration,timeline:cached.timeline};
+  }
+  const decoder = new OfflineAudioContext(1, 1, RATE), decoded = new Map<string, AudioBuffer>();
+  const urls = [...new Set(segments.map(s => s.url))], downloadedBytes = new Map<string, ArrayBuffer>();
+  const controller = new AbortController(), abort = () => controller.abort(signal.reason);
+  signal.addEventListener('abort', abort, {once:true});
+  let cursor = 0, downloaded = 0;
+  try {
+    // Fetch up to four clips concurrently; decode in order to bound working memory.
+    await Promise.all(Array.from({length:Math.min(4,urls.length)}, async () => {
+      while (cursor < urls.length) {
+        controller.signal.throwIfAborted();
+        const url = urls[cursor++], response = await fetch(url,{signal:controller.signal});
+        if (!response.ok) throw Error("A recording could not be downloaded. Try preparing the story again online.");
+        const bytes = await response.arrayBuffer();
+        controller.signal.throwIfAborted();
+        downloaded += bytes.byteLength;
+        if (downloaded > MAX_BYTES) throw Error("This story needs too much audio to prepare. Choose a shorter story.");
+        downloadedBytes.set(url,bytes);
+      }
+    }));
+  } catch (error) { controller.abort(error); throw error; }
+  finally { signal.removeEventListener('abort',abort); }
+  let expectedSeconds = 0;
+  for (const [i,s] of segments.entries()) {
     signal.throwIfAborted();
-    if (
-      !Number.isFinite(segment.rate) ||
-      segment.rate < 0.5 ||
-      segment.rate > 2
-    )
-      throw Error("Choose a playback speed between 0.5× and 2×.");
-    if (!decoded.has(segment.url)) {
-      const response = await fetch(segment.url, { signal });
-      if (!response.ok)
-        throw Error(
-          "A recording could not be downloaded. Try preparing the story again online.",
-        );
-      const bytes = await response.arrayBuffer();
-      downloaded += bytes.byteLength;
-      if (downloaded > MAX_BYTES)
-        throw Error(
-          "This story needs too much audio to prepare. Choose a shorter story.",
-        );
+    if (!decoded.has(s.url)) {
+      const bytes = downloadedBytes.get(s.url)!;
+      downloadedBytes.delete(s.url);
       const buffer = await decoder.decodeAudioData(bytes);
-      if (!buffer.length || !Number.isFinite(buffer.duration))
-        throw Error("A recording could not be decoded.");
-      decoded.set(segment.url, buffer);
+      if (!buffer.length || !Number.isFinite(buffer.duration)) throw Error("A recording could not be decoded.");
+      decoded.set(s.url,buffer);
     }
-    expectedSeconds +=
-      decoded.get(segment.url)!.duration / segment.rate +
-      segment.pauseMs / 1000;
-    if (expectedSeconds * RATE > MAX_FRAMES)
-      throw Error(
-        "This story exceeds the device audio preparation budget at these playback settings.",
-      );
-    onProgress(i + 1, segments.length);
+    expectedSeconds += decoded.get(s.url)!.duration / s.rate + s.pauseMs / 1000;
+    if (expectedSeconds * RATE > MAX_FRAMES) throw Error("This story exceeds the device audio preparation budget at these playback settings.");
+    onProgress(i+1,segments.length);
   }
   const frames = segments.map(
     (s) =>
@@ -85,8 +102,11 @@ export async function prepareStoryAudio(
     await new Promise((resolve) => setTimeout(resolve, 0));
   }
   signal.throwIfAborted();
+  const blob = new Blob(parts, { type: "audio/wav" });
+  if (key) await writePreparedStory(key, {blob,duration:length/RATE,timeline}, signal);
+  signal.throwIfAborted();
   return {
-    url: URL.createObjectURL(new Blob(parts, { type: "audio/wav" })),
+    url: URL.createObjectURL(blob),
     duration: length / RATE,
     timeline,
   };
