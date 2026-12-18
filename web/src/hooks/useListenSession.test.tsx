@@ -512,3 +512,16 @@ it("refuses remote-only speech services for a private local translation", async 
   expect(session.error).toContain("No local device voice");
   expect(window.speechSynthesis.speak).not.toHaveBeenCalled();
 });
+
+it('plays the prepared entire story as one media resource until its single ended event', async () => {
+ GeneratedAudio.instances=[];vi.stubGlobal('Audio',GeneratedAudio);
+ options.preparedStory={url:'blob:whole-story',duration:12,timeline:[{index:0,chunk:0,half:'learn',start:0,end:4},{index:0,chunk:0,half:'known',start:4,end:8},{index:1,chunk:0,half:'learn',start:8,end:12}]};
+ await action(()=>root.render(<Harness/>));await action(()=>session.play());
+ const audio=GeneratedAudio.instances[0] as unknown as HTMLAudioElement;
+ expect(audio.src).toBe('blob:whole-story');expect(audio.playbackRate).toBe(1);
+ Object.assign(audio,{currentTime:9});await action(()=>audio.ontimeupdate?.call(audio,new Event('timeupdate')));
+ expect(session.activeSentenceIndex).toBe(1);
+ await action(()=>session.pause());await tick(30000);expect(session.state).toBe('paused');
+ await action(()=>session.resume());expect(GeneratedAudio.instances).toHaveLength(1);expect(spoken).toHaveLength(0);
+ await action(()=>audio.onended?.call(audio,new Event('ended')));expect(session.state).toBe('done');expect(GeneratedAudio.instances).toHaveLength(1);
+});

@@ -1,0 +1,8 @@
+SoundTouchJS 0.3.0, copyright its listed contributors, LGPL-2.1.
+Unmodified npm package: https://registry.npmjs.org/soundtouchjs/-/soundtouchjs-0.3.0.tgz
+Source: https://github.com/cutterbl/SoundTouchJS/tree/36b161bb7d69d801b6a81674ad0fc0c42082729f
+License: /licenses/soundtouchjs-LGPL-2.1.txt
+LinguaListen dynamically imports the unmodified library to prepare local
+pitch-preserving audio. Library source/replacement is available at the references
+above. LinguaListen application code remains MIT; this does not relicense the
+SoundTouchJS library.

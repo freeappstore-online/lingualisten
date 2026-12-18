@@ -1,3 +1,4 @@
+import type { PreparedStory } from '../narration/storyAudio';
 import { useCallback, useEffect, useRef, useState } from "react";
 import { silenceUrl } from "../narration/silence";
 import { type PassageLimits } from "../reading/passageChunks";
@@ -13,6 +14,7 @@ import {
 export type PlayMode = "alternating" | "reversed" | "learnOnly";
 export interface ListenSessionOptions {
   title?: string;
+  preparedStory?: PreparedStory | null;
   author?: string;
   sentences: BilingualSentence[];
   learnLang: string;
@@ -85,6 +87,7 @@ export function useListenSession(opts: ListenSessionOptions): ListenSession {
       audio.current.onerror = null;
       audio.current.onplaying = null;
       audio.current.onpause = null;
+      audio.current.ontimeupdate = null;
       audio.current.pause();
       audio.current.removeAttribute("src");
       audio.current = null;
@@ -260,6 +263,19 @@ export function useListenSession(opts: ListenSessionOptions): ListenSession {
       const run = generation.current;
       setState("playing");
       const sequence = async () => {
+        const prepared = optsRef.current.preparedStory;
+        if (prepared && !replay) {
+          const current=element(),operation=++mediaOperation.current;
+          audio.current=current;current.src=prepared.url;current.defaultPlaybackRate=current.playbackRate=1;
+          current.ontimeupdate=()=>{if(generation.current!==run||mediaOperation.current!==operation)return;const part=prepared.timeline.find(p=>current.currentTime>=p.start&&current.currentTime<p.end)??prepared.timeline.at(-1);if(part){setActiveSentenceIndex(part.index);setActiveChunkIndex(part.chunk);setActiveHalf(part.half);}};
+          await new Promise<void>((resolve,reject)=>{
+            const finish=(failure=false)=>{if(generation.current!==run||mediaOperation.current!==operation)return;current.onended=current.onerror=current.onplaying=current.onpause=current.ontimeupdate=null;audio.current=null;releasePending.current=null;failure?reject(new Error('Whole-story playback was interrupted. Tap Play to try again.')):resolve();};
+            current.onended=()=>finish();current.onerror=()=>finish(true);current.onplaying=()=>{if(generation.current===run&&mediaOperation.current===operation)optsRef.current.onPlaybackStarted?.();};
+            current.onpause=()=>{if(generation.current===run&&mediaOperation.current===operation&&!paused.current&&current.paused&&!current.ended){paused.current=true;setState('paused');}};
+            releasePending.current=resolve;void current.play().catch(failure=>{if(failure?.name!=='AbortError'||!paused.current)finish(true);});
+          });
+          if(generation.current===run)setState('done');return;
+        }
         const sentences = optsRef.current.sentences;
         for (let i = replay?.index ?? 0; i < sentences.length; i++) {
           const { mode } = optsRef.current;
@@ -371,7 +387,7 @@ export function useListenSession(opts: ListenSessionOptions): ListenSession {
   // A changed reading plan cannot resume a sequence built with the old content or order.
   useEffect(() => {
     stop();
-  }, [opts.sentences, opts.learnLang, opts.knownLang, opts.mode, opts.passageLimits?.maxWords, opts.passageLimits?.maxCharacters, stop]);
+  }, [opts.sentences, opts.learnLang, opts.knownLang, opts.mode, opts.passageLimits?.maxWords, opts.passageLimits?.maxCharacters, opts.preparedStory, stop]);
 
   return {
     state,

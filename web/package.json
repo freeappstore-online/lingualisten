@@ -14,7 +14,8 @@
     "@freeappstore/sdk": "^0.22.22",
     "react": "^19",
     "react-dom": "^19",
-    "pinyin-pro": "3.29.5"
+    "pinyin-pro": "3.29.5",
+    "soundtouchjs": "0.3.0"
   },
   "devDependencies": {
     "@tailwindcss/vite": "^4.1",
