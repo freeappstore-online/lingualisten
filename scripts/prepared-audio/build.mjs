@@ -56,24 +56,25 @@ async function component(segment) {
 	if (components.has(id)) return components.get(id);
 	const promise = (async () => {
 		const source = path.join(cache, hash(segment.url) + ".m4a"),
-			pcm = path.join(cache, id + ".pcm");
+			pcm = path.join(cache, id + ".pcm"),
+			expected = new URL(segment.url).searchParams.get("v");
 		try {
-			await fs.access(source);
+			if (!expected || !hash(await fs.readFile(source)).startsWith(expected))
+				throw Error("Invalid cached recording");
 		} catch {
 			const r = await fetch(segment.url, {
 				signal: AbortSignal.timeout(30000),
 			});
 			if (!r.ok) throw Error("Recording HTTP " + r.status);
-			const bytes = Buffer.from(await r.arrayBuffer()),
-				expected = new URL(segment.url).searchParams.get("v");
+			const bytes = Buffer.from(await r.arrayBuffer());
 			if (!expected || !hash(bytes).startsWith(expected))
 				throw Error("Recording version changed");
 			await fs.writeFile(source, bytes);
 		}
 		// atempo flushes its full output; never trim to a target duration or cut the tail.
-		try {
-			await fs.access(pcm);
-		} catch {
+		// Only this process's completed promise is reused; interrupted PCM files
+		// from a previous invocation must never become a shortened speech clip.
+		{
 			const filter = componentFilter(segment.rate, segment.pauseMs);
 			execFileSync("ffmpeg", [
 				"-nostdin",
@@ -90,8 +91,9 @@ async function component(segment) {
 				"1",
 				"-f",
 				"s16le",
-				pcm,
+				pcm + ".tmp",
 			]);
+			await fs.rename(pcm + ".tmp", pcm);
 		}
 		const stat = await fs.stat(pcm);
 		if (stat.size <= segment.pauseMs * 48 || stat.size % 2)
