@@ -1,5 +1,6 @@
 import { SpokenText } from '../components/SpokenText';
 import { PinyinText } from '../components/PinyinText';
+import { useBottomStatusBarHeight } from '../hooks/useBottomStatusBarHeight';
 import { storySegments } from '../narration/storyAudio';
 import { usePreparedStoryAudio } from '../hooks/usePreparedStoryAudio';
 import { storyIllustration } from "../data/storyIllustrations";
@@ -7,7 +8,7 @@ import { StoryIllustration } from "../components/StoryIllustration";
 import { usePlaybackUpdateGuard } from '../hooks/usePlaybackUpdateGuard';
 import { scrollReadingSection } from "../reading/scrollSection";
 import { readingPlaybackRates } from "../hooks/readingPlaybackRates";
-import { useCallback, useEffect, useMemo, useRef } from "react";
+import { useCallback, useEffect, useMemo, useRef, type CSSProperties } from "react";
 import { PageHeader, useSetting, useToast } from "@freeappstore/sdk/ui";
 import { getPreference, setPreference } from "@freeappstore/sdk/persist";
 import {
@@ -79,6 +80,7 @@ export function PlayerScreen({
 }: PlayerScreenProps) {
   const [preferredLearn] = useSetting<string>("learnLang");
   const [preferredKnown] = useSetting<string>("knownLang");
+  const bottomStatusBarHeight = useBottomStatusBarHeight();
   const availableTranslations = TEXT_TEMPLATES.find(text => text.id === templateId)?.translations;
   const effectiveReadingLanguage = !localTranslation && !readingLanguage && availableTranslations &&
     !availableTranslations[preferredLearn] && availableTranslations[preferredKnown]
@@ -302,7 +304,10 @@ export function PlayerScreen({
   const isDone = session.state === "done";
 
   return (
-    <div data-reading-content className="flex flex-col gap-0 pb-[calc(5rem+env(safe-area-inset-bottom,0px))] sm:pb-[calc(7rem+env(safe-area-inset-bottom,0px))]">
+    <div data-reading-content style={{
+      "--player-bottom-chrome": `${bottomStatusBarHeight}px`,
+      "--player-safe-area": bottomStatusBarHeight > 0 ? "0px" : "env(safe-area-inset-bottom,0px)",
+    } as CSSProperties} className="flex flex-col gap-0 pb-[calc(5rem+var(--player-bottom-chrome)+var(--player-safe-area))] sm:pb-[calc(7rem+var(--player-bottom-chrome)+var(--player-safe-area))]">
       {/* Header */}
       <div className="sr-only">
         <PageHeader title={template?.translationCredits?.[learnLang]?.title ?? bilingualText.title} />
@@ -417,7 +422,7 @@ export function PlayerScreen({
       </ol>
 
       {/* ── Sticky playback bar ───────────────────────────────────────────── */}
-      <div className="fixed bottom-0 left-0 right-0 z-30 flex justify-center border-t border-line bg-paper pl-[max(16px,env(safe-area-inset-left,0px))] pr-[max(16px,env(safe-area-inset-right,0px))] pb-[env(safe-area-inset-bottom,0px)]">
+      <div data-story-player className="fixed bottom-[var(--player-bottom-chrome)] left-0 right-0 z-30 flex justify-center border-t border-line bg-paper pl-[max(16px,env(safe-area-inset-left,0px))] pr-[max(16px,env(safe-area-inset-right,0px))] pb-[var(--player-safe-area)]">
         <div className="w-full max-w-3xl py-2 sm:py-3 flex flex-wrap items-center gap-[8px]">
           {/* Stop button */}
           {(isPlaying || isPaused || isDone) && (

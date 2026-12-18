@@ -189,7 +189,6 @@ export default function App() {
       }
       settings={SETTINGS}
       about={ABOUT}
-      statusBar={false}
     >
       <LanguageWarning />
       <Suspense

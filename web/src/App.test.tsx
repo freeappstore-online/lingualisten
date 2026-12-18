@@ -76,7 +76,7 @@ it("keeps direct mobile icon navigation in the header and only the reader transp
     window.history.replaceState({}, "", "/player/tortoise-hare");
     await act(async () => window.dispatchEvent(new PopStateEvent("popstate")));
     expect(host.querySelector("header [data-reader-title]")?.textContent).toBe("The Tortoise and the Hare");
-    expect(host.querySelector("main .fixed.bottom-0")).not.toBeNull();
+    expect(host.querySelector("main [data-story-player]")).not.toBeNull();
     expect(host.querySelector("[data-fas-bottom-nav]")).toBeNull();
   } finally { media.mockRestore(); }
 });
