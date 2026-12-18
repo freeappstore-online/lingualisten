@@ -14,6 +14,11 @@ highlighting. It does not pronounce individual Hanzi independently. An incomplet
 or mismatched transcript falls back to unannotated source text rather than
 silently shifting annotations. No story text, recording keys or audio changes.
 
+The reported Rapunzel phrase `吃得津津有味` has a narrow phrase override for
+neutral `de` under the complement particle `得`. This leaves lexical `dé` in
+`万不得已` and `得到` unchanged. Only that bundled transcript line changes;
+the correction affects displayed pinyin, not generated narration.
+
 Punctuation and non-Chinese characters have no pinyin annotation. Known-language
 Chinese remains unannotated; Mandarin learning text respects the pinyin toggle.
 Other learning languages retain their optional IPA blocks. Annotation spans are

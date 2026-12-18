@@ -27,3 +27,13 @@ it("refuses incomplete or mismatched transcripts rather than shifting annotation
   expect(alignPinyin("她回答。", "tā huí dá ，")).toBeNull();
   expect(alignPinyin("她。", "tā 。 huí")).toBeNull();
 });
+
+it("puts neutral de under Rapunzel's complement 得 and retains dé in 万不得已", () => {
+  for (const [text, expected] of [
+    ["她立刻把菜拌成沙拉，吃得津津有味。", "de"],
+    ["他回答：“唉，请您开恩，不要惩罚我，我是万不得已才决定这么做的。", "dé"],
+  ]) {
+    const characters = alignPinyin(text, transcribeMandarin(text))!;
+    expect(characters.find(character => character.text === "得")?.pinyin).toBe(expected);
+  }
+});

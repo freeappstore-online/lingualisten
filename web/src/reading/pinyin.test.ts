@@ -40,3 +40,12 @@ it("reads the reach complement as zháo in Fox and Crow without changing other �
   expect(transcribeMandarin("他站着。")).toContain("zhàn zhe");
   expect(transcribeMandarin("他着急了。")).toContain("zháo jí");
 });
+
+it("reads Rapunzel's complement 得 as neutral de without changing lexical dé", () => {
+  const passage = "她立刻把菜拌成沙拉，吃得津津有味。";
+  expect(transcribeMandarin(passage)).toContain("chī de jīn jīn yǒu wèi");
+  expect((transcripts as Record<string, string>)[passage]).toBe(transcribeMandarin(passage));
+  expect(transcribeMandarin("吃得津津有味")).toBe("chī de jīn jīn yǒu wèi");
+  expect(transcribeMandarin("他回答：“唉，请您开恩，不要惩罚我，我是万不得已才决定这么做的。")).toContain("wàn bù dé yǐ");
+  expect(transcribeMandarin("得到")).toBe("dé dào");
+});
