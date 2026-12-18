@@ -6,7 +6,7 @@
       "model": "kokoro",
       "modelVersion": "v1.0",
       "voice": "af_heart",
-      "requestedClips": 19518
+      "requestedClips": 19490
     },
     "fr": {
       "id": "e3856d38-fdef-41bd-9285-be77bd893da9",
@@ -41,7 +41,7 @@
       "model": "kokoro",
       "modelVersion": "v1.0",
       "voice": "zm_yunxi",
-      "requestedClips": 473
+      "requestedClips": 702
     }
   }
 }
