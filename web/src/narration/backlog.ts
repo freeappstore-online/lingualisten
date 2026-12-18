@@ -2,6 +2,7 @@ import { buildBilingualText, type TextTemplate } from "../data/texts.ts";
 import { planPairedPassage } from "../reading/pairedPassages.ts";
 import { narrationText } from "./identity.ts";
 import { splitVoicedPassage } from "../reading/passageChunks.ts";
+import { sourceReadingPassages } from '../reading/sourcePassages.ts';
 
 export const MANDARIN_PRIORITY = 1000;
 export const PAIRED_ENGLISH_PRIORITY = 900;
@@ -45,6 +46,14 @@ export function narrationBacklog(templates: TextTemplate[], language: string) {
         const normalized = narrationText(chunk);
         const chunkPriority = Math.min(1000, priority + Number(chunks.length > 1));
         clips.set(normalized, Math.max(clips.get(normalized) ?? 0, chunkPriority));
+      }
+    }
+    // Source readers may rejoin importer-created speech/attribution fragments.
+    // Register their actual playback units too, preserving legacy identities.
+    for (const passage of sourceReadingPassages(passages, language, template.category)) {
+      for (const chunk of splitVoicedPassage(passage)) {
+        const text = narrationText(chunk);
+        if (text) clips.set(text, Math.max(clips.get(text) ?? 0, priority));
       }
     }
   }

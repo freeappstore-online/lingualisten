@@ -7,6 +7,7 @@ import shixie from "./shixie.json" with { type: "json" };
 import generatedMandarin from "./generatedMandarin.json" with { type: "json" };
 import { applyGeneratedMandarin, type GeneratedMandarinOverlay } from './generatedMandarin.ts';
 import { getAlignedPassageParts, matchesAlignedSource, ALIGNED_PASSAGES } from "./alignedPassages.ts";
+import { sourceReadingPassages } from '../reading/sourcePassages.ts';
 export { SUPPORTED_LANGUAGES, LANG_TO_LOCALE } from "./languages.ts";
 
 export type TextCategory = "poem" | "story" | "proverb" | "fable";
@@ -265,7 +266,8 @@ export function buildBilingualText(
   if (!learnSentences) return null;
   const hasKnownTranslation = !!knownSentences && learnSentences.length === knownSentences.length;
 
-  const sentences: BilingualSentence[] = learnSentences.map((learn, i) => {
+  const readingPassages = hasKnownTranslation ? learnSentences : sourceReadingPassages(learnSentences, learnLang, template.category);
+  const sentences: BilingualSentence[] = readingPassages.map((learn, i) => {
     const alignedParts = hasKnownTranslation && matchesAlignedSource(template.id, template.translations.en ?? []) ? getAlignedPassageParts(template.id, i, learnLang, knownLang, learn, knownSentences![i]) : undefined;
     const provenance = ALIGNED_PASSAGES.works[template.id]?.passages[i]?.provenance;
     return {
