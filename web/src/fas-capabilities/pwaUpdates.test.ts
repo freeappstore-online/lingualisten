@@ -82,7 +82,8 @@ it('reports stalled activation and allows retry without an unsolicited late relo
   expect(document.querySelector('button')?.disabled).toBe(false);
   expect(reload).not.toHaveBeenCalled();
   expect(pwa.activate()).toBe(true);
-  expect(worker.postMessage).toHaveBeenCalledTimes(2);
+  // The original accepted request retries twice before exposing a retry action.
+  expect(worker.postMessage).toHaveBeenCalledTimes(4);
   activate();
   expect(reload).toHaveBeenCalledOnce();
 });
@@ -127,4 +128,17 @@ it('keeps the update indicator active while controls are confined to Settings', 
   document.querySelector('section')!.remove();
   expect(document.querySelector('aside')).toBeNull();
   expect(getPwaUpdateAvailable()).toBe(true);
+});
+
+
+it('finishes an accepted update when lifecycle events were missed during suspension', async () => {
+  vi.useFakeTimers();
+  const { pwa, worker, reload } = await setup();
+  expect(pwa.activate()).toBe(true);
+  worker.state = 'activated'; // A resumed iPhone page may miss both worker events.
+  vi.advanceTimersByTime(500);
+  expect(reload).toHaveBeenCalledOnce();
+  expect(document.body.textContent).not.toContain('The update did not start');
+  vi.advanceTimersByTime(10_000);
+  expect(reload).toHaveBeenCalledOnce();
 });

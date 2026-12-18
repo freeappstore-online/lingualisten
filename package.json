@@ -11,7 +11,7 @@
       "sharp"
     ],
     "patchedDependencies": {
-      "@freeappstore/sdk@0.22.27": "patches/@freeappstore__sdk@0.22.27.patch"
+      "@freeappstore/sdk@0.22.28": "patches/@freeappstore__sdk@0.22.28.patch"
     }
   },
   "scripts": {

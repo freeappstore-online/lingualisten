@@ -5,9 +5,9 @@ settings:
   excludeLinksFromLockfile: false
 
 patchedDependencies:
-  '@freeappstore/sdk@0.22.27':
+  '@freeappstore/sdk@0.22.28':
     hash: 8afa94e68885462f33ff564243862de2c65a83c2dc2f550435eec9e620c55dfc
-    path: patches/@freeappstore__sdk@0.22.27.patch
+    path: patches/@freeappstore__sdk@0.22.28.patch
 
 importers:
 
@@ -16,8 +16,8 @@ importers:
   web:
     dependencies:
       '@freeappstore/sdk':
-        specifier: ^0.22.27
-        version: 0.22.27(patch_hash=8afa94e68885462f33ff564243862de2c65a83c2dc2f550435eec9e620c55dfc)(react@19.3.1)(vite-plugin-pwa@1.3.0(@vite-pwa/assets-generator@1.0.4(@types/node@22.20.8))(vite@6.4.6(@types/node@22.20.8)(jiti@2.7.0)(lightningcss@1.33.0)(terser@5.51.4))(workbox-build@7.4.1(@types/babel__core@7.20.5))(workbox-window@7.4.1))
+        specifier: ^0.22.28
+        version: 0.22.28(patch_hash=8afa94e68885462f33ff564243862de2c65a83c2dc2f550435eec9e620c55dfc)(react@19.3.1)(vite-plugin-pwa@1.3.0(@vite-pwa/assets-generator@1.0.4(@types/node@22.20.8))(vite@6.4.6(@types/node@22.20.8)(jiti@2.7.0)(lightningcss@1.33.0)(terser@5.51.4))(workbox-build@7.4.1(@types/babel__core@7.20.5))(workbox-window@7.4.1))
       ephone:
         specifier: 1.0.2
         version: 1.0.2
@@ -754,8 +754,8 @@ packages:
     cpu: [x64]
     os: [win32]
 
-  '@freeappstore/sdk@0.22.27':
-    resolution: {integrity: sha512-TQw7aq36LFa30rgxCRNsQKYBPliZ1XfDSIvFLcSlz/045IVCz+cSJMJMiEDJK5wUf9YNJVw8XIE+3jrqKXWMpQ==}
+  '@freeappstore/sdk@0.22.28':
+    resolution: {integrity: sha512-D4QmvrH+uL4Uw6YrMsCBO0egPaWkkSwm3DJJcR3qFZRhcWn5f38dAcJUQ4icIgKa8+0RUVrLbRiZfdQBnCxeCw==}
     peerDependencies:
       '@huggingface/transformers': ^3.8.1
       kokoro-js: ^1.2.1
@@ -3337,7 +3337,7 @@ snapshots:
   '@esbuild/win32-x64@0.25.12':
     optional: true
 
-  '@freeappstore/sdk@0.22.27(patch_hash=8afa94e68885462f33ff564243862de2c65a83c2dc2f550435eec9e620c55dfc)(react@19.3.1)(vite-plugin-pwa@1.3.0(@vite-pwa/assets-generator@1.0.4(@types/node@22.20.8))(vite@6.4.6(@types/node@22.20.8)(jiti@2.7.0)(lightningcss@1.33.0)(terser@5.51.4))(workbox-build@7.4.1(@types/babel__core@7.20.5))(workbox-window@7.4.1))':
+  '@freeappstore/sdk@0.22.28(patch_hash=8afa94e68885462f33ff564243862de2c65a83c2dc2f550435eec9e620c55dfc)(react@19.3.1)(vite-plugin-pwa@1.3.0(@vite-pwa/assets-generator@1.0.4(@types/node@22.20.8))(vite@6.4.6(@types/node@22.20.8)(jiti@2.7.0)(lightningcss@1.33.0)(terser@5.51.4))(workbox-build@7.4.1(@types/babel__core@7.20.5))(workbox-window@7.4.1))':
     dependencies:
       idb: 8.0.4
     optionalDependencies:

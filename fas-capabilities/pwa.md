@@ -20,19 +20,15 @@ Playing or paused playback registers a busy guard: stop playback before updating
 The guard is checked again before reload; if work starts during activation, the
 normal “Reload app” action remains available.
 
-SDK 0.22.18 separates activation from reload and silently resets a stalled attempt
-after ten seconds. The checked-in pnpm patch adds the opt-in behavior and visible
-send/timeout failure feedback, including a retry and close-all-app-windows recovery
-instruction. The default SDK two-action behavior is unchanged. See app issue #15
-and platform issue [#910](https://github.com/freeappstore-online/platform/issues/910).
-Remove the patch when an upstream SDK release provides these tested behaviors;
-upgrade the dependency and rerun the update and playback-guard regression tests.
-Do not edit node_modules directly or introduce a second service-worker controller.
+SDK 0.22.28 reconciles actual worker state on resume and during activation,
+retries the same accepted request twice, and follows a replacement waiting worker.
+It reports genuine timeout/send failures without scheduling a surprise late reload.
+The generated worker keeps legacy SKIP_WAITING messages alive with event.waitUntil,
+so older installed clients benefit from the new worker too. Registration bypasses
+HTTP cache for worker updates. User preferences, story position and recordings are
+preserved; recovery never unregisters the worker or clears app storage.
 
-Production lifecycle verification used the actual generated Workbox worker with
-two index revisions: an already controlled revision-one page discovered a waiting
-revision-two worker, accepted it once, reloaded to revision two and retained an
-activated controller. Unit tests additionally cover no update, another-tab
-activation, duplicate signals, default two-step behavior, busy guards, send failure,
-timeout, retry and unmount cleanup. Installed old versions retain their previous
-“Activate update”, then “Reload app” flow for the one-time upgrade to this version.
+The remaining pnpm patch supplies pinned-header and numeric-input behavior only;
+activation is provided by the published SDK. Do not introduce a second controller.
+See app #60 and platform #1071 for regression and deployment evidence. Automated
+browser acceptance does not establish physical iPhone recovery or locked playback.
