@@ -2,6 +2,8 @@
 import { createHash } from 'node:crypto';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
+import { reviewedDirectMatches } from './reviewed-direct.mjs';
+import { DIRECT_MANDARIN } from '../../web/src/data/directMandarin.ts';
 import { TEXT_TEMPLATES } from '../../web/src/data/texts.ts';
 
 const API = 'https://api.freeappstore.online';
@@ -90,6 +92,13 @@ try {
   for (const spec of [...manifest.works].sort((a, b) => b.priority - a.priority)) {
     const work = TEXT_TEMPLATES.find(text => text.id === spec.id);
     const en = work?.translations.en;
+    const reviewed = DIRECT_MANDARIN.works[spec.id];
+    if (reviewedDirectMatches(work, reviewed)) {
+      state.works.push({ id: spec.id, title: work.title, priority: spec.priority,
+        sourceSha256: reviewed.sourceSha256, edition: spec.edition, total: en.length,
+        published: 0, state: 'direct-reviewed', note: 'Reviewed direct rendition retained; original machine manifest remains historical.' });
+      continue;
+    }
     if (!en || en.length !== spec.passages || digest(JSON.stringify(en)) !== spec.sourceSha256) throw new Error(`Source edition changed: ${spec.id}`);
     if (en.some(text => normalize(text).length > 500)) throw new Error(`Source passage too large: ${spec.id}`);
     const sourceCredit = work.translationCredits?.en ?? work.source;

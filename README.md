@@ -75,7 +75,7 @@ texts support offline use after the service worker finishes caching; generated
 audio is fetched online, with device speech available offline when the browser
 has an installed voice.
 
-English–Mandarin is the current P1 content pair. Ten fables now use direct-assistant Mandarin renditions with complete separate model review: **The Lion and the Mouse**, **The Fox and the Grapes** (Townsend), **The North Wind and the Sun**, **The Town Mouse and the Country Mouse**, **The Crow and the Pitcher**, **The Dog and the Shadow**, **The Wolf and the Lamb**, **The Ants and the Grasshopper**, **The Fox and the Crow**, and **The Hen and the Golden Eggs**. See [the first three reviews](docs/DIRECT-MANDARIN-FABLES-REVIEW.md) and [the complete Town Mouse review and text](docs/TOWN-MOUSE-MANDARIN-REVIEW.md). The [paragraph-first three-story review](docs/PARAGRAPH-MANDARIN-REVIEW.md) records the new complete story translations, separate review and posthoc sentence maps. The [additional three-story review](docs/MORE-DIRECT-FABLES-REVIEW.md) covers Ants/Grasshopper, Fox/Crow and Hen/Golden Eggs. These are model-reviewed, not human-verified or guaranteed translations. The five original platform-generated works remain in their immutable manifest; Little Red-Cap still uses largely unreviewed model output. There is also one directly translated Tolstoy sample
+English–Mandarin is the current P1 content pair. Ten fables now use direct-assistant Mandarin renditions with complete separate model review: **The Lion and the Mouse**, **The Fox and the Grapes** (Townsend), **The North Wind and the Sun**, **The Town Mouse and the Country Mouse**, **The Crow and the Pitcher**, **The Dog and the Shadow**, **The Wolf and the Lamb**, **The Ants and the Grasshopper**, **The Fox and the Crow**, and **The Hen and the Golden Eggs**. See [the first three reviews](docs/DIRECT-MANDARIN-FABLES-REVIEW.md) and [the complete Town Mouse review and text](docs/TOWN-MOUSE-MANDARIN-REVIEW.md). The [paragraph-first three-story review](docs/PARAGRAPH-MANDARIN-REVIEW.md) records the new complete story translations, separate review and posthoc sentence maps. The [additional three-story review](docs/MORE-DIRECT-FABLES-REVIEW.md) covers Ants/Grasshopper, Fox/Crow and Hen/Golden Eggs. These are model-reviewed, not human-verified or guaranteed translations. The five original platform-generated works remain in their immutable manifest as historical evidence. Little Red-Cap now uses a complete paragraph-first direct Mandarin replacement with 33 narrative paragraphs and 54 matching audio groups; see [its full review](docs/RED-CAP-DIRECT-REVIEW.md). There is also one directly translated Tolstoy sample
 and two complete bilingual proverbs reused from the
 FAS public translation library with separate CC BY 2.0 FR source credits.
 [The translation backlog](docs/mandarin-translation-backlog.json) separately
@@ -162,9 +162,10 @@ remain in the source archive, excluded from this current recognizable-title
 selection. Source edition and translator notes are retained; reproduce the archive
 with `node scripts/import-linshu.mjs`.
 
-Little Red-Cap has a platform-generated Mandarin candidate for its exact
-70-passage English edition. Machine output remains unreviewed unless an exact-version
-review is recorded; generation does not establish meaning or listening quality.
+Little Red-Cap’s former 70-unit machine candidate remains archived. Its current
+Hunt edition retains the exact complete wording in 33 original narrative paragraphs,
+with a separately model-reviewed Mandarin replacement and 54 matching audio groups.
+Review of text does not certify audio pronunciation or physical iPhone playback.
 Historical Chinese candidates and version differences are documented in
 [the research note](docs/mandarin-classics-source-research.md).
 FAS supports shared translation publication through the existing approved-model

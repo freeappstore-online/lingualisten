@@ -70,3 +70,7 @@ The gap between this acceptance policy and automatic unreviewed publication rema
 ### Later inventory observation
 
 At origin/main `1e9662c` on 2026-12-17, the generated overlay contains five complete priority works, published by `123dc42` and integrated by `e29d36a`. The zero-work observation above describes `bacf75d`, not the later deployed inventory. This count change supplies no semantic-review evidence and does not close the documented enforcement gap. The direct-assistant sample is a distinct source edition from the generated Townsend Fox and Grapes.
+
+### Complete Red-Cap repair (#44)
+
+The owner’s request for usable Chinese–English tests and complete iPhone story playback exposed corrupted Red-Cap machine text, including two unvoiced punctuation-only outputs. The [complete contextual replacement](RED-CAP-DIRECT-REVIEW.md) covers Hunt’s exact entire story and both endings. Source wording is retained while imported fragments are regrouped into 33 narrative paragraphs, with 54 separately model-reviewed semantic audio groups. Old machine versions remain archived; the scheduled runner skips only an exact hash-matched reviewed direct rendition. No human verification or ready-audio claim follows from the text review.

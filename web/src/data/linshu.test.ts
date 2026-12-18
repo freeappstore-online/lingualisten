@@ -1,3 +1,4 @@
+import machineArchive from './generatedMandarin.json';
 import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { expect, it } from "vitest";
@@ -59,9 +60,8 @@ it("does not rewrite or repurpose existing English editions to create fictional 
     ).toEqual(original.translations.en);
   }
   const redcap = TEXT_TEMPLATES.find((t) => t.title === "Little Red-Cap")!;
-  expect(
-    createHash("sha256")
-      .update(JSON.stringify(redcap.translations.en))
-      .digest("hex"),
-  ).toBe("89bff96b2ddb4e873e137c0fec48f71f6c6ccb5c93ea66058d03b82d91fbbb9c");
+  const original = machineArchive.works['classic-grimm-little-red-cap-6fd57228'];
+  expect(createHash('sha256').update(JSON.stringify(original.sourcePassages)).digest('hex'))
+    .toBe('89bff96b2ddb4e873e137c0fec48f71f6c6ccb5c93ea66058d03b82d91fbbb9c');
+  expect(redcap.translations.en!.join(' ')).toBe(original.sourcePassages.join(' '));
 });

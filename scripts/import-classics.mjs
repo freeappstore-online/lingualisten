@@ -193,7 +193,17 @@ for (const source of sources) {
         editionLabel: source.editionLabel,
         sourceUrl: source.editionEvidence ?? url,
       },
-      translations: { en: sentences(content) },
+      translations: { en: id === "classic-grimm-little-red-cap-6fd57228" ? (() => {
+        const paragraphs = [...heading.closest(".chapter").querySelectorAll("p")].map(p => clean(p.textContent));
+        const result = [];
+        for (const paragraph of paragraphs) {
+          if (/^(?:\*\s*)+$/u.test(paragraph)) result.push(paragraph);
+          else if (result.length && /^(?:\*\s*)+$/u.test(result.at(-1))) result[result.length - 1] += " " + paragraph;
+          else result.push(paragraph);
+        }
+        if (result.join(" ") !== content) throw new Error("Red-Cap paragraph source drift");
+        return result;
+      })() : sentences(content) },
       translationCredits: {
         en: {
           title,

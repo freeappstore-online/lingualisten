@@ -37,7 +37,7 @@ it('shows the reported Red-Cap passage as matching pairs with pinyin attached to
 
 it('registers every exact atomic and default merged bilingual recording for shared reuse',()=>{
   const template=TEXT_TEMPLATES.find(t=>t.id===id)!;
-  const sentence=buildBilingualText(template,'en','zh')!.sentences[1];
+  const sentence=buildBilingualText(template,'en','zh')!.sentences[3];
   expect(sentence.alignedParts?.length).toBeGreaterThan(1);
   for(const language of ['en','zh']) {
     const clips=narrationBacklog([template],language);
@@ -52,7 +52,7 @@ it('withholds subpassage bindings when neighbouring source context changes',()=>
   const template=TEXT_TEMPLATES.find(t=>t.id===id)!;
   const changed={...template,translations:{...template.translations,en:[...template.translations.en!]}};
   changed.translations.en[0]+=' A new context sentence.';
-  expect(buildBilingualText(changed,'en','zh')!.sentences[1].alignedParts).toBeUndefined();
-  const atomic=buildBilingualText(template,'en','zh')!.sentences[1].alignedParts![0].learn;
-  expect(narrationBacklog([changed],'en').some(c=>c.text===atomic)).toBe(false);
+  expect(buildBilingualText(changed,'en','zh')!.sentences[3].alignedParts).toBeUndefined();
+  const atomic=buildBilingualText(template,'en','zh')!.sentences[3].alignedParts![0].known;
+  expect(narrationBacklog([changed],'zh').some(c=>c.text===atomic)).toBe(false);
 });

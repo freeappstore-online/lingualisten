@@ -25,12 +25,13 @@ describe('exact-edition generated Mandarin overlays', () => {
     const existing = { ...text, translations: { ...text.translations, zh: ['原文。', '末尾。'] } };
     expect(applyGeneratedMandarin(existing, { version: 1, works: { story: record } })).toBe(existing);
   });
-  it('retains exact source fingerprints, full passage counts and shared version IDs for shipped generated works', () => {
+  it('retains archived source fingerprints and shared versions through reviewed source regrouping', () => {
     for (const [id, work] of Object.entries((overlay as GeneratedMandarinOverlay).works)) {
       const source = TEXT_TEMPLATES.find(text => text.id === id)!;
       expect(source).toBeDefined();
-      expect(createHash('sha256').update(JSON.stringify(source.translations.en)).digest('hex')).toBe(work.sourceSha256);
-      expect(work.translations.length).toBe(source.translations.en?.length);
+      expect(createHash('sha256').update(JSON.stringify(work.sourcePassages)).digest('hex')).toBe(work.sourceSha256);
+      expect(source.translations.en!.join(' ')).toBe(work.sourcePassages.join(' '));
+      expect(work.translations.length).toBe(work.sourcePassages.length);
       expect(work.versions.every(version => version.id.startsWith('model:') && version.contentHash)).toBe(true);
     }
   });

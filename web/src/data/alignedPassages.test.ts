@@ -7,11 +7,11 @@ import { narrationBacklog } from '../narration/backlog';
 const id = 'classic-grimm-little-red-cap-6fd57228';
 const entry = ALIGNED_PASSAGES.works[id].passages[1];
 describe('source-bound bilingual subpassages', () => {
-  it('repairs the reported cap and voluntary refusal without changing immutable model records', () => {
+  it('keeps the cap meaning in the complete replacement and validates exact current mappings', () => {
     const work = TEXT_TEMPLATES.find(text => text.id === id)!;
     expect(work.translations.zh![1]).toBe(entry.targetText);
-    expect(work.translations.zh![1]).toContain('小帽子');
-    expect(work.translationCredits?.zh.note).toContain('no human review');
+    expect(work.translations.zh![0]).toContain('小帽子');
+    expect(work.translationCredits?.zh.note).toContain('human verification');
     expect(createHash('sha256').update(entry.sourceText).digest('hex')).toBe(entry.provenance.sourceSha256);
     expect(createHash('sha256').update(entry.targetText).digest('hex')).toBe(entry.provenance.targetSha256);
     expect(entry.parts.map(part => part.source).join(' ')).toBe(entry.sourceText);
