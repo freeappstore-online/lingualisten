@@ -17,6 +17,8 @@ export interface BilingualSentence {
   /** Explicit source-bound semantic subpassages, never guessed from punctuation. */
   alignedParts?: { learn: string; known: string }[];
   alignedPartsReviewed?: boolean;
+  /** Explicit complete-sentence maps, independent of legacy clause maps. */
+  alignmentGranularity?: 'sentence-groups-v1';
 }
 
 export interface TextCredit {
@@ -263,12 +265,17 @@ export function buildBilingualText(
   if (!learnSentences) return null;
   const hasKnownTranslation = !!knownSentences && learnSentences.length === knownSentences.length;
 
-  const sentences: BilingualSentence[] = learnSentences.map((learn, i) => ({
+  const sentences: BilingualSentence[] = learnSentences.map((learn, i) => {
+    const alignedParts = hasKnownTranslation && matchesAlignedSource(template.id, template.translations.en ?? []) ? getAlignedPassageParts(template.id, i, learnLang, knownLang, learn, knownSentences![i]) : undefined;
+    const provenance = ALIGNED_PASSAGES.works[template.id]?.passages[i]?.provenance;
+    return {
     learn,
     known: hasKnownTranslation ? knownSentences![i] : "",
-    alignedPartsReviewed: /model-reviewed/iu.test(String(ALIGNED_PASSAGES.works[template.id]?.passages[i]?.provenance.review ?? "")),
-    alignedParts: hasKnownTranslation && matchesAlignedSource(template.id, template.translations.en ?? []) ? getAlignedPassageParts(template.id, i, learnLang, knownLang, learn, knownSentences![i]) : undefined,
-  }));
+    alignedPartsReviewed: !!alignedParts && /model-reviewed/iu.test(String(provenance?.review ?? "")),
+    alignmentGranularity: alignedParts && provenance?.alignmentGranularity === 'sentence-groups-v1' ? 'sentence-groups-v1' : undefined,
+    alignedParts,
+  };
+  });
 
   return {
     hasKnownTranslation,

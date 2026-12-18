@@ -11,5 +11,8 @@
     "The Æthiop": "An obsolete racial stereotype; omitted from this learning selection.",
     "The Hare and the Tortoise": "The same fable is already in the bilingual starter collection."
   },
-  "transformations": "Strip source front/back matter and footnote markers; normalize whitespace; split English sentences with Intl.Segmenter. Each item is a complete fable."
+  "segmentationRepairs": {
+    "the wolf and the lamb": "Keep the final open quoted speech turn together after “Well!”. Wording and story ID unchanged."
+  },
+  "transformations": "Strip source front/back matter and footnote markers; normalize whitespace; split English sentences with Intl.Segmenter, preserving open quoted speech turns for the explicitly reviewed segmentation repairs. Each item is a complete fable."
 }

@@ -3,6 +3,7 @@
 import { createHash } from 'node:crypto';
 import { readFile, writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
+import { sourceSentences } from './source-sentences.mjs';
 
 const root = new URL('../', import.meta.url);
 const snapshot = new URL('scripts/sources/aesop-pg21.txt', root);
@@ -27,7 +28,11 @@ const excluded = {
   'The Æthiop': 'An obsolete racial stereotype; omitted from this learning selection.',
   'The Hare and the Tortoise': 'The same fable is already in the bilingual starter collection.',
 };
-const segmenter = new Intl.Segmenter('en', { granularity: 'sentence' });
+// Reviewed source-unit repairs only. A blanket regroup would invalidate the
+// exact-source hashes of already reviewed translations (including Town Mouse).
+const segmentationRepairs = {
+  'the wolf and the lamb': 'Keep the final open quoted speech turn together after “Well!”. Wording and story ID unchanged.',
+};
 const seen = new Set();
 const stories = headings.flatMap(({ title, contentStart }, i) => {
   if (excluded[title]) return [];
@@ -44,7 +49,7 @@ const stories = headings.flatMap(({ title, contentStart }, i) => {
     title,
     author: 'Aesop · translated by George Fyler Townsend',
     category: 'fable',
-    translations: { en: [...segmenter.segment(content)].map(({ segment }) => segment.trim()).filter(Boolean) },
+    translations: { en: sourceSentences(content, !!segmentationRepairs[title.toLowerCase()]) },
     source: {
       name: 'Aesop’s Fables · George Fyler Townsend translation',
       url: sourceUrl,
@@ -65,6 +70,7 @@ await writeFile(new URL('scripts/sources/aesop-provenance.json', root), JSON.str
   sourceFables: titles.length,
   importedFables: stories.length,
   excluded,
-  transformations: 'Strip source front/back matter and footnote markers; normalize whitespace; split English sentences with Intl.Segmenter. Each item is a complete fable.',
+  segmentationRepairs,
+  transformations: 'Strip source front/back matter and footnote markers; normalize whitespace; split English sentences with Intl.Segmenter, preserving open quoted speech turns for the explicitly reviewed segmentation repairs. Each item is a complete fable.',
 }, null, 2) + '\n');
 console.log(`Imported ${stories.length} complete short fables (${sha256}).`);

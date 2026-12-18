@@ -74,9 +74,24 @@ export function useListenSession(opts: ListenSessionOptions): ListenSession {
   const audio = useRef<HTMLAudioElement | null>(null);
   // Safari grants playback to an element, not to every new Audio instance.
   const mediaOperation = useRef(0);
+  const mediaPlayAttempt = useRef(0);
   const mediaElement = useRef<HTMLAudioElement | null>(null);
   const stateRef = useRef(state); stateRef.current = state;
   const element = () => mediaElement.current ??= new Audio();
+
+  const requestMediaPlay = (
+    current: HTMLAudioElement, run: number, operation: number, onFailure: () => void,
+  ) => {
+    const attempt = ++mediaPlayAttempt.current;
+    void current.play().catch((failure) => {
+      // Audio is reused, and each clip can also have several pending Play/Resume
+      // attempts. Only the latest attempt still owning this clip may fail it.
+      if (generation.current !== run || mediaOperation.current !== operation ||
+        mediaPlayAttempt.current !== attempt || audio.current !== current) return;
+      if (failure?.name === 'AbortError' && paused.current) return;
+      onFailure();
+    });
+  };
 
   const cancel = useCallback(() => {
     generation.current++;
@@ -207,11 +222,7 @@ export function useListenSession(opts: ListenSessionOptions): ListenSession {
         current.onended = () => finish();
         current.onerror = () => finish(true);
         releasePending.current = resolve;
-        void current.play().catch((failure) => {
-          // Pausing a loading element may reject play(); Resume must retry that
-          // recording rather than silently replacing it with browser speech.
-          if (failure?.name !== "AbortError" || !paused.current) finish(true);
-        });
+        requestMediaPlay(current, run, operation, () => finish(true));
       });
     } catch {
       // Offline/unavailable clips can still be heard through the device's voice.
@@ -252,7 +263,7 @@ export function useListenSession(opts: ListenSessionOptions): ListenSession {
           current.onerror = interrupted;
           current.onpause = () => { if (!paused.current && current.paused && !current.ended) interrupted(); };
           audio.current = current; silent = true;
-          void current.play().catch(interrupted);
+          requestMediaPlay(current, run, ++mediaOperation.current, interrupted);
         }
       };
       releasePending.current = finish;
@@ -277,7 +288,7 @@ export function useListenSession(opts: ListenSessionOptions): ListenSession {
             const finish=(failure=false)=>{if(generation.current!==run||mediaOperation.current!==operation)return;current.onended=current.onerror=current.onplaying=current.onpause=current.ontimeupdate=null;audio.current=null;releasePending.current=null;failure?reject(new Error('Whole-story playback was interrupted. Tap Play to try again.')):resolve();};
             current.onended=()=>finish();current.onerror=()=>finish(true);current.onplaying=()=>{if(generation.current===run&&mediaOperation.current===operation)optsRef.current.onPlaybackStarted?.();};
             current.onpause=()=>{if(generation.current===run&&mediaOperation.current===operation&&!paused.current&&current.paused&&!current.ended){paused.current=true;setState('paused');}};
-            releasePending.current=resolve;void current.play().catch(failure=>{if(failure?.name!=='AbortError'||!paused.current)finish(true);});
+            releasePending.current=resolve;requestMediaPlay(current,run,operation,()=>finish(true));
           });
           if(generation.current===run)setState('done');return;
         }
@@ -350,9 +361,8 @@ export function useListenSession(opts: ListenSessionOptions): ListenSession {
     paused.current = false;
     if (audio.current) {
       const current = audio.current;
-      void current.play().catch(() => {
-        if (audio.current === current) current.onerror?.(new Event("error"));
-      });
+      requestMediaPlay(current, generation.current, mediaOperation.current,
+        () => current.onerror?.(new Event("error")));
     } else if (supported()) window.speechSynthesis.resume();
     releasePause.current?.();
     releasePause.current = null;

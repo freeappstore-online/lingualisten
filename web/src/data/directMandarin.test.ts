@@ -42,7 +42,12 @@ it('rejects incomplete translations, broken mappings and drift in neighbouring s
 it('registers the actual direct rendition for narration rather than its superseded model wording', () => {
   for (const [id, work] of Object.entries(DIRECT_MANDARIN.works)) {
     const clips = narrationBacklog(TEXT_TEMPLATES.filter(text => text.id === id), 'zh');
-    for (const target of work.translations) expect(clips.some(clip => clip.text === target)).toBe(true);
+    const bilingual = buildBilingualText(TEXT_TEMPLATES.find(text => text.id === id)!, 'zh', 'en')!;
+    for (const sentence of bilingual.sentences) {
+      for (const part of planPairedPassage(sentence).parts) {
+        expect(clips.some(clip => clip.text === part.learn)).toBe(true);
+      }
+    }
   }
 });
 

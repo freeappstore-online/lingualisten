@@ -470,6 +470,73 @@ it('retains a recording when pausing its pending play rejects with AbortError', 
   expect(element.play).toHaveBeenCalledTimes(2);expect(element.onended).not.toBeNull();
 });
 
+it('ignores a rejected old resume after the shared element starts a new session', async () => {
+  GeneratedAudio.instances = [];
+  vi.stubGlobal('Audio', GeneratedAudio);
+  options.audioClips = {'fr\u0000Bonjour':'first.mp4'};
+  await action(() => root.render(<Harness />));
+  await action(() => session.play());
+  const element = GeneratedAudio.instances[0];
+  await action(() => session.pause());
+  let rejectResume!: (reason: unknown) => void;
+  element.play.mockImplementationOnce(() => new Promise<void>((_, reject) => { rejectResume = reject; }));
+  await action(() => session.resume());
+  await action(() => session.play());
+  await action(() => rejectResume(new Error('Old playback rejected')));
+  expect(element.src).toBe('first.mp4');
+  expect(element.onended).not.toBeNull();
+  expect(spoken).toHaveLength(0);
+  expect(session.state).toBe('playing');
+});
+
+it('keeps a ready recording when a loading resume is paused again', async () => {
+  GeneratedAudio.instances = [];
+  vi.stubGlobal('Audio', GeneratedAudio);
+  options.audioClips = {'fr\u0000Bonjour':'first.mp4'};
+  await action(() => root.render(<Harness />));
+  await action(() => session.play());
+  const element = GeneratedAudio.instances[0];
+  await action(() => session.pause());
+  let rejectResume!: (reason: unknown) => void;
+  element.play.mockImplementationOnce(() => new Promise<void>((_, reject) => { rejectResume = reject; }));
+  await action(() => session.resume());
+  await action(() => session.pause());
+  await action(() => rejectResume({name:'AbortError'}));
+  expect(session.state).toBe('paused');
+  expect(element.onended).not.toBeNull();
+  await action(() => session.resume());
+  expect(spoken).toHaveLength(0);
+  expect(element.play).toHaveBeenCalledTimes(3);
+});
+
+it.each(['initial play', 'earlier resume'])('ignores an aborted %s after a newer resume has started', async (attempt) => {
+  GeneratedAudio.instances = [];
+  let rejectOld!: (reason: unknown) => void;
+  class LoadingAudio extends GeneratedAudio {
+    play = vi.fn(async () => {});
+    constructor(src: string) {
+      super(src);
+      if (attempt === 'initial play') this.play.mockImplementationOnce(() => new Promise<void>((_, reject) => { rejectOld = reject; }));
+    }
+  }
+  vi.stubGlobal('Audio', LoadingAudio);
+  options.audioClips = {'fr\u0000Bonjour':'first.mp4'};
+  await action(() => root.render(<Harness />));
+  await action(() => session.play());
+  const element = GeneratedAudio.instances[0];
+  await action(() => session.pause());
+  if (attempt === 'earlier resume') {
+    element.play.mockImplementationOnce(() => new Promise<void>((_, reject) => { rejectOld = reject; }));
+    await action(() => session.resume());
+    await action(() => session.pause());
+  }
+  await action(() => session.resume());
+  await action(() => rejectOld({name:'AbortError'}));
+  expect(session.state).toBe('playing');
+  expect(element.onended).not.toBeNull();
+  expect(spoken).toHaveLength(0);
+});
+
 it("refuses remote-only speech services for a private local translation", async () => {
   options = { ...options, localVoicesOnly: true };
   Object.defineProperty(window.speechSynthesis, "getVoices", { configurable: true, value: () => [
