@@ -39,7 +39,7 @@ it("adds complete British and European short classics from verifiable snapshots"
       text.translations.zh?.length === text.translations.en?.length,
     );
   }
-  const untranslated = TEXT_TEMPLATES.find(text => text.id === 'classic-grimm-rapunzel-07a1c29f')!;
+  const untranslated = TEXT_TEMPLATES.find(text => text.id === 'classic-grimm-briar-rose-e5c6ad57')!;
   expect(untranslated.translations.zh).toBeUndefined();
   expect(buildBilingualText(untranslated, 'en', 'zh')?.hasKnownTranslation).toBe(false);
 });

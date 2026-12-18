@@ -145,7 +145,7 @@ it("preserves search on reset and pagination on external state updates",async()=
   expect(host.querySelector<HTMLInputElement>('input[type=search]')?.value).toBe("fox");
 });
 it("retains saved source-only stories in favourites and history even with another learning language",async()=>{
-  const cap=TEXT_TEMPLATES.find(t=>t.id==="classic-grimm-rapunzel-07a1c29f")!;
+  const cap=TEXT_TEMPLATES.find(t=>t.id==="classic-grimm-briar-rose-e5c6ad57")!;
   expect(cap.translations.zh).toBeUndefined();
   Object.assign(store.prefs,{learnLang:"zh",knownLang:"en",filterCatalogueCoverage:"catalogue"});
   store.favourites=[cap.id];store.history=[{id:cap.id,playedAt:200}];

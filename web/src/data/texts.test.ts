@@ -12,7 +12,7 @@ describe("short-text catalogue", () => {
       (text) => text.translations.zh && text.translations.en,
     );
     expect(paired).toHaveLength(mandarinBacklog.alignedMandarinWorks);
-    expect(paired).toHaveLength(16);
+    expect(paired).toHaveLength(19);
     expect(
       SUPPORTED_LANGUAGES.find((language) => language.code === "zh")?.name,
     ).toContain("Mandarin");

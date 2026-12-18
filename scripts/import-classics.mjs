@@ -1,6 +1,7 @@
 // Reproduce complete short works from pinned, source-owned public-domain editions.
 import { readFile, writeFile } from "node:fs/promises";
 import { createHash } from "node:crypto";
+import { sourceListeningGroups } from "./source-listening-groups.mjs";
 import { createRequire } from "node:module";
 const require = createRequire(new URL("../web/package.json", import.meta.url));
 const { Window } = await import(require.resolve("happy-dom"));
@@ -203,7 +204,7 @@ for (const source of sources) {
         }
         if (result.join(" ") !== content) throw new Error("Red-Cap paragraph source drift");
         return result;
-      })() : sentences(content) },
+      })() : sourceListeningGroups(id, sentences(content)) },
       translationCredits: {
         en: {
           title,

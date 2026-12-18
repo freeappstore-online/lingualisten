@@ -69,7 +69,7 @@ it("claims every current Mandarin reader clip before older legacy variants witho
   const current = new Set(paired.flatMap(template =>
     buildBilingualText(template, "en", "zh")!.sentences.flatMap(sentence =>
       planPairedPassage(sentence).parts.map(part => narrationText(part.known)))));
-  expect(current.size).toBe(164);
+  expect(current.size).toBe(316);
 
   const jobs = narrationBacklog(TEXT_TEMPLATES, "zh");
   const currentJobs = jobs.filter(job => current.has(job.text));

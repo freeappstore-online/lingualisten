@@ -1,6 +1,7 @@
 // Run on main with GitHub OIDC. No user secrets or client credentials are required.
 import { readFile, writeFile } from 'node:fs/promises';
-import { TEXT_TEMPLATES } from '../src/data/texts.ts';
+import { TEXT_TEMPLATES, buildBilingualText } from '../src/data/texts.ts';
+import { planPairedPassage } from '../src/reading/pairedPassages.ts';
 import { narrationKey } from '../src/narration/identity.ts';
 import { narrationBacklog } from '../src/narration/backlog.ts';
 import profiles from '../src/narration/profiles.json' with { type: 'json' };
@@ -61,15 +62,37 @@ for (const [language, voice] of Object.entries(profiles)) {
   await writeFile(configPath, JSON.stringify(config, null, 2) + '\n');
   const statuses = {};
   const priorities = {};
+  const submitted = new Map();
   const expectedPriority = new Map(jobs.map(job => [job.key, job.priority]));
   for (let i = 0; i < jobs.length; i += 250) {
-    for (const job of (await call(`/sets/${encodeURIComponent(set.id)}/jobs`, { jobs: jobs.slice(i, i + 250) })).jobs) {
+    const batch = jobs.slice(i, i + 250);
+    const returned = (await call(`/sets/${encodeURIComponent(set.id)}/jobs`, { jobs: batch })).jobs;
+    const returnedKeys = new Set(returned.map(job => job.key));
+    if (returned.length !== batch.length || returnedKeys.size !== batch.length || batch.some(job => !returnedKeys.has(job.key))) {
+      throw new Error(`Incomplete narration submission receipt for ${language} batch ${i}`);
+    }
+    for (const job of returned) {
+      submitted.set(job.key, job.status);
       if (job.priority !== expectedPriority.get(job.key)) throw new Error(`Generation API did not retain the requested priority for ${language}/${job.key}`);
       statuses[job.status] = (statuses[job.status] ?? 0) + 1;
       priorities[job.priority] = (priorities[job.priority] ?? 0) + 1;
     }
   }
-  summary.push({ language, setId: set.id, clips: jobs.length, prioritized: jobs.filter(j => j.priority > 0).length, statuses, priorities });
+  const pairedWorks = [];
+  if (language === 'en' || language === 'zh') for (const work of TEXT_TEMPLATES) {
+    const reader = buildBilingualText(work, 'en', 'zh');
+    if (!reader?.hasKnownTranslation) continue;
+    const keys = new Set(await Promise.all(reader.sentences.flatMap(sentence => planPairedPassage(sentence).parts)
+      .map(part => narrationKey(language === 'en' ? part.learn : part.known))));
+    const receiptStatuses = {};
+    for (const key of keys) {
+      const status = submitted.get(key);
+      if (!status) throw new Error(`Missing default-reader narration receipt: ${work.id}/${language}/${key}`);
+      receiptStatuses[status] = (receiptStatuses[status] ?? 0) + 1;
+    }
+    pairedWorks.push({ id: work.id, title: work.title, defaultClips: keys.size, statuses: receiptStatuses });
+  }
+  summary.push({ language, setId: set.id, clips: jobs.length, prioritized: jobs.filter(j => j.priority > 0).length, statuses, priorities, pairedWorks });
 }
 console.log(JSON.stringify(summary, null, 2));
 if (process.env.GITHUB_STEP_SUMMARY) await writeFile(process.env.GITHUB_STEP_SUMMARY, `## LinguaListen short-text narration\n\n\`\`\`json\n${JSON.stringify(summary, null, 2)}\n\`\`\`\n\nRegistration queues public text. Audio is available only after contributors generate and the platform accepts it. German uses device speech because the model catalogue has no German voice.\n`);
