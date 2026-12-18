@@ -25,7 +25,8 @@ it("puts aligned Mandarin ahead of Chinese-only source editions and deduplicates
     { text: "Shared.", priority: 900 },
   ]);
 });
-import type { TextTemplate } from "../data/texts";
+import { buildBilingualText, TEXT_TEMPLATES, type TextTemplate } from "../data/texts";
+import { planPairedPassage } from "../reading/pairedPassages";
 import { narrationBacklog } from "./backlog";
 import { splitVoicedPassage } from "../reading/passageChunks";
 import { narrationText } from "./identity";
@@ -57,7 +58,36 @@ it("keeps newly split Mandarin jobs inside the generation API's priority range",
   const template: TextTemplate = { id: "long-paired", title: "Long", author: "Test", category: "story", translations: { en: ["Aligned source."], zh: [text] } };
   const jobs = narrationBacklog([template], "zh");
   expect(jobs.length).toBeGreaterThan(1);
-  expect(jobs.every((job) => job.priority === 1000)).toBe(true);
+  expect(jobs.every((job) => job.priority >= 0 && job.priority <= 1000)).toBe(true);
+  expect(jobs).toContainEqual({ text, priority: 1000 });
+  expect(jobs).toContainEqual({ text: "这是一段需要分成短句的中文。", priority: 999 });
+});
+
+it("claims every current Mandarin reader clip before older legacy variants without losing source identities", () => {
+  const paired = TEXT_TEMPLATES.filter(template =>
+    template.translations.en?.length && template.translations.en.length === template.translations.zh?.length);
+  const current = new Set(paired.flatMap(template =>
+    buildBilingualText(template, "en", "zh")!.sentences.flatMap(sentence =>
+      planPairedPassage(sentence).parts.map(part => narrationText(part.known)))));
+  expect(current.size).toBe(164);
+
+  const jobs = narrationBacklog(TEXT_TEMPLATES, "zh");
+  const currentJobs = jobs.filter(job => current.has(job.text));
+  const legacyJobs = jobs.filter(job => !current.has(job.text));
+  expect(currentJobs).toHaveLength(current.size);
+  expect(currentJobs.every(job => job.priority === 1000)).toBe(true);
+  expect(legacyJobs.length).toBeGreaterThan(0);
+  expect(legacyJobs.every(job => job.priority < 1000)).toBe(true);
+  for (const template of paired) {
+    for (const source of template.translations.zh!) {
+      const text = narrationText(source);
+      expect(jobs).toContainEqual({ text, priority: current.has(text) ? 1000 : 999 });
+    }
+  }
+
+  const queued = jobs.map(job => ({ ...job, createdAt: current.has(job.text) ? 2 : 1 }));
+  queued.sort((a, b) => b.priority - a.priority || a.createdAt - b.createdAt);
+  expect(new Set(queued.slice(0, current.size).map(job => job.text))).toEqual(current);
 });
 
 it("promotes aligned English–Mandarin clips without duplicating existing recordings", () => {

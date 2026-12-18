@@ -24,11 +24,14 @@ export function narrationBacklog(templates: TextTemplate[], language: string) {
         : paired && language === "en"
           ? PAIRED_ENGLISH_PRIORITY
           : 0;
+    // Reserve Mandarin's highest tier for clips the default paired reader uses.
+    // Older source/alternate identities must not win age ties against them.
+    const fallbackPriority = paired && language === "zh" ? priority - 1 : priority;
     // Use the reader's exact source-bound metadata and default audio plan.
     // Original identities below remain reusable for monolingual reading.
     if (paired && (language === "en" || language === "zh")) {
       buildBilingualText(template, "en", "zh")!.sentences.forEach(sentence => {
-        if (!sentence.alignedParts) return;
+        if (!sentence.alignedParts && language !== "zh") return;
         const planned = planPairedPassage(sentence);
         for (const part of planned.parts) {
           const text = narrationText(language === "en" ? part.learn : part.known);
@@ -38,13 +41,15 @@ export function narrationBacklog(templates: TextTemplate[], language: string) {
     }
     for (const passage of passages) {
       const text = narrationText(passage);
-      if (text) clips.set(text, Math.max(clips.get(text) ?? 0, priority));
+      if (text) clips.set(text, Math.max(clips.get(text) ?? 0, fallbackPriority));
       const chunks = splitVoicedPassage(passage);
-      // Retain legacy recording identities; default-size chunks are reusable by
-      // everyone and take precedence over long legacy jobs within their tier.
+      // Retain sentence recording identities for source reading. Paired Mandarin
+      // variants share the lower tier unless the exact default plan promoted them.
       for (const chunk of chunks) {
         const normalized = narrationText(chunk);
-        const chunkPriority = Math.min(1000, priority + Number(chunks.length > 1));
+        const chunkPriority = paired && language === "zh"
+          ? fallbackPriority
+          : Math.min(1000, priority + Number(chunks.length > 1));
         clips.set(normalized, Math.max(clips.get(normalized) ?? 0, chunkPriority));
       }
     }
@@ -53,7 +58,7 @@ export function narrationBacklog(templates: TextTemplate[], language: string) {
     for (const passage of sourceReadingPassages(passages, language, template.category)) {
       for (const chunk of splitVoicedPassage(passage)) {
         const text = narrationText(chunk);
-        if (text) clips.set(text, Math.max(clips.get(text) ?? 0, priority));
+        if (text) clips.set(text, Math.max(clips.get(text) ?? 0, fallbackPriority));
       }
     }
   }
