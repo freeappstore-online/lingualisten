@@ -1,6 +1,7 @@
 """Source-reference multilingual alignment. Diagnostics only; never audio certification."""
 import hashlib,json,pathlib,re,subprocess,urllib.request,wave
 import jieba, numpy as np, torch,torchaudio,uroman
+from pypinyin import lazy_pinyin
 from torchaudio.pipelines import MMS_FA
 out=pathlib.Path('word-alignment-results');out.mkdir(exist_ok=True)
 rows=json.load(open('scripts/audio-alignment/fox-recordings.json'))
@@ -16,7 +17,7 @@ for i,row in enumerate(rows):
     waveform=torch.from_numpy(np.frombuffer(pcm,dtype='<f4').copy()).unsqueeze(0)
     words=[]
     for word,start,end in jieba.tokenize(text):
-        normalized=re.sub('[^a-z\x27]','',roman.romanize_string(word,lcode='cmn').lower())
+        normalized=re.sub('[^a-z\x27]','', ''.join(lazy_pinyin(word)).lower())
         if normalized:words.append({'text':word,'from':len(text[:start].encode('utf-16-le'))//2,'to':len(text[:end].encode('utf-16-le'))//2,'normalized':normalized})
     with torch.inference_mode(): emission,_=model(waveform)
     spans=aligner(emission[0],tokenizer([w['normalized'] for w in words]))
@@ -27,7 +28,7 @@ for i,row in enumerate(rows):
         weight=sum(t.end-t.start for t in tokens)
         score=sum(t.score*(t.end-t.start) for t in tokens)/weight
         measured.append({**word,'start':tokens[0].start*ratio,'end':tokens[-1].end*ratio,'score':score,'minTokenScore':min(t.score for t in tokens)})
-    report={'language':row['lang'],'text':text,'artifact':artifact,'duration':waveform.shape[1]/16000,'method':'MMS_FA CTC source-reference alignment + uroman1.3.1/jieba0.42.1','modelLicense':'CC-BY-NC4.0 (research diagnostics)','words':measured,'minimumWordScore':min(w['score'] for w in measured),'meanWordScore':sum(w['score'] for w in measured)/len(measured)}
+    report={'language':row['lang'],'text':text,'artifact':artifact,'duration':waveform.shape[1]/16000,'method':'MMS_FA CTC source-reference alignment + pypinyin0.53.0/jieba0.42.1','modelLicense':'CC-BY-NC4.0 (research diagnostics)','words':measured,'minimumWordScore':min(w['score'] for w in measured),'meanWordScore':sum(w['score'] for w in measured)/len(measured)}
     results.append(report)
     (out/'alignment.json').write_text(json.dumps(results,ensure_ascii=False,indent=2))
     print(json.dumps({'index':i,'words':len(measured),'minScore':report['minimumWordScore'],'meanScore':report['meanWordScore']},ensure_ascii=False),flush=True)
