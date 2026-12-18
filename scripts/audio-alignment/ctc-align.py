@@ -28,7 +28,10 @@ for i,row in enumerate(rows):
         weight=sum(t.end-t.start for t in tokens)
         score=sum(t.score*(t.end-t.start) for t in tokens)/weight
         measured.append({**word,'start':tokens[0].start*ratio,'end':tokens[-1].end*ratio,'score':score,'minTokenScore':min(t.score for t in tokens)})
-    report={'language':row['lang'],'text':text,'artifact':artifact,'duration':waveform.shape[1]/16000,'method':'MMS_FA CTC source-reference alignment + pypinyin0.53.0/jieba0.42.1','modelLicense':'CC-BY-NC4.0 (research diagnostics)','words':measured,'minimumWordScore':min(w['score'] for w in measured),'meanWordScore':sum(w['score'] for w in measured)/len(measured)}
+    control_spans=aligner(emission[0],tokenizer(['music']*len(words)))
+    control_scores=[sum(t.score*(t.end-t.start) for t in spans)/sum(t.end-t.start for t in spans) for spans in control_spans]
+    control_mean=sum(control_scores)/len(control_scores)
+    report={'negativeControlMeanScore':control_mean,'language':row['lang'],'text':text,'artifact':artifact,'duration':waveform.shape[1]/16000,'method':'MMS_FA CTC source-reference alignment + pypinyin0.53.0/jieba0.42.1','modelLicense':'CC-BY-NC4.0 (research diagnostics)','words':measured,'minimumWordScore':min(w['score'] for w in measured),'meanWordScore':sum(w['score'] for w in measured)/len(measured)}
     results.append(report)
     (out/'alignment.json').write_text(json.dumps(results,ensure_ascii=False,indent=2))
     print(json.dumps({'index':i,'words':len(measured),'minScore':report['minimumWordScore'],'meanScore':report['meanWordScore']},ensure_ascii=False),flush=True)
