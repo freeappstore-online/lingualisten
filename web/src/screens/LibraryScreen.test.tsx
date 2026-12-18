@@ -196,14 +196,14 @@ it("recovers saved contradictions and search changes without discarding the type
   Object.assign(store.prefs,{filterAuthor:'Brothers Grimm',filterType:'poem',filterCatalogueCoverage:'bilingual',learnLang:'zh',knownLang:'en'});
   await act(async()=>root.render(<LibraryScreen onSelect={vi.fn()}/>));
   expect(store.prefs.filterAuthor).toBe('Brothers Grimm');
-  expect(store.prefs.filterType).toBe('all');
+  expect(store.prefs.filterType).toBe('poem');
   expect(storyButtons().length).toBeGreaterThan(0);
   expect(host.textContent).toContain('Adjusted Type');
   await act(async()=>root.render(<LibraryScreen onSelect={vi.fn()} state={{query:'The Road Not Taken',limit:24}} onState={vi.fn()}/>));
   expect(host.querySelector<HTMLInputElement>('input[type=search]')!.value).toBe('The Road Not Taken');
   expect(storyButtons()).toHaveLength(1);
-  expect(store.prefs.filterAuthor).toBe('all');
-  expect(store.prefs.filterCatalogueCoverage).toBe('catalogue');
+  expect(store.prefs.filterAuthor).toBe('Brothers Grimm');
+  expect(store.prefs.filterCatalogueCoverage).toBe('bilingual');
   await act(async()=>root.render(<LibraryScreen onSelect={vi.fn()} state={{query:'no-such-book-xyz',limit:24}} onState={vi.fn()}/>));
   expect(storyButtons()).toHaveLength(0);
   expect(host.querySelector<HTMLInputElement>('input[type=search]')!.value).toBe('no-such-book-xyz');
@@ -217,6 +217,8 @@ it("recovers a nonempty saved collection and disables unavailable language cover
   const coverage=host.querySelector<HTMLSelectElement>('select[aria-label="Catalogue view"]')!;
   expect(coverage.querySelector<HTMLOptionElement>('option[value="bilingual"]')!.disabled).toBe(true);
   expect(coverage.querySelector<HTMLOptionElement>('option[value="catalogue"]')!.disabled).toBe(false);
+  expect(store.prefs.filterAuthor).toBe('Brothers Grimm');
+  expect(store.prefs.filterCatalogueCoverage).toBe('bilingual');
   await select('Catalogue view','bilingual');
   expect(storyButtons()).toHaveLength(1);
 });

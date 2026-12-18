@@ -25,6 +25,18 @@ export function filterContext(texts: TextTemplate[], learn: string, known: strin
       coverage:['catalogue',...(text.translations[learn]?['all']:[]),...(hasTranslationPair(text,learn,known)?['bilingual']:[])]}};
   });
 }
+/** Discard removed option values, never choices merely hidden by a search or collection. */
+export function normalizeSavedFilters(rows: FilterRow[], filters: LibraryFilterValues): LibraryFilterValues {
+  const next = { ...filters };
+  const fixed: Partial<Record<LibraryFilterKey, string[]>> = {
+    coverage: ['catalogue', 'all', 'bilingual'], length: ['all', 'tiny', 'brief'],
+  };
+  for (const key of keys) {
+    const allowed = fixed[key] ?? [DEFAULT_LIBRARY_FILTERS[key], ...rows.flatMap(row => row.values[key])];
+    if (!allowed.includes(next[key])) next[key] = DEFAULT_LIBRARY_FILTERS[key];
+  }
+  return next;
+}
 export function matchesLibraryFilters(row: FilterRow, filters: LibraryFilterValues): boolean {
   return keys.every(key => filters[key] === DEFAULT_LIBRARY_FILTERS[key] || row.values[key].includes(filters[key]));
 }

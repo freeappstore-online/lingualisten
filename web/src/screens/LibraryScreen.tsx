@@ -29,7 +29,7 @@ export const CATEGORY_LABELS: Record<TextCategory, string> = {
   fable: "Fable",
   proverb: "Proverbs",
 };
-import { filterContext, filterCount, recoverFilters, matchesLibraryFilters, FILTER_NAMES, readingLanguage as chooseReadingLanguage, textLength, hasTranslationPair } from "../data/libraryFiltering";
+import { filterContext, filterCount, recoverFilters, normalizeSavedFilters, matchesLibraryFilters, FILTER_NAMES, readingLanguage as chooseReadingLanguage, textLength, hasTranslationPair } from "../data/libraryFiltering";
 const PAGE_SIZE = 24;
 export function LibraryScreen({
   onSelect,
@@ -140,15 +140,19 @@ export function LibraryScreen({
     return selected;
   }, [available, collection, collections.favourites, collections.history]);
   const context = useMemo(() => filterContext(collectionTexts, learnLang, knownLang, query), [collectionTexts,learnLang,knownLang,query]);
-  const filters = recoverFilters(context,savedFilters);
+  const catalogueContext = useMemo(() => filterContext(available, learnLang, knownLang, ''), [available, learnLang, knownLang]);
+  const rememberedFilters = normalizeSavedFilters(catalogueContext, savedFilters);
+  const filters = recoverFilters(context,rememberedFilters);
   const {author,label,origin,type:category,coverage,length} = filters;
   useEffect(() => {
-    const adjusted = (Object.keys(DEFAULT_LIBRARY_FILTERS) as LibraryFilterKey[]).filter(key=>savedFilters[key]!==filters[key]);
-    if (adjusted.length) {
-      saveFilters(filters);
-      setAdjustment(`Adjusted ${adjusted.map(key=>FILTER_NAMES[key]).join(", ")} to keep matching texts available. Your search was kept.`);
-    }
-  }, [savedCategory,savedCoverage,savedLength,savedAuthor,savedLabel,savedOrigin,context]);
+    // Only removed catalogue options are discarded. Recovery for a temporary
+    // search, language pair or collection must not overwrite the user's choices.
+    saveFilters(rememberedFilters);
+    const adjusted = (Object.keys(DEFAULT_LIBRARY_FILTERS) as LibraryFilterKey[]).filter(key=>rememberedFilters[key]!==filters[key]);
+    setAdjustment(adjusted.length
+      ? `Adjusted ${adjusted.map(key=>FILTER_NAMES[key]).join(", ")} for this view to keep matching texts available. Your saved filters are kept and will apply again when they match.`
+      : '');
+  }, [savedCategory,savedCoverage,savedLength,savedAuthor,savedLabel,savedOrigin,context,catalogueContext]);
   const readingLanguage = (text: TextTemplate) => chooseReadingLanguage(text,learnLang,knownLang);
   const texts = useMemo(
     () => {
