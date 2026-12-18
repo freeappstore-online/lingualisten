@@ -10,10 +10,15 @@ const mock = vi.hoisted(() => ({
   translate: vi.fn(),
   action: vi.fn(),
   split: vi.fn(),
+  expose: vi.fn(),
+  enabled: vi.fn(),
+  close: vi.fn(),
+  workerList: vi.fn(),
 }));
 vi.mock("@freeappstore/sdk/local-tasks", () => ({
   createLocalTasks: () => mock,
   splitSentences: mock.split,
+  exposeLocalTaskQueue: mock.expose,
 }));
 let host: HTMLDivElement;
 let root: Root;
@@ -31,6 +36,17 @@ const task = {
 beforeEach(() => {
   vi.stubGlobal("IS_REACT_ACT_ENVIRONMENT", true);
   mock.available = false;
+  mock.enabled.mockReset();
+  mock.close.mockReset();
+  mock.workerList.mockReset().mockResolvedValue([]);
+  mock.expose.mockReset().mockReturnValue({
+    available: true,
+    list: mock.workerList,
+    translate: mock.translate,
+    action: mock.action,
+    setEnabled: mock.enabled,
+    close: mock.close,
+  });
   mock.list.mockReset().mockResolvedValue([]);
   mock.translate.mockReset().mockResolvedValue(task);
   mock.action.mockReset().mockResolvedValue(task);
@@ -54,13 +70,34 @@ async function click(label: string) {
   expect(button).toBeDefined();
   await act(async () => button!.click());
 }
-it("explains desktop setup without querying tasks from a browser", async () => {
+it("opens a local queue with the bridge disabled until explicit connection", async () => {
   await render();
-  expect(host.textContent).toContain(
-    "Open LinguaListen in FreeAppStore Desktop",
+  expect(host.textContent).toContain("Connect a local CLI worker");
+  expect(mock.expose).toHaveBeenCalledWith(
+    expect.objectContaining({ appId: "lingualisten", enabled: false }),
   );
-  expect(host.querySelector("form")).toBeNull();
+  expect(mock.enabled).not.toHaveBeenCalled();
   expect(mock.list).not.toHaveBeenCalled();
+  await click("Connect CLI worker");
+  expect(mock.enabled).toHaveBeenCalledWith(true);
+  await act(async () => mock.expose.mock.calls[0][0].onStatus("connected"));
+  expect(host.textContent).toContain("CLI worker connection: connected");
+  await click("Disconnect CLI worker");
+  expect(mock.enabled).toHaveBeenLastCalledWith(false);
+});
+it("prefers the native desktop queue without exposing a second worker bridge", async () => {
+  mock.available = true;
+  await render();
+  expect(mock.expose).not.toHaveBeenCalled();
+  expect(host.textContent).not.toContain("Connect a local CLI worker");
+});
+it("explains a refused bridge and closes the worker when leaving", async () => {
+  await render();
+  await click("Connect CLI worker");
+  await act(async () => mock.expose.mock.calls[0][0].onStatus("rejected"));
+  expect(host.textContent).toContain("The desktop bridge refused this app");
+  await act(async () => root.render(null));
+  expect(mock.close).toHaveBeenCalledOnce();
 });
 it("queues source sentences with explicit language choices and shows the returned task", async () => {
   mock.available = true;
@@ -113,4 +150,32 @@ it("surfaces a model/permission failure and leaves the story editable", async ()
     "Allow LinguaListen in desktop Home.",
   );
   expect(host.querySelector("textarea")).not.toBeNull();
+});
+
+it("keeps a prior CLI queue accessible after a native desktop upgrade without auto-connecting", async () => {
+  mock.available = true;
+  mock.workerList.mockResolvedValue([task]);
+  await render();
+  const selector = host.querySelector("select")!;
+  await act(async () => {
+    selector.value = "cli";
+    selector.dispatchEvent(new Event("change", { bubbles: true }));
+  });
+  expect(mock.expose).toHaveBeenCalledWith(
+    expect.objectContaining({ enabled: false }),
+  );
+  expect(mock.enabled).not.toHaveBeenCalled();
+  expect(host.textContent).toContain("paused · 1 / 2 sentences");
+  await act(async () => {
+    selector.value = "native";
+    selector.dispatchEvent(new Event("change", { bubbles: true }));
+  });
+  expect(mock.close).toHaveBeenCalledOnce();
+  expect(host.textContent).not.toContain("paused · 1 / 2 sentences");
+  await act(async () => {
+    selector.value = "cli";
+    selector.dispatchEvent(new Event("change", { bubbles: true }));
+  });
+  expect(host.textContent).toContain("paused · 1 / 2 sentences");
+  expect(mock.enabled).not.toHaveBeenCalled();
 });

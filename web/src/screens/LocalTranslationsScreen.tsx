@@ -1,6 +1,7 @@
 import { lazy, Suspense, useEffect, useMemo, useRef, useState } from "react";
 import {
   createLocalTasks,
+  exposeLocalTaskQueue,
   splitSentences,
   type LocalTask,
 } from "@freeappstore/sdk/local-tasks";
@@ -26,7 +27,40 @@ const languageName = (code: string) =>
   SUPPORTED_LANGUAGES.find((language) => language.code === code)?.name ?? code;
 
 export function LocalTranslationsScreen() {
-  const client = useMemo(() => createLocalTasks(), []);
+  const nativeClient = useMemo(() => createLocalTasks(), []);
+  const [client, setClient] = useState(nativeClient);
+  const [mode, setMode] = useState<"native" | "cli">(
+    nativeClient.available ? "native" : "cli",
+  );
+  const useNative = mode === "native" && nativeClient.available;
+  const workerQueue = useRef<
+    ReturnType<typeof exposeLocalTaskQueue> | undefined
+  >(undefined);
+  const [connection, setConnection] = useState("off");
+  const [workerEnabled, setWorkerEnabled] = useState(false);
+  const [model, setModel] = useState("");
+  const validModel = /^[A-Za-z0-9][A-Za-z0-9._:/-]{0,127}$/.test(model);
+  const workerCommand = `fas local-ai run --app lingualisten --provider ollama --endpoint http://127.0.0.1:11434 --model ${validModel ? model : "MODEL"}`;
+
+  useEffect(() => {
+    setWorkerEnabled(false);
+    setConnection("off");
+    if (useNative) {
+      setClient(nativeClient);
+      return;
+    }
+    const queue = exposeLocalTaskQueue({
+      appId: "lingualisten",
+      enabled: false,
+      onStatus: setConnection,
+    });
+    workerQueue.current = queue;
+    setClient(queue);
+    return () => {
+      workerQueue.current = undefined;
+      queue.close();
+    };
+  }, [nativeClient, useNative]);
   const [tasks, setTasks] = useState<LocalTask[]>([]);
   const [text, setText] = useState("");
   const [source, setSource] = useState("en");
@@ -45,18 +79,19 @@ export function LocalTranslationsScreen() {
   useEffect(() => {
     live.current = true;
     if (!client.available) return;
+    let active = true;
     let loading = false;
     const refresh = async () => {
       if (loading || document.visibilityState === "hidden") return;
       loading = true;
       try {
         const result = await client.list();
-        if (live.current) {
+        if (active && live.current) {
           setTasks(result);
           setQueueError("");
         }
       } catch (cause) {
-        if (live.current)
+        if (active && live.current)
           setQueueError(
             cause instanceof Error
               ? cause.message
@@ -70,6 +105,7 @@ export function LocalTranslationsScreen() {
     const timer = window.setInterval(refresh, 3000);
     document.addEventListener("visibilitychange", refresh);
     return () => {
+      active = false;
       live.current = false;
       clearInterval(timer);
       document.removeEventListener("visibilitychange", refresh);
@@ -162,37 +198,118 @@ export function LocalTranslationsScreen() {
         Results are machine generated; check their meaning before relying on
         them.
       </p>
-      {!client.available ? (
-        <section className="rounded-xl border border-line bg-panel p-4">
-          <h2 className="font-semibold">
-            Open LinguaListen in FreeAppStore Desktop
-          </h2>
-          <p className="mt-2 text-sm">
-            Install and run a local model with Ollama or a compatible local
-            server, then configure Local AI in the desktop Home screen and allow
-            LinguaListen. This feature requires a desktop version with Local AI
-            support.
-          </p>
-          <p className="mt-2 text-sm text-muted">
-            Phone and browser tabs cannot submit tasks yet. Tasks and
-            translations stay on the computer that runs them.
-          </p>
-          <a
-            className="mt-3 inline-block min-h-11 py-2 text-accent underline"
-            href="https://freeappstore.online/download"
+      {nativeClient.available && (
+        <label className="flex flex-col gap-2 text-sm">
+          Task queue
+          <select
+            className={field}
+            value={mode}
+            disabled={busy}
+            onChange={(event) => {
+              setTasks([]);
+              setSelected(undefined);
+              setReading(undefined);
+              setError("");
+              setQueueError("");
+              setMode(event.target.value as "native" | "cli");
+            }}
           >
-            Get FreeAppStore Desktop
-          </a>
+            <option value="native">Integrated desktop queue</option>
+            <option value="cli">CLI worker queue on this app profile</option>
+          </select>
+          <span className="text-muted">
+            Queues are separate. Choose CLI worker queue to recover tasks
+            submitted before a desktop update. Switching queues never deletes
+            tasks or automatically connects a worker.
+          </span>
+        </label>
+      )}
+      {!useNative && (
+        <section className="flex flex-col gap-3 rounded-xl border border-line bg-panel p-4">
+          <h2 className="font-semibold">Connect a local CLI worker</h2>
+          <p className="text-sm">
+            Keep FreeAppStore Desktop running on this computer and allow
+            LinguaListen in its local AI bridge. Use an installed Ollama model
+            and the fas CLI worker to process this queue. The worker connects
+            through the existing desktop bridge; no new desktop installer is
+            needed.
+          </p>
+          <label className="flex flex-col gap-2 text-sm">
+            Installed Ollama model for the command
+            <input
+              className={field}
+              value={model}
+              onChange={(event) => setModel(event.target.value)}
+              placeholder="Enter the name of your installed local model"
+              autoCapitalize="none"
+              autoCorrect="off"
+              spellCheck={false}
+            />
+          </label>
+          {model && !validModel && (
+            <p className="text-sm text-danger">
+              Use the exact installed model name with letters, numbers, dots,
+              colons, slashes, underscores or hyphens.
+            </p>
+          )}
+          <p className="text-sm">
+            Install or update the fas CLI with npm install -g
+            @freeappstore/cli@latest, then run this command in a terminal.
+            Replace MODEL with your installed model name.
+          </p>
+          <pre className="overflow-x-auto whitespace-pre-wrap break-words rounded-lg bg-paper p-3 text-sm">
+            {workerCommand}
+          </pre>
+          <button
+            className={button}
+            disabled={!workerQueue.current}
+            onClick={() => {
+              const enabled = !workerEnabled;
+              workerQueue.current?.setEnabled(enabled);
+              setWorkerEnabled(enabled);
+            }}
+          >
+            {workerEnabled ? "Disconnect CLI worker" : "Connect CLI worker"}
+          </button>
+          <p role="status" className="text-sm">
+            CLI worker connection: {connection}
+          </p>
+          {connection === "rejected" && (
+            <p className="text-sm text-danger">
+              The desktop bridge refused this app. Allow LinguaListen in desktop
+              Home, then disconnect and connect again.
+            </p>
+          )}
+          <p className="text-sm text-muted">
+            Connection is off until you choose Connect. You can queue tasks
+            while disconnected. The queue is saved in this app on this device.
+            After claiming a task, the CLI worker can continue while the app is
+            closed and holds its result until you reopen this app and connect
+            again. Pause or cancel is checked when the worker next exchanges
+            progress while connected; current inference may finish; stale
+            results are rejected when you reconnect.
+          </p>
+          <p className="text-sm text-muted">
+            This connects apps on the same computer. Phone-to-computer handoff
+            is not supported. Keep the worker terminal running; sleep or
+            quitting the worker suspends inference. Turning off the connection
+            stops new handoffs, but does not stop work already claimed.
+          </p>
         </section>
+      )}
+      {!client.available ? (
+        <p role="status">Opening the local task queue…</p>
       ) : (
         <>
-          <p className="rounded-xl border border-line bg-panel p-4 text-sm">
-            Enable Local AI in desktop Home, select your installed model and
-            allow LinguaListen. The desktop keeps the queue when this app
-            closes. Quit or sleep pauses work; reopen the desktop to continue.
-            Results stay private on this computer. Export a file to keep a
-            separate copy.
-          </p>
+          {useNative && (
+            <p className="rounded-xl border border-line bg-panel p-4 text-sm">
+              Enable Local AI in desktop Home, select your installed model and
+              allow LinguaListen. The desktop keeps the queue when this app
+              closes. Quit or sleep pauses work; reopen the desktop to continue.
+              Results stay private on this computer. Export a file to keep a
+              separate copy.
+            </p>
+          )}
           <form
             className="flex flex-col gap-4"
             onSubmit={(event) => {
