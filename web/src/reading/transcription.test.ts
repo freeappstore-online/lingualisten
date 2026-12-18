@@ -16,4 +16,5 @@ it('does not substitute another language for an unsupported transcription',async
 
 it('pronounces title-cased story animals rather than spelling them as initials',async()=>{
  expect(await transcribePassage('Fox','en')).toBe(await transcribePassage('fox','en'));
+ expect(await transcribePassage('A FAMISHED FOX saw grapes.','en')).toBe(await transcribePassage('A famished fox saw grapes.','en'));
 });

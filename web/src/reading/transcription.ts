@@ -15,7 +15,7 @@ export async function transcribePassage(text: string, language: string): Promise
   const module = await engines.get(family)!;
   module.setVoice(voice);
   // eSpeak can mistake title-cased story animals (Fox, Wolf) for initialisms.
-  const spoken = language === 'en' ? normalized.replace(/\b[A-Z][a-z]+\b/g, word=>word.toLowerCase()) : normalized;
+  const spoken = language === 'en' ? normalized.replace(/\b[A-Z]+(?:\s+[A-Z]+)+\b/g, words=>words.toLowerCase()).replace(/\b[A-Z][a-z]+\b/g, word=>word.toLowerCase()) : normalized;
   const ipa = module.textToIpa(spoken).trim();
   if (!ipa) throw new Error('No transcription produced');
   cache.set(key,ipa);
