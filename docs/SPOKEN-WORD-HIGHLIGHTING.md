@@ -47,3 +47,18 @@ reference0.238/0.219. The second recording is deliberately held: its final å¤Ÿä¸
 matches the wrong contextual pronunciation more strongly, tracked in issue55.
 This is usable measured timing for specific recording hashes, not a claim that
 every recording or every pronunciation has been certified.
+
+`align-local-corpus.py CORPUS OUTPUT` runs the same measured CTC method on an
+English native corpus manifest (`cases` with text/file/SHA256). It checks every
+input WAV hash, asserts complete source letter/number coverage, emits UTF-16 source
+positions and actual acoustic token spans, and writes incremental per-recording
+reports plus a summary. Low word/letter scores are review flags rather than an
+automatic accept/reject rule; independent spoken coverage review remains required.
+Before attaching a candidate to a published AAC, retain the WAV provenance and
+verify the encoding preserves the recording time origin/duration, then bind the
+metadata to the final accepted artifact hash.
+
+A clean Mac Intel research environment uses Python3.11, torch2.2.2,
+torchaudio2.2.2, numpy1.26.4, certifi and an installed ffmpeg. The Ubuntu manual
+workflow uses torch/torchaudio2.8 and reproduced the Mandarin timestamps exactly.
+Neither environment is an application runtime dependency.
