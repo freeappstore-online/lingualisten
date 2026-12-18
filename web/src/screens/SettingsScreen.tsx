@@ -106,6 +106,14 @@ export function SettingsScreen({
           </p>
         )}
       </section>
+      <details className="mb-4 rounded-xl border border-line bg-panel px-4 text-sm">
+        <summary className="min-h-11 cursor-pointer py-3 font-semibold">Listening help</summary>
+        <div className="flex flex-col gap-3 pb-4 text-muted">
+          <p>Tap Play to listen through a story, or tap a passage to hear it again.</p>
+          <p>Recorded stories can play with the screen locked. Stories using a device voice need the screen open. Recordings are downloaded automatically when available.</p>
+          <p>You can change each language’s speed, voice and pauses above. Optional semicolon pauses use complete clauses; sentences are never cut to meet a length limit.</p>
+        </div>
+      </details>
     </ProfilePage>
   );
 }

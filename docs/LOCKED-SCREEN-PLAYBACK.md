@@ -6,7 +6,8 @@ For a public story, keep the screen open while the reader automatically prepares
 its complete recording. The app checks the exact chosen language order,
 passage limits, role speeds and pauses, fetches and decodes every required
 accepted recording, and prepares one continuous local WAV. Only then does it
-say the entire story is prepared. Tap Play, then lock the screen. The audio
+use it automatically the next time Play starts. Preparation stays invisible
+in the reading experience. The audio
 element plays that one resource to the end; it does not require JavaScript to
 start a new clip between passages. Play/pause/stop and on-screen passage tracking
 continue to use the same session controls. Changing the reading plan invalidates
@@ -97,15 +98,16 @@ not establish that the normal user flow selected that file.
 The reader automatically prepares the complete native recording when every
 planned clip is available. Primary Play remains usable while recordings are
 loading, preparation is running, or preparation failed: it starts ordinary
-passage playback, with an explicit screen-open status beside the bottom player.
+passage playback. Preparation and recording diagnostics stay out of the reader;
+optional Listening help in Settings explains device speech and screen locking.
 When the complete file is already ready at the tap, Play selects that file and
 starts native audio synchronously before any await. The first ordinary passage
 also starts synchronously, preserving iPhone gesture activation.
 
 Finishing preparation never stops or silently switches an ongoing passage
-session. If it finishes during foreground listening, the player says to stop
-and play again before locking; only that next explicit start selects the complete
-file. Failed preparation has a retry action; cancellation and plan changes
+session. If it finishes during foreground listening, the next explicit start
+selects the complete file. Failed preparation retries quietly when the idle
+reader regains focus, becomes visible or returns online; cancellation and plan changes
 cannot publish stale/partial tracks. The previous requirement to wait for an
 entire WAV before any primary Play was a regression, especially on long stories,
 and has been removed.
@@ -126,8 +128,8 @@ Reference comparison:
   A complete story then needs no JavaScript to advance clips while locked.
 
 This does not create recordings from speechSynthesis. Stories missing accepted
-recordings remain unavailable for locked-screen playback and are explained as
-such. The locally listed iPhone 15 Pro was still unavailable to `devicectl` on
+recordings remain unavailable for locked-screen playback; optional Settings
+help explains the limitation. The locally listed iPhone 15 Pro was still unavailable to `devicectl` on
 2026-12-18; physical iPhone lock/unlock verification remains blocked, not passed.
 Hook tests exercise automatic preparation, stale completion rejection, retry
 failure behavior and direct one-resource playback. The UI regressions check that missing recordings, active preparation and
@@ -137,12 +139,12 @@ interrupt foreground listening; the next start selects the prepared file. These 
 
 References inspected: Books e7c26b2 and Sayback c8c52ab. No reference app files were changed.
 
-When recordings are incomplete, **Check recordings again** re-reads the public
-registration and accepted manifests without remounting the reader. Requests use
-cache revalidation, older in-flight results are aborted/ignored, and newly
-complete plans automatically begin whole-story preparation. Checking is manual;
-there is no repeating background poll. Private local translations never query
-these public manifests, including through the refresh callback.
+When recordings are incomplete, returning to an idle reader or reconnecting
+re-reads the public registration and accepted manifests without requiring a
+maintenance button. Requests use cache revalidation, older in-flight results are
+aborted/ignored, and newly complete plans quietly begin whole-story preparation.
+An active or paused listening session is never refreshed this way. There is no
+repeating background poll. Private local translations never query public manifests.
 
 Production verification on 2026-12-18 used WebKit 27.2 in a normal browser and
 with iPhone/standalone display emulation. Both fetched six real Fox recordings,
