@@ -112,6 +112,7 @@ export function PlayerScreen({
   const passageLimits = useMemo(() => ({ ...sanitizePassageLimits({maxWords:preferredWords,maxCharacters:preferredCharacters}),splitAtSemicolons }), [preferredWords,preferredCharacters,splitAtSemicolons]);
   const [pauseMs] = useSetting<number>("playbackPause");
   const [showPinyin] = useSetting<boolean>("showPinyin");
+  const [showIpa] = useSetting<boolean>("showIpa");
   const learnTypography = useReadingTypography(learnLang);
   const knownTypography = useReadingTypography(knownLang);
   const { choices: voiceChoices } = useDeviceVoicePreferences();
@@ -144,9 +145,7 @@ export function PlayerScreen({
     ...chunks.known.map(known => ({ learn: "", known })),
   ]), [passageChunks]);
   const pinyinInputs = useMemo(() => passagePlans.flatMap((plan, index) => plan.blocked ? [sentences[index].learn] : plan.parts.map(part => part.learn)), [passagePlans, sentences]);
-  const knownTranscriptionInputs = useMemo(() => passagePlans.flatMap((plan, index) => plan.blocked ? [sentences[index].known] : plan.parts.map(part => part.known)), [passagePlans, sentences]);
-  const learnTranscripts = usePassageTranscription(pinyinInputs, learnLang, showPinyin);
-  const knownTranscripts = usePassageTranscription(knownTranscriptionInputs, knownLang, showPinyin && effectiveMode !== "learnOnly");
+  const learnTranscripts = usePassageTranscription(pinyinInputs, learnLang, learnLang !== (localTranslation?.knownLang ?? preferredKnown) && (learnLang === "zh" ? showPinyin : showIpa));
   const narration = useNarration(narrationInputs, learnLang, knownLang, !localTranslation);
   const wholeStoryPlan=useMemo(()=>{if(localTranslation||narration.loading)return {segments:null,error:null};try{return {segments:storySegments(passagePlans,narration.clips,learnLang,knownLang,effectiveMode,sessionLearningRate,sessionKnownRate,pauseMs),error:null};}catch(failure){return {segments:null,error:(failure as Error).message};}},[localTranslation,narration.loading,narration.clips,passagePlans,learnLang,knownLang,effectiveMode,sessionLearningRate,sessionKnownRate,pauseMs]);
   const wholeStory=usePreparedStoryAudio(wholeStoryPlan.segments);
@@ -393,7 +392,7 @@ export function PlayerScreen({
                       const chunk = part[half];
                       const active = isActive && session.activeHalf === half && session.activeChunkIndex === chunkIndex;
                       const typography = half === "learn" ? learnTypography : knownTypography;
-                      const transcript = (half === "learn" ? learnTranscripts : knownTranscripts)[chunk.normalize("NFC").trim()];
+                      const transcript = half === "learn" ? learnTranscripts[chunk.normalize("NFC").trim()] : undefined;
                       return <div key={half} className="flex min-w-0 flex-col gap-[4px] sm:gap-2">
                         <button
                           ref={el => { chunkRefs.current[`${i}:${half}:${chunkIndex}`] = el; }}

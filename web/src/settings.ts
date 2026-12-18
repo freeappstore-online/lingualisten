@@ -23,9 +23,15 @@ export const PREFERENCES: SettingDefinition[] = [
   },
   {
     key: "showPinyin",
-    label: "Show transcription",
-    description:
-      "Pinyin for Mandarin; IPA pronunciation guides for other languages.",
+    label: "Show pinyin",
+    description: "For Mandarin when it is your learning language.",
+    type: "toggle",
+    default: false,
+  },
+  {
+    key: "showIpa",
+    label: "Show IPA",
+    description: "For learning languages other than Mandarin.",
     type: "toggle",
     default: false,
   },

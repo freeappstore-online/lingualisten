@@ -60,8 +60,8 @@ const NAV: NavItem[] = [
 const ABOUT =
   `LinguaListen plays short stories, fables and small texts — one brief passage at a time ` +
   `in two languages: the one you're learning and the one you know. Tap any passage to replay ` +
-  `it, adjust speed (0.6×–1.2×) and the pause between passages. All content and progress are ` +
-  `stored on your device. Generated narration is used when available, with device voices as a fallback.`;
+  `it, adjust speed (0.6×–1.2×) and the pause between passages. Your preferences and progress are ` +
+  `saved on this device. Generated narration is used when available, with device voices as a fallback.`;
 
 // Hooks that consume Shell contexts must be rendered below Shell.
 function LanguageWarning() {
