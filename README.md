@@ -36,7 +36,7 @@ other established classical-author works remain browsable. Some complete classic
 tales exceed 3,000 words. Search by title or author, filter by type, author, label,
 origin, translation or length, and use **Show more texts** for the full selection.
 
-The three reviewed fables now have original AI-generated story illustrations in library cards and the reader (the Fox scene also accompanies the Tolstoy edition). Images are optional, bundled for offline use, and credited in Story details. See [image provenance and generation prompts](docs/STORY-ILLUSTRATIONS.md).
+Three fables have original AI-generated story illustrations in library cards and the reader (the Fox scene also accompanies the Tolstoy edition). Images are optional, bundled for offline use, and credited in Story details. See [image provenance and generation prompts](docs/STORY-ILLUSTRATIONS.md).
 
 Text, author, translator, source and license credits are available in each
 work's **Source & credits** section. The code's MIT license does not replace
@@ -73,7 +73,7 @@ texts support offline use after the service worker finishes caching; generated
 audio is fetched online, with device speech available offline when the browser
 has an installed voice.
 
-English–Mandarin is the current P1 content pair. Three priority fables now use direct-assistant Mandarin renditions with complete separate model review: **The Lion and the Mouse**, **The Fox and the Grapes** (Townsend), and **The North Wind and the Sun**. See [the complete review and exact text](docs/DIRECT-MANDARIN-FABLES-REVIEW.md). These are model-reviewed, not human-verified or guaranteed translations. The five original platform-generated works remain in their immutable manifest; two still use largely unreviewed model output. There is also one directly translated Tolstoy sample
+English–Mandarin is the current P1 content pair. Four priority fables now use direct-assistant Mandarin renditions with complete separate model review: **The Lion and the Mouse**, **The Fox and the Grapes** (Townsend), **The North Wind and the Sun**, and **The Town Mouse and the Country Mouse**. See [the first three reviews](docs/DIRECT-MANDARIN-FABLES-REVIEW.md) and [the complete Town Mouse review and text](docs/TOWN-MOUSE-MANDARIN-REVIEW.md). These are model-reviewed, not human-verified or guaranteed translations. The five original platform-generated works remain in their immutable manifest; Little Red-Cap still uses largely unreviewed model output. There is also one directly translated Tolstoy sample
 and two complete bilingual proverbs reused from the
 FAS public translation library with separate CC BY 2.0 FR source credits.
 [The translation backlog](docs/mandarin-translation-backlog.json) separately

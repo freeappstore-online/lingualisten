@@ -338,6 +338,236 @@
         "reviewStatus": "Semantically reviewed by a separate GPT-6 model agent; not independently human-reviewed.",
         "reviewDocument": "docs/DIRECT-MANDARIN-FABLES-REVIEW.md"
       }
+    },
+    "aesop-the-town-mouse-and-the-country-mouse-ca5f1d0f": {
+      "sourceSha256": "876001a6b556c7b270cd66ea49a468d7f41948f95d795003ddd66c6b10c0feb2",
+      "sourcePassages": [
+        "A COUNTRY MOUSE invited a Town Mouse, an intimate friend, to pay him a visit and partake of his country fare.",
+        "As they were on the bare plowlands, eating there wheat-stocks and roots pulled up from the hedgerow, the Town Mouse said to his friend, “You live here the life of the ants, while in my house is the horn of plenty.",
+        "I am surrounded by every luxury, and if you will come with me, as I wish you would, you shall have an ample share of my dainties.”",
+        "The Country Mouse was easily persuaded, and returned to town with his friend.",
+        "On his arrival, the Town Mouse placed before him bread, barley, beans, dried figs, honey, raisins, and, last of all, brought a dainty piece of cheese from a basket.",
+        "The Country Mouse, being much delighted at the sight of such good cheer, expressed his satisfaction in warm terms and lamented his own hard fate.",
+        "Just as they were beginning to eat, someone opened the door, and they both ran off squeaking, as fast as they could, to a hole so narrow that two could only find room in it by squeezing.",
+        "They had scarcely begun their repast again when someone else entered to take something out of a cupboard, whereupon the two Mice, more frightened than before, ran away and hid themselves.",
+        "At last the Country Mouse, almost famished, said to his friend: “Although you have prepared for me so dainty a feast, I must leave you to enjoy it by yourself.",
+        "It is surrounded by too many dangers to please me.",
+        "I prefer my bare plowlands and roots from the hedgerow, where I can live in safety, and without fear.”"
+      ],
+      "targetSha256": "b663a3fc8a74d64759e3509a599e5941d8655b3a2294d0605627dacb4c43efe6",
+      "translations": [
+        "一只乡下老鼠邀请他的好友城里老鼠来做客，一起吃些乡间的饭食。",
+        "他们待在光秃秃的耕地里，吃着麦秆和从树篱边拔来的根。城里老鼠对朋友说：“你在这里过着蚂蚁般的日子，我家却是应有尽有。",
+        "我这里样样都是奢华的享受。你要是愿意跟我走——我很希望你这么做——你也一定能分到许多美食。”",
+        "乡下老鼠很容易就被说服了，跟着朋友回到了城里。",
+        "乡下老鼠一到，城里老鼠就把面包、大麦、豆子、无花果干、蜂蜜和葡萄干摆在他面前，最后又从篮子里拿出一块美味的奶酪。",
+        "乡下老鼠看见这么丰盛的食物，非常高兴，热情地表示满意，又哀叹自己命苦。",
+        "正当他们开始吃东西时，有人打开了门。他们俩一边吱吱叫，一边拼命逃跑，钻进了一个十分狭窄的洞里；两只老鼠只有挤在一起才能容身。",
+        "他们刚又吃起来，就有另一个人进来，从柜子里取东西；于是，两只老鼠比先前更加害怕，逃开躲了起来。",
+        "最后，乡下老鼠几乎饿坏了，便对朋友说：“虽然你为我准备了这么美味的一顿大餐，我还是得离开，让你独自享用了。",
+        "这顿饭周围危险重重，我实在喜欢不起来。",
+        "我更喜欢我那光秃秃的耕地和树篱边的根；在那里，我能安全地生活，不必担惊受怕。”"
+      ],
+      "passages": {
+        "0": {
+          "sourceText": "A COUNTRY MOUSE invited a Town Mouse, an intimate friend, to pay him a visit and partake of his country fare.",
+          "targetText": "一只乡下老鼠邀请他的好友城里老鼠来做客，一起吃些乡间的饭食。",
+          "parts": [
+            {
+              "source": "A COUNTRY MOUSE invited a Town Mouse, an intimate friend, to pay him a visit and partake of his country fare.",
+              "target": "一只乡下老鼠邀请他的好友城里老鼠来做客，一起吃些乡间的饭食。"
+            }
+          ],
+          "provenance": {
+            "origin": "assistant-direct",
+            "review": "model-reviewed; not independently human-reviewed",
+            "sourceSha256": "7ff02c6b50c964b07014c3fb08c180edb26cf53e4f7b5b8ee7efb9ccfeb9d345",
+            "targetSha256": "16558d1fb7248bbd4ec66755c7bb1a38ef1d4562fcec3a16dd75a141a2f4251d"
+          }
+        },
+        "1": {
+          "sourceText": "As they were on the bare plowlands, eating there wheat-stocks and roots pulled up from the hedgerow, the Town Mouse said to his friend, “You live here the life of the ants, while in my house is the horn of plenty.",
+          "targetText": "他们待在光秃秃的耕地里，吃着麦秆和从树篱边拔来的根。城里老鼠对朋友说：“你在这里过着蚂蚁般的日子，我家却是应有尽有。",
+          "parts": [
+            {
+              "source": "As they were on the bare plowlands, eating there wheat-stocks and roots pulled up from the hedgerow,",
+              "target": "他们待在光秃秃的耕地里，吃着麦秆和从树篱边拔来的根。"
+            },
+            {
+              "source": "the Town Mouse said to his friend, “You live here the life of the ants, while in my house is the horn of plenty.",
+              "target": "城里老鼠对朋友说：“你在这里过着蚂蚁般的日子，我家却是应有尽有。"
+            }
+          ],
+          "provenance": {
+            "origin": "assistant-direct",
+            "review": "model-reviewed; not independently human-reviewed",
+            "sourceSha256": "adfa1fa3f3a95a7ec902a58c4e287820d995149fefbb7a24936fe87579b189af",
+            "targetSha256": "eee5d00899987507a89ee7aa1481726ed5728c84f0d0e03ce555a8f57e1960c8"
+          }
+        },
+        "2": {
+          "sourceText": "I am surrounded by every luxury, and if you will come with me, as I wish you would, you shall have an ample share of my dainties.”",
+          "targetText": "我这里样样都是奢华的享受。你要是愿意跟我走——我很希望你这么做——你也一定能分到许多美食。”",
+          "parts": [
+            {
+              "source": "I am surrounded by every luxury, and if you will come with me, as I wish you would, you shall have an ample share of my dainties.”",
+              "target": "我这里样样都是奢华的享受。你要是愿意跟我走——我很希望你这么做——你也一定能分到许多美食。”"
+            }
+          ],
+          "provenance": {
+            "origin": "assistant-direct",
+            "review": "model-reviewed; not independently human-reviewed",
+            "sourceSha256": "eaa51cf6bd347ec2794d4736b41fce5977c8bc54c2550cdfce4b5269654fd101",
+            "targetSha256": "9f91facded7b73c04a74d487f4b8fc5213958e632b6fcfdd36072d5228f78886"
+          }
+        },
+        "3": {
+          "sourceText": "The Country Mouse was easily persuaded, and returned to town with his friend.",
+          "targetText": "乡下老鼠很容易就被说服了，跟着朋友回到了城里。",
+          "parts": [
+            {
+              "source": "The Country Mouse was easily persuaded, and returned to town with his friend.",
+              "target": "乡下老鼠很容易就被说服了，跟着朋友回到了城里。"
+            }
+          ],
+          "provenance": {
+            "origin": "assistant-direct",
+            "review": "model-reviewed; not independently human-reviewed",
+            "sourceSha256": "06e6e7971d94e7824a362adf715462c48a634bc13ef6c1e2bb931522982ce62c",
+            "targetSha256": "ce98ac704b33381abbb17dda4542b24a89ca9fb3800bac87922ffe48d70f5b6b"
+          }
+        },
+        "4": {
+          "sourceText": "On his arrival, the Town Mouse placed before him bread, barley, beans, dried figs, honey, raisins, and, last of all, brought a dainty piece of cheese from a basket.",
+          "targetText": "乡下老鼠一到，城里老鼠就把面包、大麦、豆子、无花果干、蜂蜜和葡萄干摆在他面前，最后又从篮子里拿出一块美味的奶酪。",
+          "parts": [
+            {
+              "source": "On his arrival, the Town Mouse placed before him bread, barley, beans, dried figs, honey, raisins, and, last of all, brought a dainty piece of cheese from a basket.",
+              "target": "乡下老鼠一到，城里老鼠就把面包、大麦、豆子、无花果干、蜂蜜和葡萄干摆在他面前，最后又从篮子里拿出一块美味的奶酪。"
+            }
+          ],
+          "provenance": {
+            "origin": "assistant-direct",
+            "review": "model-reviewed; not independently human-reviewed",
+            "sourceSha256": "8c32417a737b513de41b9eb4aab80d929e8e8516f5fd09e91be8b7cd5ba9e4d1",
+            "targetSha256": "7e02eced6ed4fe611be060aa550831fb2139a49b32fc8456c9cc33c1f79909bc"
+          }
+        },
+        "5": {
+          "sourceText": "The Country Mouse, being much delighted at the sight of such good cheer, expressed his satisfaction in warm terms and lamented his own hard fate.",
+          "targetText": "乡下老鼠看见这么丰盛的食物，非常高兴，热情地表示满意，又哀叹自己命苦。",
+          "parts": [
+            {
+              "source": "The Country Mouse, being much delighted at the sight of such good cheer, expressed his satisfaction in warm terms and lamented his own hard fate.",
+              "target": "乡下老鼠看见这么丰盛的食物，非常高兴，热情地表示满意，又哀叹自己命苦。"
+            }
+          ],
+          "provenance": {
+            "origin": "assistant-direct",
+            "review": "model-reviewed; not independently human-reviewed",
+            "sourceSha256": "3bd20bb6bb165c5173ff76a453db88491084e567e0cf2c1f59bd2bb2de896213",
+            "targetSha256": "ede92ff0a87b01726ce7e055f973760e17c284b6a9ea543971b2d6c7bb0589a2"
+          }
+        },
+        "6": {
+          "sourceText": "Just as they were beginning to eat, someone opened the door, and they both ran off squeaking, as fast as they could, to a hole so narrow that two could only find room in it by squeezing.",
+          "targetText": "正当他们开始吃东西时，有人打开了门。他们俩一边吱吱叫，一边拼命逃跑，钻进了一个十分狭窄的洞里；两只老鼠只有挤在一起才能容身。",
+          "parts": [
+            {
+              "source": "Just as they were beginning to eat, someone opened the door,",
+              "target": "正当他们开始吃东西时，有人打开了门。"
+            },
+            {
+              "source": "and they both ran off squeaking, as fast as they could, to a hole so narrow that two could only find room in it by squeezing.",
+              "target": "他们俩一边吱吱叫，一边拼命逃跑，钻进了一个十分狭窄的洞里；两只老鼠只有挤在一起才能容身。"
+            }
+          ],
+          "provenance": {
+            "origin": "assistant-direct",
+            "review": "model-reviewed; not independently human-reviewed",
+            "sourceSha256": "bbface392d92d310c3596bcecc14f0798e72fd86d9da3f58083568de256f012a",
+            "targetSha256": "2bff5a4ac4edbe30db38edcb3e1a57d0457877632ab01263a7256222d7fe9ace"
+          }
+        },
+        "7": {
+          "sourceText": "They had scarcely begun their repast again when someone else entered to take something out of a cupboard, whereupon the two Mice, more frightened than before, ran away and hid themselves.",
+          "targetText": "他们刚又吃起来，就有另一个人进来，从柜子里取东西；于是，两只老鼠比先前更加害怕，逃开躲了起来。",
+          "parts": [
+            {
+              "source": "They had scarcely begun their repast again when someone else entered to take something out of a cupboard, whereupon the two Mice, more frightened than before, ran away and hid themselves.",
+              "target": "他们刚又吃起来，就有另一个人进来，从柜子里取东西；于是，两只老鼠比先前更加害怕，逃开躲了起来。"
+            }
+          ],
+          "provenance": {
+            "origin": "assistant-direct",
+            "review": "model-reviewed; not independently human-reviewed",
+            "sourceSha256": "53172ba87ad8fff69e48bed99670b50d80656faf90726c07140342cc8ae6e988",
+            "targetSha256": "47aaef51dda5f6cced3c6bcd68916b86373840e75433e9da53fdc5fbf9d7a499"
+          }
+        },
+        "8": {
+          "sourceText": "At last the Country Mouse, almost famished, said to his friend: “Although you have prepared for me so dainty a feast, I must leave you to enjoy it by yourself.",
+          "targetText": "最后，乡下老鼠几乎饿坏了，便对朋友说：“虽然你为我准备了这么美味的一顿大餐，我还是得离开，让你独自享用了。",
+          "parts": [
+            {
+              "source": "At last the Country Mouse, almost famished, said to his friend: “Although you have prepared for me so dainty a feast, I must leave you to enjoy it by yourself.",
+              "target": "最后，乡下老鼠几乎饿坏了，便对朋友说：“虽然你为我准备了这么美味的一顿大餐，我还是得离开，让你独自享用了。"
+            }
+          ],
+          "provenance": {
+            "origin": "assistant-direct",
+            "review": "model-reviewed; not independently human-reviewed",
+            "sourceSha256": "0f589f6542bff8643234b28d1667fd304be0f459ae11c5601a8d95f31f5e46f2",
+            "targetSha256": "7a7c7c9d589637cd2ae87d58432d1d010561c1f955e70d0657916ae7c524ec54"
+          }
+        },
+        "9": {
+          "sourceText": "It is surrounded by too many dangers to please me.",
+          "targetText": "这顿饭周围危险重重，我实在喜欢不起来。",
+          "parts": [
+            {
+              "source": "It is surrounded by too many dangers to please me.",
+              "target": "这顿饭周围危险重重，我实在喜欢不起来。"
+            }
+          ],
+          "provenance": {
+            "origin": "assistant-direct",
+            "review": "model-reviewed; not independently human-reviewed",
+            "sourceSha256": "3f65217a23fac91637ee29e2ee303f3b6933edbbc9e6c947ada87e1e1b2f8941",
+            "targetSha256": "dd928131bd547e3ebefcd1c666e27823af2b271ce05e222ab8cc2257f4ccca7a"
+          }
+        },
+        "10": {
+          "sourceText": "I prefer my bare plowlands and roots from the hedgerow, where I can live in safety, and without fear.”",
+          "targetText": "我更喜欢我那光秃秃的耕地和树篱边的根；在那里，我能安全地生活，不必担惊受怕。”",
+          "parts": [
+            {
+              "source": "I prefer my bare plowlands and roots from the hedgerow, where I can live in safety, and without fear.”",
+              "target": "我更喜欢我那光秃秃的耕地和树篱边的根；在那里，我能安全地生活，不必担惊受怕。”"
+            }
+          ],
+          "provenance": {
+            "origin": "assistant-direct",
+            "review": "model-reviewed; not independently human-reviewed",
+            "sourceSha256": "aee855f36e0f481d491d817a2af093675739276211214eeee9737d21c2b54606",
+            "targetSha256": "56df83ccfa4eafe685e322d8dd872424bfb87e7ff99da4d0dc40e4a31e3f41aa"
+          }
+        }
+      },
+      "provenance": {
+        "method": "Direct English-to-modern-Mandarin translation by the OpenAI assistant, authorized in issue #28.",
+        "model": "GPT-6",
+        "provider": "OpenAI",
+        "translator": "GPT-6 / OpenAI assistant",
+        "createdDate": "2026-12-18",
+        "sourceEdition": "Aesop, George Fyler Townsend English translation, Project Gutenberg #21",
+        "sourceUrl": "https://www.gutenberg.org/ebooks/21",
+        "license": "CC0 1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "humanReviewed": false,
+        "reviewStatus": "Semantically reviewed by a separate GPT-6 model agent; not independently human-reviewed.",
+        "reviewDocument": "docs/TOWN-MOUSE-MANDARIN-REVIEW.md"
+      }
     }
   }
 }
