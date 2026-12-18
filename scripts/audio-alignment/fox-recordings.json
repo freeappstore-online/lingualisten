@@ -1,0 +1,104 @@
+[
+  {
+    "lang": "en",
+    "text": "A FAMISHED FOX saw some clusters of ripe black grapes hanging from a trellised vine.",
+    "artifact": {
+      "key": "s1-5ae995fd25b40d2eaf604a3faf30db106b744d760ce58f9e04da1575ee44e0c1",
+      "jobId": "73ecb757ecabac1dbad23eab320122e9ef4446ab0c55c7bb9937cb6faaa3c659",
+      "url": "https://api.freeappstore.online/v1/apps/lingualisten/generation/artifacts/73ecb757ecabac1dbad23eab320122e9ef4446ab0c55c7bb9937cb6faaa3c659?v=823df9dfb408c1dd",
+      "metaUrl": "https://api.freeappstore.online/v1/apps/lingualisten/generation/artifacts/73ecb757ecabac1dbad23eab320122e9ef4446ab0c55c7bb9937cb6faaa3c659/meta?v=823df9dfb408c1dd",
+      "bytes": 20564,
+      "contentType": "audio/mp4",
+      "durationMs": 4543,
+      "sha256": "823df9dfb408c1dd0a5279a90660df0cc2e92761c67723c6c99b90e4ffa37c7a",
+      "model": "kokoro",
+      "modelVersion": "v1.0",
+      "acceptedAt": 1797533165041
+    }
+  },
+  {
+    "lang": "en",
+    "text": "She resorted to all her tricks to get at them, but wearied herself in vain, for she could not reach them.",
+    "artifact": {
+      "key": "s1-4e1c80b59a3f773918c89e3bf252c71308cc0cb2cb669fd2ebca44caa49816d3",
+      "jobId": "4a73b0a8b61e46779aed625d79a8cc30ed45f36dd482b13e46d4e8b35fc12e4c",
+      "url": "https://api.freeappstore.online/v1/apps/lingualisten/generation/artifacts/4a73b0a8b61e46779aed625d79a8cc30ed45f36dd482b13e46d4e8b35fc12e4c?v=5d1505d8e51d622c",
+      "metaUrl": "https://api.freeappstore.online/v1/apps/lingualisten/generation/artifacts/4a73b0a8b61e46779aed625d79a8cc30ed45f36dd482b13e46d4e8b35fc12e4c/meta?v=5d1505d8e51d622c",
+      "bytes": 52381,
+      "contentType": "audio/mp4",
+      "durationMs": 4693,
+      "sha256": "5d1505d8e51d622c876fd4f616df1a9898c267acfe0305fd230062dee2d064d6",
+      "model": "kokoro",
+      "modelVersion": "v1.0",
+      "acceptedAt": 1797523382405
+    }
+  },
+  {
+    "lang": "en",
+    "text": "At last she turned away, hiding her disappointment and saying: “The Grapes are sour, and not ripe as I thought.”",
+    "artifact": {
+      "key": "s1-b6830a43cbe60ca574baf5c8969a42282aac9005eb2e61a3dfce0998ae51d70a",
+      "jobId": "988cc52f01084f48edb11236384906a07d5260428f7f53a37f310b1d2d266109",
+      "url": "https://api.freeappstore.online/v1/apps/lingualisten/generation/artifacts/988cc52f01084f48edb11236384906a07d5260428f7f53a37f310b1d2d266109?v=899d5daf82b79cef",
+      "metaUrl": "https://api.freeappstore.online/v1/apps/lingualisten/generation/artifacts/988cc52f01084f48edb11236384906a07d5260428f7f53a37f310b1d2d266109/meta?v=899d5daf82b79cef",
+      "bytes": 56405,
+      "contentType": "audio/mp4",
+      "durationMs": 5504,
+      "sha256": "899d5daf82b79cefbb2c77f568fa0bfab961df407d123ba5aeff256b4cfa681d",
+      "model": "kokoro",
+      "modelVersion": "v1.0",
+      "acceptedAt": 1797523396064
+    }
+  },
+  {
+    "lang": "zh",
+    "text": "一只饥肠辘辘的狐狸看见几串成熟的黑葡萄，挂在搭着架子的葡萄藤上。",
+    "artifact": {
+      "key": "s1-35443ca3af2c078bcef29f9f10ba1c490e0203404c61d3736f3eb600d87f8c3a",
+      "jobId": "f052ce50a1c11963de020d4c8503027884fcb2deb35adbf95364e8ffefcf6d2d",
+      "url": "https://api.freeappstore.online/v1/apps/lingualisten/generation/artifacts/f052ce50a1c11963de020d4c8503027884fcb2deb35adbf95364e8ffefcf6d2d?v=d2369240142e1814",
+      "metaUrl": "https://api.freeappstore.online/v1/apps/lingualisten/generation/artifacts/f052ce50a1c11963de020d4c8503027884fcb2deb35adbf95364e8ffefcf6d2d/meta?v=d2369240142e1814",
+      "bytes": 25015,
+      "contentType": "audio/mp4",
+      "durationMs": 5652,
+      "sha256": "d2369240142e181438cbb6dc82f8277cdf207ca124e9174e7a98b45ad164778f",
+      "model": "kokoro",
+      "modelVersion": "v1.0",
+      "acceptedAt": 1797551423209
+    }
+  },
+  {
+    "lang": "zh",
+    "text": "她使尽各种办法去够葡萄，却只是白白累坏了自己，因为她够不着。",
+    "artifact": {
+      "key": "s1-1c275abc9de2a56c0c3fcb2b0ff917b2b5626db1cff2cd93cd411eb81848dfc8",
+      "jobId": "6d9bd4a47681e9abfd3a1ae996e4a782288847608201ab4fbe8a28184b4c4e8f",
+      "url": "https://api.freeappstore.online/v1/apps/lingualisten/generation/artifacts/6d9bd4a47681e9abfd3a1ae996e4a782288847608201ab4fbe8a28184b4c4e8f?v=4414257e2288545b",
+      "metaUrl": "https://api.freeappstore.online/v1/apps/lingualisten/generation/artifacts/6d9bd4a47681e9abfd3a1ae996e4a782288847608201ab4fbe8a28184b4c4e8f/meta?v=4414257e2288545b",
+      "bytes": 24510,
+      "contentType": "audio/mp4",
+      "durationMs": 5396,
+      "sha256": "4414257e2288545bafc61a88bcf3387f1c6dd340597689b629f07141b1458b28",
+      "model": "kokoro",
+      "modelVersion": "v1.0",
+      "acceptedAt": 1797551434506
+    }
+  },
+  {
+    "lang": "zh",
+    "text": "最后，她转身离开，掩饰着失望，说道：“这些葡萄是酸的，并不像我以为的那样熟。”",
+    "artifact": {
+      "key": "s1-44b5ea90d99b82fe865ddc000f38cdbb525f01fc1f7d09fc1b5c00e828c2ffe0",
+      "jobId": "832abeda54946b2d265120e4a2babc9690088af42d405701392d16d92ce5a177",
+      "url": "https://api.freeappstore.online/v1/apps/lingualisten/generation/artifacts/832abeda54946b2d265120e4a2babc9690088af42d405701392d16d92ce5a177?v=11ab3675cd9d1a3a",
+      "metaUrl": "https://api.freeappstore.online/v1/apps/lingualisten/generation/artifacts/832abeda54946b2d265120e4a2babc9690088af42d405701392d16d92ce5a177/meta?v=11ab3675cd9d1a3a",
+      "bytes": 29677,
+      "contentType": "audio/mp4",
+      "durationMs": 6633,
+      "sha256": "11ab3675cd9d1a3abd0821b5291e4564c4631257c49d57c2a33a198909544d5b",
+      "model": "kokoro",
+      "modelVersion": "v1.0",
+      "acceptedAt": 1797551448571
+    }
+  }
+]
