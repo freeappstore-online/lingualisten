@@ -630,3 +630,76 @@ it('does not interrupt foreground listening when the whole track finishes prepar
     expect(GeneratedAudio.instances[0].play).toHaveBeenCalledTimes(1);
   });
 });
+
+it('selects a passage while idle and starts it in the configured bilingual order', async () => {
+  options = {...options, mode:'reversed'};
+  await action(()=>root.render(<Harness/>));
+  expect(session.canPreviousPassage).toBe(false);
+  await action(()=>session.nextPassage());
+  expect(session.activeSentenceIndex).toBe(1);
+  expect(session.canNextPassage).toBe(false);
+  expect(session.state).toBe('idle'); expect(spoken).toHaveLength(0);
+  await action(()=>session.play());
+  expect(spoken.at(-1)?.text).toBe('Hi');
+  await end(); await tick();
+  expect(spoken.at(-1)?.text).toBe('Salut');
+});
+
+it('jumps foreground playback to the next complete passage and ignores the old completion', async () => {
+  await action(()=>session.play()); const first=spoken[0];
+  await action(()=>session.nextPassage());
+  expect(spoken.at(-1)?.text).toBe('Salut'); expect(session.state).toBe('playing');
+  await action(()=>first.onend?.()); await tick(3000);
+  expect(spoken.at(-1)?.text).toBe('Salut');
+  await end();await tick();expect(spoken.at(-1)?.text).toBe('Hi');
+  await action(()=>session.previousPassage());expect(spoken.at(-1)?.text).toBe('Bonjour');
+});
+
+it('retains paused foreground selection without starting audio until Resume', async () => {
+  await action(()=>session.play());await action(()=>session.pause());
+  await action(()=>session.nextPassage());expect(session.state).toBe('paused');
+  expect(session.activeSentenceIndex).toBe(1);expect(spoken).toHaveLength(1);
+  await action(()=>session.resume());expect(spoken.at(-1)?.text).toBe('Salut');expect(session.state).toBe('playing');
+});
+
+it('does not interrupt playback or leave the story at passage boundaries', async () => {
+  await action(()=>session.play());const before=spoken.length;
+  await action(()=>session.previousPassage());expect(spoken).toHaveLength(before);
+  await action(()=>session.seekPassage(-1));await action(()=>session.seekPassage(2));
+  expect(session.activeSentenceIndex).toBe(0);expect(spoken).toHaveLength(before);
+  await action(()=>session.nextPassage());const after=spoken.length;
+  await action(()=>session.nextPassage());expect(spoken).toHaveLength(after);
+});
+
+it('seeks a prepared native resource in place while playing and paused', async () => {
+  GeneratedAudio.instances=[];vi.stubGlobal('Audio',GeneratedAudio);
+  options.preparedStory={url:'blob:navigation',duration:12,timeline:[
+    {index:0,chunk:0,half:'known',start:0,end:4},
+    {index:0,chunk:0,half:'learn',start:4,end:8},
+    {index:1,chunk:0,half:'known',start:8,end:12},
+  ]};
+  await action(()=>root.render(<Harness/>));await action(()=>session.play());
+  const audio=GeneratedAudio.instances[0] as unknown as HTMLAudioElement;
+  await action(()=>session.nextPassage());expect(audio.currentTime).toBe(8);
+  expect(session.activeHalf).toBe('known');expect(session.state).toBe('playing');
+  expect(audio.play).toHaveBeenCalledTimes(1);expect(GeneratedAudio.instances).toHaveLength(1);
+  await action(()=>session.pause());await action(()=>session.previousPassage());
+  expect(audio.currentTime).toBe(0);expect(session.state).toBe('paused');
+  expect(audio.play).toHaveBeenCalledTimes(1);
+  await action(()=>session.resume());expect(audio.play).toHaveBeenCalledTimes(2);
+  await action(()=>audio.onended?.call(audio,new Event('ended')));expect(session.state).toBe('done');
+});
+
+it('starts a selected passage in the prepared track and exposes system passage controls', async () => {
+  GeneratedAudio.instances=[];vi.stubGlobal('Audio',GeneratedAudio);
+  const handlers=new Map<string,(()=>void)|null>();
+  vi.stubGlobal('navigator',{mediaSession:{setActionHandler:(name:string,handler:(()=>void)|null)=>handlers.set(name,handler),playbackState:'none',metadata:null}});
+  options.preparedStory={url:'blob:selected',duration:12,timeline:[{index:0,chunk:0,half:'learn',start:0,end:7},{index:1,chunk:0,half:'learn',start:7,end:12}]};
+  await action(()=>root.render(null));await action(()=>root.render(<Harness/>));
+  await action(()=>session.nextPassage());await action(()=>session.play());
+  const audio=GeneratedAudio.instances[0] as unknown as HTMLAudioElement;
+  expect(audio.currentTime).toBe(7);
+  await action(()=>handlers.get('previoustrack')?.());expect(audio.currentTime).toBe(0);
+  await action(()=>handlers.get('nexttrack')?.());expect(audio.currentTime).toBe(7);
+  await action(()=>root.render(null));expect(handlers.get('nexttrack')).toBeNull();
+});

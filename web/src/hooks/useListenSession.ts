@@ -42,6 +42,11 @@ export interface ListenSession {
   activeSentenceIndex: number;
   activeHalf: "learn" | "known";
   activeChunkIndex: number;
+  seekPassage: (index: number) => void;
+  previousPassage: () => void;
+  nextPassage: () => void;
+  canPreviousPassage: boolean;
+  canNextPassage: boolean;
   play: () => void;
   pause: () => void;
   resume: () => void;
@@ -63,6 +68,10 @@ export function useListenSession(opts: ListenSessionOptions): ListenSession {
   const [activeSentenceIndex, setActiveSentenceIndex] = useState(0);
   const [activeHalf, setActiveHalf] = useState<"learn" | "known">("learn");
   const [activeChunkIndex, setActiveChunkIndex] = useState(0);
+  const cursor = useRef(0);
+  const selectedWhilePaused = useRef(false);
+  const nativeTrack = useRef<PreparedStory | null>(null);
+  const pendingNativeTime = useRef(0);
   const optsRef = useRef(opts);
   optsRef.current = opts;
   // A new run invalidates all callbacks and continuations from the previous one.
@@ -94,6 +103,7 @@ export function useListenSession(opts: ListenSessionOptions): ListenSession {
   };
 
   const cancel = useCallback(() => {
+    nativeTrack.current = null;
     generation.current++;
     mediaOperation.current++;
     paused.current = false;
@@ -108,6 +118,7 @@ export function useListenSession(opts: ListenSessionOptions): ListenSession {
       audio.current.onplaying = null;
       audio.current.onpause = null;
       audio.current.ontimeupdate = null;
+      audio.current.onloadedmetadata = null;
       audio.current.pause();
       audio.current.removeAttribute("src");
       audio.current = null;
@@ -273,8 +284,9 @@ export function useListenSession(opts: ListenSessionOptions): ListenSession {
     });
 
   const start = useCallback(
-    (replay?: { index: number; half: "learn" | "known"; chunkIndex?: number }) => {
+    (replay?: { index: number; half: "learn" | "known"; chunkIndex?: number }, fromIndex = cursor.current) => {
       cancel();
+      selectedWhilePaused.current = false;
       setError(null);
       const run = generation.current;
       setState("playing");
@@ -282,10 +294,17 @@ export function useListenSession(opts: ListenSessionOptions): ListenSession {
         const prepared = optsRef.current.preparedStory;
         if (prepared && !replay) {
           const current=element(),operation=++mediaOperation.current;
-          audio.current=current;current.src=prepared.url;current.defaultPlaybackRate=current.playbackRate=1;
-          current.ontimeupdate=()=>{if(generation.current!==run||mediaOperation.current!==operation)return;const part=prepared.timeline.find(p=>current.currentTime>=p.start&&current.currentTime<p.end)??prepared.timeline.at(-1);if(part){setActiveSentenceIndex(part.index);setActiveChunkIndex(part.chunk);setActiveHalf(part.half);}};
+          nativeTrack.current=prepared;
+          const first=prepared.timeline.find(part=>part.index===fromIndex);
+          cursor.current=fromIndex;setActiveSentenceIndex(fromIndex);setActiveChunkIndex(first?.chunk??0);setActiveHalf(first?.half??(optsRef.current.mode==="reversed"?"known":"learn"));
+          audio.current=current;current.src=prepared.url;
+          pendingNativeTime.current=first?.start??0;
+          const seekStart=()=>{if(generation.current===run&&mediaOperation.current===operation)current.currentTime=pendingNativeTime.current;};
+          current.onloadedmetadata=seekStart;try{seekStart();}catch{/* Safari applies the seek after metadata. */}
+          current.defaultPlaybackRate=current.playbackRate=1;
+          current.ontimeupdate=()=>{if(generation.current!==run||mediaOperation.current!==operation)return;const part=prepared.timeline.find(p=>current.currentTime>=p.start&&current.currentTime<p.end)??prepared.timeline.at(-1);if(part){cursor.current=part.index;setActiveSentenceIndex(part.index);setActiveChunkIndex(part.chunk);setActiveHalf(part.half);}};
           await new Promise<void>((resolve,reject)=>{
-            const finish=(failure=false)=>{if(generation.current!==run||mediaOperation.current!==operation)return;current.onended=current.onerror=current.onplaying=current.onpause=current.ontimeupdate=null;audio.current=null;releasePending.current=null;failure?reject(new Error('Whole-story playback was interrupted. Tap Play to try again.')):resolve();};
+            const finish=(failure=false)=>{if(generation.current!==run||mediaOperation.current!==operation)return;current.onended=current.onerror=current.onplaying=current.onpause=current.ontimeupdate=current.onloadedmetadata=null;nativeTrack.current=null;audio.current=null;releasePending.current=null;failure?reject(new Error('Whole-story playback was interrupted. Tap Play to try again.')):resolve();};
             current.onended=()=>finish();current.onerror=()=>finish(true);current.onplaying=()=>{if(generation.current===run&&mediaOperation.current===operation)optsRef.current.onPlaybackStarted?.();};
             current.onpause=()=>{if(generation.current===run&&mediaOperation.current===operation&&!paused.current&&current.paused&&!current.ended){paused.current=true;setState('paused');}};
             releasePending.current=resolve;requestMediaPlay(current,run,operation,()=>finish(true));
@@ -293,7 +312,7 @@ export function useListenSession(opts: ListenSessionOptions): ListenSession {
           if(generation.current===run)setState('done');return;
         }
         const sentences = optsRef.current.sentences;
-        for (let i = replay?.index ?? 0; i < sentences.length; i++) {
+        for (let i = replay?.index ?? fromIndex; i < sentences.length; i++) {
           const { mode } = optsRef.current;
           const halves: ("learn" | "known")[] = replay
             ? [replay.half]
@@ -313,6 +332,7 @@ export function useListenSession(opts: ListenSessionOptions): ListenSession {
               if (paused.current) await waitForResume(run);
               if (generation.current !== run) return;
               const latest = optsRef.current;
+              cursor.current = i;
               setActiveSentenceIndex(i);
               setActiveHalf(half);
               setActiveChunkIndex(chunkIndex);
@@ -345,7 +365,33 @@ export function useListenSession(opts: ListenSessionOptions): ListenSession {
     [cancel],
   );
 
-  const play = useCallback(() => start(), [start]);
+  const play = useCallback(() => start(undefined, stateRef.current === "done" ? 0 : cursor.current), [start]);
+  const seekPassage = useCallback((index: number) => {
+    if (!Number.isInteger(index) || index < 0 || index >= optsRef.current.sentences.length) return;
+    const wasPlaying = stateRef.current === "playing";
+    const wasPaused = stateRef.current === "paused";
+    const track = nativeTrack.current;
+    const point = track?.timeline.find(part => part.index === index);
+    if (track && point && audio.current && (wasPlaying || wasPaused)) {
+      pendingNativeTime.current = point.start;
+      try { audio.current.currentTime = point.start; } catch { /* Pending metadata applies the latest seek. */ }
+      cursor.current = index;
+      setActiveSentenceIndex(index); setActiveChunkIndex(point.chunk); setActiveHalf(point.half);
+      return;
+    }
+    cancel();
+    cursor.current = index;
+    setActiveSentenceIndex(index); setActiveChunkIndex(0);
+    setActiveHalf(optsRef.current.mode === "reversed" ? "known" : "learn");
+    setError(null);
+    if (wasPlaying) start(undefined, index);
+    else {
+      selectedWhilePaused.current = wasPaused;
+      setState(wasPaused ? "paused" : "idle");
+    }
+  }, [cancel, start]);
+  const previousPassage = useCallback(() => seekPassage(cursor.current - 1), [seekPassage]);
+  const nextPassage = useCallback(() => seekPassage(cursor.current + 1), [seekPassage]);
   const replaySentence = useCallback(
     (index: number, half: "learn" | "known", chunkIndex?: number) => {
       if (optsRef.current.sentences[index]) start({ index, half, chunkIndex });
@@ -359,6 +405,7 @@ export function useListenSession(opts: ListenSessionOptions): ListenSession {
     setState("paused");
   }, []);
   const resume = useCallback(() => {
+    if (selectedWhilePaused.current) { start(undefined, cursor.current); return; }
     paused.current = false;
     if (audio.current) {
       const current = audio.current;
@@ -368,11 +415,13 @@ export function useListenSession(opts: ListenSessionOptions): ListenSession {
     releasePause.current?.();
     releasePause.current = null;
     setState("playing");
-  }, []);
+  }, [start]);
   const stop = useCallback(() => {
     cancel();
     setState("idle");
     setError(null);
+    cursor.current = 0;
+    selectedWhilePaused.current = false;
     setActiveSentenceIndex(0);
     setActiveHalf("learn");
     setActiveChunkIndex(0);
@@ -380,14 +429,16 @@ export function useListenSession(opts: ListenSessionOptions): ListenSession {
 
   const ownerToken = useRef(Symbol("listen-session"));
   const routeActive = opts.active !== false;
-  const controls = useRef({ pause, resume, stop });
-  controls.current = { pause, resume, stop };
+  const controls = useRef({ pause, resume, stop, previousPassage, nextPassage });
+  controls.current = { pause, resume, stop, previousPassage, nextPassage };
   useEffect(() => {
     if (!routeActive || !("mediaSession" in navigator)) return;
     const media = navigator.mediaSession;
     const owner = ownerToken.current;
     mediaSessionOwner = owner;
     const handlers: [MediaSessionAction, () => void][] = [
+      ["previoustrack", () => { if (mediaSessionOwner === owner) controls.current.previousPassage(); }],
+      ["nexttrack", () => { if (mediaSessionOwner === owner) controls.current.nextPassage(); }],
       ["play", () => { if (mediaSessionOwner === owner && stateRef.current === "paused") controls.current.resume(); }],
       ["pause", () => { if (mediaSessionOwner === owner && stateRef.current === "playing") controls.current.pause(); }],
       ["stop", () => { if (mediaSessionOwner === owner) controls.current.stop(); }],
@@ -417,6 +468,11 @@ export function useListenSession(opts: ListenSessionOptions): ListenSession {
     activeSentenceIndex,
     activeHalf,
     activeChunkIndex,
+    seekPassage,
+    previousPassage,
+    nextPassage,
+    canPreviousPassage: activeSentenceIndex > 0,
+    canNextPassage: activeSentenceIndex < opts.sentences.length - 1,
     play,
     pause,
     resume,

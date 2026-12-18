@@ -413,6 +413,9 @@ export function PlayerScreen({
             </button>
           )}
 
+          <button type="button" onClick={session.previousPassage} disabled={!session.canPreviousPassage} aria-label="Previous passage" title="Previous passage" className="grid size-11 shrink-0 place-items-center rounded-xl border border-line text-ink disabled:opacity-35">
+            <svg aria-hidden="true" className="size-5" viewBox="0 0 24 24" fill="currentColor"><path d="M5 5h2v14H5zM19 5v14L8 12z" /></svg>
+          </button>
           {/* Play / Pause / Resume */}
           <button
             disabled={!isPlaying && !isPaused && !ttsSupported && !wholeStory.prepared}
@@ -452,6 +455,9 @@ export function PlayerScreen({
             )}
           </button>
 
+          <button type="button" onClick={session.nextPassage} disabled={!session.canNextPassage} aria-label="Next passage" title="Next passage" className="grid size-11 shrink-0 place-items-center rounded-xl border border-line text-ink disabled:opacity-35">
+            <svg aria-hidden="true" className="size-5" viewBox="0 0 24 24" fill="currentColor"><path d="M17 5h2v14h-2zM5 5l11 7-11 7z" /></svg>
+          </button>
           {/* Status */}
           <div className="flex-1 min-w-0">
             {isPlaying && (
@@ -474,7 +480,7 @@ export function PlayerScreen({
             )}
             {session.state === "idle" && (
               <p className="text-sm text-[var(--muted)] truncate">
-                {sentences.length} passages
+                {session.activeSentenceIndex + 1} / {sentences.length}
               </p>
             )}
           </div>
