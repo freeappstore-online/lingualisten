@@ -47,22 +47,43 @@ spike enhancement alone does not explain their acceptance. Source punctuation
 is not established as a cause. Removing quotation marks or splitting sentences
 would conceal the symptom without identifying the upstream defect.
 
+## Independent desktop decoder-path comparison
+
+The three reported exact files were subsequently decoded through the same API
+sequence used by desktop export checking: `mediabunny` 1.66.5 `Input` with an
+MP4 `BufferSource`, `AudioSampleSink.samples()`, and
+`sample.copyTo(..., { planeIndex: 0, format: 'f32-planar' })`. The existing
+library bundle was served locally, with no new build, and tested in headless
+Chromium 148.0.7778.96 on macOS. A second agent independently reviewed and reran
+the reproduction. Full results and library/script hashes are in the audit JSON.
+
+All three native peaks match FFmpeg exactly. Counts at magnitudes of at least
+1.5 and 3 also match: respectively **63/3**, **410/163** and **315/144** samples
+for groups 8, 11 and 17. This tested Chromium path does **not** clamp away the
+spikes. The current guard's at-or-above-3 rule would reject each file's samples.
+It narrows the decoder hypothesis for this tested environment; it does not prove
+that the actual producer ran this browser version, library or guard.
+
+Accumulated raw decoded-frame indices put the three peaks 44 ms later than
+FFmpeg's trimmed timeline, consistent with AAC priming/edit-list handling. The
+opening table retains the FFmpeg playback-relative times. Do not substitute
+untrimmed decoder-frame times when locating the noise during playback.
+
 ## What remains unresolved
 
 Public artifact metadata does not identify the contributor binary or its
 pre-encoding PCM, so this audit cannot determine which producer version emitted
-the bytes, whether a guard was absent or bypassed, or whether a decoder-path
-difference concealed the defect. Production desktop checking uses
-`mediabunny`/WebCodecs; this audit used FFmpeg. Those paths must be compared on
-these exact files before claiming that the production guard itself was exercised
-or that the synthesis model rather than encoding/export caused the defect.
+the bytes or whether the relevant guard was absent or bypassed. Although the
+current Chromium decoder path preserves the spikes, the historical producer
+and its actual checking path were not executed. These results do not establish
+whether synthesis or encoding/export introduced the defect.
 
 Platform #1068 remains open for the preventive native release; the previously
 recorded signing-key blocker is not resolved by this analysis. No artifact was
 withdrawn, regenerated or marked Reviewed here, and no narrator default changed.
 
 The next repair should preserve these exact originals and retrieve producer
-provenance, compare pre-AAC PCM with the encoded file and both decoder outputs,
+provenance, compare pre-AAC PCM with the encoded file and actual producer decoder output,
 then replace the 12 identified versions through the normal owner workflow.
 Replacement acceptance requires a fresh manifest/hash check, signal checks and
 human listening. Merely reducing volume cannot reconstruct distorted samples.

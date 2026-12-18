@@ -3550,5 +3550,63 @@
       11,
       17
     ]
+  },
+  "browserDecoderComparison": {
+    "checkedAt": "2026-12-18T12:53:16.639687+00:00",
+    "independentlyRepeated": true,
+    "mediabunnyVersion": "1.66.5",
+    "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/148.0.7778.96 Safari/537.36",
+    "method": "Local HTTP server of exact public artifacts and existing mediabunny bundle; Playwright headless Chromium. Input(MP4, BufferSource) -> getPrimaryAudioTrack() -> AudioSampleSink.samples() -> sample.copyTo(Float32Array, {planeIndex:0, format:f32-planar}). No new build, synthesis, ASR, or subjective listening. Source script independently reviewed and rerun.",
+    "sourceScriptSha256": "81b02c944136485a01eb813fa11588cc519b2aaac5c6baac7bb73bd03ca9bab6",
+    "mediabunnyBundleSha256": "10d057e8c1083f9bcdbf7e7bd3a4bc48f71484c199574aabf8eaa60d9efd6b66",
+    "counterDefinitions": {
+      "above1": "absolute sample magnitude >=1",
+      "above15": "absolute sample magnitude >=1.5",
+      "above3": "absolute sample magnitude >=3",
+      "peakAt": "accumulated untrimmed decoded frame index / sample rate; not the playback timeline"
+    },
+    "results": [
+      {
+        "rate": 48000,
+        "peak": 3.3655049800872803,
+        "peakAt": 0.5922916666666667,
+        "above1": 129,
+        "above15": 63,
+        "above3": 3,
+        "frames": 303104,
+        "group": 8,
+        "artifactSha256": "fdc3f230a38c50da491f580f9222875ff2522bd6d6a4f8e2babdfd10361b9ad4",
+        "ffmpegTrimmedPeakSeconds": 0.5482916666666666,
+        "decodedFrameTimelineOffsetSeconds": 0.04400000000000004
+      },
+      {
+        "rate": 48000,
+        "peak": 7.636856555938721,
+        "peakAt": 2.128041666666667,
+        "above1": 548,
+        "above15": 410,
+        "above3": 163,
+        "frames": 156672,
+        "group": 11,
+        "artifactSha256": "9d4781e44e93fe0001262f50c227b97d2a0ff96a663d178d6a994122b7896b64",
+        "ffmpegTrimmedPeakSeconds": 2.084041666666667,
+        "decodedFrameTimelineOffsetSeconds": 0.04400000000000004
+      },
+      {
+        "rate": 48000,
+        "peak": 6.703433990478516,
+        "peakAt": 4.78625,
+        "above1": 431,
+        "above15": 315,
+        "above3": 144,
+        "frames": 258048,
+        "group": 17,
+        "artifactSha256": "33d30f23a30785c47b17faf4625d0e56fe284e8dc5d346ded7b60820ae503576",
+        "ffmpegTrimmedPeakSeconds": 4.74225,
+        "decodedFrameTimelineOffsetSeconds": 0.043999999999999595
+      }
+    ],
+    "conclusion": "All three exact files preserve FFmpeg-native peaks and threshold counts in the tested Chromium decoder path. The output is not clamped below the current >=3 guard threshold. This establishes that the current guard threshold would reject these samples; it does not execute the historical producer binary or establish its version.",
+    "timelineCaveat": "Chromium/AudioSampleSink accumulated decoded frames place these peaks 44 ms later than FFmpeg trimmed output, consistent with AAC priming/edit-list handling. Keep the reported playback-relative peak times from native FFmpeg metrics; do not substitute raw accumulated frame times."
   }
 }
