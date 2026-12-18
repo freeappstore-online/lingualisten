@@ -35,10 +35,12 @@ export function usePreparedStoryAudio(segments: StorySegment[] | null) {
     setError(null);
     setProgress("");
     try {
+      const { findPrebuiltStory } = await import("../narration/prebuiltStories");
+      const ready = await findPrebuiltStory(segments, controller.signal);
       const { prepareStoryAudio } = await import(
         "../narration/prepareStoryAudio"
       );
-      const result = await prepareStoryAudio(
+      const result = ready ?? await prepareStoryAudio(
         segments,
         controller.signal,
         (done, total) => setProgress(`${done} / ${total}`),

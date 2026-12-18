@@ -3,8 +3,10 @@ import { act } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import { usePreparedStoryAudio } from './usePreparedStoryAudio';
+import { findPrebuiltStory } from '../narration/prebuiltStories';
 import { prepareStoryAudio } from '../narration/prepareStoryAudio';
 import type { StorySegment } from '../narration/storyAudio';
+vi.mock('../narration/prebuiltStories', () => ({ findPrebuiltStory: vi.fn(async () => null) }));
 vi.mock('../narration/prepareStoryAudio', () => ({ prepareStoryAudio: vi.fn() }));
 let root: Root, host: HTMLDivElement, result: ReturnType<typeof usePreparedStoryAudio>;
 let segments: StorySegment[] | null;
@@ -44,4 +46,11 @@ it('keeps a failed preparation unavailable without an automatic retry loop', asy
   expect(result.prepared).toBeNull(); expect(result.error).toBe('Download failed');
   await act(async () => root.render(<Harness />));
   expect(prepareStoryAudio).toHaveBeenCalledTimes(1);
+});
+
+it('uses a matching prebuilt stream without invoking device preparation', async () => {
+  vi.mocked(findPrebuiltStory).mockResolvedValueOnce(track('/prepared/standard.m4a') as never);
+  await act(async () => root.render(<Harness />));
+  expect(result.prepared?.url).toBe('/prepared/standard.m4a');
+  expect(prepareStoryAudio).not.toHaveBeenCalled();
 });
