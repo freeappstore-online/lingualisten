@@ -3,6 +3,8 @@
 The mobile player hides the language/speed badges and uses 8 px vertical padding.
 Previous, play/pause, next and stop controls retain their 44/48 px touch targets.
 Per-language playback speeds remain in Settings; desktop badges remain visible.
+The compact player applies below 1024 px, covering portrait and landscape phones;
+it does not switch to the taller desktop panel at the reader's 640 px breakpoint.
 
 LinguaListen restores the SDK Shell's standard address strip. The SDK shows it
 in installed app windows and hides it in browser tabs and on touch devices in

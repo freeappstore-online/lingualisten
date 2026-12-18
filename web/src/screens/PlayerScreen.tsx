@@ -305,7 +305,7 @@ export function PlayerScreen({
     <div data-reading-content style={{
       "--player-bottom-chrome": "var(--fas-status-bar-height, 0px)",
       "--player-safe-area": "max(0px, calc(env(safe-area-inset-bottom,0px) - var(--fas-status-bar-height, 0px)))",
-    } as CSSProperties} className="flex flex-col gap-0 pb-[calc(5rem+var(--player-bottom-chrome)+var(--player-safe-area))] sm:pb-[calc(7rem+var(--player-bottom-chrome)+var(--player-safe-area))]">
+    } as CSSProperties} className="flex flex-col gap-0 pb-[calc(5rem+var(--player-bottom-chrome)+var(--player-safe-area))] lg:pb-[calc(7rem+var(--player-bottom-chrome)+var(--player-safe-area))]">
       {/* Header */}
       <div className="sr-only">
         <PageHeader title={template?.translationCredits?.[learnLang]?.title ?? bilingualText.title} />
@@ -421,7 +421,7 @@ export function PlayerScreen({
 
       {/* ── Sticky playback bar ───────────────────────────────────────────── */}
       <div data-story-player className="fixed bottom-[var(--player-bottom-chrome)] left-0 right-0 z-30 flex justify-center border-t border-line bg-paper pl-[max(16px,env(safe-area-inset-left,0px))] pr-[max(16px,env(safe-area-inset-right,0px))] pb-[var(--player-safe-area)]">
-        <div className="w-full max-w-3xl py-2 sm:py-3 flex flex-wrap items-center gap-[8px]">
+        <div className="w-full max-w-3xl py-2 lg:py-3 flex flex-wrap items-center gap-[8px]">
           {/* Stop button */}
           {(isPlaying || isPaused || isDone) && (
             <button
@@ -517,7 +517,7 @@ export function PlayerScreen({
 
           {/* Speed badge */}
           <span
-            className="hidden text-xs font-semibold text-muted tabular-nums sm:flex sm:flex-col"
+            className="hidden text-xs font-semibold text-muted tabular-nums lg:flex lg:flex-col"
             aria-label={`${sourceReading ? "Source-text" : "Learning-language"} speed ${sessionLearningRate} times${effectiveMode !== "learnOnly" ? `; known-language speed ${sessionKnownRate} times` : ""}`}
           >
             <span>
