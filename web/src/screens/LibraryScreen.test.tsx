@@ -3,7 +3,7 @@ import { act } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import { LibraryScreen } from "./LibraryScreen";
-import { TEXT_TEMPLATES } from "../data/texts";
+import { TEXT_TEMPLATES, SUPPORTED_LANGUAGES } from "../data/texts";
 
 const store = vi.hoisted(() => ({
   prefs: {} as Record<string, string>,
@@ -219,4 +219,45 @@ it("recovers a nonempty saved collection and disables unavailable language cover
   expect(coverage.querySelector<HTMLOptionElement>('option[value="catalogue"]')!.disabled).toBe(false);
   await select('Catalogue view','bilingual');
   expect(storyButtons()).toHaveLength(1);
+});
+
+const chineseEnglishPairs = () => TEXT_TEMPLATES.filter(text => text.translations.zh && text.translations.en?.length === text.translations.zh.length);
+const visibleChinesePairs = () => storyButtons().filter(button => button.textContent?.includes(`${SUPPORTED_LANGUAGES.find(l=>l.code==='zh')!.nativeName} / ${SUPPORTED_LANGUAGES.find(l=>l.code==='en')!.nativeName}`));
+
+it('puts available Chinese-English pairs before untranslated classics on the first catalogue page', async () => {
+  Object.assign(store.prefs,{learnLang:'zh',knownLang:'en'});
+  await act(async()=>root.render(<LibraryScreen onSelect={vi.fn()}/>));
+  expect(visibleChinesePairs()).toHaveLength(chineseEnglishPairs().length);
+  for (const name of ['The Lion and the Mouse','The Crow and the Pitcher','The Dog and the Shadow','The Wolf And The Lamb'])
+    expect(storyButtons().some(button=>button.textContent?.toLowerCase().includes(name.toLowerCase()))).toBe(true);
+});
+
+it('offers all translations when a valid Grimm filter leaves only Little Red-Cap', async () => {
+  Object.assign(store.prefs,{learnLang:'zh',knownLang:'en',filterAuthor:'Brothers Grimm',filterType:'story',filterCatalogueCoverage:'bilingual'});
+  await act(async()=>root.render(<LibraryScreen onSelect={vi.fn()}/>));
+  expect(storyButtons()).toHaveLength(1);
+  expect(storyButtons()[0].textContent).toContain('Little Red-Cap');
+  expect(store.prefs.filterAuthor).toBe('Brothers Grimm');
+  await click(`Show all ${chineseEnglishPairs().length} translations`);
+  expect(visibleChinesePairs()).toHaveLength(chineseEnglishPairs().length);
+  expect(store.prefs).toMatchObject({filterAuthor:'all',filterType:'all',filterCatalogueCoverage:'bilingual'});
+});
+
+it('explicit translated browsing clears a restrictive search while ordinary filter reset preserves it', async () => {
+  Object.assign(store.prefs,{learnLang:'zh',knownLang:'en',filterAuthor:'Brothers Grimm',filterCatalogueCoverage:'bilingual'});
+  const onState=vi.fn();
+  await act(async()=>root.render(<LibraryScreen onSelect={vi.fn()} state={{query:'Little Red-Cap',limit:48}} onState={onState}/>));
+  expect(storyButtons()).toHaveLength(1);
+  await click('Translated for me');
+  expect(onState).toHaveBeenLastCalledWith({query:'',limit:24});
+  await act(async()=>root.render(<LibraryScreen onSelect={vi.fn()} state={onState.mock.lastCall![0]} onState={onState}/>));
+  expect(visibleChinesePairs()).toHaveLength(chineseEnglishPairs().length);
+});
+
+it('keeps history playback order when only some saved works have translations', async()=>{
+  Object.assign(store.prefs,{learnLang:'zh',knownLang:'en'});
+  store.history=[{id:'road-not-taken',playedAt:200},{id:'aesop-the-lion-and-the-mouse-6913dde9',playedAt:100}];
+  await act(async()=>root.render(<LibraryScreen onSelect={vi.fn()} collection='history'/>));
+  expect(storyButtons()[0].textContent).toContain('The Road Not Taken');
+  expect(storyButtons()[1].textContent?.toLowerCase()).toContain('the lion and the mouse');
 });

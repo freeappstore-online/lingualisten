@@ -7,6 +7,8 @@ export type LibraryFilterKey = 'type' | 'coverage' | 'length' | 'author' | 'labe
 export type LibraryFilterValues = Record<LibraryFilterKey, string>;
 export const DEFAULT_LIBRARY_FILTERS: LibraryFilterValues = { type: 'all', coverage: 'catalogue', length: 'all', author: 'all', label: 'all', origin: 'all' };
 export const FILTER_NAMES: Record<LibraryFilterKey, string> = {type:'Type',coverage:'Catalogue view',length:'Length',author:'Author',label:'Label',origin:'Country / cultural origin'};
+export const hasTranslationPair = (text: TextTemplate, learn: string, known: string) =>
+  !!text.translations[learn] && text.translations[known]?.length === text.translations[learn]?.length;
 const keys = Object.keys(DEFAULT_LIBRARY_FILTERS) as LibraryFilterKey[];
 export const readingLanguage = (text: TextTemplate, learn: string, known: string) => text.translations[learn] ? learn : text.translations[known] ? known : text.translations.en ? 'en' : Object.keys(text.translations)[0];
 export const textLength = (passages: string[], language: string) => language === 'zh' ? Array.from(passages.join('').replace(/\s/gu,'')).length : passages.join(' ').split(/\s+/u).length;
@@ -20,7 +22,7 @@ export function filterContext(texts: TextTemplate[], learn: string, known: strin
     return {text,values:{type:[text.category],author:[metadata.author],label:metadata.labels,
       origin:[metadata.origin?.id ?? 'unknown',...(authorProfile(metadata.author).countries ?? []).map(c=>'author-country:'+c.code)],
       length:size<=100?['tiny']:size<=300?['brief']:[],
-      coverage:['catalogue',...(text.translations[learn]?['all']:[]),...(text.translations[learn] && text.translations[known]?.length===text.translations[learn]?.length?['bilingual']:[])]}};
+      coverage:['catalogue',...(text.translations[learn]?['all']:[]),...(hasTranslationPair(text,learn,known)?['bilingual']:[])]}};
   });
 }
 export function matchesLibraryFilters(row: FilterRow, filters: LibraryFilterValues): boolean {

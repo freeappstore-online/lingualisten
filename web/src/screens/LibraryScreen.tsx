@@ -29,7 +29,7 @@ export const CATEGORY_LABELS: Record<TextCategory, string> = {
   fable: "Fable",
   proverb: "Proverbs",
 };
-import { filterContext, filterCount, recoverFilters, matchesLibraryFilters, FILTER_NAMES, readingLanguage as chooseReadingLanguage, textLength } from "../data/libraryFiltering";
+import { filterContext, filterCount, recoverFilters, matchesLibraryFilters, FILTER_NAMES, readingLanguage as chooseReadingLanguage, textLength, hasTranslationPair } from "../data/libraryFiltering";
 const PAGE_SIZE = 24;
 export function LibraryScreen({
   onSelect,
@@ -96,6 +96,11 @@ export function LibraryScreen({
     }
     setLimit(PAGE_SIZE);
   };
+  const showAllTranslations = () => {
+    resetFilters();
+    setCoverage("bilingual");
+    setQuery("");
+  };
   const openFilters = () => {
     setFiltersOpen(true);
     requestAnimationFrame(() => {
@@ -118,6 +123,7 @@ export function LibraryScreen({
     () => TEXT_TEMPLATES,
     [learnLang],
   );
+  const pairCount = available.filter(text => hasTranslationPair(text, learnLang, knownLang)).length;
   const collectionTexts = useMemo(() => {
     if (collection === "all") return available;
     const ids =
@@ -148,7 +154,9 @@ export function LibraryScreen({
     () => {
       const matched = context.filter(row=>matchesLibraryFilters(row,filters)).map(row=>row.text);
       if (collection !== "all") return matched;
-      return matched.sort((a,b) => classicDiscoveryRank(a, learnLang) - classicDiscoveryRank(b, learnLang));
+      return matched.sort((a,b) =>
+        Number(hasTranslationPair(b, learnLang, knownLang)) - Number(hasTranslationPair(a, learnLang, knownLang)) ||
+        classicDiscoveryRank(a, learnLang) - classicDiscoveryRank(b, learnLang));
     },
     [
       context,
@@ -194,6 +202,7 @@ export function LibraryScreen({
     .filter(Boolean)
     .join(" · ");
   const emptyCollection = collection !== "all" && collectionTexts.length === 0;
+  const matchingPairs = texts.filter(text => hasTranslationPair(text, learnLang, knownLang)).length;
   const collectionTitle =
     collection === "favourites"
       ? "My favourites"
@@ -239,7 +248,7 @@ export function LibraryScreen({
       {collection === "all" && <div className="flex flex-wrap gap-2 border-b border-line px-4 py-2" aria-label="Browse catalogue">
         <button type="button" className="min-h-11 rounded-xl border border-line px-3" onClick={resetFilters}>All texts</button>
         <button type="button" aria-pressed={label === "Classics" && coverage === "catalogue"} className="min-h-11 rounded-xl border border-line px-3" onClick={() => { resetFilters(); setLabel("Classics"); setQuery(""); }}>Famous classics</button>
-        <button type="button" aria-pressed={coverage === "bilingual"} className="min-h-11 rounded-xl border border-line px-3" onClick={() => { resetFilters(); setCoverage("bilingual"); }}>Translated for me</button>
+        <button type="button" aria-pressed={coverage === "bilingual"} className="min-h-11 rounded-xl border border-line px-3" onClick={showAllTranslations}>Translated for me</button>
       </div>}
       <div id="library-filter-panel" ref={panel} hidden={!filtersOpen}>
         {filtersOpen && (
@@ -259,6 +268,12 @@ export function LibraryScreen({
         <p className="border-b border-line px-4 py-2 text-sm text-muted">
           {summary}
         </p>
+      )}
+      {collection === "all" && matchingPairs < pairCount && (
+        <aside aria-label="More matching translations" className="border-b border-line px-4 py-2 text-sm">
+          <p>Your search or filters show {matchingPairs} of {pairCount} matching translations for {learnLabel} / {knownLabel}.</p>
+          <button type="button" onClick={showAllTranslations} className="min-h-11 text-accent underline">Show all {pairCount} translations</button>
+        </aside>
       )}
       {collection === "all" && (
         <CatalogueCoverage
@@ -331,8 +346,7 @@ export function LibraryScreen({
             const metadata = catalogueMetadata(t);
             const reading = readingLanguage(t);
             const readingLabel = SUPPORTED_LANGUAGES.find(l => l.code === reading)?.nativeName ?? reading;
-            const paired = !!t.translations[learnLang] &&
-              t.translations[knownLang]?.length === t.translations[learnLang]?.length;
+            const paired = hasTranslationPair(t, learnLang, knownLang);
             const words = textLength(t.translations[reading]!, reading);
             return (
               <li key={t.id} className="flex min-w-0 items-start pr-2">
