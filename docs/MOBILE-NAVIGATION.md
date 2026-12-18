@@ -1,5 +1,14 @@
 # Mobile navigation audit
 
+The owner's preference in #34 keeps Shell navigation at the top on every screen
+size. The supported responsive top menu includes Translate, All, My favourites,
+History and Authors; phones do not switch to bottom tabs. Reader titles and Back
+remain in the topbar, while only the reader's transport stays fixed at the bottom.
+Verification covered 12 Chromium/WebKit mobile scenarios at 320/390px portrait
+and 844px landscape, normal/Huge text: top-menu links, reader title bounds,
+bottom transport, search typing/reload, Settings return and favicon loading.
+These are browser checks, not physical-device certification.
+
 The reader now uses Shell's supported `renderNav` slot for its Back control and
 current reading-edition title (#33). The title stays in the existing pinned
 navbar, truncates on narrow screens with its full text available to accessibility

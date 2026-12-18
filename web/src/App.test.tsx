@@ -49,6 +49,27 @@ async function click(label: string) {
   await act(async () => element!.click());
 }
 
+it("keeps the mobile menu in the header and only the reader transport at the bottom", async () => {
+  const media = vi.spyOn(window, "matchMedia").mockReturnValue({
+    matches: true, media: "(max-width: 1023.98px)", onchange: null,
+    addEventListener: vi.fn(), removeEventListener: vi.fn(),
+    addListener: vi.fn(), removeListener: vi.fn(), dispatchEvent: () => true,
+  } as MediaQueryList);
+  try {
+    await render();
+    expect(host.querySelector("header nav[aria-label='Main']")).not.toBeNull();
+    expect(host.querySelector("header button[aria-label='Menu']")).not.toBeNull();
+    expect(host.querySelector("[data-fas-bottom-nav]")).toBeNull();
+    expect(host.querySelector("[data-fas-bottom-nav-frame]")).toBeNull();
+    expect(host.querySelector("header a[href='/translations']")).not.toBeNull();
+    window.history.replaceState({}, "", "/player/tortoise-hare");
+    await act(async () => window.dispatchEvent(new PopStateEvent("popstate")));
+    expect(host.querySelector("header [data-reader-title]")?.textContent).toBe("The Tortoise and the Hare");
+    expect(host.querySelector("main .fixed.bottom-0")).not.toBeNull();
+    expect(host.querySelector("[data-fas-bottom-nav]")).toBeNull();
+  } finally { media.mockRestore(); }
+});
+
 it("reads an explicitly chosen English original without changing saved Mandarin, including through Settings", async () => {
   setPreference("lingualisten.settings", "learnLang", "zh");
   setPreference("lingualisten.settings", "knownLang", "en");

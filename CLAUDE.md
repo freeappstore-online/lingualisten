@@ -2,9 +2,10 @@
 
 This source is app-owned after scaffolding. Keep existing screens, layouts and data.
 The SDK Shell is the supported default; a custom accessible frame is supported.
-Navigate with the Shell nav: one icon + word NavItem per primary screen. For 3-5
-primary screens set Shell navPlacement="bottom": phones and tablets (below 1024px)
-get a bottom tab bar and PageHeader titles hide visually; the topbar keeps the actions. The app's name shows only in the 16px bottom bar.
+Navigate with the Shell nav: one icon + word NavItem per primary screen. Serge's
+app-specific preference is Shell navPlacement="top" on mobile and desktop.
+Keep the menu and reader title in the topbar; only reader playback controls sit
+at the bottom. Do not adopt the optional mobile bottom-tab navigation.
 Mobile-first: the topbar is the only bar at the top. Put screen actions (new, edit,
 export, back) in Shell headerActions as 44px icon buttons with aria-label; don't
 resize or override the frame. No second row, logo strip or action bar under it.

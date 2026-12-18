@@ -204,7 +204,7 @@ export default function App() {
             onBack={() => navigate(readerReturn.current)} />
         </Suspense>
       ) : undefined}
-      navPlacement="bottom"
+      navPlacement="top"
       onNavigate={(href) =>
         href === "/settings" ? openLanguages() : navigate(href)
       }
