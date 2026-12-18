@@ -252,3 +252,14 @@ input, select, textarea {
     }
   }
 }
+
+/* The active installed reader always keeps the existing Shell address strip,
+   including landscape. Browser tabs have no strip. A hidden Settings reader
+   must not override the Shell's normal visibility or safe-area compensation. */
+div:has(> [data-fas-status-bar]):has([data-story-player]:not([hidden], [hidden] *)) {
+  padding-bottom: 0;
+}
+
+div:has([data-story-player]:not([hidden], [hidden] *)) > [data-fas-status-bar] {
+  display: flex;
+}
