@@ -310,8 +310,10 @@ export function PlayerScreen({
         </p>
       )}
       {!localTranslation && <section aria-label="Whole-story locked-screen audio" className="mx-4 mb-3 text-sm text-muted">
-        <p role="status">{wholeStory.prepared ? 'Entire story prepared on this device. Tap Play, then lock the screen.' : wholeStory.busy ? `Preparing whole-story audio ${wholeStory.progress}… Keep the screen open.` : narration.loading ? 'Checking recordings for the entire story…' : wholeStoryPlan.error ?? 'Prepare the entire story before locking the screen.'}</p>
-        {!wholeStory.prepared && !wholeStory.busy && wholeStoryPlan.segments && <button type="button" className="min-h-11 underline text-accent" onClick={()=>{session.stop();void wholeStory.prepare();}}>Prepare entire story for locked screen</button>}
+        <p role="status">{wholeStory.prepared ? 'Entire story prepared on this device. Tap Play, then lock the screen.' : wholeStory.busy ? `Preparing whole-story audio ${wholeStory.progress}… Keep the screen open.` : narration.loading ? 'Checking recordings for the entire story…' : wholeStoryPlan.error ?? 'Whole-story recordings are required to listen with the screen locked.'}</p>
+        {!wholeStory.prepared && !wholeStory.busy && wholeStoryPlan.segments && <button type="button" className="min-h-11 underline text-accent" onClick={()=>{session.stop();void wholeStory.prepare();}}>Retry whole-story preparation</button>}
+        {!wholeStory.prepared && !narration.loading && <p>Device speech cannot continue when an iPhone locks. Keep this screen open until the entire recording is ready.</p>}
+        {!wholeStory.prepared && !wholeStory.busy && !narration.loading && <button type="button" className="min-h-11 underline text-accent" onClick={handlePlay}>Listen with screen open</button>}
         {wholeStory.busy && <button type="button" className="min-h-11 underline text-accent" onClick={wholeStory.cancel}>Cancel preparation</button>}
         {wholeStory.error && <p role="alert">{wholeStory.error}</p>}
       </section>}
@@ -429,7 +431,7 @@ export function PlayerScreen({
 
           {/* Play / Pause / Resume */}
           <button
-            disabled={deviceVoices.loading && missingLanguages.length > 0}
+            disabled={(!isPlaying && !isPaused && !localTranslation && !wholeStory.prepared) || (deviceVoices.loading && missingLanguages.length > 0)}
             onClick={
               isPlaying ? session.pause : isPaused ? session.resume : handlePlay
             }

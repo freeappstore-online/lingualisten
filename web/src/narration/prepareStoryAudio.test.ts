@@ -74,3 +74,20 @@ it("cancels before fetching or exposing a file", async () => {
   expect(fetcher).not.toHaveBeenCalled();
   expect(create).not.toHaveBeenCalled();
 });
+it('encodes clip and pause bytes in the one-file WAV with exact header size', async () => {
+  const { create } = setup();
+  await prepareStoryAudio(segments, new AbortController().signal, () => {});
+  const blob = create.mock.calls[0][0] as Blob;
+  const bytes = await blob.arrayBuffer(); const view = new DataView(bytes);
+  expect(view.getUint32(40, true)).toBe(19200);
+  expect(bytes.byteLength).toBe(44 + 19200);
+  expect(view.getInt16(44, true)).toBe(8191);
+  expect(view.getInt16(44 + 4800, true)).toBe(0);
+  expect(view.getInt16(44 + 9600, true)).toBe(8191);
+});
+it('does not impose the old twenty-minute story cutoff', async () => {
+  const { create } = setup();
+  const result = await prepareStoryAudio([{ ...segments[0], pauseMs: 21 * 60 * 1000 }], new AbortController().signal, () => {});
+  expect(result.duration).toBeCloseTo(1260.1);
+  expect((create.mock.calls[0][0] as Blob).size).toBe(44 + Math.round(1260.1 * 24000) * 2);
+});

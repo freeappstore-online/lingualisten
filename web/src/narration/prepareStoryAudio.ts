@@ -1,13 +1,14 @@
 import {
   encodeStoryWav,
+  storyWavHeader,
   type PreparedStory,
   type StorySegment,
   type StoryTimeline,
 } from "./storyAudio";
 import { stretchRecording } from "./stretchRecording";
 const RATE = 24000,
-  MAX_SECONDS = 20 * 60,
-  MAX_BYTES = 64 * 1024 * 1024;
+  MAX_BYTES = 128 * 1024 * 1024,
+  MAX_FRAMES = MAX_BYTES / 2; // PCM output budget, about 46 minutes; never truncate.
 export async function prepareStoryAudio(
   segments: StorySegment[],
   signal: AbortSignal,
@@ -45,9 +46,9 @@ export async function prepareStoryAudio(
     expectedSeconds +=
       decoded.get(segment.url)!.duration / segment.rate +
       segment.pauseMs / 1000;
-    if (expectedSeconds > MAX_SECONDS)
+    if (expectedSeconds * RATE > MAX_FRAMES)
       throw Error(
-        "Whole-story preparation supports stories up to 20 minutes at the selected speeds.",
+        "This story exceeds the device audio preparation budget at these playback settings.",
       );
     onProgress(i + 1, segments.length);
   }
@@ -57,17 +58,20 @@ export async function prepareStoryAudio(
       Math.round((s.pauseMs * RATE) / 1000),
   );
   const length = frames.reduce((a, b) => a + b, 0);
-  if (length > MAX_SECONDS * RATE)
+  if (length > MAX_FRAMES)
     throw Error(
-      "Whole-story preparation supports stories up to 20 minutes at the selected speeds.",
+      "This story exceeds the device audio preparation budget at these playback settings.",
     );
-  const output = new Float32Array(length),
+  // Encode one clip at a time: no story-sized Float32 allocation beside the PCM file.
+  const parts: BlobPart[] = [storyWavHeader(length, RATE)],
     timeline: StoryTimeline[] = [];
   let offset = 0;
   for (const [i, s] of segments.entries()) {
     signal.throwIfAborted();
     const audio = await stretchRecording(decoded.get(s.url)!, s.rate, signal);
-    output.set(audio, offset);
+    parts.push(encodeStoryWav(audio, RATE).slice(44));
+    const silentFrames = frames[i] - audio.length;
+    if (silentFrames) parts.push(new Uint8Array(silentFrames * 2));
     timeline.push({
       index: s.index,
       chunk: s.chunk,
@@ -80,7 +84,7 @@ export async function prepareStoryAudio(
   }
   signal.throwIfAborted();
   return {
-    url: URL.createObjectURL(encodeStoryWav(output, RATE)),
+    url: URL.createObjectURL(new Blob(parts, { type: "audio/wav" })),
     duration: length / RATE,
     timeline,
   };

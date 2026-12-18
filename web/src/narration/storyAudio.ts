@@ -72,16 +72,13 @@ export function storySegments(
 }
 
 /** Mono PCM WAV: one continuous media resource; no JS is needed between passages. */
-export function encodeStoryWav(
-  samples: Float32Array,
-  sampleRate: number,
-): Blob {
-  const buffer = new ArrayBuffer(44 + samples.length * 2),
+export function storyWavHeader(frames: number, sampleRate: number): ArrayBuffer {
+  const buffer = new ArrayBuffer(44),
     v = new DataView(buffer);
   const text = (offset: number, value: string) =>
     [...value].forEach((c, i) => v.setUint8(offset + i, c.charCodeAt(0)));
   text(0, "RIFF");
-  v.setUint32(4, 36 + samples.length * 2, true);
+  v.setUint32(4, 36 + frames * 2, true);
   text(8, "WAVE");
   text(12, "fmt ");
   v.setUint32(16, 16, true);
@@ -92,7 +89,12 @@ export function encodeStoryWav(
   v.setUint16(32, 2, true);
   v.setUint16(34, 16, true);
   text(36, "data");
-  v.setUint32(40, samples.length * 2, true);
+  v.setUint32(40, frames * 2, true);
+  return buffer;
+}
+export function encodeStoryWav(samples: Float32Array, sampleRate: number): Blob {
+  const buffer = new ArrayBuffer(44 + samples.length * 2), v = new DataView(buffer);
+  new Uint8Array(buffer).set(new Uint8Array(storyWavHeader(samples.length, sampleRate)));
   samples.forEach((sample, i) =>
     v.setInt16(
       44 + i * 2,

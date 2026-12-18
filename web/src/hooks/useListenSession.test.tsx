@@ -552,7 +552,12 @@ it("refuses remote-only speech services for a private local translation", async 
 it('plays the prepared entire story as one media resource until its single ended event', async () => {
  GeneratedAudio.instances=[];vi.stubGlobal('Audio',GeneratedAudio);
  options.preparedStory={url:'blob:whole-story',duration:12,timeline:[{index:0,chunk:0,half:'learn',start:0,end:4},{index:0,chunk:0,half:'known',start:4,end:8},{index:1,chunk:0,half:'learn',start:8,end:12}]};
- await action(()=>root.render(<Harness/>));await action(()=>session.play());
+ await action(()=>root.render(<Harness/>));
+ await action(()=>{
+   session.play();
+   // iPhone gesture ownership: native play must happen before this handler returns.
+   expect(GeneratedAudio.instances[0]?.play).toHaveBeenCalledTimes(1);
+ });
  const audio=GeneratedAudio.instances[0] as unknown as HTMLAudioElement;
  expect(audio.src).toBe('blob:whole-story');expect(audio.playbackRate).toBe(1);
  Object.assign(audio,{currentTime:9});await action(()=>audio.ontimeupdate?.call(audio,new Event('timeupdate')));

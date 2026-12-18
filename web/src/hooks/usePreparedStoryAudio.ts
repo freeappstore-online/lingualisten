@@ -26,13 +26,14 @@ export function usePreparedStoryAudio(segments: StorySegment[] | null) {
       file.current = null;
     };
   }, [segments, cancel]);
-  const prepare = async () => {
+  const prepare = useCallback(async () => {
     if (!segments) return;
     cancel();
     const controller = new AbortController();
     pending.current = controller;
     setBusy(true);
     setError(null);
+    setProgress("");
     try {
       const { prepareStoryAudio } = await import(
         "../narration/prepareStoryAudio"
@@ -63,7 +64,12 @@ export function usePreparedStoryAudio(segments: StorySegment[] | null) {
         setBusy(false);
       }
     }
-  };
+  }, [segments, cancel]);
+  // Like Books, load the complete recording before the user starts playback.
+  // Play can then start the native media resource directly inside its gesture.
+  useEffect(() => {
+    if (segments) void prepare();
+  }, [segments, prepare]);
   return {
     prepared: preparedFor.current === segments ? prepared : null,
     busy,

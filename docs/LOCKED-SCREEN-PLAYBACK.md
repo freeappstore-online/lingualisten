@@ -2,8 +2,8 @@
 
 ## Entire-story preparation
 
-For a public story, choose **Prepare entire story for locked screen** while
-online with the screen open. The app checks the exact chosen language order,
+For a public story, keep the screen open while the reader automatically prepares
+its complete recording. The app checks the exact chosen language order,
 passage limits, role speeds and pauses, fetches and decodes every required
 accepted recording, and prepares one continuous local WAV. Only then does it
 say the entire story is prepared. Tap Play, then lock the screen. The audio
@@ -12,8 +12,10 @@ start a new clip between passages. Play/pause/stop and on-screen passage trackin
 continue to use the same session controls. Changing the reading plan invalidates
 the prepared file. A failed/cancelled preparation never exposes a partial file.
 
-Preparation is limited to 20 minutes at the selected speeds and 64 MiB of input
-recordings. The mono 24 kHz PCM file is held only on the device until the reader
+Preparation uses 128 MiB budgets for input recordings and output PCM bytes
+(about 46 minutes at mono 24 kHz). It rejects an over-budget plan before Ready,
+never truncating it. PCM is assembled clip by clip without a story-sized float
+array, reducing peak memory. The former arbitrary 20-minute cutoff is removed. The mono 24 kHz PCM file is held only on the device until the reader
 is left or its plan changes. SoundTouchJS 0.3.0 performs pitch-preserving tempo
 changes before WAV creation; the final media element plays at 1×. This is
 dynamically loaded for preparation. The unmodified library is LGPL-2.1; its
@@ -84,3 +86,44 @@ duration, pitch retention on a 220 Hz tone and preservation of the signal tail.
 This establishes browser mechanics, not physical lock-screen sound quality. A
 locally listed iPhone 15 Pro was unavailable to Apple device tooling, so physical
 iPhone lock/unlock playback could not be certified.
+
+## iPhone installed-PWA follow-up (#29)
+
+The owner reported actual iPhone PWA lock failure after the original release.
+The normal Play path still used individual clips/device speech unless the user
+found and ran the separate preparation button. The original one-file test did
+not establish that the normal user flow selected that file.
+
+The reader now automatically prepares the complete native recording when every
+planned clip is available. Primary Play waits until it is ready and starts the
+single file synchronously in the tap handler, before any await. A failed or
+missing recording cannot silently turn primary Play into device speech. An
+explicit **Listen with screen open** action retains foreground testing of newly
+translated stories. Preparation failures have a retry action; cancellation and
+plan changes cannot publish stale/partial tracks.
+
+Reference comparison:
+
+- Books `web/src/hooks/narration.ts` uses one shared native audio element and
+  `primeNarration()` synchronously before asynchronous chapter loading. It
+  deliberately avoids routing iPhone playback through Web Audio because that
+  context suspends in the background. Its chapters are already prepared audio.
+- Sayback `web/src/audio/player.ts` reuses one native element, uses audio-backed
+  pauses, and refuses browser speech when hidden. It also requires recordings
+  for background listening.
+- LinguaListen's prepared track is decoded/tempo-processed before playback, but
+  plays directly through native HTML audio, never an audible AudioContext graph.
+  Because the complete resource is ready before the tap, its actual `play()` is
+  already inside the user gesture; it does not need Books' loading-prime silence.
+  A complete story then needs no JavaScript to advance clips while locked.
+
+This does not create recordings from speechSynthesis. Stories missing accepted
+recordings remain unavailable for locked-screen playback and are explained as
+such. The locally listed iPhone 15 Pro was still unavailable to `devicectl` on
+2026-12-18; physical iPhone lock/unlock verification remains blocked, not passed.
+Hook tests exercise automatic preparation, stale completion rejection, retry
+failure behavior and direct one-resource playback. The UI regression checks
+that missing recordings disable primary Play and expose the explicit foreground
+fallback. These simulated checks are not physical OS certification.
+
+References inspected: Books e7c26b2 and Sayback c8c52ab. No reference app files were changed.
