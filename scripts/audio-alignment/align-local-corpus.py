@@ -9,6 +9,7 @@ from torchaudio.pipelines import MMS_FA
 p = argparse.ArgumentParser()
 p.add_argument('corpus', type=pathlib.Path)
 p.add_argument('output', type=pathlib.Path)
+p.add_argument('--ids', nargs='+', help='Measure only these case IDs after a targeted audio repair')
 args = p.parse_args()
 args.output.mkdir(parents=True, exist_ok=True)
 manifest = json.loads((args.corpus / 'manifest.json').read_text())
@@ -18,6 +19,7 @@ tokenizer, aligner, labels = MMS_FA.get_tokenizer(), MMS_FA.get_aligner(), MMS_F
 summary = []
 for row in manifest['cases']:
     if row.get('status') != 'rendered' or row['language'] != 'en': continue
+    if args.ids and str(row['id']) not in args.ids: continue
     source = args.corpus / row['file']
     assert hashlib.sha256(source.read_bytes()).hexdigest() == row['sha256'], 'WAV source hash changed'
     text = row['text']; words = []; coverage = set()
