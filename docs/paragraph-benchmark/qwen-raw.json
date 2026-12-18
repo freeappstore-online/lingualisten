@@ -1,0 +1,250 @@
+{
+  "model": "qwen2.5:1.5b",
+  "runtime": {
+    "version": "0.15.4"
+  },
+  "models": {
+    "models": [
+      {
+        "name": "qwen2.5:1.5b",
+        "model": "qwen2.5:1.5b",
+        "modified_at": "2026-12-18T12:45:11.616391764+11:00",
+        "size": 986061892,
+        "digest": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+        "details": {
+          "parent_model": "",
+          "format": "gguf",
+          "family": "qwen2",
+          "families": [
+            "qwen2"
+          ],
+          "parameter_size": "1.5B",
+          "quantization_level": "Q4_K_M"
+        }
+      },
+      {
+        "name": "llama3.2:1b",
+        "model": "llama3.2:1b",
+        "modified_at": "2026-02-03T14:21:58.93370127+11:00",
+        "size": 1321098329,
+        "digest": "baf6a787fdffd633537aa2eb51cfd54cb93ff08e28040095462bb63daf552878",
+        "details": {
+          "parent_model": "",
+          "format": "gguf",
+          "family": "llama",
+          "families": [
+            "llama"
+          ],
+          "parameter_size": "1.2B",
+          "quantization_level": "Q8_0"
+        }
+      },
+      {
+        "name": "llama3.2:latest",
+        "model": "llama3.2:latest",
+        "modified_at": "2025-02-27T22:15:22.554701631+11:00",
+        "size": 2019393189,
+        "digest": "a80c4f17acd55265feec403c7aef86be0c25983ab279d83f3bcd3abbcb5b8b72",
+        "details": {
+          "parent_model": "",
+          "format": "gguf",
+          "family": "llama",
+          "families": [
+            "llama"
+          ],
+          "parameter_size": "3.2B",
+          "quantization_level": "Q4_K_M"
+        }
+      }
+    ]
+  },
+  "settings": {
+    "temperature": 0,
+    "seed": 37,
+    "num_ctx": 4096,
+    "num_predict": 1600,
+    "num_thread": 6
+  },
+  "results": [
+    {
+      "workId": "aesop-the-crow-and-the-pitcher-705cabc5",
+      "paragraphIndex": 0,
+      "source": "A CROW perishing with thirst saw a pitcher, and hoping to find water, flew to it with delight. When he reached it, he discovered to his grief that it contained so little water that he could not possibly get at it. He tried everything he could think of to reach the water, but all his efforts were in vain. At last he collected as many stones as he could carry and dropped them one by one with his beak into the pitcher, until he brought the water within his reach and thus saved his life.",
+      "sourceSha256": "24fbd6dbb66baa3f8ba611d828e0490566a782a1d48200f43dbae598603f501f",
+      "request": {
+        "model": "qwen2.5:1.5b",
+        "stream": false,
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are a careful English to Simplified Chinese literary translator. Read the whole story for context. Translate ONLY the requested complete paragraph faithfully into fluent modern Mandarin. Preserve all facts, dialogue, negation and causal relations. Do not summarize, explain, add a title or add any other text. Output only the Chinese paragraph."
+          },
+          {
+            "role": "user",
+            "content": "Complete source story (context):\nA CROW perishing with thirst saw a pitcher, and hoping to find water, flew to it with delight. When he reached it, he discovered to his grief that it contained so little water that he could not possibly get at it. He tried everything he could think of to reach the water, but all his efforts were in vain. At last he collected as many stones as he could carry and dropped them one by one with his beak into the pitcher, until he brought the water within his reach and thus saved his life.\n\nNecessity is the mother of invention.\n\nTranslate this complete paragraph (number 1):\nA CROW perishing with thirst saw a pitcher, and hoping to find water, flew to it with delight. When he reached it, he discovered to his grief that it contained so little water that he could not possibly get at it. He tried everything he could think of to reach the water, but all his efforts were in vain. At last he collected as many stones as he could carry and dropped them one by one with his beak into the pitcher, until he brought the water within his reach and thus saved his life."
+          }
+        ],
+        "options": {
+          "temperature": 0,
+          "seed": 37,
+          "num_ctx": 4096,
+          "num_predict": 1600,
+          "num_thread": 6
+        },
+        "keep_alive": "10m"
+      },
+      "response": {
+        "model": "qwen2.5:1.5b",
+        "created_at": "2026-12-18T01:58:05.657804Z",
+        "message": {
+          "role": "assistant",
+          "content": "极度口渴的乌鸦看到了一个水罐，希望找到水，于是飞了过去。当他到达那里时，他发现里面只有那么一点点水，根本无法喝到。他想尽了一切办法去取水，但所有的努力都白费了。最后，他收集了许多可以携带的石头，用喙把它们一个个地丢进水罐里，直到水位升到了他的喉咙处，从而拯救了他的生命。"
+        },
+        "done": true,
+        "done_reason": "stop",
+        "total_duration": 744174207775,
+        "load_duration": 2270944111,
+        "prompt_eval_count": 315,
+        "prompt_eval_duration": 58772259071,
+        "eval_count": 93,
+        "eval_duration": 682833852705
+      },
+      "elapsedSeconds": 744.1752812660052
+    },
+    {
+      "workId": "aesop-the-crow-and-the-pitcher-705cabc5",
+      "paragraphIndex": 1,
+      "source": "Necessity is the mother of invention.",
+      "sourceSha256": "bdad9121e6b7555036d481e570f8470a43a755719e4c848b822c23a8e5e2096b",
+      "request": {
+        "model": "qwen2.5:1.5b",
+        "stream": false,
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are a careful English to Simplified Chinese literary translator. Read the whole story for context. Translate ONLY the requested complete paragraph faithfully into fluent modern Mandarin. Preserve all facts, dialogue, negation and causal relations. Do not summarize, explain, add a title or add any other text. Output only the Chinese paragraph."
+          },
+          {
+            "role": "user",
+            "content": "Complete source story (context):\nA CROW perishing with thirst saw a pitcher, and hoping to find water, flew to it with delight. When he reached it, he discovered to his grief that it contained so little water that he could not possibly get at it. He tried everything he could think of to reach the water, but all his efforts were in vain. At last he collected as many stones as he could carry and dropped them one by one with his beak into the pitcher, until he brought the water within his reach and thus saved his life.\n\nNecessity is the mother of invention.\n\nTranslate this complete paragraph (number 2):\nNecessity is the mother of invention."
+          }
+        ],
+        "options": {
+          "temperature": 0,
+          "seed": 37,
+          "num_ctx": 4096,
+          "num_predict": 1600,
+          "num_thread": 6
+        },
+        "keep_alive": "10m"
+      },
+      "response": {
+        "model": "qwen2.5:1.5b",
+        "created_at": "2026-12-18T01:58:10.920376Z",
+        "message": {
+          "role": "assistant",
+          "content": "需要是发明的母。"
+        },
+        "done": true,
+        "done_reason": "stop",
+        "total_duration": 5260633052,
+        "load_duration": 242624410,
+        "prompt_eval_count": 217,
+        "prompt_eval_duration": 3575342976,
+        "eval_count": 7,
+        "eval_duration": 1417027797
+      },
+      "elapsedSeconds": 5.261674880995997
+    },
+    {
+      "workId": "aesop-the-dog-and-the-shadow-e24a05de",
+      "paragraphIndex": 0,
+      "source": "A DOG, crossing a bridge over a stream with a piece of flesh in his mouth, saw his own shadow in the water and took it for that of another Dog, with a piece of meat double his own in size. He immediately let go of his own, and fiercely attacked the other Dog to get his larger piece from him. He thus lost both: that which he grasped at in the water, because it was a shadow; and his own, because the stream swept it away.",
+      "sourceSha256": "e24a05de9571b48d12863b8b89aad1f94bb4fd9b6051033be0b0864f580f66a5",
+      "request": {
+        "model": "qwen2.5:1.5b",
+        "stream": false,
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are a careful English to Simplified Chinese literary translator. Read the whole story for context. Translate ONLY the requested complete paragraph faithfully into fluent modern Mandarin. Preserve all facts, dialogue, negation and causal relations. Do not summarize, explain, add a title or add any other text. Output only the Chinese paragraph."
+          },
+          {
+            "role": "user",
+            "content": "Complete source story (context):\nA DOG, crossing a bridge over a stream with a piece of flesh in his mouth, saw his own shadow in the water and took it for that of another Dog, with a piece of meat double his own in size. He immediately let go of his own, and fiercely attacked the other Dog to get his larger piece from him. He thus lost both: that which he grasped at in the water, because it was a shadow; and his own, because the stream swept it away.\n\nTranslate this complete paragraph (number 1):\nA DOG, crossing a bridge over a stream with a piece of flesh in his mouth, saw his own shadow in the water and took it for that of another Dog, with a piece of meat double his own in size. He immediately let go of his own, and fiercely attacked the other Dog to get his larger piece from him. He thus lost both: that which he grasped at in the water, because it was a shadow; and his own, because the stream swept it away."
+          }
+        ],
+        "options": {
+          "temperature": 0,
+          "seed": 37,
+          "num_ctx": 4096,
+          "num_predict": 1600,
+          "num_thread": 6
+        },
+        "keep_alive": "10m"
+      },
+      "response": {
+        "model": "qwen2.5:1.5b",
+        "created_at": "2026-12-18T01:59:43.638969Z",
+        "message": {
+          "role": "assistant",
+          "content": "一只狗，带着一块肉在桥上过河，看见水中的影子和另一只狗的影子一样大，拿着比自己多一倍的肉。他立刻松开自己的，凶猛地攻击那只狗，从他那里抢走更大的一块肉。于是，他失去了那块他在水中抓住的影子，因为那是影子；他也失去了自己的，因为河水冲走了它。"
+        },
+        "done": true,
+        "done_reason": "stop",
+        "total_duration": 92719133396,
+        "load_duration": 226127435,
+        "prompt_eval_count": 292,
+        "prompt_eval_duration": 49331567086,
+        "eval_count": 86,
+        "eval_duration": 42926467313
+      },
+      "elapsedSeconds": 92.72011642000143
+    },
+    {
+      "workId": "aesop-the-wolf-and-the-lamb-e7abcebc",
+      "paragraphIndex": 0,
+      "source": "WOLF, meeting with a Lamb astray from the fold, resolved not to lay violent hands on him, but to find some plea to justify to the Lamb the Wolf’s right to eat him. He thus addressed him: “Sirrah, last year you grossly insulted me.” “Indeed,” bleated the Lamb in a mournful tone of voice, “I was not then born.” Then said the Wolf, “You feed in my pasture.” “No, good sir,” replied the Lamb, “I have not yet tasted grass.” Again said the Wolf, “You drink of my well.” “No,” exclaimed the Lamb, “I never yet drank water, for as yet my mother’s milk is both food and drink to me.” Upon which the Wolf seized him and ate him up, saying, “Well! I won’t remain supperless, even though you refute every one of my imputations.” The tyrant will always find a pretext for his tyranny.",
+      "sourceSha256": "e7abcebc18bf913bd356f66764e55116bf147b3be06f61384a6e3f544093ab58",
+      "request": {
+        "model": "qwen2.5:1.5b",
+        "stream": false,
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are a careful English to Simplified Chinese literary translator. Read the whole story for context. Translate ONLY the requested complete paragraph faithfully into fluent modern Mandarin. Preserve all facts, dialogue, negation and causal relations. Do not summarize, explain, add a title or add any other text. Output only the Chinese paragraph."
+          },
+          {
+            "role": "user",
+            "content": "Complete source story (context):\nWOLF, meeting with a Lamb astray from the fold, resolved not to lay violent hands on him, but to find some plea to justify to the Lamb the Wolf’s right to eat him. He thus addressed him: “Sirrah, last year you grossly insulted me.” “Indeed,” bleated the Lamb in a mournful tone of voice, “I was not then born.” Then said the Wolf, “You feed in my pasture.” “No, good sir,” replied the Lamb, “I have not yet tasted grass.” Again said the Wolf, “You drink of my well.” “No,” exclaimed the Lamb, “I never yet drank water, for as yet my mother’s milk is both food and drink to me.” Upon which the Wolf seized him and ate him up, saying, “Well! I won’t remain supperless, even though you refute every one of my imputations.” The tyrant will always find a pretext for his tyranny.\n\nTranslate this complete paragraph (number 1):\nWOLF, meeting with a Lamb astray from the fold, resolved not to lay violent hands on him, but to find some plea to justify to the Lamb the Wolf’s right to eat him. He thus addressed him: “Sirrah, last year you grossly insulted me.” “Indeed,” bleated the Lamb in a mournful tone of voice, “I was not then born.” Then said the Wolf, “You feed in my pasture.” “No, good sir,” replied the Lamb, “I have not yet tasted grass.” Again said the Wolf, “You drink of my well.” “No,” exclaimed the Lamb, “I never yet drank water, for as yet my mother’s milk is both food and drink to me.” Upon which the Wolf seized him and ate him up, saying, “Well! I won’t remain supperless, even though you refute every one of my imputations.” The tyrant will always find a pretext for his tyranny."
+          }
+        ],
+        "options": {
+          "temperature": 0,
+          "seed": 37,
+          "num_ctx": 4096,
+          "num_predict": 1600,
+          "num_thread": 6
+        },
+        "keep_alive": "10m"
+      },
+      "response": {
+        "model": "qwen2.5:1.5b",
+        "created_at": "2026-12-18T02:01:41.59747Z",
+        "message": {
+          "role": "assistant",
+          "content": "狼遇见一只从圈里跑出来的羊，决定不拿暴力对付他，而是找借口来解释为什么狼吃掉他的权利。于是他对他说：“先生，去年你对我粗暴侮辱。”“是的”，羊哀叹道，“我那时还没出生。”然后说：“你在我的草地上吃草。”“不，好先生”，羊回答，“我还没有尝过草的味道。”又说：“你喝我的井里的水。”“不”，羊惊呼，“我连水都没有喝过，因为妈妈的奶既是食物也是饮料。”于是狼抓住他，把他吃了下去，说：“好吧！我不愿意饿着肚子，即使你反驳我所有的指责。”暴君总是能找到借口来维护自己的统治。"
+        },
+        "done": true,
+        "done_reason": "stop",
+        "total_duration": 117951419115,
+        "load_duration": 222128614,
+        "prompt_eval_count": 488,
+        "prompt_eval_duration": 73773340626,
+        "eval_count": 152,
+        "eval_duration": 43563256155
+      },
+      "elapsedSeconds": 117.95240951100277
+    }
+  ]
+}

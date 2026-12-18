@@ -1,0 +1,190 @@
+{
+  "version": 1,
+  "method": "Manual model assessment of frozen OPUS paragraph outputs after deterministic segmentation. Attempted correspondences, NOT accepted learning units. Every source and target span covered exactly once without rewriting. Equal sentence counts do not imply mapping or meaning. Review pending independent root assessment; no human verification.",
+  "modelFile": "opus-raw.json",
+  "works": [
+    {
+      "workId": "aesop-the-crow-and-the-pitcher-705cabc5",
+      "paragraphIndex": 0,
+      "decision": "reject story for semantic defects",
+      "groups": [
+        {
+          "sourceIds": [
+            0
+          ],
+          "targetIds": [
+            0
+          ],
+          "assessment": "CROW left Latin; dying of thirst malformed; pitcher becomes baseball pitcher."
+        },
+        {
+          "sourceIds": [
+            1
+          ],
+          "targetIds": [
+            1
+          ],
+          "assessment": "Grief omitted; little water and inability broadly correspond."
+        },
+        {
+          "sourceIds": [
+            2
+          ],
+          "targetIds": [
+            2
+          ],
+          "assessment": "Trying all methods in vain broadly corresponds."
+        },
+        {
+          "sourceIds": [
+            3
+          ],
+          "targetIds": [
+            3
+          ],
+          "assessment": "Stones/beak present, container becomes 投手间 and water-level mechanism unclear."
+        }
+      ]
+    },
+    {
+      "workId": "aesop-the-crow-and-the-pitcher-705cabc5",
+      "paragraphIndex": 1,
+      "decision": "reject story for semantic defects",
+      "groups": [
+        {
+          "sourceIds": [
+            0
+          ],
+          "targetIds": [
+            0
+          ],
+          "assessment": "Necessity narrowed to emergency 危急."
+        }
+      ]
+    },
+    {
+      "workId": "aesop-the-dog-and-the-shadow-e24a05de",
+      "paragraphIndex": 0,
+      "decision": "reject story for semantic defects",
+      "groups": [
+        {
+          "sourceIds": [
+            0
+          ],
+          "targetIds": [
+            0
+          ],
+          "assessment": "DOG left Latin; invents using meat to treat water as dog and double its meat."
+        },
+        {
+          "sourceIds": [
+            1
+          ],
+          "targetIds": [
+            1
+          ],
+          "assessment": "Own-meat dropping unclear 放走; 取回 invents retrieval."
+        },
+        {
+          "sourceIds": [
+            2
+          ],
+          "targetIds": [
+            2
+          ],
+          "assessment": "Both losses destroyed: because water is shadow and because water is water."
+        }
+      ]
+    },
+    {
+      "workId": "aesop-the-wolf-and-the-lamb-e7abcebc",
+      "paragraphIndex": 0,
+      "decision": "reject story for semantic defects",
+      "groups": [
+        {
+          "sourceIds": [
+            0
+          ],
+          "targetIds": [
+            0
+          ],
+          "assessment": "Wolf pluralized; intention to seek pretext corrupted."
+        },
+        {
+          "sourceIds": [
+            1
+          ],
+          "targetIds": [
+            1
+          ],
+          "assessment": "Sirrah wrongly honorific 长官."
+        },
+        {
+          "sourceIds": [
+            2
+          ],
+          "targetIds": [
+            2
+          ],
+          "assessment": "Bleating lamb becomes making flock tremble."
+        },
+        {
+          "sourceIds": [
+            3
+          ],
+          "targetIds": [
+            3
+          ],
+          "assessment": "Pasture accusation roughly present; wolf pluralized."
+        },
+        {
+          "sourceIds": [
+            4
+          ],
+          "targetIds": [
+            4,
+            5
+          ],
+          "assessment": "One English reply becomes two Chinese sentences with wrong wolf speaker for grass denial."
+        },
+        {
+          "sourceIds": [
+            5
+          ],
+          "targetIds": [
+            6
+          ],
+          "assessment": "Accusation becomes imperative to drink the well."
+        },
+        {
+          "sourceIds": [
+            6
+          ],
+          "targetIds": [
+            7
+          ],
+          "assessment": "Mother milk becomes cow milk; loses both food and drink relation."
+        },
+        {
+          "sourceIds": [
+            7,
+            8
+          ],
+          "targetIds": [
+            8
+          ],
+          "assessment": "Combine quote after Well!; target reverses supper negation and invents you will not eat."
+        },
+        {
+          "sourceIds": [
+            9
+          ],
+          "targetIds": [
+            9
+          ],
+          "assessment": "Tyrant/pretext moral broadly preserved."
+        }
+      ]
+    }
+  ]
+}

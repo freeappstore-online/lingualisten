@@ -138,6 +138,96 @@
         "eval_duration": 1773818968
       },
       "elapsedSeconds": 5.398228195001138
+    },
+    {
+      "workId": "aesop-the-dog-and-the-shadow-e24a05de",
+      "paragraphIndex": 0,
+      "source": "A DOG, crossing a bridge over a stream with a piece of flesh in his mouth, saw his own shadow in the water and took it for that of another Dog, with a piece of meat double his own in size. He immediately let go of his own, and fiercely attacked the other Dog to get his larger piece from him. He thus lost both: that which he grasped at in the water, because it was a shadow; and his own, because the stream swept it away.",
+      "sourceSha256": "e24a05de9571b48d12863b8b89aad1f94bb4fd9b6051033be0b0864f580f66a5",
+      "request": {
+        "model": "llama3.2:latest",
+        "stream": false,
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are a careful English to Simplified Chinese literary translator. Read the whole story for context. Translate ONLY the requested complete paragraph faithfully into fluent modern Mandarin. Preserve all facts, dialogue, negation and causal relations. Do not summarize, explain, add a title or add any other text. Output only the Chinese paragraph."
+          },
+          {
+            "role": "user",
+            "content": "Complete source story (context):\nA DOG, crossing a bridge over a stream with a piece of flesh in his mouth, saw his own shadow in the water and took it for that of another Dog, with a piece of meat double his own in size. He immediately let go of his own, and fiercely attacked the other Dog to get his larger piece from him. He thus lost both: that which he grasped at in the water, because it was a shadow; and his own, because the stream swept it away.\n\nTranslate this complete paragraph (number 1):\nA DOG, crossing a bridge over a stream with a piece of flesh in his mouth, saw his own shadow in the water and took it for that of another Dog, with a piece of meat double his own in size. He immediately let go of his own, and fiercely attacked the other Dog to get his larger piece from him. He thus lost both: that which he grasped at in the water, because it was a shadow; and his own, because the stream swept it away."
+          }
+        ],
+        "options": {
+          "temperature": 0,
+          "seed": 37,
+          "num_ctx": 4096,
+          "num_predict": 1600,
+          "num_thread": 6
+        },
+        "keep_alive": "10m"
+      },
+      "response": {
+        "model": "llama3.2:latest",
+        "created_at": "2026-12-18T01:58:13.237771Z",
+        "message": {
+          "role": "assistant",
+          "content": "一只狗，跨过小溪的桥梁，嘴里带着肉块，看到自己的影子在水中，并把它当作另一个狗的影子，带有自己肉块大小的两倍。于是他马上放掉了自己的肉块，冲向另一个狗，想要从他手中夺走比自己大得多的肉块。结果，他既失去了在水中抓住的东西，因为它是影子；又失去自己的肉块，因为小溪把它冲走了。"
+        },
+        "done": true,
+        "done_reason": "stop",
+        "total_duration": 785742503912,
+        "load_duration": 154025433,
+        "prompt_eval_count": 304,
+        "prompt_eval_duration": 62414176037,
+        "eval_count": 116,
+        "eval_duration": 722856675599
+      },
+      "elapsedSeconds": 785.7435260810016
+    },
+    {
+      "workId": "aesop-the-wolf-and-the-lamb-e7abcebc",
+      "paragraphIndex": 0,
+      "source": "WOLF, meeting with a Lamb astray from the fold, resolved not to lay violent hands on him, but to find some plea to justify to the Lamb the Wolf’s right to eat him. He thus addressed him: “Sirrah, last year you grossly insulted me.” “Indeed,” bleated the Lamb in a mournful tone of voice, “I was not then born.” Then said the Wolf, “You feed in my pasture.” “No, good sir,” replied the Lamb, “I have not yet tasted grass.” Again said the Wolf, “You drink of my well.” “No,” exclaimed the Lamb, “I never yet drank water, for as yet my mother’s milk is both food and drink to me.” Upon which the Wolf seized him and ate him up, saying, “Well! I won’t remain supperless, even though you refute every one of my imputations.” The tyrant will always find a pretext for his tyranny.",
+      "sourceSha256": "e7abcebc18bf913bd356f66764e55116bf147b3be06f61384a6e3f544093ab58",
+      "request": {
+        "model": "llama3.2:latest",
+        "stream": false,
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are a careful English to Simplified Chinese literary translator. Read the whole story for context. Translate ONLY the requested complete paragraph faithfully into fluent modern Mandarin. Preserve all facts, dialogue, negation and causal relations. Do not summarize, explain, add a title or add any other text. Output only the Chinese paragraph."
+          },
+          {
+            "role": "user",
+            "content": "Complete source story (context):\nWOLF, meeting with a Lamb astray from the fold, resolved not to lay violent hands on him, but to find some plea to justify to the Lamb the Wolf’s right to eat him. He thus addressed him: “Sirrah, last year you grossly insulted me.” “Indeed,” bleated the Lamb in a mournful tone of voice, “I was not then born.” Then said the Wolf, “You feed in my pasture.” “No, good sir,” replied the Lamb, “I have not yet tasted grass.” Again said the Wolf, “You drink of my well.” “No,” exclaimed the Lamb, “I never yet drank water, for as yet my mother’s milk is both food and drink to me.” Upon which the Wolf seized him and ate him up, saying, “Well! I won’t remain supperless, even though you refute every one of my imputations.” The tyrant will always find a pretext for his tyranny.\n\nTranslate this complete paragraph (number 1):\nWOLF, meeting with a Lamb astray from the fold, resolved not to lay violent hands on him, but to find some plea to justify to the Lamb the Wolf’s right to eat him. He thus addressed him: “Sirrah, last year you grossly insulted me.” “Indeed,” bleated the Lamb in a mournful tone of voice, “I was not then born.” Then said the Wolf, “You feed in my pasture.” “No, good sir,” replied the Lamb, “I have not yet tasted grass.” Again said the Wolf, “You drink of my well.” “No,” exclaimed the Lamb, “I never yet drank water, for as yet my mother’s milk is both food and drink to me.” Upon which the Wolf seized him and ate him up, saying, “Well! I won’t remain supperless, even though you refute every one of my imputations.” The tyrant will always find a pretext for his tyranny."
+          }
+        ],
+        "options": {
+          "temperature": 0,
+          "seed": 37,
+          "num_ctx": 4096,
+          "num_predict": 1600,
+          "num_thread": 6
+        },
+        "keep_alive": "10m"
+      },
+      "response": {
+        "model": "llama3.2:latest",
+        "created_at": "2026-12-18T02:02:41.14722Z",
+        "message": {
+          "role": "assistant",
+          "content": "狼遇到一头在羊群中失落的羊，决定不用暴力对待它，而是要找出一个理由来证明狼吃它的合理性。于是他就对那头羊说：“你，年轻人，去年你对我很无礼。” “是的，”羊一声悲哀的呼叫，“那时我还没有出生。”wolf接着说：“你在我的草场里吃草。”“不是的，好先生，”羊回答，“我还没尝过草。”wolf再次说：“你喝我的井水。”“不是的，”羊哭喊道，“我从来也没有喝过水，因为母亲的奶既是食物又是饮料。”于是狼就抓住了它并吞了它 down，说：“好！我不想饿着了，即使你否认了我的所有指控。”暴君总是会找到他所依赖的借口来维持他的暴政。"
+        },
+        "done": true,
+        "done_reason": "stop",
+        "total_duration": 267906609285,
+        "load_duration": 239457452,
+        "prompt_eval_count": 500,
+        "prompt_eval_duration": 167949495979,
+        "eval_count": 214,
+        "eval_duration": 99337430884
+      },
+      "elapsedSeconds": 267.90774470900215
     }
   ]
 }
