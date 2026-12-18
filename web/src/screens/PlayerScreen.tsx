@@ -11,6 +11,7 @@ import {
   SUPPORTED_LANGUAGES,
   buildBilingualText,
   type BilingualText,
+  type TextTemplate,
 } from "../data/texts";
 import { usePlaybackRateMigration } from "../hooks/usePlaybackRateMigration";
 import { StoryDetails } from "../components/StoryDetails";
@@ -54,6 +55,7 @@ function markListened(templateId: string): boolean {
 
 // ── Main component ────────────────────────────────────────────────────────────
 interface PlayerScreenProps {
+  localTranslation?: { template: TextTemplate; learnLang: string; knownLang: string };
   templateId: string;
   onBack: () => void;
   active?: boolean;
@@ -69,14 +71,17 @@ export function PlayerScreen({
   readingLanguage,
   onAuthor,
   onEdition,
+  localTranslation,
 }: PlayerScreenProps) {
   const [preferredLearn] = useSetting<string>("learnLang");
   const [preferredKnown] = useSetting<string>("knownLang");
-  const { learnLang, knownLang, sourceReading } = readingLanguages(
+  const reading = readingLanguages(
     preferredLearn,
     preferredKnown,
     readingLanguage,
   );
+  const { learnLang, knownLang } = localTranslation ?? reading;
+  const sourceReading = !localTranslation && reading.sourceReading;
   const toast = useToast();
 
   const [playMode] = useSetting<PlayMode>("playbackOrder");
@@ -103,8 +108,8 @@ export function PlayerScreen({
   const { recordPlayed, error: collectionsError } = useStoryCollections();
 
   const template = useMemo(
-    () => TEXT_TEMPLATES.find((t) => t.id === templateId) ?? null,
-    [templateId],
+    () => localTranslation?.template ?? TEXT_TEMPLATES.find((t) => t.id === templateId) ?? null,
+    [templateId, localTranslation],
   );
 
   const bilingualText = useMemo<BilingualText | null>(() => {
@@ -130,7 +135,7 @@ export function PlayerScreen({
   ]), [passageChunks]);
   const pinyinInputs = useMemo(() => passagePlans.flatMap((plan, index) => plan.blocked ? [sentences[index].learn] : plan.parts.map(part => part.learn)), [passagePlans, sentences]);
   const pinyin = usePassagePinyin(pinyinInputs, showPinyin && learnLang === "zh");
-  const narration = useNarration(narrationInputs, learnLang, knownLang);
+  const narration = useNarration(narrationInputs, learnLang, knownLang, !localTranslation);
   const deviceVoices = useDeviceVoices();
   const requiredLanguages =
     effectiveMode === "learnOnly"
@@ -139,7 +144,7 @@ export function PlayerScreen({
   const missingLanguages = requiredLanguages.filter(
     (language) =>
       !selectDeviceVoice(
-        deviceVoices.voices,
+        deviceVoices.voices.filter(voice => !localTranslation || voice.localService === true),
         language,
         voiceChoices[language],
       ) &&
@@ -159,12 +164,13 @@ export function PlayerScreen({
     knownLang,
     mode: effectiveMode,
     audioClips: narration.clips,
+    localVoicesOnly: !!localTranslation,
     voiceChoices,
     learningRate: sessionLearningRate,
     knownRate: sessionKnownRate,
     pauseMs,
     passageLimits,
-    onPlaybackStarted: () => recordPlayed(templateId),
+    onPlaybackStarted: () => { if (!localTranslation) recordPlayed(templateId); },
   });
   usePlaybackUpdateGuard(session.state);
 
@@ -175,7 +181,7 @@ export function PlayerScreen({
   // Mark as listened when session finishes
   const prevState = useRef(session.state);
   useEffect(() => {
-    if (prevState.current !== "done" && session.state === "done") {
+    if (!localTranslation && prevState.current !== "done" && session.state === "done") {
       if (!markListened(templateId)) {
         toast.show(
           "Finished listening, but progress could not be saved on this device.",
@@ -184,7 +190,7 @@ export function PlayerScreen({
       }
     }
     prevState.current = session.state;
-  }, [session.state, templateId, toast]);
+  }, [session.state, templateId, toast, localTranslation]);
 
   // Auto-scroll active sentence into view
   const sentenceRefs = useRef<(HTMLLIElement | null)[]>([]);
@@ -196,11 +202,11 @@ export function PlayerScreen({
     }
   }, [session.activeSentenceIndex, session.activeHalf, session.activeChunkIndex, session.state]);
 
-  const ttsSupported =
+  const ttsSupported = (!localTranslation || missingLanguages.length === 0) && (
     Object.keys(narration.clips).length > 0 ||
     (typeof window !== "undefined" &&
       "speechSynthesis" in window &&
-      "SpeechSynthesisUtterance" in window);
+      "SpeechSynthesisUtterance" in window));
 
   const handlePlay = useCallback(() => session.play(), [session]);
 
@@ -254,7 +260,7 @@ export function PlayerScreen({
         <div className="min-w-0 flex-1 break-words">
           <p className="text-sm text-muted">{bilingualText.author}</p>
         </div>
-        <StoryFavouriteButton templateId={templateId} />
+        {!localTranslation && <StoryFavouriteButton templateId={templateId} />}
       </div>
       {storyIllustration(templateId) && <div className="px-4 pb-3"><StoryIllustration key={templateId} id={templateId} /></div>}
       {speedError && (
@@ -267,6 +273,7 @@ export function PlayerScreen({
           {collectionsError}
         </p>
       )}
+      {localTranslation && <p className="mx-4 mb-3 text-sm text-muted">Private machine translation. Review its meaning; sentence-by-sentence translation may miss context. Audio uses offline device voices only. Install local voices if playback is unavailable.</p>}
       {sourceReading && (
         <p className="mx-4 mb-3 text-sm text-muted">
           Reading the {languageName(learnLang)} source text. Your saved learning
@@ -274,7 +281,7 @@ export function PlayerScreen({
         </p>
       )}
       {onEdition && <TaleEditions templateId={templateId} language={learnLang} onSelect={(id, language) => { session.stop(); onEdition(id, language); }} />}
-      {template && (
+      {template && !localTranslation && (
         <StoryDetails
           template={template}
           learnLang={learnLang}

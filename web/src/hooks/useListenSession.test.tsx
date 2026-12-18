@@ -500,3 +500,15 @@ it('retains a recording when pausing its pending play rejects with AbortError', 
   await action(() => session.resume());
   expect(element.play).toHaveBeenCalledTimes(2);expect(element.onended).not.toBeNull();
 });
+
+it("refuses remote-only speech services for a private local translation", async () => {
+  options = { ...options, localVoicesOnly: true };
+  Object.defineProperty(window.speechSynthesis, "getVoices", { configurable: true, value: () => [
+    { name: "Remote French", lang: "fr-FR", localService: false },
+  ] });
+  await act(async () => root.render(<Harness />));
+  await action(() => session.play());
+  expect(session.state).toBe("error");
+  expect(session.error).toContain("No local device voice");
+  expect(window.speechSynthesis.speak).not.toHaveBeenCalled();
+});

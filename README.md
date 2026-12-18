@@ -172,3 +172,5 @@ request records the original capability request.
 
 Active labels include Classics, Folklore, Fairy tales and Sayings. Origin evidence is available in each work’s **Source & credits**;
 unknown provenance stays explicitly unrecorded. See [label definitions and sources](docs/CATALOGUE-LABELS.md).
+
+Local desktop LLM translations: [setup and task workflow](docs/LOCAL-TRANSLATIONS.md).
