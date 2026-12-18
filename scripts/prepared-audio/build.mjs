@@ -8,7 +8,7 @@ import {
 	buildBilingualText,
 } from "../../web/src/data/texts.ts";
 import { preparedStoryKey } from "../../web/src/narration/preparedStoryIdentity.ts";
-import { planPairedPassage } from "../../web/src/reading/pairedPassages.ts";
+import { prebuiltWorks, planPrebuiltTrack } from "./catalogue.mjs";
 const root = path.resolve(import.meta.dirname, "../.."),
 	output = path.join(root, "web/public/prepared"),
 	cache = path.join(root, ".prepared-cache");
@@ -103,7 +103,7 @@ async function component(segment) {
 	components.set(id, promise);
 	return promise;
 }
-for (const work of audit.works) {
+for (const work of prebuiltWorks(audit.works)) {
 	const template = TEXT_TEMPLATES.find((t) => t.id === work.id);
 	if (!template) throw Error("Missing work " + work.id);
 	for (const [learn, known] of [
@@ -111,27 +111,11 @@ for (const work of audit.works) {
 		["en", "zh"],
 	]) {
 		const reader = buildBilingualText(template, learn, known),
-			segments = [];
-		if (!reader?.hasKnownTranslation) throw Error("No aligned pair");
-		reader.sentences.forEach((sentence, index) =>
-			planPairedPassage(sentence).parts.forEach((part, chunk) => {
-				for (const half of ["learn", "known"]) {
-					const lang = half === "learn" ? learn : known,
-						clipKey = "s1-" + hash(part[half].normalize("NFC").trim()),
-						artifact = manifests[lang].artifacts.find((a) => a.key === clipKey);
-					if (!artifact)
-						throw Error("Missing recording " + work.id + "/" + clipKey);
-					segments.push({
-						index,
-						chunk,
-						half,
-						url: artifact.url,
-						rate: half === "learn" ? 0.85 : 1,
-						pauseMs: 800,
-					});
-				}
-			}),
-		);
+			{ segments, missing } = planPrebuiltTrack(work, reader, manifests, learn, known);
+		if (missing.length) {
+			console.log(JSON.stringify({ title: work.title, learn, skipped: "recordings-pending", missing: missing.length }));
+			continue;
+		}
 		const fingerprint = await preparedStoryKey(segments),
 			old =
 				previous?.compiler === compiler ? previous.tracks?.[fingerprint] : null;
