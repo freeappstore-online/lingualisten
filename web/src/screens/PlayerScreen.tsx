@@ -302,7 +302,7 @@ export function PlayerScreen({
   const isDone = session.state === "done";
 
   return (
-    <div data-reading-content className="flex flex-col gap-0 pb-[calc(7rem+env(safe-area-inset-bottom,0px))]">
+    <div data-reading-content className="flex flex-col gap-0 pb-[calc(5rem+env(safe-area-inset-bottom,0px))] sm:pb-[calc(7rem+env(safe-area-inset-bottom,0px))]">
       {/* Header */}
       <div className="sr-only">
         <PageHeader title={template?.translationCredits?.[learnLang]?.title ?? bilingualText.title} />
@@ -418,7 +418,7 @@ export function PlayerScreen({
 
       {/* ── Sticky playback bar ───────────────────────────────────────────── */}
       <div className="fixed bottom-0 left-0 right-0 z-30 flex justify-center border-t border-line bg-paper pl-[max(16px,env(safe-area-inset-left,0px))] pr-[max(16px,env(safe-area-inset-right,0px))] pb-[env(safe-area-inset-bottom,0px)]">
-        <div className="w-full max-w-3xl py-3 flex flex-wrap items-center gap-[8px]">
+        <div className="w-full max-w-3xl py-2 sm:py-3 flex flex-wrap items-center gap-[8px]">
           {/* Stop button */}
           {(isPlaying || isPaused || isDone) && (
             <button
@@ -514,7 +514,7 @@ export function PlayerScreen({
 
           {/* Speed badge */}
           <span
-            className="order-last flex basis-full justify-center gap-4 text-xs font-semibold text-muted tabular-nums sm:order-none sm:basis-auto sm:flex-col sm:gap-0"
+            className="hidden text-xs font-semibold text-muted tabular-nums sm:flex sm:flex-col"
             aria-label={`${sourceReading ? "Source-text" : "Learning-language"} speed ${sessionLearningRate} times${effectiveMode !== "learnOnly" ? `; known-language speed ${sessionKnownRate} times` : ""}`}
           >
             <span>
