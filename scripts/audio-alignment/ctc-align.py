@@ -17,7 +17,7 @@ for i,row in enumerate(rows):
     waveform=torch.from_numpy(np.frombuffer(pcm,dtype='<f4').copy()).unsqueeze(0)
     words=[]
     for word,start,end in jieba.tokenize(text):
-        normalized=re.sub('[^a-z\x27]','', ''.join(lazy_pinyin(word)).lower())
+        normalized=row.get('pronunciationOverrides',{}).get(word,re.sub('[^a-z\x27]','', ''.join(lazy_pinyin(word)).lower()))
         if normalized:words.append({'text':word,'from':len(text[:start].encode('utf-16-le'))//2,'to':len(text[:end].encode('utf-16-le'))//2,'normalized':normalized})
     with torch.inference_mode(): emission,_=model(waveform)
     spans=aligner(emission[0],tokenizer([w['normalized'] for w in words]))
@@ -31,7 +31,7 @@ for i,row in enumerate(rows):
     control_spans=aligner(emission[0],tokenizer(['music']*len(words)))
     control_scores=[sum(t.score*(t.end-t.start) for t in spans)/sum(t.end-t.start for t in spans) for spans in control_spans]
     control_mean=sum(control_scores)/len(control_scores)
-    report={'negativeControlMeanScore':control_mean,'language':row['lang'],'text':text,'artifact':artifact,'duration':waveform.shape[1]/16000,'method':'MMS_FA CTC source-reference alignment + pypinyin0.53.0/jieba0.42.1','modelLicense':'CC-BY-NC4.0 (research diagnostics)','words':measured,'minimumWordScore':min(w['score'] for w in measured),'meanWordScore':sum(w['score'] for w in measured)/len(measured)}
+    report={'negativeControlMeanScore':control_mean,'pronunciationOverrides':row.get('pronunciationOverrides',{}),'language':row['lang'],'text':text,'artifact':artifact,'duration':waveform.shape[1]/16000,'method':'MMS_FA CTC source-reference alignment + pypinyin0.53.0/jieba0.42.1','modelLicense':'CC-BY-NC4.0 (research diagnostics)','words':measured,'minimumWordScore':min(w['score'] for w in measured),'meanWordScore':sum(w['score'] for w in measured)/len(measured)}
     results.append(report)
     (out/'alignment.json').write_text(json.dumps(results,ensure_ascii=False,indent=2))
     print(json.dumps({'index':i,'words':len(measured),'minScore':report['minimumWordScore'],'meanScore':report['meanWordScore']},ensure_ascii=False),flush=True)

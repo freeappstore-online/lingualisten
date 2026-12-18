@@ -70,6 +70,7 @@
   {
     "lang": "zh",
     "text": "她使尽各种办法去够葡萄，却只是白白累坏了自己，因为她够不着。",
+    "pronunciationOverrides": {"够不着": "goubuzhao"},
     "artifact": {
       "key": "s1-1c275abc9de2a56c0c3fcb2b0ff917b2b5626db1cff2cd93cd411eb81848dfc8",
       "jobId": "6d9bd4a47681e9abfd3a1ae996e4a782288847608201ab4fbe8a28184b4c4e8f",
