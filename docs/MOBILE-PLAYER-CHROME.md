@@ -8,13 +8,19 @@ LinguaListen restores the SDK Shell's standard address strip. The SDK shows it
 in installed app windows and hides it in browser tabs and on touch devices in
 landscape. This is the existing FAS app/address strip, not Safari's URL toolbar.
 
-The player measures the visible strip's actual height and sits directly above
-it. The strip owns the bottom safe area when visible. When absent or hidden,
+The SDK measures the visible strip and exposes its actual height through
+`--fas-status-bar-height` (platform #875, published SDK 0.22.30). The player consumes this inherited
+contract directly; it has no duplicate footer observer. The strip owns the
+bottom safe area when visible. When absent or hidden,
 the player retains its own safe-area padding. Reading clearance includes the
 same offset, preserving access to the final passage. Resize and orientation
 changes update the measurement; the strip is never counted twice.
 
-Automated checks cover standalone/browser Shell rendering, strip insertion and
-removal, dynamic height changes and cleanup. CSS visibility and physical iPhone
+Automated checks cover standalone/browser Shell rendering and the inherited
+offset contract; SDK tests cover strip measurement and cleanup. CSS visibility and physical iPhone
 gesture clearance require browser/device layout acceptance; unit tests do not
 certify those behaviors.
+
+The dependency is pinned to the published version. The existing app patch is
+rebased to preserve its pinned header and editable numeric Settings fields;
+it retains the SDK's shared footer measurement and merges both frame variables.

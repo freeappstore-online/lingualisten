@@ -1,6 +1,5 @@
 import { SpokenText } from '../components/SpokenText';
 import { PinyinText } from '../components/PinyinText';
-import { useBottomStatusBarHeight } from '../hooks/useBottomStatusBarHeight';
 import { storySegments } from '../narration/storyAudio';
 import { usePreparedStoryAudio } from '../hooks/usePreparedStoryAudio';
 import { storyIllustration } from "../data/storyIllustrations";
@@ -80,7 +79,6 @@ export function PlayerScreen({
 }: PlayerScreenProps) {
   const [preferredLearn] = useSetting<string>("learnLang");
   const [preferredKnown] = useSetting<string>("knownLang");
-  const bottomStatusBarHeight = useBottomStatusBarHeight();
   const availableTranslations = TEXT_TEMPLATES.find(text => text.id === templateId)?.translations;
   const effectiveReadingLanguage = !localTranslation && !readingLanguage && availableTranslations &&
     !availableTranslations[preferredLearn] && availableTranslations[preferredKnown]
@@ -305,8 +303,8 @@ export function PlayerScreen({
 
   return (
     <div data-reading-content style={{
-      "--player-bottom-chrome": `${bottomStatusBarHeight}px`,
-      "--player-safe-area": bottomStatusBarHeight > 0 ? "0px" : "env(safe-area-inset-bottom,0px)",
+      "--player-bottom-chrome": "var(--fas-status-bar-height, 0px)",
+      "--player-safe-area": "max(0px, calc(env(safe-area-inset-bottom,0px) - var(--fas-status-bar-height, 0px)))",
     } as CSSProperties} className="flex flex-col gap-0 pb-[calc(5rem+var(--player-bottom-chrome)+var(--player-safe-area))] sm:pb-[calc(7rem+var(--player-bottom-chrome)+var(--player-safe-area))]">
       {/* Header */}
       <div className="sr-only">

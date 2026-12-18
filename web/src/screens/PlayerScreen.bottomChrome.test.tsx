@@ -13,9 +13,10 @@ it.each([false, true])("uses Shell's standard address strip only in standalone m
     addEventListener: vi.fn(), removeEventListener: vi.fn(),
     addListener: vi.fn(), removeListener: vi.fn(), dispatchEvent: vi.fn(),
   }));
+  let stripHeight = 34;
   const originalRect = HTMLElement.prototype.getBoundingClientRect;
   vi.spyOn(HTMLElement.prototype, "getBoundingClientRect").mockImplementation(function (this: HTMLElement) {
-    return this.hasAttribute("data-fas-status-bar") ? { height: 34 } as DOMRect : originalRect.call(this);
+    return this.hasAttribute("data-fas-status-bar") ? { height: stripHeight } as DOMRect : originalRect.call(this);
   });
   localStorage.clear();
   window.history.replaceState({}, "", "/player/aesop-the-fox-and-the-grapes-f5ee9a14");
@@ -31,9 +32,17 @@ it.each([false, true])("uses Shell's standard address strip only in standalone m
     expect(!!footer).toBe(standalone);
     if (standalone) expect(footer!.querySelector("a")?.getAttribute("href")).toBe("https://freeappstore.online/apps/lingualisten");
     const reader = host.querySelector<HTMLElement>("[data-reading-content]")!;
-    expect(reader.style.getPropertyValue("--player-bottom-chrome")).toBe(standalone ? "34px" : "0px");
-    expect(reader.style.getPropertyValue("--player-safe-area")).toBe(standalone ? "0px" : "env(safe-area-inset-bottom,0px)");
+    const frame = host.querySelector<HTMLElement>('[style*="--fas-status-bar-height:"]')!;
+    expect(frame.style.getPropertyValue("--fas-status-bar-height")).toBe(standalone ? "34px" : "0px");
+    expect(reader.style.getPropertyValue("--player-bottom-chrome")).toBe("var(--fas-status-bar-height, 0px)");
+    expect(reader.style.getPropertyValue("--player-safe-area")).toBe("max(0px, calc(env(safe-area-inset-bottom,0px) - var(--fas-status-bar-height, 0px)))");
     expect(host.querySelector("[data-story-player]")).not.toBeNull();
+    if (standalone) {
+      await act(async () => { stripHeight = 0; window.dispatchEvent(new Event("resize")); });
+      expect(frame.style.getPropertyValue("--fas-status-bar-height")).toBe("0px");
+      await act(async () => { stripHeight = 16; window.dispatchEvent(new Event("orientationchange")); });
+      expect(frame.style.getPropertyValue("--fas-status-bar-height")).toBe("16px");
+    }
   } finally {
     await act(async () => root.unmount());
     host.remove(); localStorage.clear(); vi.restoreAllMocks(); vi.unstubAllGlobals();
