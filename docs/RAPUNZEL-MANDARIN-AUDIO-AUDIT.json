@@ -1,0 +1,3554 @@
+{
+  "checkedAt": "2026-12-18T12:49:23.338681+00:00",
+  "work": "classic-grimm-rapunzel-07a1c29f",
+  "model": "kokoro",
+  "modelVersion": "v1.0",
+  "voice": "zm_yunxi",
+  "setId": "92338305-581b-4be4-8d7a-e347ba315525",
+  "method": "Current public manifest downloaded once, exact accepted AAC artifacts and sidecars downloaded without app processing, hashes and byte sizes checked. FFmpeg 9.0.2 native-rate mono float32 PCM is primary; 24000 Hz resampling retained for comparison with earlier #45 evidence. Signal analysis only: no subjective listening, ASR, or model inference. Native AudioBurstCheck thresholds are applied analytically to FFmpeg output, not asserted as a production WebCodecs execution.",
+  "artifacts": [
+    {
+      "group": 1,
+      "text": "从前，有一对夫妻，很久以来一直想要个孩子，却始终未能如愿。",
+      "available": true,
+      "artifact": {
+        "key": "s1-ee30ad7f024e907117d2aa6e4403c0394f43a87fca4bdc7d608a14c55bac8bdf",
+        "jobId": "1cf1a64d3cc6bde7a9d5495150fd1647aeaf8f285696dea95f7b4512a39db042",
+        "url": "https://api.freeappstore.online/v1/apps/lingualisten/generation/artifacts/1cf1a64d3cc6bde7a9d5495150fd1647aeaf8f285696dea95f7b4512a39db042?v=e2386bd86e9eb61b",
+        "metaUrl": "https://api.freeappstore.online/v1/apps/lingualisten/generation/artifacts/1cf1a64d3cc6bde7a9d5495150fd1647aeaf8f285696dea95f7b4512a39db042/meta?v=e2386bd86e9eb61b",
+        "bytes": 23687,
+        "contentType": "audio/mp4",
+        "durationMs": 5204,
+        "sha256": "e2386bd86e9eb61bfef50a60773e596b0ed1b22b071fc771e3552133ee4ca97a",
+        "model": "kokoro",
+        "modelVersion": "v1.0",
+        "acceptedAt": 1797595194904
+      },
+      "actualSha256": "e2386bd86e9eb61bfef50a60773e596b0ed1b22b071fc771e3552133ee4ca97a",
+      "actualBytes": 23687,
+      "manifestHashMatches": true,
+      "metadata": {
+        "segments": [
+          [
+            0,
+            29,
+            0,
+            5.166
+          ]
+        ]
+      },
+      "nativeRate": {
+        "sampleRate": 48000,
+        "channels": 1,
+        "codec": "aac",
+        "sampleCount": 249792,
+        "durationSeconds": 5.204,
+        "peakMagnitude": 0.5966453552246094,
+        "peakSeconds": 3.864875,
+        "samplesAboveFullScale": 0,
+        "samplesAtOrAbove1_5": 0,
+        "samplesAtOrAbove3": 0,
+        "nonfiniteSamples": 0,
+        "firstFullScaleSeconds": null,
+        "lastFullScaleSeconds": null,
+        "maxSamplesAtOrAbove1_5In10ms": 0,
+        "sustainedBurstStartSeconds": null,
+        "firstExtremeSpikeSeconds": null
+      },
+      "resampled24000Hz": {
+        "durationSeconds": 5.204,
+        "peakMagnitude": 0.5966489911079407,
+        "peakSeconds": 3.864875,
+        "samplesAboveFullScale": 0,
+        "samplesAtOrAbove1_5": 0,
+        "samplesAtOrAbove3": 0,
+        "nonfiniteSamples": 0,
+        "firstFullScaleSeconds": null,
+        "lastFullScaleSeconds": null,
+        "maxSamplesAtOrAbove1_5In10ms": 0,
+        "sustainedBurstStartSeconds": null,
+        "firstExtremeSpikeSeconds": null
+      },
+      "byteSizeMatches": true,
+      "failsSignalCriteria": false
+    },
+    {
+      "group": 2,
+      "text": "后来，妻子有了希望，觉得上帝就要满足她的心愿了。",
+      "available": true,
+      "artifact": {
+        "key": "s1-d3bd941d951b53728f460ba0217545b95bb1ad86787590b1c490763468fbd4f7",
+        "jobId": "4eae9d6c5d205f0d9d19f17e19f645b0eaeb1b632a50f0c25b33422fb4107244",
+        "url": "https://api.freeappstore.online/v1/apps/lingualisten/generation/artifacts/4eae9d6c5d205f0d9d19f17e19f645b0eaeb1b632a50f0c25b33422fb4107244?v=e2fc3914f56c0139",
+        "metaUrl": "https://api.freeappstore.online/v1/apps/lingualisten/generation/artifacts/4eae9d6c5d205f0d9d19f17e19f645b0eaeb1b632a50f0c25b33422fb4107244/meta?v=e2fc3914f56c0139",
+        "bytes": 19385,
+        "contentType": "audio/mp4",
+        "durationMs": 4201,
+        "sha256": "e2fc3914f56c0139cfc4f22163a2a28ca98ef59fef8f77eb3ddea989759b6932",
+        "model": "kokoro",
+        "modelVersion": "v1.0",
+        "acceptedAt": 1797595202363
+      },
+      "actualSha256": "e2fc3914f56c0139cfc4f22163a2a28ca98ef59fef8f77eb3ddea989759b6932",
+      "actualBytes": 19385,
+      "manifestHashMatches": true,
+      "metadata": {
+        "segments": [
+          [
+            0,
+            24,
+            0,
+            4.179
+          ]
+        ]
+      },
+      "nativeRate": {
+        "sampleRate": 48000,
+        "channels": 1,
+        "codec": "aac",
+        "sampleCount": 201664,
+        "durationSeconds": 4.201333333333333,
+        "peakMagnitude": 0.6375528573989868,
+        "peakSeconds": 0.16897916666666668,
+        "samplesAboveFullScale": 0,
+        "samplesAtOrAbove1_5": 0,
+        "samplesAtOrAbove3": 0,
+        "nonfiniteSamples": 0,
+        "firstFullScaleSeconds": null,
+        "lastFullScaleSeconds": null,
+        "maxSamplesAtOrAbove1_5In10ms": 0,
+        "sustainedBurstStartSeconds": null,
+        "firstExtremeSpikeSeconds": null
+      },
+      "resampled24000Hz": {
+        "durationSeconds": 4.201333333333333,
+        "peakMagnitude": 0.6332988739013672,
+        "peakSeconds": 0.169,
+        "samplesAboveFullScale": 0,
+        "samplesAtOrAbove1_5": 0,
+        "samplesAtOrAbove3": 0,
+        "nonfiniteSamples": 0,
+        "firstFullScaleSeconds": null,
+        "lastFullScaleSeconds": null,
+        "maxSamplesAtOrAbove1_5In10ms": 0,
+        "sustainedBurstStartSeconds": null,
+        "firstExtremeSpikeSeconds": null
+      },
+      "byteSizeMatches": true,
+      "failsSignalCriteria": false
+    },
+    {
+      "group": 3,
+      "text": "他们家屋后有一扇小窗，从那里可以望见一个美丽的花园，园里长满了极美的鲜花和香草。",
+      "available": true,
+      "artifact": {
+        "key": "s1-fcb0b5140c0190184363afc96676f9c7744a0a2b7990e144afa27bd1b9e38b70",
+        "jobId": "db02b3d2c23bfdacfa8ba000b43b51b991db73a17fffe7bf80adc8b3fe5a45f9",
+        "url": "https://api.freeappstore.online/v1/apps/lingualisten/generation/artifacts/db02b3d2c23bfdacfa8ba000b43b51b991db73a17fffe7bf80adc8b3fe5a45f9?v=65119be844f0574c",
+        "metaUrl": "https://api.freeappstore.online/v1/apps/lingualisten/generation/artifacts/db02b3d2c23bfdacfa8ba000b43b51b991db73a17fffe7bf80adc8b3fe5a45f9/meta?v=65119be844f0574c",
+        "bytes": 30442,
+        "contentType": "audio/mp4",
+        "durationMs": 6953,
+        "sha256": "65119be844f0574cb25ace1d8a1853963232820b2f3cffed415cd848fa3647ad",
+        "model": "kokoro",
+        "modelVersion": "v1.0",
+        "acceptedAt": 1797595214364
+      },
+      "actualSha256": "65119be844f0574cb25ace1d8a1853963232820b2f3cffed415cd848fa3647ad",
+      "actualBytes": 30442,
+      "manifestHashMatches": true,
+      "metadata": {
+        "segments": [
+          [
+            0,
+            40,
+            0,
+            6.931
+          ]
+        ]
+      },
+      "nativeRate": {
+        "sampleRate": 48000,
+        "channels": 1,
+        "codec": "aac",
+        "sampleCount": 333760,
+        "durationSeconds": 6.953333333333333,
+        "peakMagnitude": 2.580571413040161,
+        "peakSeconds": 1.276375,
+        "samplesAboveFullScale": 113,
+        "samplesAtOrAbove1_5": 47,
+        "samplesAtOrAbove3": 0,
+        "nonfiniteSamples": 0,
+        "firstFullScaleSeconds": 0.5980208333333333,
+        "lastFullScaleSeconds": 1.2784791666666666,
+        "maxSamplesAtOrAbove1_5In10ms": 31,
+        "sustainedBurstStartSeconds": 1.269625,
+        "firstExtremeSpikeSeconds": null
+      },
+      "resampled24000Hz": {
+        "durationSeconds": 6.953333333333333,
+        "peakMagnitude": 2.580594062805176,
+        "peakSeconds": 1.276375,
+        "samplesAboveFullScale": 46,
+        "samplesAtOrAbove1_5": 25,
+        "samplesAtOrAbove3": 0,
+        "nonfiniteSamples": 0,
+        "firstFullScaleSeconds": 0.5980416666666667,
+        "lastFullScaleSeconds": 1.2784583333333333,
+        "maxSamplesAtOrAbove1_5In10ms": 16,
+        "sustainedBurstStartSeconds": 1.265875,
+        "firstExtremeSpikeSeconds": null
+      },
+      "byteSizeMatches": true,
+      "failsSignalCriteria": true
+    },
+    {
+      "group": 4,
+      "text": "不过，花园四周围着高墙，谁也不敢进去，因为它属于一个法力强大的女巫，人人都怕她。",
+      "available": true,
+      "artifact": {
+        "key": "s1-7f3a1171c4ac4c9d4efbf5d506480f5b53085023aa83abc25a948fa6ff4f7653",
+        "jobId": "0682fdb4a9f1327748369fe6b802b9d870bd9aa2c1ed00b77c91e332db15ba0d",
+        "url": "https://api.freeappstore.online/v1/apps/lingualisten/generation/artifacts/0682fdb4a9f1327748369fe6b802b9d870bd9aa2c1ed00b77c91e332db15ba0d?v=41918027fd45de87",
+        "metaUrl": "https://api.freeappstore.online/v1/apps/lingualisten/generation/artifacts/0682fdb4a9f1327748369fe6b802b9d870bd9aa2c1ed00b77c91e332db15ba0d/meta?v=41918027fd45de87",
+        "bytes": 31180,
+        "contentType": "audio/mp4",
+        "durationMs": 7081,
+        "sha256": "41918027fd45de87ea6c2589d7163fc0f4f618613e05f17d453bfecf08a3a90d",
+        "model": "kokoro",
+        "modelVersion": "v1.0",
+        "acceptedAt": 1797595225846
+      },
+      "actualSha256": "41918027fd45de87ea6c2589d7163fc0f4f618613e05f17d453bfecf08a3a90d",
+      "actualBytes": 31180,
+      "manifestHashMatches": true,
+      "metadata": {
+        "segments": [
+          [
+            0,
+            40,
+            0,
+            7.05
+          ]
+        ]
+      },
+      "nativeRate": {
+        "sampleRate": 48000,
+        "channels": 1,
+        "codec": "aac",
+        "sampleCount": 339904,
+        "durationSeconds": 7.081333333333333,
+        "peakMagnitude": 0.6972144842147827,
+        "peakSeconds": 0.2655208333333333,
+        "samplesAboveFullScale": 0,
+        "samplesAtOrAbove1_5": 0,
+        "samplesAtOrAbove3": 0,
+        "nonfiniteSamples": 0,
+        "firstFullScaleSeconds": null,
+        "lastFullScaleSeconds": null,
+        "maxSamplesAtOrAbove1_5In10ms": 0,
+        "sustainedBurstStartSeconds": null,
+        "firstExtremeSpikeSeconds": null
+      },
+      "resampled24000Hz": {
+        "durationSeconds": 7.081333333333333,
+        "peakMagnitude": 0.6960673332214355,
+        "peakSeconds": 0.2655,
+        "samplesAboveFullScale": 0,
+        "samplesAtOrAbove1_5": 0,
+        "samplesAtOrAbove3": 0,
+        "nonfiniteSamples": 0,
+        "firstFullScaleSeconds": null,
+        "lastFullScaleSeconds": null,
+        "maxSamplesAtOrAbove1_5In10ms": 0,
+        "sustainedBurstStartSeconds": null,
+        "firstExtremeSpikeSeconds": null
+      },
+      "byteSizeMatches": true,
+      "failsSignalCriteria": false
+    },
+    {
+      "group": 5,
+      "text": "有一天，妻子站在窗边，往花园里看，看见一畦极好的拉普恩泽尔菜，长得又鲜嫩又青绿，便馋得不得了，非常想吃上一些。",
+      "available": true,
+      "artifact": {
+        "key": "s1-9663e9100f2601dd52c4a04e876d4d265a1c8b3825490810497b2718c848e6b8",
+        "jobId": "4835ff46bcb62ad5816a5f9fa7cff884338c1e8c67a57af42f787d8e1122db49",
+        "url": "https://api.freeappstore.online/v1/apps/lingualisten/generation/artifacts/4835ff46bcb62ad5816a5f9fa7cff884338c1e8c67a57af42f787d8e1122db49?v=ebad922a5b311858",
+        "metaUrl": "https://api.freeappstore.online/v1/apps/lingualisten/generation/artifacts/4835ff46bcb62ad5816a5f9fa7cff884338c1e8c67a57af42f787d8e1122db49/meta?v=ebad922a5b311858",
+        "bytes": 46233,
+        "contentType": "audio/mp4",
+        "durationMs": 10580,
+        "sha256": "ebad922a5b311858cee1dda55cd5034ce9df7305f1edfa19c6af9a96043732aa",
+        "model": "kokoro",
+        "modelVersion": "v1.0",
+        "acceptedAt": 1797595243297
+      },
+      "actualSha256": "ebad922a5b311858cee1dda55cd5034ce9df7305f1edfa19c6af9a96043732aa",
+      "actualBytes": 46233,
+      "manifestHashMatches": true,
+      "metadata": {
+        "segments": [
+          [
+            0,
+            55,
+            0,
+            10.556
+          ]
+        ]
+      },
+      "nativeRate": {
+        "sampleRate": 48000,
+        "channels": 1,
+        "codec": "aac",
+        "sampleCount": 507840,
+        "durationSeconds": 10.58,
+        "peakMagnitude": 0.6319721937179565,
+        "peakSeconds": 2.1649375,
+        "samplesAboveFullScale": 0,
+        "samplesAtOrAbove1_5": 0,
+        "samplesAtOrAbove3": 0,
+        "nonfiniteSamples": 0,
+        "firstFullScaleSeconds": null,
+        "lastFullScaleSeconds": null,
+        "maxSamplesAtOrAbove1_5In10ms": 0,
+        "sustainedBurstStartSeconds": null,
+        "firstExtremeSpikeSeconds": null
+      },
+      "resampled24000Hz": {
+        "durationSeconds": 10.58,
+        "peakMagnitude": 0.6234023571014404,
+        "peakSeconds": 2.1649583333333333,
+        "samplesAboveFullScale": 0,
+        "samplesAtOrAbove1_5": 0,
+        "samplesAtOrAbove3": 0,
+        "nonfiniteSamples": 0,
+        "firstFullScaleSeconds": null,
+        "lastFullScaleSeconds": null,
+        "maxSamplesAtOrAbove1_5In10ms": 0,
+        "sustainedBurstStartSeconds": null,
+        "firstExtremeSpikeSeconds": null
+      },
+      "byteSizeMatches": true,
+      "failsSignalCriteria": false
+    },
+    {
+      "group": 6,
+      "text": "她一天比一天更想吃，可她知道自己根本弄不到，于是日渐憔悴，脸色苍白，十分难受。",
+      "available": true,
+      "artifact": {
+        "key": "s1-65fad3d5a457a2a75845b7a511ed6902f5575c6d44fa3cf186e85e601e59039d",
+        "jobId": "5ac65f62f8f8ec0db9085cbc7a3d5a442b8ee8be940b26408f9c332cbda86e33",
+        "url": "https://api.freeappstore.online/v1/apps/lingualisten/generation/artifacts/5ac65f62f8f8ec0db9085cbc7a3d5a442b8ee8be940b26408f9c332cbda86e33?v=fd23090eca7654cb",
+        "metaUrl": "https://api.freeappstore.online/v1/apps/lingualisten/generation/artifacts/5ac65f62f8f8ec0db9085cbc7a3d5a442b8ee8be940b26408f9c332cbda86e33/meta?v=fd23090eca7654cb",
+        "bytes": 32371,
+        "contentType": "audio/mp4",
+        "durationMs": 7359,
+        "sha256": "fd23090eca7654cb2b3d2fef2155b97c9b95d783338ca1ef0bb99388e7e19363",
+        "model": "kokoro",
+        "modelVersion": "v1.0",
+        "acceptedAt": 1797595257631
+      },
+      "actualSha256": "fd23090eca7654cb2b3d2fef2155b97c9b95d783338ca1ef0bb99388e7e19363",
+      "actualBytes": 32371,
+      "manifestHashMatches": true,
+      "metadata": {
+        "segments": [
+          [
+            0,
+            39,
+            0,
+            7.335
+          ]
+        ]
+      },
+      "nativeRate": {
+        "sampleRate": 48000,
+        "channels": 1,
+        "codec": "aac",
+        "sampleCount": 353216,
+        "durationSeconds": 7.358666666666666,
+        "peakMagnitude": 3.4106247425079346,
+        "peakSeconds": 0.8682916666666667,
+        "samplesAboveFullScale": 151,
+        "samplesAtOrAbove1_5": 71,
+        "samplesAtOrAbove3": 6,
+        "nonfiniteSamples": 0,
+        "firstFullScaleSeconds": 0.8540625,
+        "lastFullScaleSeconds": 0.8726041666666666,
+        "maxSamplesAtOrAbove1_5In10ms": 55,
+        "sustainedBurstStartSeconds": 0.8564791666666667,
+        "firstExtremeSpikeSeconds": 0.8660833333333333
+      },
+      "resampled24000Hz": {
+        "durationSeconds": 7.358666666666666,
+        "peakMagnitude": 3.410637378692627,
+        "peakSeconds": 0.8682916666666667,
+        "samplesAboveFullScale": 74,
+        "samplesAtOrAbove1_5": 34,
+        "samplesAtOrAbove3": 3,
+        "nonfiniteSamples": 0,
+        "firstFullScaleSeconds": 0.8540833333333333,
+        "lastFullScaleSeconds": 0.8725833333333334,
+        "maxSamplesAtOrAbove1_5In10ms": 26,
+        "sustainedBurstStartSeconds": 0.8577083333333333,
+        "firstExtremeSpikeSeconds": 0.8660833333333333
+      },
+      "byteSizeMatches": true,
+      "failsSignalCriteria": true
+    },
+    {
+      "group": 7,
+      "text": "丈夫见了很担心，便问：“亲爱的，你怎么了？”",
+      "available": true,
+      "artifact": {
+        "key": "s1-651d80f7fe85067d4f5973cce064963030e37c1f0dd09b324b8ab7e34c72e58d",
+        "jobId": "e522d78265a9bc68885212c3e2fad47818299daf69ea9a49b75e651fbcfe5555",
+        "url": "https://api.freeappstore.online/v1/apps/lingualisten/generation/artifacts/e522d78265a9bc68885212c3e2fad47818299daf69ea9a49b75e651fbcfe5555?v=2128dfc885325340",
+        "metaUrl": "https://api.freeappstore.online/v1/apps/lingualisten/generation/artifacts/e522d78265a9bc68885212c3e2fad47818299daf69ea9a49b75e651fbcfe5555/meta?v=2128dfc885325340",
+        "bytes": 17287,
+        "contentType": "audio/mp4",
+        "durationMs": 3711,
+        "sha256": "2128dfc885325340d958a6bc74aaf5012b9967944f1b59282ed754e1d14c0dde",
+        "model": "kokoro",
+        "modelVersion": "v1.0",
+        "acceptedAt": 1797595264025
+      },
+      "actualSha256": "2128dfc885325340d958a6bc74aaf5012b9967944f1b59282ed754e1d14c0dde",
+      "actualBytes": 17287,
+      "manifestHashMatches": true,
+      "metadata": {
+        "segments": [
+          [
+            0,
+            22,
+            0,
+            3.68
+          ]
+        ]
+      },
+      "nativeRate": {
+        "sampleRate": 48000,
+        "channels": 1,
+        "codec": "aac",
+        "sampleCount": 178112,
+        "durationSeconds": 3.7106666666666666,
+        "peakMagnitude": 1.8375575542449951,
+        "peakSeconds": 1.003375,
+        "samplesAboveFullScale": 3,
+        "samplesAtOrAbove1_5": 1,
+        "samplesAtOrAbove3": 0,
+        "nonfiniteSamples": 0,
+        "firstFullScaleSeconds": 1.0033541666666668,
+        "lastFullScaleSeconds": 1.0033958333333333,
+        "maxSamplesAtOrAbove1_5In10ms": 1,
+        "sustainedBurstStartSeconds": null,
+        "firstExtremeSpikeSeconds": null
+      },
+      "resampled24000Hz": {
+        "durationSeconds": 3.7106666666666666,
+        "peakMagnitude": 1.8375641107559204,
+        "peakSeconds": 1.003375,
+        "samplesAboveFullScale": 1,
+        "samplesAtOrAbove1_5": 1,
+        "samplesAtOrAbove3": 0,
+        "nonfiniteSamples": 0,
+        "firstFullScaleSeconds": 1.003375,
+        "lastFullScaleSeconds": 1.003375,
+        "maxSamplesAtOrAbove1_5In10ms": 1,
+        "sustainedBurstStartSeconds": null,
+        "firstExtremeSpikeSeconds": null
+      },
+      "byteSizeMatches": true,
+      "failsSignalCriteria": false
+    },
+    {
+      "group": 8,
+      "text": "她回答：“唉，要是吃不到咱们屋后花园里的那些拉普恩泽尔菜，我就要死了。”",
+      "available": true,
+      "artifact": {
+        "key": "s1-83ec5ba72c2fde332af06a396cbbe386794ece25fc8a9038edf80fcf4bb11290",
+        "jobId": "d9ce3abe04d0d2fd8bfa9cd0a88410cf23c067241d08d8adf6659e6302947e63",
+        "url": "https://api.freeappstore.online/v1/apps/lingualisten/generation/artifacts/d9ce3abe04d0d2fd8bfa9cd0a88410cf23c067241d08d8adf6659e6302947e63?v=fdc3f230a38c50da",
+        "metaUrl": "https://api.freeappstore.online/v1/apps/lingualisten/generation/artifacts/d9ce3abe04d0d2fd8bfa9cd0a88410cf23c067241d08d8adf6659e6302947e63/meta?v=fdc3f230a38c50da",
+        "bytes": 27917,
+        "contentType": "audio/mp4",
+        "durationMs": 6271,
+        "sha256": "fdc3f230a38c50da491f580f9222875ff2522bd6d6a4f8e2babdfd10361b9ad4",
+        "model": "kokoro",
+        "modelVersion": "v1.0",
+        "acceptedAt": 1797595275592
+      },
+      "actualSha256": "fdc3f230a38c50da491f580f9222875ff2522bd6d6a4f8e2babdfd10361b9ad4",
+      "actualBytes": 27917,
+      "manifestHashMatches": true,
+      "metadata": {
+        "segments": [
+          [
+            0,
+            36,
+            0,
+            6.235
+          ]
+        ]
+      },
+      "nativeRate": {
+        "sampleRate": 48000,
+        "channels": 1,
+        "codec": "aac",
+        "sampleCount": 300992,
+        "durationSeconds": 6.270666666666667,
+        "peakMagnitude": 3.3655049800872803,
+        "peakSeconds": 0.5482916666666666,
+        "samplesAboveFullScale": 129,
+        "samplesAtOrAbove1_5": 63,
+        "samplesAtOrAbove3": 3,
+        "nonfiniteSamples": 0,
+        "firstFullScaleSeconds": 0.5340625,
+        "lastFullScaleSeconds": 0.5525833333333333,
+        "maxSamplesAtOrAbove1_5In10ms": 49,
+        "sustainedBurstStartSeconds": 0.5365,
+        "firstExtremeSpikeSeconds": 0.5460833333333334
+      },
+      "resampled24000Hz": {
+        "durationSeconds": 6.270666666666667,
+        "peakMagnitude": 3.365518569946289,
+        "peakSeconds": 0.5482916666666666,
+        "samplesAboveFullScale": 65,
+        "samplesAtOrAbove1_5": 34,
+        "samplesAtOrAbove3": 2,
+        "nonfiniteSamples": 0,
+        "firstFullScaleSeconds": 0.5340833333333334,
+        "lastFullScaleSeconds": 0.5525833333333333,
+        "maxSamplesAtOrAbove1_5In10ms": 26,
+        "sustainedBurstStartSeconds": 0.5352916666666667,
+        "firstExtremeSpikeSeconds": 0.5460833333333334
+      },
+      "byteSizeMatches": true,
+      "failsSignalCriteria": true
+    },
+    {
+      "group": 9,
+      "text": "丈夫爱她，心想：“与其让妻子死去，不如自己替她弄些拉普恩泽尔菜来，不管付出什么代价。”",
+      "available": true,
+      "artifact": {
+        "key": "s1-ad134d557b3cc416b5d445c7f10a288851c9c017c31f5718656c08af88ebcfdb",
+        "jobId": "6bfa530b01a3971872fcd059f5bdadff18fee3f2123901e1bc0c29721ead46d4",
+        "url": "https://api.freeappstore.online/v1/apps/lingualisten/generation/artifacts/6bfa530b01a3971872fcd059f5bdadff18fee3f2123901e1bc0c29721ead46d4?v=889763e2015b6475",
+        "metaUrl": "https://api.freeappstore.online/v1/apps/lingualisten/generation/artifacts/6bfa530b01a3971872fcd059f5bdadff18fee3f2123901e1bc0c29721ead46d4/meta?v=889763e2015b6475",
+        "bytes": 32290,
+        "contentType": "audio/mp4",
+        "durationMs": 7423,
+        "sha256": "889763e2015b6475d681093c0687396fb74049cf681a952c8d5d743b1691b1bb",
+        "model": "kokoro",
+        "modelVersion": "v1.0",
+        "acceptedAt": 1797595286271
+      },
+      "actualSha256": "889763e2015b6475d681093c0687396fb74049cf681a952c8d5d743b1691b1bb",
+      "actualBytes": 32290,
+      "manifestHashMatches": true,
+      "metadata": {
+        "segments": [
+          [
+            0,
+            43,
+            0,
+            7.381
+          ]
+        ]
+      },
+      "nativeRate": {
+        "sampleRate": 48000,
+        "channels": 1,
+        "codec": "aac",
+        "sampleCount": 356288,
+        "durationSeconds": 7.422666666666666,
+        "peakMagnitude": 0.5859373211860657,
+        "peakSeconds": 3.3070833333333334,
+        "samplesAboveFullScale": 0,
+        "samplesAtOrAbove1_5": 0,
+        "samplesAtOrAbove3": 0,
+        "nonfiniteSamples": 0,
+        "firstFullScaleSeconds": null,
+        "lastFullScaleSeconds": null,
+        "maxSamplesAtOrAbove1_5In10ms": 0,
+        "sustainedBurstStartSeconds": null,
+        "firstExtremeSpikeSeconds": null
+      },
+      "resampled24000Hz": {
+        "durationSeconds": 7.422666666666666,
+        "peakMagnitude": 0.5859402418136597,
+        "peakSeconds": 3.3070833333333334,
+        "samplesAboveFullScale": 0,
+        "samplesAtOrAbove1_5": 0,
+        "samplesAtOrAbove3": 0,
+        "nonfiniteSamples": 0,
+        "firstFullScaleSeconds": null,
+        "lastFullScaleSeconds": null,
+        "maxSamplesAtOrAbove1_5In10ms": 0,
+        "sustainedBurstStartSeconds": null,
+        "firstExtremeSpikeSeconds": null
+      },
+      "byteSizeMatches": true,
+      "failsSignalCriteria": false
+    },
+    {
+      "group": 10,
+      "text": "黄昏时，他翻过高墙，爬进女巫的花园，匆匆抓了一把拉普恩泽尔菜，带回去给妻子。",
+      "available": true,
+      "artifact": {
+        "key": "s1-af0fd5d31c866d606b2b51c73af37d8004346275cfd96c0b69f083dc8119a9af",
+        "jobId": "cf24a4d7847e009cfc165d37291dd89f4c2c2889406e3fd6dfff5f6ec766e323",
+        "url": "https://api.freeappstore.online/v1/apps/lingualisten/generation/artifacts/cf24a4d7847e009cfc165d37291dd89f4c2c2889406e3fd6dfff5f6ec766e323?v=06e8e5dfaa91b366",
+        "metaUrl": "https://api.freeappstore.online/v1/apps/lingualisten/generation/artifacts/cf24a4d7847e009cfc165d37291dd89f4c2c2889406e3fd6dfff5f6ec766e323/meta?v=06e8e5dfaa91b366",
+        "bytes": 30349,
+        "contentType": "audio/mp4",
+        "durationMs": 6889,
+        "sha256": "06e8e5dfaa91b366e199f6614aa601c58059a2922107db1ed84e08b35b1f9a86",
+        "model": "kokoro",
+        "modelVersion": "v1.0",
+        "acceptedAt": 1797595298375
+      },
+      "actualSha256": "06e8e5dfaa91b366e199f6614aa601c58059a2922107db1ed84e08b35b1f9a86",
+      "actualBytes": 30349,
+      "manifestHashMatches": true,
+      "metadata": {
+        "segments": [
+          [
+            0,
+            38,
+            0,
+            6.86
+          ]
+        ]
+      },
+      "nativeRate": {
+        "sampleRate": 48000,
+        "channels": 1,
+        "codec": "aac",
+        "sampleCount": 330688,
+        "durationSeconds": 6.889333333333333,
+        "peakMagnitude": 0.6271549463272095,
+        "peakSeconds": 5.604125,
+        "samplesAboveFullScale": 0,
+        "samplesAtOrAbove1_5": 0,
+        "samplesAtOrAbove3": 0,
+        "nonfiniteSamples": 0,
+        "firstFullScaleSeconds": null,
+        "lastFullScaleSeconds": null,
+        "maxSamplesAtOrAbove1_5In10ms": 0,
+        "sustainedBurstStartSeconds": null,
+        "firstExtremeSpikeSeconds": null
+      },
+      "resampled24000Hz": {
+        "durationSeconds": 6.889333333333333,
+        "peakMagnitude": 0.6271597146987915,
+        "peakSeconds": 5.604125,
+        "samplesAboveFullScale": 0,
+        "samplesAtOrAbove1_5": 0,
+        "samplesAtOrAbove3": 0,
+        "nonfiniteSamples": 0,
+        "firstFullScaleSeconds": null,
+        "lastFullScaleSeconds": null,
+        "maxSamplesAtOrAbove1_5In10ms": 0,
+        "sustainedBurstStartSeconds": null,
+        "firstExtremeSpikeSeconds": null
+      },
+      "byteSizeMatches": true,
+      "failsSignalCriteria": false
+    },
+    {
+      "group": 11,
+      "text": "她立刻把菜拌成沙拉，吃得津津有味。",
+      "available": true,
+      "artifact": {
+        "key": "s1-29164c3a3bca2e5ea46b20a0d61a654405febb9d1e11123592daee89ec42efee",
+        "jobId": "699c4828798f986006c7a703aee93b885a6ecde80b79d0846b7e3bf34909574e",
+        "url": "https://api.freeappstore.online/v1/apps/lingualisten/generation/artifacts/699c4828798f986006c7a703aee93b885a6ecde80b79d0846b7e3bf34909574e?v=9d4781e44e93fe00",
+        "metaUrl": "https://api.freeappstore.online/v1/apps/lingualisten/generation/artifacts/699c4828798f986006c7a703aee93b885a6ecde80b79d0846b7e3bf34909574e/meta?v=9d4781e44e93fe00",
+        "bytes": 15257,
+        "contentType": "audio/mp4",
+        "durationMs": 3220,
+        "sha256": "9d4781e44e93fe0001262f50c227b97d2a0ff96a663d178d6a994122b7896b64",
+        "model": "kokoro",
+        "modelVersion": "v1.0",
+        "acceptedAt": 1797595304017
+      },
+      "actualSha256": "9d4781e44e93fe0001262f50c227b97d2a0ff96a663d178d6a994122b7896b64",
+      "actualBytes": 15257,
+      "manifestHashMatches": true,
+      "metadata": {
+        "segments": [
+          [
+            0,
+            17,
+            0,
+            3.179
+          ]
+        ]
+      },
+      "nativeRate": {
+        "sampleRate": 48000,
+        "channels": 1,
+        "codec": "aac",
+        "sampleCount": 154560,
+        "durationSeconds": 3.22,
+        "peakMagnitude": 7.636856555938721,
+        "peakSeconds": 2.084041666666667,
+        "samplesAboveFullScale": 548,
+        "samplesAtOrAbove1_5": 410,
+        "samplesAtOrAbove3": 163,
+        "nonfiniteSamples": 0,
+        "firstFullScaleSeconds": 1.9848125,
+        "lastFullScaleSeconds": 2.085875,
+        "maxSamplesAtOrAbove1_5In10ms": 226,
+        "sustainedBurstStartSeconds": 1.9848125,
+        "firstExtremeSpikeSeconds": 1.9848333333333332
+      },
+      "resampled24000Hz": {
+        "durationSeconds": 3.22,
+        "peakMagnitude": 7.636895179748535,
+        "peakSeconds": 2.084041666666667,
+        "samplesAboveFullScale": 269,
+        "samplesAtOrAbove1_5": 206,
+        "samplesAtOrAbove3": 88,
+        "nonfiniteSamples": 0,
+        "firstFullScaleSeconds": 1.9848333333333332,
+        "lastFullScaleSeconds": 2.085875,
+        "maxSamplesAtOrAbove1_5In10ms": 111,
+        "sustainedBurstStartSeconds": 1.9848333333333332,
+        "firstExtremeSpikeSeconds": 1.9848333333333332
+      },
+      "byteSizeMatches": true,
+      "failsSignalCriteria": true
+    },
+    {
+      "group": 12,
+      "text": "可她实在太爱吃了，第二天想吃的心情竟是先前的三倍。",
+      "available": true,
+      "artifact": {
+        "key": "s1-da62ee24e43e84a59af72d6da6774d5490661f7dea68c3505578f61dc0bd4896",
+        "jobId": "6671f9c55518553d618bc9379599c1d332829fb6d74957b936d781e2a4c5b750",
+        "url": "https://api.freeappstore.online/v1/apps/lingualisten/generation/artifacts/6671f9c55518553d618bc9379599c1d332829fb6d74957b936d781e2a4c5b750?v=083dff2a4bd4c4e4",
+        "metaUrl": "https://api.freeappstore.online/v1/apps/lingualisten/generation/artifacts/6671f9c55518553d618bc9379599c1d332829fb6d74957b936d781e2a4c5b750/meta?v=083dff2a4bd4c4e4",
+        "bytes": 20932,
+        "contentType": "audio/mp4",
+        "durationMs": 4564,
+        "sha256": "083dff2a4bd4c4e4c8fe1a098a9edfe1106eca17aea4a99a96f04bb23f58b56f",
+        "model": "kokoro",
+        "modelVersion": "v1.0",
+        "acceptedAt": 1797595311179
+      },
+      "actualSha256": "083dff2a4bd4c4e4c8fe1a098a9edfe1106eca17aea4a99a96f04bb23f58b56f",
+      "actualBytes": 20932,
+      "manifestHashMatches": true,
+      "metadata": {
+        "segments": [
+          [
+            0,
+            25,
+            0,
+            4.544
+          ]
+        ]
+      },
+      "nativeRate": {
+        "sampleRate": 48000,
+        "channels": 1,
+        "codec": "aac",
+        "sampleCount": 219072,
+        "durationSeconds": 4.564,
+        "peakMagnitude": 0.6215997934341431,
+        "peakSeconds": 1.8545208333333334,
+        "samplesAboveFullScale": 0,
+        "samplesAtOrAbove1_5": 0,
+        "samplesAtOrAbove3": 0,
+        "nonfiniteSamples": 0,
+        "firstFullScaleSeconds": null,
+        "lastFullScaleSeconds": null,
+        "maxSamplesAtOrAbove1_5In10ms": 0,
+        "sustainedBurstStartSeconds": null,
+        "firstExtremeSpikeSeconds": null
+      },
+      "resampled24000Hz": {
+        "durationSeconds": 4.564,
+        "peakMagnitude": 0.617557942867279,
+        "peakSeconds": 1.8545416666666668,
+        "samplesAboveFullScale": 0,
+        "samplesAtOrAbove1_5": 0,
+        "samplesAtOrAbove3": 0,
+        "nonfiniteSamples": 0,
+        "firstFullScaleSeconds": null,
+        "lastFullScaleSeconds": null,
+        "maxSamplesAtOrAbove1_5In10ms": 0,
+        "sustainedBurstStartSeconds": null,
+        "firstExtremeSpikeSeconds": null
+      },
+      "byteSizeMatches": true,
+      "failsSignalCriteria": false
+    },
+    {
+      "group": 13,
+      "text": "丈夫要想过得安生，就只得再进一次花园。",
+      "available": true,
+      "artifact": {
+        "key": "s1-b3afab31dc1f6798dc7afb497a7b5a0828724b3a524983c213f33abc7b822c17",
+        "jobId": "b5ef1fd7fbae554ff64bcbfd886e40788883c4d13d43bc40e128d7eabd62ffe1",
+        "url": "https://api.freeappstore.online/v1/apps/lingualisten/generation/artifacts/b5ef1fd7fbae554ff64bcbfd886e40788883c4d13d43bc40e128d7eabd62ffe1?v=5233a06479811bf9",
+        "metaUrl": "https://api.freeappstore.online/v1/apps/lingualisten/generation/artifacts/b5ef1fd7fbae554ff64bcbfd886e40788883c4d13d43bc40e128d7eabd62ffe1/meta?v=5233a06479811bf9",
+        "bytes": 17527,
+        "contentType": "audio/mp4",
+        "durationMs": 3711,
+        "sha256": "5233a06479811bf9ceb3f4acb979fc7d932f45e9dc9bfddd88746891674e3317",
+        "model": "kokoro",
+        "modelVersion": "v1.0",
+        "acceptedAt": 1797595317818
+      },
+      "actualSha256": "5233a06479811bf9ceb3f4acb979fc7d932f45e9dc9bfddd88746891674e3317",
+      "actualBytes": 17527,
+      "manifestHashMatches": true,
+      "metadata": {
+        "segments": [
+          [
+            0,
+            19,
+            0,
+            3.689
+          ]
+        ]
+      },
+      "nativeRate": {
+        "sampleRate": 48000,
+        "channels": 1,
+        "codec": "aac",
+        "sampleCount": 178112,
+        "durationSeconds": 3.7106666666666666,
+        "peakMagnitude": 0.6611924171447754,
+        "peakSeconds": 1.9516875,
+        "samplesAboveFullScale": 0,
+        "samplesAtOrAbove1_5": 0,
+        "samplesAtOrAbove3": 0,
+        "nonfiniteSamples": 0,
+        "firstFullScaleSeconds": null,
+        "lastFullScaleSeconds": null,
+        "maxSamplesAtOrAbove1_5In10ms": 0,
+        "sustainedBurstStartSeconds": null,
+        "firstExtremeSpikeSeconds": null
+      },
+      "resampled24000Hz": {
+        "durationSeconds": 3.7106666666666666,
+        "peakMagnitude": 0.6602691411972046,
+        "peakSeconds": 1.9516666666666667,
+        "samplesAboveFullScale": 0,
+        "samplesAtOrAbove1_5": 0,
+        "samplesAtOrAbove3": 0,
+        "nonfiniteSamples": 0,
+        "firstFullScaleSeconds": null,
+        "lastFullScaleSeconds": null,
+        "maxSamplesAtOrAbove1_5In10ms": 0,
+        "sustainedBurstStartSeconds": null,
+        "firstExtremeSpikeSeconds": null
+      },
+      "byteSizeMatches": true,
+      "failsSignalCriteria": false
+    },
+    {
+      "group": 14,
+      "text": "于是，傍晚天色昏暗时，他又翻墙下去；可刚爬下墙，他就吓坏了，因为女巫正站在面前。",
+      "available": true,
+      "artifact": {
+        "key": "s1-375eb44b266a0d02f4f73299fcef8d134cc491f0fc6a748ccac744dae18170fd",
+        "jobId": "92a5444884dfa03d6885901d24a606190b397d4269d965e4cea9dd3c075fbc18",
+        "url": "https://api.freeappstore.online/v1/apps/lingualisten/generation/artifacts/92a5444884dfa03d6885901d24a606190b397d4269d965e4cea9dd3c075fbc18?v=4b19a33f8fc6784d",
+        "metaUrl": "https://api.freeappstore.online/v1/apps/lingualisten/generation/artifacts/92a5444884dfa03d6885901d24a606190b397d4269d965e4cea9dd3c075fbc18/meta?v=4b19a33f8fc6784d",
+        "bytes": 36947,
+        "contentType": "audio/mp4",
+        "durationMs": 8489,
+        "sha256": "4b19a33f8fc6784d74375e46eed1f2600f14c8c8c7d12f96c66b7959f96e3301",
+        "model": "kokoro",
+        "modelVersion": "v1.0",
+        "acceptedAt": 1797595334242
+      },
+      "actualSha256": "4b19a33f8fc6784d74375e46eed1f2600f14c8c8c7d12f96c66b7959f96e3301",
+      "actualBytes": 36947,
+      "manifestHashMatches": true,
+      "metadata": {
+        "segments": [
+          [
+            0,
+            18,
+            0,
+            3.356
+          ],
+          [
+            18,
+            40,
+            3.756,
+            8.466
+          ]
+        ]
+      },
+      "nativeRate": {
+        "sampleRate": 48000,
+        "channels": 1,
+        "codec": "aac",
+        "sampleCount": 407488,
+        "durationSeconds": 8.489333333333333,
+        "peakMagnitude": 1.9130836725234985,
+        "peakSeconds": 6.578666666666667,
+        "samplesAboveFullScale": 57,
+        "samplesAtOrAbove1_5": 22,
+        "samplesAtOrAbove3": 0,
+        "nonfiniteSamples": 0,
+        "firstFullScaleSeconds": 6.571395833333334,
+        "lastFullScaleSeconds": 6.582895833333334,
+        "maxSamplesAtOrAbove1_5In10ms": 21,
+        "sustainedBurstStartSeconds": null,
+        "firstExtremeSpikeSeconds": null
+      },
+      "resampled24000Hz": {
+        "durationSeconds": 8.489333333333333,
+        "peakMagnitude": 1.9129226207733154,
+        "peakSeconds": 6.578666666666667,
+        "samplesAboveFullScale": 28,
+        "samplesAtOrAbove1_5": 10,
+        "samplesAtOrAbove3": 0,
+        "nonfiniteSamples": 0,
+        "firstFullScaleSeconds": 6.571416666666667,
+        "lastFullScaleSeconds": 6.582875,
+        "maxSamplesAtOrAbove1_5In10ms": 10,
+        "sustainedBurstStartSeconds": null,
+        "firstExtremeSpikeSeconds": null
+      },
+      "byteSizeMatches": true,
+      "failsSignalCriteria": false
+    },
+    {
+      "group": 15,
+      "text": "她怒气冲冲地说：“你好大的胆子，竟敢像个贼一样，爬进我的花园偷我的拉普恩泽尔菜？",
+      "available": true,
+      "artifact": {
+        "key": "s1-74bbd50afd4e5efc7495720684c153f38407a0ea74bf8c335a50bcc4332c3629",
+        "jobId": "d001718cbb696cce5f80813cdd15f055311e47ba538fa9ab62ca10da92e09c97",
+        "url": "https://api.freeappstore.online/v1/apps/lingualisten/generation/artifacts/d001718cbb696cce5f80813cdd15f055311e47ba538fa9ab62ca10da92e09c97?v=cadac5d48bf0bda5",
+        "metaUrl": "https://api.freeappstore.online/v1/apps/lingualisten/generation/artifacts/d001718cbb696cce5f80813cdd15f055311e47ba538fa9ab62ca10da92e09c97/meta?v=cadac5d48bf0bda5",
+        "bytes": 31815,
+        "contentType": "audio/mp4",
+        "durationMs": 7124,
+        "sha256": "cadac5d48bf0bda57bd222a82070e627695839bca352b45e0751f3fd2d41f38e",
+        "model": "kokoro",
+        "modelVersion": "v1.0",
+        "acceptedAt": 1797595345337
+      },
+      "actualSha256": "cadac5d48bf0bda57bd222a82070e627695839bca352b45e0751f3fd2d41f38e",
+      "actualBytes": 31815,
+      "manifestHashMatches": true,
+      "metadata": {
+        "segments": [
+          [
+            0,
+            40,
+            0,
+            7.089
+          ]
+        ]
+      },
+      "nativeRate": {
+        "sampleRate": 48000,
+        "channels": 1,
+        "codec": "aac",
+        "sampleCount": 341952,
+        "durationSeconds": 7.124,
+        "peakMagnitude": 0.6115217208862305,
+        "peakSeconds": 0.1821875,
+        "samplesAboveFullScale": 0,
+        "samplesAtOrAbove1_5": 0,
+        "samplesAtOrAbove3": 0,
+        "nonfiniteSamples": 0,
+        "firstFullScaleSeconds": null,
+        "lastFullScaleSeconds": null,
+        "maxSamplesAtOrAbove1_5In10ms": 0,
+        "sustainedBurstStartSeconds": null,
+        "firstExtremeSpikeSeconds": null
+      },
+      "resampled24000Hz": {
+        "durationSeconds": 7.124,
+        "peakMagnitude": 0.606037437915802,
+        "peakSeconds": 0.18220833333333333,
+        "samplesAboveFullScale": 0,
+        "samplesAtOrAbove1_5": 0,
+        "samplesAtOrAbove3": 0,
+        "nonfiniteSamples": 0,
+        "firstFullScaleSeconds": null,
+        "lastFullScaleSeconds": null,
+        "maxSamplesAtOrAbove1_5In10ms": 0,
+        "sustainedBurstStartSeconds": null,
+        "firstExtremeSpikeSeconds": null
+      },
+      "byteSizeMatches": true,
+      "failsSignalCriteria": false
+    },
+    {
+      "group": 16,
+      "text": "你得为此受罚！”",
+      "available": true,
+      "artifact": {
+        "key": "s1-29d9018af78c6b601ce9f0c1a9f560db2d3bae11a25fb16966d4f75591b38f97",
+        "jobId": "f1884fb324aaad8937978b290314524c34ab96e9b3d735d85ba262965652ed4d",
+        "url": "https://api.freeappstore.online/v1/apps/lingualisten/generation/artifacts/f1884fb324aaad8937978b290314524c34ab96e9b3d735d85ba262965652ed4d?v=896dfb03e6600180",
+        "metaUrl": "https://api.freeappstore.online/v1/apps/lingualisten/generation/artifacts/f1884fb324aaad8937978b290314524c34ab96e9b3d735d85ba262965652ed4d/meta?v=896dfb03e6600180",
+        "bytes": 7352,
+        "contentType": "audio/mp4",
+        "durationMs": 1471,
+        "sha256": "896dfb03e6600180cd1b898746475835fe496dcec551f7d8623002a8db16b0ae",
+        "model": "kokoro",
+        "modelVersion": "v1.0",
+        "acceptedAt": 1797595349971
+      },
+      "actualSha256": "896dfb03e6600180cd1b898746475835fe496dcec551f7d8623002a8db16b0ae",
+      "actualBytes": 7352,
+      "manifestHashMatches": true,
+      "metadata": {
+        "segments": [
+          [
+            0,
+            8,
+            0,
+            1.437
+          ]
+        ]
+      },
+      "nativeRate": {
+        "sampleRate": 48000,
+        "channels": 1,
+        "codec": "aac",
+        "sampleCount": 70592,
+        "durationSeconds": 1.4706666666666666,
+        "peakMagnitude": 0.3940727710723877,
+        "peakSeconds": 0.4026666666666667,
+        "samplesAboveFullScale": 0,
+        "samplesAtOrAbove1_5": 0,
+        "samplesAtOrAbove3": 0,
+        "nonfiniteSamples": 0,
+        "firstFullScaleSeconds": null,
+        "lastFullScaleSeconds": null,
+        "maxSamplesAtOrAbove1_5In10ms": 0,
+        "sustainedBurstStartSeconds": null,
+        "firstExtremeSpikeSeconds": null
+      },
+      "resampled24000Hz": {
+        "durationSeconds": 1.4706666666666666,
+        "peakMagnitude": 0.3940752148628235,
+        "peakSeconds": 0.4026666666666667,
+        "samplesAboveFullScale": 0,
+        "samplesAtOrAbove1_5": 0,
+        "samplesAtOrAbove3": 0,
+        "nonfiniteSamples": 0,
+        "firstFullScaleSeconds": null,
+        "lastFullScaleSeconds": null,
+        "maxSamplesAtOrAbove1_5In10ms": 0,
+        "sustainedBurstStartSeconds": null,
+        "firstExtremeSpikeSeconds": null
+      },
+      "byteSizeMatches": true,
+      "failsSignalCriteria": false
+    },
+    {
+      "group": 17,
+      "text": "他回答：“唉，请您开恩，不要惩罚我，我是万不得已才决定这么做的。",
+      "available": true,
+      "artifact": {
+        "key": "s1-df0e549acd1aba6f5293218f36833fcb56d7d274e708458169bf3ead8f4959b1",
+        "jobId": "2890a81ba366694a23d15bad6972c0a7a17eb4bdb1f9d3be0d1af3ecc90bf8bc",
+        "url": "https://api.freeappstore.online/v1/apps/lingualisten/generation/artifacts/2890a81ba366694a23d15bad6972c0a7a17eb4bdb1f9d3be0d1af3ecc90bf8bc?v=33d30f23a30785c4",
+        "metaUrl": "https://api.freeappstore.online/v1/apps/lingualisten/generation/artifacts/2890a81ba366694a23d15bad6972c0a7a17eb4bdb1f9d3be0d1af3ecc90bf8bc/meta?v=33d30f23a30785c4",
+        "bytes": 23661,
+        "contentType": "audio/mp4",
+        "durationMs": 5332,
+        "sha256": "33d30f23a30785c47b17faf4625d0e56fe284e8dc5d346ded7b60820ae503576",
+        "model": "kokoro",
+        "modelVersion": "v1.0",
+        "acceptedAt": 1797595358508
+      },
+      "actualSha256": "33d30f23a30785c47b17faf4625d0e56fe284e8dc5d346ded7b60820ae503576",
+      "actualBytes": 23661,
+      "manifestHashMatches": true,
+      "metadata": {
+        "segments": [
+          [
+            0,
+            32,
+            0,
+            5.308
+          ]
+        ]
+      },
+      "nativeRate": {
+        "sampleRate": 48000,
+        "channels": 1,
+        "codec": "aac",
+        "sampleCount": 255936,
+        "durationSeconds": 5.332,
+        "peakMagnitude": 6.703433990478516,
+        "peakSeconds": 4.74225,
+        "samplesAboveFullScale": 431,
+        "samplesAtOrAbove1_5": 315,
+        "samplesAtOrAbove3": 144,
+        "nonfiniteSamples": 0,
+        "firstFullScaleSeconds": 4.736729166666667,
+        "lastFullScaleSeconds": 4.7525208333333335,
+        "maxSamplesAtOrAbove1_5In10ms": 220,
+        "sustainedBurstStartSeconds": 4.736729166666667,
+        "firstExtremeSpikeSeconds": 4.736770833333333
+      },
+      "resampled24000Hz": {
+        "durationSeconds": 5.332,
+        "peakMagnitude": 6.703489303588867,
+        "peakSeconds": 4.74225,
+        "samplesAboveFullScale": 214,
+        "samplesAtOrAbove1_5": 152,
+        "samplesAtOrAbove3": 72,
+        "nonfiniteSamples": 0,
+        "firstFullScaleSeconds": 4.73675,
+        "lastFullScaleSeconds": 4.7525,
+        "maxSamplesAtOrAbove1_5In10ms": 105,
+        "sustainedBurstStartSeconds": 4.73675,
+        "firstExtremeSpikeSeconds": 4.736791666666667
+      },
+      "byteSizeMatches": true,
+      "failsSignalCriteria": true
+    },
+    {
+      "group": 18,
+      "text": "我妻子从窗户看见您的拉普恩泽尔菜，馋得厉害，要是吃不到一些，她就会死的。”",
+      "available": true,
+      "artifact": {
+        "key": "s1-2cd636312c5136f02623976377a3b4e511d33fe8672fcff0a619d7fbb139586d",
+        "jobId": "e66855c2c8e869cdf353a25f4bdb9039b581b765ee62faca97370adbfb53572d",
+        "url": "https://api.freeappstore.online/v1/apps/lingualisten/generation/artifacts/e66855c2c8e869cdf353a25f4bdb9039b581b765ee62faca97370adbfb53572d?v=a65522e78eaf33fa",
+        "metaUrl": "https://api.freeappstore.online/v1/apps/lingualisten/generation/artifacts/e66855c2c8e869cdf353a25f4bdb9039b581b765ee62faca97370adbfb53572d/meta?v=a65522e78eaf33fa",
+        "bytes": 27565,
+        "contentType": "audio/mp4",
+        "durationMs": 6207,
+        "sha256": "a65522e78eaf33fad175a47c4bcfe9a498c4edcf9ab33ec7e9b0ab5a3e7fc9f2",
+        "model": "kokoro",
+        "modelVersion": "v1.0",
+        "acceptedAt": 1797595367926
+      },
+      "actualSha256": "a65522e78eaf33fad175a47c4bcfe9a498c4edcf9ab33ec7e9b0ab5a3e7fc9f2",
+      "actualBytes": 27565,
+      "manifestHashMatches": true,
+      "metadata": {
+        "segments": [
+          [
+            0,
+            37,
+            0,
+            6.168
+          ]
+        ]
+      },
+      "nativeRate": {
+        "sampleRate": 48000,
+        "channels": 1,
+        "codec": "aac",
+        "sampleCount": 297920,
+        "durationSeconds": 6.206666666666667,
+        "peakMagnitude": 0.5501006245613098,
+        "peakSeconds": 0.12679166666666666,
+        "samplesAboveFullScale": 0,
+        "samplesAtOrAbove1_5": 0,
+        "samplesAtOrAbove3": 0,
+        "nonfiniteSamples": 0,
+        "firstFullScaleSeconds": null,
+        "lastFullScaleSeconds": null,
+        "maxSamplesAtOrAbove1_5In10ms": 0,
+        "sustainedBurstStartSeconds": null,
+        "firstExtremeSpikeSeconds": null
+      },
+      "resampled24000Hz": {
+        "durationSeconds": 6.206666666666667,
+        "peakMagnitude": 0.550103485584259,
+        "peakSeconds": 0.12679166666666666,
+        "samplesAboveFullScale": 0,
+        "samplesAtOrAbove1_5": 0,
+        "samplesAtOrAbove3": 0,
+        "nonfiniteSamples": 0,
+        "firstFullScaleSeconds": null,
+        "lastFullScaleSeconds": null,
+        "maxSamplesAtOrAbove1_5In10ms": 0,
+        "sustainedBurstStartSeconds": null,
+        "firstExtremeSpikeSeconds": null
+      },
+      "byteSizeMatches": true,
+      "failsSignalCriteria": false
+    },
+    {
+      "group": 19,
+      "text": "女巫听了，怒气渐渐消了，对他说：“如果真像你说的那样，我可以让你想拿多少拉普恩泽尔菜就拿多少，但我只有一个条件：你妻子生下的孩子，你得交给我。我会好好待她，像母亲一样照顾她。”",
+      "available": true,
+      "artifact": {
+        "key": "s1-db6a99940e9c740ec2076a00c01a29c3dd4748c53eb5c6f662bfed17b14d26cd",
+        "jobId": "f0031f66c3113f7df0839fb089bc5b4b2ccda15738bbc8edb07a5cadd5ee631f",
+        "url": "https://api.freeappstore.online/v1/apps/lingualisten/generation/artifacts/f0031f66c3113f7df0839fb089bc5b4b2ccda15738bbc8edb07a5cadd5ee631f?v=7c358522eeb2cf40",
+        "metaUrl": "https://api.freeappstore.online/v1/apps/lingualisten/generation/artifacts/f0031f66c3113f7df0839fb089bc5b4b2ccda15738bbc8edb07a5cadd5ee631f/meta?v=7c358522eeb2cf40",
+        "bytes": 67570,
+        "contentType": "audio/mp4",
+        "durationMs": 15657,
+        "sha256": "7c358522eeb2cf4006a54a1fab8800b459fc8c548b6e7b819e9281c559e13d0d",
+        "model": "kokoro",
+        "modelVersion": "v1.0",
+        "acceptedAt": 1797595402176
+      },
+      "actualSha256": "7c358522eeb2cf4006a54a1fab8800b459fc8c548b6e7b819e9281c559e13d0d",
+      "actualBytes": 67570,
+      "manifestHashMatches": true,
+      "metadata": {
+        "segments": [
+          [
+            0,
+            71,
+            0,
+            11.986
+          ],
+          [
+            71,
+            88,
+            12.386,
+            15.625
+          ]
+        ]
+      },
+      "nativeRate": {
+        "sampleRate": 48000,
+        "channels": 1,
+        "codec": "aac",
+        "sampleCount": 751552,
+        "durationSeconds": 15.657333333333334,
+        "peakMagnitude": 0.787411630153656,
+        "peakSeconds": 4.366854166666666,
+        "samplesAboveFullScale": 0,
+        "samplesAtOrAbove1_5": 0,
+        "samplesAtOrAbove3": 0,
+        "nonfiniteSamples": 0,
+        "firstFullScaleSeconds": null,
+        "lastFullScaleSeconds": null,
+        "maxSamplesAtOrAbove1_5In10ms": 0,
+        "sustainedBurstStartSeconds": null,
+        "firstExtremeSpikeSeconds": null
+      },
+      "resampled24000Hz": {
+        "durationSeconds": 15.657333333333334,
+        "peakMagnitude": 0.7861459255218506,
+        "peakSeconds": 4.366833333333333,
+        "samplesAboveFullScale": 0,
+        "samplesAtOrAbove1_5": 0,
+        "samplesAtOrAbove3": 0,
+        "nonfiniteSamples": 0,
+        "firstFullScaleSeconds": null,
+        "lastFullScaleSeconds": null,
+        "maxSamplesAtOrAbove1_5In10ms": 0,
+        "sustainedBurstStartSeconds": null,
+        "firstExtremeSpikeSeconds": null
+      },
+      "byteSizeMatches": true,
+      "failsSignalCriteria": false
+    },
+    {
+      "group": 20,
+      "text": "那人吓得什么都答应了。等妻子临盆时，女巫立刻出现，给孩子取名叫拉普恩泽尔，把她带走了。",
+      "available": true,
+      "artifact": {
+        "key": "s1-2b32e2c62e6f2861ec26e74598def61cf7915b88a0f026eca6d0f7f076e1caa5",
+        "jobId": "2f0dcf35994067d2b666496b5b38eefd19c27712f3d990e85909da5ca85fb782",
+        "url": "https://api.freeappstore.online/v1/apps/lingualisten/generation/artifacts/2f0dcf35994067d2b666496b5b38eefd19c27712f3d990e85909da5ca85fb782?v=62b4b21f4d39a5de",
+        "metaUrl": "https://api.freeappstore.online/v1/apps/lingualisten/generation/artifacts/2f0dcf35994067d2b666496b5b38eefd19c27712f3d990e85909da5ca85fb782/meta?v=62b4b21f4d39a5de",
+        "bytes": 36622,
+        "contentType": "audio/mp4",
+        "durationMs": 8340,
+        "sha256": "62b4b21f4d39a5de80342d884c616330dd2ff15668b40ed02d2466f13df1a405",
+        "model": "kokoro",
+        "modelVersion": "v1.0",
+        "acceptedAt": 1797595419146
+      },
+      "actualSha256": "62b4b21f4d39a5de80342d884c616330dd2ff15668b40ed02d2466f13df1a405",
+      "actualBytes": 36622,
+      "manifestHashMatches": true,
+      "metadata": {
+        "segments": [
+          [
+            0,
+            11,
+            0,
+            1.831
+          ],
+          [
+            11,
+            43,
+            2.231,
+            8.31
+          ]
+        ]
+      },
+      "nativeRate": {
+        "sampleRate": 48000,
+        "channels": 1,
+        "codec": "aac",
+        "sampleCount": 400320,
+        "durationSeconds": 8.34,
+        "peakMagnitude": 3.406982421875,
+        "peakSeconds": 1.7969375,
+        "samplesAboveFullScale": 10,
+        "samplesAtOrAbove1_5": 8,
+        "samplesAtOrAbove3": 2,
+        "nonfiniteSamples": 0,
+        "firstFullScaleSeconds": 1.795,
+        "lastFullScaleSeconds": 6.443395833333334,
+        "maxSamplesAtOrAbove1_5In10ms": 5,
+        "sustainedBurstStartSeconds": null,
+        "firstExtremeSpikeSeconds": 1.7969166666666667
+      },
+      "resampled24000Hz": {
+        "durationSeconds": 8.34,
+        "peakMagnitude": 3.360530376434326,
+        "peakSeconds": 1.7969166666666667,
+        "samplesAboveFullScale": 5,
+        "samplesAtOrAbove1_5": 3,
+        "samplesAtOrAbove3": 1,
+        "nonfiniteSamples": 0,
+        "firstFullScaleSeconds": 1.795,
+        "lastFullScaleSeconds": 6.443375,
+        "maxSamplesAtOrAbove1_5In10ms": 2,
+        "sustainedBurstStartSeconds": null,
+        "firstExtremeSpikeSeconds": 1.7969166666666667
+      },
+      "byteSizeMatches": true,
+      "failsSignalCriteria": true
+    },
+    {
+      "group": 21,
+      "text": "拉普恩泽尔长成了天底下最美丽的孩子。",
+      "available": true,
+      "artifact": {
+        "key": "s1-2bdfe90e2fb57e53b4a89700aa63a8a964e02dff42e045d680625934c7fb5f2a",
+        "jobId": "3cc170f4f81e29d0cdda12747514d3e91d40fbcc3322b806198b34d39a7fe882",
+        "url": "https://api.freeappstore.online/v1/apps/lingualisten/generation/artifacts/3cc170f4f81e29d0cdda12747514d3e91d40fbcc3322b806198b34d39a7fe882?v=7778b992624ab01c",
+        "metaUrl": "https://api.freeappstore.online/v1/apps/lingualisten/generation/artifacts/3cc170f4f81e29d0cdda12747514d3e91d40fbcc3322b806198b34d39a7fe882/meta?v=7778b992624ab01c",
+        "bytes": 14220,
+        "contentType": "audio/mp4",
+        "durationMs": 3028,
+        "sha256": "7778b992624ab01cf972758ab82a0fc108f0ae621598f03c157f67d31c5c0e16",
+        "model": "kokoro",
+        "modelVersion": "v1.0",
+        "acceptedAt": 1797595424725
+      },
+      "actualSha256": "7778b992624ab01cf972758ab82a0fc108f0ae621598f03c157f67d31c5c0e16",
+      "actualBytes": 14220,
+      "manifestHashMatches": true,
+      "metadata": {
+        "segments": [
+          [
+            0,
+            18,
+            0,
+            2.996
+          ]
+        ]
+      },
+      "nativeRate": {
+        "sampleRate": 48000,
+        "channels": 1,
+        "codec": "aac",
+        "sampleCount": 145344,
+        "durationSeconds": 3.028,
+        "peakMagnitude": 0.5418902039527893,
+        "peakSeconds": 0.14427083333333332,
+        "samplesAboveFullScale": 0,
+        "samplesAtOrAbove1_5": 0,
+        "samplesAtOrAbove3": 0,
+        "nonfiniteSamples": 0,
+        "firstFullScaleSeconds": null,
+        "lastFullScaleSeconds": null,
+        "maxSamplesAtOrAbove1_5In10ms": 0,
+        "sustainedBurstStartSeconds": null,
+        "firstExtremeSpikeSeconds": null
+      },
+      "resampled24000Hz": {
+        "durationSeconds": 3.028,
+        "peakMagnitude": 0.5389270186424255,
+        "peakSeconds": 0.14425,
+        "samplesAboveFullScale": 0,
+        "samplesAtOrAbove1_5": 0,
+        "samplesAtOrAbove3": 0,
+        "nonfiniteSamples": 0,
+        "firstFullScaleSeconds": null,
+        "lastFullScaleSeconds": null,
+        "maxSamplesAtOrAbove1_5In10ms": 0,
+        "sustainedBurstStartSeconds": null,
+        "firstExtremeSpikeSeconds": null
+      },
+      "byteSizeMatches": true,
+      "failsSignalCriteria": false
+    },
+    {
+      "group": 22,
+      "text": "她十二岁时，女巫把她关进森林里的一座高塔。塔里没有楼梯，也没有门，只有顶上有一扇小窗。",
+      "available": true,
+      "artifact": {
+        "key": "s1-f16e313f680fa01753280a28f1a3467168be9d00cb9f3e06f98c9196f310fc3e",
+        "jobId": "26d4e770a2e84ef1f9fef9872b32d1c0758b5969f90e3ca5eaad6c35d9ee23af",
+        "url": "https://api.freeappstore.online/v1/apps/lingualisten/generation/artifacts/26d4e770a2e84ef1f9fef9872b32d1c0758b5969f90e3ca5eaad6c35d9ee23af?v=65782e6e3dc36204",
+        "metaUrl": "https://api.freeappstore.online/v1/apps/lingualisten/generation/artifacts/26d4e770a2e84ef1f9fef9872b32d1c0758b5969f90e3ca5eaad6c35d9ee23af/meta?v=65782e6e3dc36204",
+        "bytes": 36229,
+        "contentType": "audio/mp4",
+        "durationMs": 8255,
+        "sha256": "65782e6e3dc362044d4e86d145123dbaa2aaa3635bb70564f01dde8a65f36c8a",
+        "model": "kokoro",
+        "modelVersion": "v1.0",
+        "acceptedAt": 1797595441426
+      },
+      "actualSha256": "65782e6e3dc362044d4e86d145123dbaa2aaa3635bb70564f01dde8a65f36c8a",
+      "actualBytes": 36229,
+      "manifestHashMatches": true,
+      "metadata": {
+        "segments": [
+          [
+            0,
+            21,
+            0,
+            3.941
+          ],
+          [
+            21,
+            43,
+            4.341,
+            8.23
+          ]
+        ]
+      },
+      "nativeRate": {
+        "sampleRate": 48000,
+        "channels": 1,
+        "codec": "aac",
+        "sampleCount": 396224,
+        "durationSeconds": 8.254666666666667,
+        "peakMagnitude": 0.5177406668663025,
+        "peakSeconds": 5.852270833333334,
+        "samplesAboveFullScale": 0,
+        "samplesAtOrAbove1_5": 0,
+        "samplesAtOrAbove3": 0,
+        "nonfiniteSamples": 0,
+        "firstFullScaleSeconds": null,
+        "lastFullScaleSeconds": null,
+        "maxSamplesAtOrAbove1_5In10ms": 0,
+        "sustainedBurstStartSeconds": null,
+        "firstExtremeSpikeSeconds": null
+      },
+      "resampled24000Hz": {
+        "durationSeconds": 8.254666666666667,
+        "peakMagnitude": 0.5154731273651123,
+        "peakSeconds": 5.852291666666667,
+        "samplesAboveFullScale": 0,
+        "samplesAtOrAbove1_5": 0,
+        "samplesAtOrAbove3": 0,
+        "nonfiniteSamples": 0,
+        "firstFullScaleSeconds": null,
+        "lastFullScaleSeconds": null,
+        "maxSamplesAtOrAbove1_5In10ms": 0,
+        "sustainedBurstStartSeconds": null,
+        "firstExtremeSpikeSeconds": null
+      },
+      "byteSizeMatches": true,
+      "failsSignalCriteria": false
+    },
+    {
+      "group": 23,
+      "text": "女巫想进去时，就站在塔下喊：“拉普恩泽尔，拉普恩泽尔，把你的头发放下来给我。”",
+      "available": true,
+      "artifact": {
+        "key": "s1-9c97d6e621e18ac3cfdb38ac6787ced1835068c642096185944564cdf776c3ce",
+        "jobId": "589db5f03327865d67957f9ab4fe6be4fd9092d239e48801f9c378c946a2b147",
+        "url": "https://api.freeappstore.online/v1/apps/lingualisten/generation/artifacts/589db5f03327865d67957f9ab4fe6be4fd9092d239e48801f9c378c946a2b147?v=5d5b5f1e2a696220",
+        "metaUrl": "https://api.freeappstore.online/v1/apps/lingualisten/generation/artifacts/589db5f03327865d67957f9ab4fe6be4fd9092d239e48801f9c378c946a2b147/meta?v=5d5b5f1e2a696220",
+        "bytes": 33344,
+        "contentType": "audio/mp4",
+        "durationMs": 7572,
+        "sha256": "5d5b5f1e2a696220b220632d7ca758929505d594d61fa8f2b74b2d9217afdb13",
+        "model": "kokoro",
+        "modelVersion": "v1.0",
+        "acceptedAt": 1797595454337
+      },
+      "actualSha256": "5d5b5f1e2a696220b220632d7ca758929505d594d61fa8f2b74b2d9217afdb13",
+      "actualBytes": 33344,
+      "manifestHashMatches": true,
+      "metadata": {
+        "segments": [
+          [
+            0,
+            39,
+            0,
+            7.54
+          ]
+        ]
+      },
+      "nativeRate": {
+        "sampleRate": 48000,
+        "channels": 1,
+        "codec": "aac",
+        "sampleCount": 363456,
+        "durationSeconds": 7.572,
+        "peakMagnitude": 0.6702496409416199,
+        "peakSeconds": 1.6128125,
+        "samplesAboveFullScale": 0,
+        "samplesAtOrAbove1_5": 0,
+        "samplesAtOrAbove3": 0,
+        "nonfiniteSamples": 0,
+        "firstFullScaleSeconds": null,
+        "lastFullScaleSeconds": null,
+        "maxSamplesAtOrAbove1_5In10ms": 0,
+        "sustainedBurstStartSeconds": null,
+        "firstExtremeSpikeSeconds": null
+      },
+      "resampled24000Hz": {
+        "durationSeconds": 7.572,
+        "peakMagnitude": 0.6689467430114746,
+        "peakSeconds": 1.6127916666666666,
+        "samplesAboveFullScale": 0,
+        "samplesAtOrAbove1_5": 0,
+        "samplesAtOrAbove3": 0,
+        "nonfiniteSamples": 0,
+        "firstFullScaleSeconds": null,
+        "lastFullScaleSeconds": null,
+        "maxSamplesAtOrAbove1_5In10ms": 0,
+        "sustainedBurstStartSeconds": null,
+        "firstExtremeSpikeSeconds": null
+      },
+      "byteSizeMatches": true,
+      "failsSignalCriteria": false
+    },
+    {
+      "group": 24,
+      "text": "拉普恩泽尔有一头美丽的长发，细得像金丝。她一听到女巫的声音，就解开辫子，把头发绕在上面窗边的一个钩子上，再让头发往下垂二十厄尔，女巫便顺着头发爬上去。",
+      "available": true,
+      "artifact": {
+        "key": "s1-6590780dc11e0d7270d999d0c38bae11b705047a462b4ca466e822980610f654",
+        "jobId": "b256955dc1a2187ac9c4068363d5e4548f0bdeefc7c21dee86a5b032d41833c2",
+        "url": "https://api.freeappstore.online/v1/apps/lingualisten/generation/artifacts/b256955dc1a2187ac9c4068363d5e4548f0bdeefc7c21dee86a5b032d41833c2?v=01fb36dcde085de9",
+        "metaUrl": "https://api.freeappstore.online/v1/apps/lingualisten/generation/artifacts/b256955dc1a2187ac9c4068363d5e4548f0bdeefc7c21dee86a5b032d41833c2/meta?v=01fb36dcde085de9",
+        "bytes": 58830,
+        "contentType": "audio/mp4",
+        "durationMs": 13545,
+        "sha256": "01fb36dcde085de986d261aef80a810d6c06d7b9273e2ff388ed2e0acca6c57c",
+        "model": "kokoro",
+        "modelVersion": "v1.0",
+        "acceptedAt": 1797595476228
+      },
+      "actualSha256": "01fb36dcde085de986d261aef80a810d6c06d7b9273e2ff388ed2e0acca6c57c",
+      "actualBytes": 58830,
+      "manifestHashMatches": true,
+      "metadata": {
+        "segments": [
+          [
+            0,
+            20,
+            0,
+            3.459
+          ],
+          [
+            20,
+            75,
+            3.859,
+            13.505
+          ]
+        ]
+      },
+      "nativeRate": {
+        "sampleRate": 48000,
+        "channels": 1,
+        "codec": "aac",
+        "sampleCount": 650176,
+        "durationSeconds": 13.545333333333334,
+        "peakMagnitude": 5.429035186767578,
+        "peakSeconds": 1.4097291666666667,
+        "samplesAboveFullScale": 125,
+        "samplesAtOrAbove1_5": 74,
+        "samplesAtOrAbove3": 13,
+        "nonfiniteSamples": 0,
+        "firstFullScaleSeconds": 1.4088125,
+        "lastFullScaleSeconds": 1.4289375,
+        "maxSamplesAtOrAbove1_5In10ms": 52,
+        "sustainedBurstStartSeconds": 1.4088125,
+        "firstExtremeSpikeSeconds": 1.4088333333333334
+      },
+      "resampled24000Hz": {
+        "durationSeconds": 13.545333333333334,
+        "peakMagnitude": 5.1634297370910645,
+        "peakSeconds": 1.415125,
+        "samplesAboveFullScale": 56,
+        "samplesAtOrAbove1_5": 38,
+        "samplesAtOrAbove3": 7,
+        "nonfiniteSamples": 0,
+        "firstFullScaleSeconds": 1.4088333333333334,
+        "lastFullScaleSeconds": 1.4289166666666666,
+        "maxSamplesAtOrAbove1_5In10ms": 27,
+        "sustainedBurstStartSeconds": 1.4088333333333334,
+        "firstExtremeSpikeSeconds": 1.4088333333333334
+      },
+      "byteSizeMatches": true,
+      "failsSignalCriteria": true
+    },
+    {
+      "group": 25,
+      "text": "过了一两年，有一次，王子骑马穿过森林，从塔边经过。",
+      "available": true,
+      "artifact": {
+        "key": "s1-9f41f30258ebe40b7fb91c666c30ceb3a25805283feeb2e4c747636b0f497f1b",
+        "jobId": "9f8b60e83664dc87a40a7978c12fb42786dcd5d2847ff1afcd7506021b07cbb5",
+        "url": "https://api.freeappstore.online/v1/apps/lingualisten/generation/artifacts/9f8b60e83664dc87a40a7978c12fb42786dcd5d2847ff1afcd7506021b07cbb5?v=4387d9a13a178d48",
+        "metaUrl": "https://api.freeappstore.online/v1/apps/lingualisten/generation/artifacts/9f8b60e83664dc87a40a7978c12fb42786dcd5d2847ff1afcd7506021b07cbb5/meta?v=4387d9a13a178d48",
+        "bytes": 21799,
+        "contentType": "audio/mp4",
+        "durationMs": 4799,
+        "sha256": "4387d9a13a178d48b981cabb098dbe55356c2150ebd4d225547b222f05303088",
+        "model": "kokoro",
+        "modelVersion": "v1.0",
+        "acceptedAt": 1797595485411
+      },
+      "actualSha256": "4387d9a13a178d48b981cabb098dbe55356c2150ebd4d225547b222f05303088",
+      "actualBytes": 21799,
+      "manifestHashMatches": true,
+      "metadata": {
+        "segments": [
+          [
+            0,
+            25,
+            0,
+            4.778
+          ]
+        ]
+      },
+      "nativeRate": {
+        "sampleRate": 48000,
+        "channels": 1,
+        "codec": "aac",
+        "sampleCount": 230336,
+        "durationSeconds": 4.798666666666667,
+        "peakMagnitude": 0.5822218060493469,
+        "peakSeconds": 0.17047916666666665,
+        "samplesAboveFullScale": 0,
+        "samplesAtOrAbove1_5": 0,
+        "samplesAtOrAbove3": 0,
+        "nonfiniteSamples": 0,
+        "firstFullScaleSeconds": null,
+        "lastFullScaleSeconds": null,
+        "maxSamplesAtOrAbove1_5In10ms": 0,
+        "sustainedBurstStartSeconds": null,
+        "firstExtremeSpikeSeconds": null
+      },
+      "resampled24000Hz": {
+        "durationSeconds": 4.798666666666667,
+        "peakMagnitude": 0.580792248249054,
+        "peakSeconds": 0.1705,
+        "samplesAboveFullScale": 0,
+        "samplesAtOrAbove1_5": 0,
+        "samplesAtOrAbove3": 0,
+        "nonfiniteSamples": 0,
+        "firstFullScaleSeconds": null,
+        "lastFullScaleSeconds": null,
+        "maxSamplesAtOrAbove1_5In10ms": 0,
+        "sustainedBurstStartSeconds": null,
+        "firstExtremeSpikeSeconds": null
+      },
+      "byteSizeMatches": true,
+      "failsSignalCriteria": false
+    },
+    {
+      "group": 26,
+      "text": "他听见一阵十分动听的歌声，便停下来静静地听。",
+      "available": true,
+      "artifact": {
+        "key": "s1-43df7492b39d31ec77c4c5f14493905f56a4f62ccb8a2188399f21010fbe8245",
+        "jobId": "496c1cd9d7c99a1d336740ae131257f8ad744605aab0f44f698441a5d94b534d",
+        "url": "https://api.freeappstore.online/v1/apps/lingualisten/generation/artifacts/496c1cd9d7c99a1d336740ae131257f8ad744605aab0f44f698441a5d94b534d?v=0a4f22ecec0a28b7",
+        "metaUrl": "https://api.freeappstore.online/v1/apps/lingualisten/generation/artifacts/496c1cd9d7c99a1d336740ae131257f8ad744605aab0f44f698441a5d94b534d/meta?v=0a4f22ecec0a28b7",
+        "bytes": 18822,
+        "contentType": "audio/mp4",
+        "durationMs": 4137,
+        "sha256": "0a4f22ecec0a28b76a0197add935ac0033cb98ed4ab2ba7fa7e5a18b29b0c7f1",
+        "model": "kokoro",
+        "modelVersion": "v1.0",
+        "acceptedAt": 1797595491845
+      },
+      "actualSha256": "0a4f22ecec0a28b76a0197add935ac0033cb98ed4ab2ba7fa7e5a18b29b0c7f1",
+      "actualBytes": 18822,
+      "manifestHashMatches": true,
+      "metadata": {
+        "segments": [
+          [
+            0,
+            22,
+            0,
+            4.116
+          ]
+        ]
+      },
+      "nativeRate": {
+        "sampleRate": 48000,
+        "channels": 1,
+        "codec": "aac",
+        "sampleCount": 198592,
+        "durationSeconds": 4.137333333333333,
+        "peakMagnitude": 0.688296914100647,
+        "peakSeconds": 2.4800833333333334,
+        "samplesAboveFullScale": 0,
+        "samplesAtOrAbove1_5": 0,
+        "samplesAtOrAbove3": 0,
+        "nonfiniteSamples": 0,
+        "firstFullScaleSeconds": null,
+        "lastFullScaleSeconds": null,
+        "maxSamplesAtOrAbove1_5In10ms": 0,
+        "sustainedBurstStartSeconds": null,
+        "firstExtremeSpikeSeconds": null
+      },
+      "resampled24000Hz": {
+        "durationSeconds": 4.137333333333333,
+        "peakMagnitude": 0.6883016228675842,
+        "peakSeconds": 2.4800833333333334,
+        "samplesAboveFullScale": 0,
+        "samplesAtOrAbove1_5": 0,
+        "samplesAtOrAbove3": 0,
+        "nonfiniteSamples": 0,
+        "firstFullScaleSeconds": null,
+        "lastFullScaleSeconds": null,
+        "maxSamplesAtOrAbove1_5In10ms": 0,
+        "sustainedBurstStartSeconds": null,
+        "firstExtremeSpikeSeconds": null
+      },
+      "byteSizeMatches": true,
+      "failsSignalCriteria": false
+    },
+    {
+      "group": 27,
+      "text": "那是拉普恩泽尔，她独自一人，就用甜美的歌声打发时光。",
+      "available": true,
+      "artifact": {
+        "key": "s1-b711330aacee42a745609d4f57e559fc009fd15dc742f1541a3c48990e836a1f",
+        "jobId": "a207b0c43f73edee6515173af3478e91dca8b2d1be2baaec364299c5123478c5",
+        "url": "https://api.freeappstore.online/v1/apps/lingualisten/generation/artifacts/a207b0c43f73edee6515173af3478e91dca8b2d1be2baaec364299c5123478c5?v=dddf2712df9aa883",
+        "metaUrl": "https://api.freeappstore.online/v1/apps/lingualisten/generation/artifacts/a207b0c43f73edee6515173af3478e91dca8b2d1be2baaec364299c5123478c5/meta?v=dddf2712df9aa883",
+        "bytes": 21746,
+        "contentType": "audio/mp4",
+        "durationMs": 4841,
+        "sha256": "dddf2712df9aa8830a3e06af4e185ba7efe5c5a83a1ac55c080a66da5a0b5e26",
+        "model": "kokoro",
+        "modelVersion": "v1.0",
+        "acceptedAt": 1797595499820
+      },
+      "actualSha256": "dddf2712df9aa8830a3e06af4e185ba7efe5c5a83a1ac55c080a66da5a0b5e26",
+      "actualBytes": 21746,
+      "manifestHashMatches": true,
+      "metadata": {
+        "segments": [
+          [
+            0,
+            26,
+            0,
+            4.8
+          ]
+        ]
+      },
+      "nativeRate": {
+        "sampleRate": 48000,
+        "channels": 1,
+        "codec": "aac",
+        "sampleCount": 232384,
+        "durationSeconds": 4.841333333333333,
+        "peakMagnitude": 0.6697407364845276,
+        "peakSeconds": 2.77925,
+        "samplesAboveFullScale": 0,
+        "samplesAtOrAbove1_5": 0,
+        "samplesAtOrAbove3": 0,
+        "nonfiniteSamples": 0,
+        "firstFullScaleSeconds": null,
+        "lastFullScaleSeconds": null,
+        "maxSamplesAtOrAbove1_5In10ms": 0,
+        "sustainedBurstStartSeconds": null,
+        "firstExtremeSpikeSeconds": null
+      },
+      "resampled24000Hz": {
+        "durationSeconds": 4.841333333333333,
+        "peakMagnitude": 0.6697446703910828,
+        "peakSeconds": 2.77925,
+        "samplesAboveFullScale": 0,
+        "samplesAtOrAbove1_5": 0,
+        "samplesAtOrAbove3": 0,
+        "nonfiniteSamples": 0,
+        "firstFullScaleSeconds": null,
+        "lastFullScaleSeconds": null,
+        "maxSamplesAtOrAbove1_5In10ms": 0,
+        "sustainedBurstStartSeconds": null,
+        "firstExtremeSpikeSeconds": null
+      },
+      "byteSizeMatches": true,
+      "failsSignalCriteria": false
+    },
+    {
+      "group": 28,
+      "text": "王子想爬上去见她，便寻找塔门，可怎么也找不到。",
+      "available": true,
+      "artifact": {
+        "key": "s1-3e72e631772482817e517ce5911c341acab14b18062a330944e786f383c18dd0",
+        "jobId": "4f27b3aa456b9f920e0b1413a2ded01986435b8227b85901974d7524986be06d",
+        "url": "https://api.freeappstore.online/v1/apps/lingualisten/generation/artifacts/4f27b3aa456b9f920e0b1413a2ded01986435b8227b85901974d7524986be06d?v=5cd5ba59584abbcb",
+        "metaUrl": "https://api.freeappstore.online/v1/apps/lingualisten/generation/artifacts/4f27b3aa456b9f920e0b1413a2ded01986435b8227b85901974d7524986be06d/meta?v=5cd5ba59584abbcb",
+        "bytes": 21567,
+        "contentType": "audio/mp4",
+        "durationMs": 4735,
+        "sha256": "5cd5ba59584abbcb992b73f3df4f9051fd83626881b166d9e58a43cd317b7a4f",
+        "model": "kokoro",
+        "modelVersion": "v1.0",
+        "acceptedAt": 1797595508921
+      },
+      "actualSha256": "5cd5ba59584abbcb992b73f3df4f9051fd83626881b166d9e58a43cd317b7a4f",
+      "actualBytes": 21567,
+      "manifestHashMatches": true,
+      "metadata": {
+        "segments": [
+          [
+            0,
+            23,
+            0,
+            4.698
+          ]
+        ]
+      },
+      "nativeRate": {
+        "sampleRate": 48000,
+        "channels": 1,
+        "codec": "aac",
+        "sampleCount": 227264,
+        "durationSeconds": 4.734666666666667,
+        "peakMagnitude": 2.7459850311279297,
+        "peakSeconds": 0.8054166666666667,
+        "samplesAboveFullScale": 142,
+        "samplesAtOrAbove1_5": 52,
+        "samplesAtOrAbove3": 0,
+        "nonfiniteSamples": 0,
+        "firstFullScaleSeconds": 0.7900625,
+        "lastFullScaleSeconds": 0.8070625,
+        "maxSamplesAtOrAbove1_5In10ms": 38,
+        "sustainedBurstStartSeconds": 0.7931041666666667,
+        "firstExtremeSpikeSeconds": null
+      },
+      "resampled24000Hz": {
+        "durationSeconds": 4.734666666666667,
+        "peakMagnitude": 2.745997428894043,
+        "peakSeconds": 0.8054166666666667,
+        "samplesAboveFullScale": 73,
+        "samplesAtOrAbove1_5": 26,
+        "samplesAtOrAbove3": 0,
+        "nonfiniteSamples": 0,
+        "firstFullScaleSeconds": 0.7900833333333334,
+        "lastFullScaleSeconds": 0.8070416666666667,
+        "maxSamplesAtOrAbove1_5In10ms": 18,
+        "sustainedBurstStartSeconds": 0.7949166666666667,
+        "firstExtremeSpikeSeconds": null
+      },
+      "byteSizeMatches": true,
+      "failsSignalCriteria": true
+    },
+    {
+      "group": 29,
+      "text": "他骑马回了家，但那歌声深深打动了他的心，从此他每天都到森林里去听。",
+      "available": true,
+      "artifact": {
+        "key": "s1-634b363a8667404aefaf51e196bd3a2f98c4c46f7f2a56f6cc125bd980f49fa0",
+        "jobId": "bf2b6a7ed562f173c53fc2f161bcbce65cc08a4e81c8e8d40f7d3d7c5098ba45",
+        "url": "https://api.freeappstore.online/v1/apps/lingualisten/generation/artifacts/bf2b6a7ed562f173c53fc2f161bcbce65cc08a4e81c8e8d40f7d3d7c5098ba45?v=ad67d89361c43a23",
+        "metaUrl": "https://api.freeappstore.online/v1/apps/lingualisten/generation/artifacts/bf2b6a7ed562f173c53fc2f161bcbce65cc08a4e81c8e8d40f7d3d7c5098ba45/meta?v=ad67d89361c43a23",
+        "bytes": 27995,
+        "contentType": "audio/mp4",
+        "durationMs": 6271,
+        "sha256": "ad67d89361c43a23fbbb09f32ed310fa54548179634952b71459075c9a8ae10e",
+        "model": "kokoro",
+        "modelVersion": "v1.0",
+        "acceptedAt": 1797595518705
+      },
+      "actualSha256": "ad67d89361c43a23fbbb09f32ed310fa54548179634952b71459075c9a8ae10e",
+      "actualBytes": 27995,
+      "manifestHashMatches": true,
+      "metadata": {
+        "segments": [
+          [
+            0,
+            33,
+            0,
+            6.233
+          ]
+        ]
+      },
+      "nativeRate": {
+        "sampleRate": 48000,
+        "channels": 1,
+        "codec": "aac",
+        "sampleCount": 300992,
+        "durationSeconds": 6.270666666666667,
+        "peakMagnitude": 5.615631103515625,
+        "peakSeconds": 2.5190625,
+        "samplesAboveFullScale": 119,
+        "samplesAtOrAbove1_5": 82,
+        "samplesAtOrAbove3": 13,
+        "nonfiniteSamples": 0,
+        "firstFullScaleSeconds": 2.5181458333333335,
+        "lastFullScaleSeconds": 2.5382708333333333,
+        "maxSamplesAtOrAbove1_5In10ms": 62,
+        "sustainedBurstStartSeconds": 2.5181458333333335,
+        "firstExtremeSpikeSeconds": 2.5181666666666667
+      },
+      "resampled24000Hz": {
+        "durationSeconds": 6.270666666666667,
+        "peakMagnitude": 5.344264984130859,
+        "peakSeconds": 2.5244583333333335,
+        "samplesAboveFullScale": 51,
+        "samplesAtOrAbove1_5": 39,
+        "samplesAtOrAbove3": 7,
+        "nonfiniteSamples": 0,
+        "firstFullScaleSeconds": 2.5181666666666667,
+        "lastFullScaleSeconds": 2.53825,
+        "maxSamplesAtOrAbove1_5In10ms": 30,
+        "sustainedBurstStartSeconds": 2.5181666666666667,
+        "firstExtremeSpikeSeconds": 2.5181666666666667
+      },
+      "byteSizeMatches": true,
+      "failsSignalCriteria": true
+    },
+    {
+      "group": 30,
+      "text": "有一次，他正这样站在树后，看见一个女巫走来，听见她喊：“拉普恩泽尔，拉普恩泽尔，把你的头发放下来。”",
+      "available": true,
+      "artifact": {
+        "key": "s1-1bcfbbe669f1d80eb759b9ca847fabe2cae2aa30fc64d93629ddb11c9c9da552",
+        "jobId": "74da36c6208fcbe607c2986e44b1aa5f451173c2da7858b4baa0d5c97463d8bc",
+        "url": "https://api.freeappstore.online/v1/apps/lingualisten/generation/artifacts/74da36c6208fcbe607c2986e44b1aa5f451173c2da7858b4baa0d5c97463d8bc?v=15ee1cf30ae6b596",
+        "metaUrl": "https://api.freeappstore.online/v1/apps/lingualisten/generation/artifacts/74da36c6208fcbe607c2986e44b1aa5f451173c2da7858b4baa0d5c97463d8bc/meta?v=15ee1cf30ae6b596",
+        "bytes": 38015,
+        "contentType": "audio/mp4",
+        "durationMs": 8639,
+        "sha256": "15ee1cf30ae6b59657b9028caf7b66cfd54a5d85a91bdd7e7062116ffd82556a",
+        "model": "kokoro",
+        "modelVersion": "v1.0",
+        "acceptedAt": 1797595531902
+      },
+      "actualSha256": "15ee1cf30ae6b59657b9028caf7b66cfd54a5d85a91bdd7e7062116ffd82556a",
+      "actualBytes": 38015,
+      "manifestHashMatches": true,
+      "metadata": {
+        "segments": [
+          [
+            0,
+            50,
+            0,
+            8.605
+          ]
+        ]
+      },
+      "nativeRate": {
+        "sampleRate": 48000,
+        "channels": 1,
+        "codec": "aac",
+        "sampleCount": 414656,
+        "durationSeconds": 8.638666666666667,
+        "peakMagnitude": 0.5941578149795532,
+        "peakSeconds": 7.042333333333334,
+        "samplesAboveFullScale": 0,
+        "samplesAtOrAbove1_5": 0,
+        "samplesAtOrAbove3": 0,
+        "nonfiniteSamples": 0,
+        "firstFullScaleSeconds": null,
+        "lastFullScaleSeconds": null,
+        "maxSamplesAtOrAbove1_5In10ms": 0,
+        "sustainedBurstStartSeconds": null,
+        "firstExtremeSpikeSeconds": null
+      },
+      "resampled24000Hz": {
+        "durationSeconds": 8.638666666666667,
+        "peakMagnitude": 0.594161868095398,
+        "peakSeconds": 7.042333333333334,
+        "samplesAboveFullScale": 0,
+        "samplesAtOrAbove1_5": 0,
+        "samplesAtOrAbove3": 0,
+        "nonfiniteSamples": 0,
+        "firstFullScaleSeconds": null,
+        "lastFullScaleSeconds": null,
+        "maxSamplesAtOrAbove1_5In10ms": 0,
+        "sustainedBurstStartSeconds": null,
+        "firstExtremeSpikeSeconds": null
+      },
+      "byteSizeMatches": true,
+      "failsSignalCriteria": false
+    },
+    {
+      "group": 31,
+      "text": "拉普恩泽尔便放下辫子，女巫顺着头发爬了上去。",
+      "available": true,
+      "artifact": {
+        "key": "s1-00722a07a26d95cbad27d8e44ad88ceca673061696a85c0355c2a66277949500",
+        "jobId": "126e7f39b8d71c0df7ac15f6c39132593c1b4841f9b50c9a2d9443f7cadfca20",
+        "url": "https://api.freeappstore.online/v1/apps/lingualisten/generation/artifacts/126e7f39b8d71c0df7ac15f6c39132593c1b4841f9b50c9a2d9443f7cadfca20?v=45c7ca7539c44665",
+        "metaUrl": "https://api.freeappstore.online/v1/apps/lingualisten/generation/artifacts/126e7f39b8d71c0df7ac15f6c39132593c1b4841f9b50c9a2d9443f7cadfca20/meta?v=45c7ca7539c44665",
+        "bytes": 17061,
+        "contentType": "audio/mp4",
+        "durationMs": 3753,
+        "sha256": "45c7ca7539c446651590fe5e25dac6dfa53b11aa538e00c4523611abb6cfc037",
+        "model": "kokoro",
+        "modelVersion": "v1.0",
+        "acceptedAt": 1797595538746
+      },
+      "actualSha256": "45c7ca7539c446651590fe5e25dac6dfa53b11aa538e00c4523611abb6cfc037",
+      "actualBytes": 17061,
+      "manifestHashMatches": true,
+      "metadata": {
+        "segments": [
+          [
+            0,
+            22,
+            0,
+            3.719
+          ]
+        ]
+      },
+      "nativeRate": {
+        "sampleRate": 48000,
+        "channels": 1,
+        "codec": "aac",
+        "sampleCount": 180160,
+        "durationSeconds": 3.7533333333333334,
+        "peakMagnitude": 0.5530670285224915,
+        "peakSeconds": 0.14379166666666668,
+        "samplesAboveFullScale": 0,
+        "samplesAtOrAbove1_5": 0,
+        "samplesAtOrAbove3": 0,
+        "nonfiniteSamples": 0,
+        "firstFullScaleSeconds": null,
+        "lastFullScaleSeconds": null,
+        "maxSamplesAtOrAbove1_5In10ms": 0,
+        "sustainedBurstStartSeconds": null,
+        "firstExtremeSpikeSeconds": null
+      },
+      "resampled24000Hz": {
+        "durationSeconds": 3.7533333333333334,
+        "peakMagnitude": 0.5530706644058228,
+        "peakSeconds": 0.14379166666666668,
+        "samplesAboveFullScale": 0,
+        "samplesAtOrAbove1_5": 0,
+        "samplesAtOrAbove3": 0,
+        "nonfiniteSamples": 0,
+        "firstFullScaleSeconds": null,
+        "lastFullScaleSeconds": null,
+        "maxSamplesAtOrAbove1_5In10ms": 0,
+        "sustainedBurstStartSeconds": null,
+        "firstExtremeSpikeSeconds": null
+      },
+      "byteSizeMatches": true,
+      "failsSignalCriteria": false
+    },
+    {
+      "group": 32,
+      "text": "王子说：“原来这就是爬上去的梯子，那我也要试试运气。”第二天天色刚开始变暗，他便来到塔前喊：“拉普恩泽尔，拉普恩泽尔，把你的头发放下来。”",
+      "available": true,
+      "artifact": {
+        "key": "s1-45c39f6163ede9f7e5bd4466198e8560b04a9b0d4f9e1a01ed48b88061f34d8d",
+        "jobId": "d9a18aec853f8a800641beac0d04ef6e07bd8264e3138c8838271ed1aa5c0048",
+        "url": "https://api.freeappstore.online/v1/apps/lingualisten/generation/artifacts/d9a18aec853f8a800641beac0d04ef6e07bd8264e3138c8838271ed1aa5c0048?v=a928143c8f31f35d",
+        "metaUrl": "https://api.freeappstore.online/v1/apps/lingualisten/generation/artifacts/d9a18aec853f8a800641beac0d04ef6e07bd8264e3138c8838271ed1aa5c0048/meta?v=a928143c8f31f35d",
+        "bytes": 54685,
+        "contentType": "audio/mp4",
+        "durationMs": 12585,
+        "sha256": "a928143c8f31f35d92ad2e5bd605ac92e0db91ed23f08fb10a74af2bab8f674e",
+        "model": "kokoro",
+        "modelVersion": "v1.0",
+        "acceptedAt": 1797595560446
+      },
+      "actualSha256": "a928143c8f31f35d92ad2e5bd605ac92e0db91ed23f08fb10a74af2bab8f674e",
+      "actualBytes": 54685,
+      "manifestHashMatches": true,
+      "metadata": {
+        "segments": [
+          [
+            0,
+            27,
+            0,
+            4.145
+          ],
+          [
+            27,
+            69,
+            4.545,
+            12.546
+          ]
+        ]
+      },
+      "nativeRate": {
+        "sampleRate": 48000,
+        "channels": 1,
+        "codec": "aac",
+        "sampleCount": 604096,
+        "durationSeconds": 12.585333333333333,
+        "peakMagnitude": 0.7075889706611633,
+        "peakSeconds": 0.14675,
+        "samplesAboveFullScale": 0,
+        "samplesAtOrAbove1_5": 0,
+        "samplesAtOrAbove3": 0,
+        "nonfiniteSamples": 0,
+        "firstFullScaleSeconds": null,
+        "lastFullScaleSeconds": null,
+        "maxSamplesAtOrAbove1_5In10ms": 0,
+        "sustainedBurstStartSeconds": null,
+        "firstExtremeSpikeSeconds": null
+      },
+      "resampled24000Hz": {
+        "durationSeconds": 12.585333333333333,
+        "peakMagnitude": 0.7075943946838379,
+        "peakSeconds": 0.14675,
+        "samplesAboveFullScale": 0,
+        "samplesAtOrAbove1_5": 0,
+        "samplesAtOrAbove3": 0,
+        "nonfiniteSamples": 0,
+        "firstFullScaleSeconds": null,
+        "lastFullScaleSeconds": null,
+        "maxSamplesAtOrAbove1_5In10ms": 0,
+        "sustainedBurstStartSeconds": null,
+        "firstExtremeSpikeSeconds": null
+      },
+      "byteSizeMatches": true,
+      "failsSignalCriteria": false
+    },
+    {
+      "group": 33,
+      "text": "头发立刻垂了下来，王子便爬了上去。",
+      "available": true,
+      "artifact": {
+        "key": "s1-48d93893ff160610b77989c1533bf1a40229595e364cc4425ecfb778cdf8f3a7",
+        "jobId": "058d15793a66276b600eeac5707b3a6151abe2b0eee086120fc513cdd41fbe49",
+        "url": "https://api.freeappstore.online/v1/apps/lingualisten/generation/artifacts/058d15793a66276b600eeac5707b3a6151abe2b0eee086120fc513cdd41fbe49?v=d98c07d4fc01b74b",
+        "metaUrl": "https://api.freeappstore.online/v1/apps/lingualisten/generation/artifacts/058d15793a66276b600eeac5707b3a6151abe2b0eee086120fc513cdd41fbe49/meta?v=d98c07d4fc01b74b",
+        "bytes": 15473,
+        "contentType": "audio/mp4",
+        "durationMs": 3263,
+        "sha256": "d98c07d4fc01b74ba90f1be316d1db91ffd94c84d075d85914501c0740509fac",
+        "model": "kokoro",
+        "modelVersion": "v1.0",
+        "acceptedAt": 1797595566833
+      },
+      "actualSha256": "d98c07d4fc01b74ba90f1be316d1db91ffd94c84d075d85914501c0740509fac",
+      "actualBytes": 15473,
+      "manifestHashMatches": true,
+      "metadata": {
+        "segments": [
+          [
+            0,
+            17,
+            0,
+            3.227
+          ]
+        ]
+      },
+      "nativeRate": {
+        "sampleRate": 48000,
+        "channels": 1,
+        "codec": "aac",
+        "sampleCount": 156608,
+        "durationSeconds": 3.2626666666666666,
+        "peakMagnitude": 1.8509998321533203,
+        "peakSeconds": 1.1551666666666667,
+        "samplesAboveFullScale": 49,
+        "samplesAtOrAbove1_5": 16,
+        "samplesAtOrAbove3": 0,
+        "nonfiniteSamples": 0,
+        "firstFullScaleSeconds": 1.1551458333333333,
+        "lastFullScaleSeconds": 1.1707291666666666,
+        "maxSamplesAtOrAbove1_5In10ms": 16,
+        "sustainedBurstStartSeconds": null,
+        "firstExtremeSpikeSeconds": null
+      },
+      "resampled24000Hz": {
+        "durationSeconds": 3.2626666666666666,
+        "peakMagnitude": 1.8509989976882935,
+        "peakSeconds": 1.1551666666666667,
+        "samplesAboveFullScale": 24,
+        "samplesAtOrAbove1_5": 8,
+        "samplesAtOrAbove3": 0,
+        "nonfiniteSamples": 0,
+        "firstFullScaleSeconds": 1.1551666666666667,
+        "lastFullScaleSeconds": 1.16425,
+        "maxSamplesAtOrAbove1_5In10ms": 8,
+        "sustainedBurstStartSeconds": null,
+        "firstExtremeSpikeSeconds": null
+      },
+      "byteSizeMatches": true,
+      "failsSignalCriteria": false
+    },
+    {
+      "group": 34,
+      "text": "拉普恩泽尔从没见过这样的男人，起初见他来到自己面前，吓得厉害。可是王子像朋友一样和她说起话来，告诉她，自己的心被她打动，怎么也安定不下来，非得来见她不可。",
+      "available": true,
+      "artifact": {
+        "key": "s1-fd09cf89227ea5ace6ef60fbeae18342c34c802069012496a7ca4a5be0587b9b",
+        "jobId": "1230954461094999b7a84f3f9c556bab243bd2641f926d86604a772b18f13867",
+        "url": "https://api.freeappstore.online/v1/apps/lingualisten/generation/artifacts/1230954461094999b7a84f3f9c556bab243bd2641f926d86604a772b18f13867?v=e3afe066e697639c",
+        "metaUrl": "https://api.freeappstore.online/v1/apps/lingualisten/generation/artifacts/1230954461094999b7a84f3f9c556bab243bd2641f926d86604a772b18f13867/meta?v=e3afe066e697639c",
+        "bytes": 61476,
+        "contentType": "audio/mp4",
+        "durationMs": 14313,
+        "sha256": "e3afe066e697639c12af27d97d005958e347f03c265b2da3be2b485e6711b0fd",
+        "model": "kokoro",
+        "modelVersion": "v1.0",
+        "acceptedAt": 1797595592418
+      },
+      "actualSha256": "e3afe066e697639c12af27d97d005958e347f03c265b2da3be2b485e6711b0fd",
+      "actualBytes": 61476,
+      "manifestHashMatches": true,
+      "metadata": {
+        "segments": [
+          [
+            0,
+            31,
+            0,
+            5.738
+          ],
+          [
+            31,
+            77,
+            6.138,
+            14.282
+          ]
+        ]
+      },
+      "nativeRate": {
+        "sampleRate": 48000,
+        "channels": 1,
+        "codec": "aac",
+        "sampleCount": 687040,
+        "durationSeconds": 14.313333333333333,
+        "peakMagnitude": 0.8791772723197937,
+        "peakSeconds": 9.187083333333334,
+        "samplesAboveFullScale": 0,
+        "samplesAtOrAbove1_5": 0,
+        "samplesAtOrAbove3": 0,
+        "nonfiniteSamples": 0,
+        "firstFullScaleSeconds": null,
+        "lastFullScaleSeconds": null,
+        "maxSamplesAtOrAbove1_5In10ms": 0,
+        "sustainedBurstStartSeconds": null,
+        "firstExtremeSpikeSeconds": null
+      },
+      "resampled24000Hz": {
+        "durationSeconds": 14.313333333333333,
+        "peakMagnitude": 0.8791838884353638,
+        "peakSeconds": 9.187083333333334,
+        "samplesAboveFullScale": 0,
+        "samplesAtOrAbove1_5": 0,
+        "samplesAtOrAbove3": 0,
+        "nonfiniteSamples": 0,
+        "firstFullScaleSeconds": null,
+        "lastFullScaleSeconds": null,
+        "maxSamplesAtOrAbove1_5In10ms": 0,
+        "sustainedBurstStartSeconds": null,
+        "firstExtremeSpikeSeconds": null
+      },
+      "byteSizeMatches": true,
+      "failsSignalCriteria": false
+    },
+    {
+      "group": 35,
+      "text": "拉普恩泽尔便不再害怕。王子问她愿不愿意嫁给他，她见他年轻英俊，心想：“他会比老戈特尔太太更爱我。”于是便答应了，把手放在他手里。",
+      "available": true,
+      "artifact": {
+        "key": "s1-86eba1bde8f946d60235a795a8245937159e9134abac5b7aeccf104528441b3a",
+        "jobId": "4969759c09a81176939295dbcc5ebbffcff8e88b8cb736f5e47760efdfefb834",
+        "url": "https://api.freeappstore.online/v1/apps/lingualisten/generation/artifacts/4969759c09a81176939295dbcc5ebbffcff8e88b8cb736f5e47760efdfefb834?v=23522d30f3612c80",
+        "metaUrl": "https://api.freeappstore.online/v1/apps/lingualisten/generation/artifacts/4969759c09a81176939295dbcc5ebbffcff8e88b8cb736f5e47760efdfefb834/meta?v=23522d30f3612c80",
+        "bytes": 52781,
+        "contentType": "audio/mp4",
+        "durationMs": 12116,
+        "sha256": "23522d30f3612c80122b6bf284e5aa49da160a2edca59c179c5a3d92a076f39f",
+        "model": "kokoro",
+        "modelVersion": "v1.0",
+        "acceptedAt": 1797595618472
+      },
+      "actualSha256": "23522d30f3612c80122b6bf284e5aa49da160a2edca59c179c5a3d92a076f39f",
+      "actualBytes": 52781,
+      "manifestHashMatches": true,
+      "metadata": {
+        "segments": [
+          [
+            0,
+            11,
+            0,
+            1.939
+          ],
+          [
+            11,
+            49,
+            2.339,
+            8.893
+          ],
+          [
+            49,
+            64,
+            9.293,
+            12.089
+          ]
+        ]
+      },
+      "nativeRate": {
+        "sampleRate": 48000,
+        "channels": 1,
+        "codec": "aac",
+        "sampleCount": 581568,
+        "durationSeconds": 12.116,
+        "peakMagnitude": 0.6691462993621826,
+        "peakSeconds": 2.480729166666667,
+        "samplesAboveFullScale": 0,
+        "samplesAtOrAbove1_5": 0,
+        "samplesAtOrAbove3": 0,
+        "nonfiniteSamples": 0,
+        "firstFullScaleSeconds": null,
+        "lastFullScaleSeconds": null,
+        "maxSamplesAtOrAbove1_5In10ms": 0,
+        "sustainedBurstStartSeconds": null,
+        "firstExtremeSpikeSeconds": null
+      },
+      "resampled24000Hz": {
+        "durationSeconds": 12.116,
+        "peakMagnitude": 0.6676408052444458,
+        "peakSeconds": 2.4807083333333333,
+        "samplesAboveFullScale": 0,
+        "samplesAtOrAbove1_5": 0,
+        "samplesAtOrAbove3": 0,
+        "nonfiniteSamples": 0,
+        "firstFullScaleSeconds": null,
+        "lastFullScaleSeconds": null,
+        "maxSamplesAtOrAbove1_5In10ms": 0,
+        "sustainedBurstStartSeconds": null,
+        "firstExtremeSpikeSeconds": null
+      },
+      "byteSizeMatches": true,
+      "failsSignalCriteria": false
+    },
+    {
+      "group": 36,
+      "text": "她说：“我愿意跟你走，可我不知道怎么下去。",
+      "available": true,
+      "artifact": {
+        "key": "s1-34856c8cc15785ee3a62902a4f450e8dcf55870df2a39e8f6aa23904d38d937f",
+        "jobId": "51d6ae38618e78fe82010feaede43adbc75e09c802c913f68cb88a4cc339dbdf",
+        "url": "https://api.freeappstore.online/v1/apps/lingualisten/generation/artifacts/51d6ae38618e78fe82010feaede43adbc75e09c802c913f68cb88a4cc339dbdf?v=74fef2dab92f84cc",
+        "metaUrl": "https://api.freeappstore.online/v1/apps/lingualisten/generation/artifacts/51d6ae38618e78fe82010feaede43adbc75e09c802c913f68cb88a4cc339dbdf/meta?v=74fef2dab92f84cc",
+        "bytes": 16479,
+        "contentType": "audio/mp4",
+        "durationMs": 3561,
+        "sha256": "74fef2dab92f84cc0eecbbbabbf04469ccaba68291426286da9e2c30418efee8",
+        "model": "kokoro",
+        "modelVersion": "v1.0",
+        "acceptedAt": 1797595625464
+      },
+      "actualSha256": "74fef2dab92f84cc0eecbbbabbf04469ccaba68291426286da9e2c30418efee8",
+      "actualBytes": 16479,
+      "manifestHashMatches": true,
+      "metadata": {
+        "segments": [
+          [
+            0,
+            21,
+            0,
+            3.521
+          ]
+        ]
+      },
+      "nativeRate": {
+        "sampleRate": 48000,
+        "channels": 1,
+        "codec": "aac",
+        "sampleCount": 170944,
+        "durationSeconds": 3.5613333333333332,
+        "peakMagnitude": 0.5593278408050537,
+        "peakSeconds": 1.9657083333333334,
+        "samplesAboveFullScale": 0,
+        "samplesAtOrAbove1_5": 0,
+        "samplesAtOrAbove3": 0,
+        "nonfiniteSamples": 0,
+        "firstFullScaleSeconds": null,
+        "lastFullScaleSeconds": null,
+        "maxSamplesAtOrAbove1_5In10ms": 0,
+        "sustainedBurstStartSeconds": null,
+        "firstExtremeSpikeSeconds": null
+      },
+      "resampled24000Hz": {
+        "durationSeconds": 3.5613333333333332,
+        "peakMagnitude": 0.5593317151069641,
+        "peakSeconds": 1.9657083333333334,
+        "samplesAboveFullScale": 0,
+        "samplesAtOrAbove1_5": 0,
+        "samplesAtOrAbove3": 0,
+        "nonfiniteSamples": 0,
+        "firstFullScaleSeconds": null,
+        "lastFullScaleSeconds": null,
+        "maxSamplesAtOrAbove1_5In10ms": 0,
+        "sustainedBurstStartSeconds": null,
+        "firstExtremeSpikeSeconds": null
+      },
+      "byteSizeMatches": true,
+      "failsSignalCriteria": false
+    },
+    {
+      "group": 37,
+      "text": "你每次来，都带一绞丝线，我要用它编一架梯子。编好了，我就下去，你再把我带上你的马。”",
+      "available": true,
+      "artifact": {
+        "key": "s1-53a8d7a97a659adef31daa7c9e78a2ace05d73cb3309226f6e506cfebe37d549",
+        "jobId": "23e411c902cb495f1a3aacac1d39b9d4519aa64e1e23442c6b7aefca266bd8e0",
+        "url": "https://api.freeappstore.online/v1/apps/lingualisten/generation/artifacts/23e411c902cb495f1a3aacac1d39b9d4519aa64e1e23442c6b7aefca266bd8e0?v=71724e20c7496b57",
+        "metaUrl": "https://api.freeappstore.online/v1/apps/lingualisten/generation/artifacts/23e411c902cb495f1a3aacac1d39b9d4519aa64e1e23442c6b7aefca266bd8e0/meta?v=71724e20c7496b57",
+        "bytes": 32473,
+        "contentType": "audio/mp4",
+        "durationMs": 7465,
+        "sha256": "71724e20c7496b5714c35fccde043add5f791b18e8ce8639a8d9936c25a30c47",
+        "model": "kokoro",
+        "modelVersion": "v1.0",
+        "acceptedAt": 1797595642623
+      },
+      "actualSha256": "71724e20c7496b5714c35fccde043add5f791b18e8ce8639a8d9936c25a30c47",
+      "actualBytes": 32473,
+      "manifestHashMatches": true,
+      "metadata": {
+        "segments": [
+          [
+            0,
+            22,
+            0,
+            3.733
+          ],
+          [
+            22,
+            42,
+            4.133,
+            7.437
+          ]
+        ]
+      },
+      "nativeRate": {
+        "sampleRate": 48000,
+        "channels": 1,
+        "codec": "aac",
+        "sampleCount": 358336,
+        "durationSeconds": 7.465333333333334,
+        "peakMagnitude": 3.100097417831421,
+        "peakSeconds": 3.7252708333333335,
+        "samplesAboveFullScale": 74,
+        "samplesAtOrAbove1_5": 31,
+        "samplesAtOrAbove3": 2,
+        "nonfiniteSamples": 0,
+        "firstFullScaleSeconds": 3.714541666666667,
+        "lastFullScaleSeconds": 3.7296666666666667,
+        "maxSamplesAtOrAbove1_5In10ms": 26,
+        "sustainedBurstStartSeconds": 3.7169791666666665,
+        "firstExtremeSpikeSeconds": 3.72525
+      },
+      "resampled24000Hz": {
+        "durationSeconds": 7.465333333333334,
+        "peakMagnitude": 3.088325023651123,
+        "peakSeconds": 3.72525,
+        "samplesAboveFullScale": 39,
+        "samplesAtOrAbove1_5": 15,
+        "samplesAtOrAbove3": 1,
+        "nonfiniteSamples": 0,
+        "firstFullScaleSeconds": 3.714541666666667,
+        "lastFullScaleSeconds": 3.7296666666666667,
+        "maxSamplesAtOrAbove1_5In10ms": 12,
+        "sustainedBurstStartSeconds": 3.7175833333333332,
+        "firstExtremeSpikeSeconds": 3.72525
+      },
+      "byteSizeMatches": true,
+      "failsSignalCriteria": true
+    },
+    {
+      "group": 38,
+      "text": "他们约定，在梯子编好以前，王子每天晚上来，因为那老妇人白天才来。",
+      "available": true,
+      "artifact": {
+        "key": "s1-17c92649abed33ef58ac2e692cfe26b633e4939181ee428d1ccad299139e54b5",
+        "jobId": "abedc1dfda9319b0895ca21d9c9ceb41072f853c014ce6bb42f83d244a160fb6",
+        "url": "https://api.freeappstore.online/v1/apps/lingualisten/generation/artifacts/abedc1dfda9319b0895ca21d9c9ceb41072f853c014ce6bb42f83d244a160fb6?v=605e45ab27f8cd00",
+        "metaUrl": "https://api.freeappstore.online/v1/apps/lingualisten/generation/artifacts/abedc1dfda9319b0895ca21d9c9ceb41072f853c014ce6bb42f83d244a160fb6/meta?v=605e45ab27f8cd00",
+        "bytes": 26477,
+        "contentType": "audio/mp4",
+        "durationMs": 5951,
+        "sha256": "605e45ab27f8cd0046e69f6338f3e8c664c41433a0a06a2a7c1b245db4632c42",
+        "model": "kokoro",
+        "modelVersion": "v1.0",
+        "acceptedAt": 1797595651013
+      },
+      "actualSha256": "605e45ab27f8cd0046e69f6338f3e8c664c41433a0a06a2a7c1b245db4632c42",
+      "actualBytes": 26477,
+      "manifestHashMatches": true,
+      "metadata": {
+        "segments": [
+          [
+            0,
+            32,
+            0,
+            5.918
+          ]
+        ]
+      },
+      "nativeRate": {
+        "sampleRate": 48000,
+        "channels": 1,
+        "codec": "aac",
+        "sampleCount": 285632,
+        "durationSeconds": 5.950666666666667,
+        "peakMagnitude": 0.7445715665817261,
+        "peakSeconds": 2.2562291666666665,
+        "samplesAboveFullScale": 0,
+        "samplesAtOrAbove1_5": 0,
+        "samplesAtOrAbove3": 0,
+        "nonfiniteSamples": 0,
+        "firstFullScaleSeconds": null,
+        "lastFullScaleSeconds": null,
+        "maxSamplesAtOrAbove1_5In10ms": 0,
+        "sustainedBurstStartSeconds": null,
+        "firstExtremeSpikeSeconds": null
+      },
+      "resampled24000Hz": {
+        "durationSeconds": 5.950666666666667,
+        "peakMagnitude": 0.7412806749343872,
+        "peakSeconds": 2.25625,
+        "samplesAboveFullScale": 0,
+        "samplesAtOrAbove1_5": 0,
+        "samplesAtOrAbove3": 0,
+        "nonfiniteSamples": 0,
+        "firstFullScaleSeconds": null,
+        "lastFullScaleSeconds": null,
+        "maxSamplesAtOrAbove1_5In10ms": 0,
+        "sustainedBurstStartSeconds": null,
+        "firstExtremeSpikeSeconds": null
+      },
+      "byteSizeMatches": true,
+      "failsSignalCriteria": false
+    },
+    {
+      "group": 39,
+      "text": "女巫一直没有察觉，直到有一次拉普恩泽尔对她说：“戈特尔太太，请您告诉我，为什么您比年轻的王子重那么多，拉您上来这么费劲呢？他一下子就到我身边了。”",
+      "available": true,
+      "artifact": {
+        "key": "s1-6bcb8292718f9bb689c6dfeb6ba22c827e628a09c2707386c4a4d986a692e7b8",
+        "jobId": "59a4b2cacba59c9d30405e0d3ecdaaaf6b7060c6cb19d3dfc47a2fd1e86e364a",
+        "url": "https://api.freeappstore.online/v1/apps/lingualisten/generation/artifacts/59a4b2cacba59c9d30405e0d3ecdaaaf6b7060c6cb19d3dfc47a2fd1e86e364a?v=83b62cc5282725f5",
+        "metaUrl": "https://api.freeappstore.online/v1/apps/lingualisten/generation/artifacts/59a4b2cacba59c9d30405e0d3ecdaaaf6b7060c6cb19d3dfc47a2fd1e86e364a/meta?v=83b62cc5282725f5",
+        "bytes": 55266,
+        "contentType": "audio/mp4",
+        "durationMs": 12991,
+        "sha256": "83b62cc5282725f5ce22c0489cf8dd6f5c2de594df694bb8a394c1c13cccb03a",
+        "model": "kokoro",
+        "modelVersion": "v1.0",
+        "acceptedAt": 1797595680676
+      },
+      "actualSha256": "83b62cc5282725f5ce22c0489cf8dd6f5c2de594df694bb8a394c1c13cccb03a",
+      "actualBytes": 55266,
+      "manifestHashMatches": true,
+      "metadata": {
+        "segments": [
+          [
+            0,
+            61,
+            0,
+            10.599
+          ],
+          [
+            61,
+            73,
+            10.999,
+            12.953
+          ]
+        ]
+      },
+      "nativeRate": {
+        "sampleRate": 48000,
+        "channels": 1,
+        "codec": "aac",
+        "sampleCount": 623552,
+        "durationSeconds": 12.990666666666666,
+        "peakMagnitude": 0.6351428031921387,
+        "peakSeconds": 6.548375,
+        "samplesAboveFullScale": 0,
+        "samplesAtOrAbove1_5": 0,
+        "samplesAtOrAbove3": 0,
+        "nonfiniteSamples": 0,
+        "firstFullScaleSeconds": null,
+        "lastFullScaleSeconds": null,
+        "maxSamplesAtOrAbove1_5In10ms": 0,
+        "sustainedBurstStartSeconds": null,
+        "firstExtremeSpikeSeconds": null
+      },
+      "resampled24000Hz": {
+        "durationSeconds": 12.990666666666666,
+        "peakMagnitude": 0.6351478099822998,
+        "peakSeconds": 6.548375,
+        "samplesAboveFullScale": 0,
+        "samplesAtOrAbove1_5": 0,
+        "samplesAtOrAbove3": 0,
+        "nonfiniteSamples": 0,
+        "firstFullScaleSeconds": null,
+        "lastFullScaleSeconds": null,
+        "maxSamplesAtOrAbove1_5In10ms": 0,
+        "sustainedBurstStartSeconds": null,
+        "firstExtremeSpikeSeconds": null
+      },
+      "byteSizeMatches": true,
+      "failsSignalCriteria": false
+    },
+    {
+      "group": 40,
+      "text": "女巫叫道：“啊！你这个坏孩子，我听见你说什么啦！我本以为把你和整个世界隔开了，可你竟然骗了我。”",
+      "available": true,
+      "artifact": {
+        "key": "s1-3073972ae1d76e01f747385e97866daa4f5565dac03702d2b0e3f2545f3cdc20",
+        "jobId": "00d6b26686c0ae6d39e222604ce9478155da62e8214b988816b800e7dc8a159f",
+        "url": "https://api.freeappstore.online/v1/apps/lingualisten/generation/artifacts/00d6b26686c0ae6d39e222604ce9478155da62e8214b988816b800e7dc8a159f?v=85123d537824d905",
+        "metaUrl": "https://api.freeappstore.online/v1/apps/lingualisten/generation/artifacts/00d6b26686c0ae6d39e222604ce9478155da62e8214b988816b800e7dc8a159f/meta?v=85123d537824d905",
+        "bytes": 37878,
+        "contentType": "audio/mp4",
+        "durationMs": 8681,
+        "sha256": "85123d537824d9052103455afaed1f319f7f3293cc12c443e8a119888fa7d033",
+        "model": "kokoro",
+        "modelVersion": "v1.0",
+        "acceptedAt": 1797595699076
+      },
+      "actualSha256": "85123d537824d9052103455afaed1f319f7f3293cc12c443e8a119888fa7d033",
+      "actualBytes": 37878,
+      "manifestHashMatches": true,
+      "metadata": {
+        "segments": [
+          [
+            0,
+            8,
+            0,
+            1.17
+          ],
+          [
+            8,
+            24,
+            1.57,
+            4.528
+          ],
+          [
+            24,
+            48,
+            4.928,
+            8.651
+          ]
+        ]
+      },
+      "nativeRate": {
+        "sampleRate": 48000,
+        "channels": 1,
+        "codec": "aac",
+        "sampleCount": 416704,
+        "durationSeconds": 8.681333333333333,
+        "peakMagnitude": 0.8123410940170288,
+        "peakSeconds": 5.089979166666667,
+        "samplesAboveFullScale": 0,
+        "samplesAtOrAbove1_5": 0,
+        "samplesAtOrAbove3": 0,
+        "nonfiniteSamples": 0,
+        "firstFullScaleSeconds": null,
+        "lastFullScaleSeconds": null,
+        "maxSamplesAtOrAbove1_5In10ms": 0,
+        "sustainedBurstStartSeconds": null,
+        "firstExtremeSpikeSeconds": null
+      },
+      "resampled24000Hz": {
+        "durationSeconds": 8.681333333333333,
+        "peakMagnitude": 0.8121553659439087,
+        "peakSeconds": 5.09,
+        "samplesAboveFullScale": 0,
+        "samplesAtOrAbove1_5": 0,
+        "samplesAtOrAbove3": 0,
+        "nonfiniteSamples": 0,
+        "firstFullScaleSeconds": null,
+        "lastFullScaleSeconds": null,
+        "maxSamplesAtOrAbove1_5In10ms": 0,
+        "sustainedBurstStartSeconds": null,
+        "firstExtremeSpikeSeconds": null
+      },
+      "byteSizeMatches": true,
+      "failsSignalCriteria": false
+    },
+    {
+      "group": 41,
+      "text": "她气得一把抓住拉普恩泽尔美丽的辫子，在左手上绕了两圈，右手拿起剪刀，咔嚓咔嚓，把头发剪断，美丽的辫子掉在地上。",
+      "available": true,
+      "artifact": {
+        "key": "s1-53d3fc83a2cb9a88e03d7fb9679c01ca8c2397e16ea43ecaf95803b05ea9d810",
+        "jobId": "8c34a743c1b2e5ddac5b3a57907165707cbc4fd4ef8511030cc1205b0be506e6",
+        "url": "https://api.freeappstore.online/v1/apps/lingualisten/generation/artifacts/8c34a743c1b2e5ddac5b3a57907165707cbc4fd4ef8511030cc1205b0be506e6?v=421e66d0fae7f7f0",
+        "metaUrl": "https://api.freeappstore.online/v1/apps/lingualisten/generation/artifacts/8c34a743c1b2e5ddac5b3a57907165707cbc4fd4ef8511030cc1205b0be506e6/meta?v=421e66d0fae7f7f0",
+        "bytes": 43599,
+        "contentType": "audio/mp4",
+        "durationMs": 10068,
+        "sha256": "421e66d0fae7f7f0b1f7995b1489cc655b5a0bfdc16f0fb2a33ed1ae2e682d4d",
+        "model": "kokoro",
+        "modelVersion": "v1.0",
+        "acceptedAt": 1797595711508
+      },
+      "actualSha256": "421e66d0fae7f7f0b1f7995b1489cc655b5a0bfdc16f0fb2a33ed1ae2e682d4d",
+      "actualBytes": 43599,
+      "manifestHashMatches": true,
+      "metadata": {
+        "segments": [
+          [
+            0,
+            55,
+            0,
+            10.047
+          ]
+        ]
+      },
+      "nativeRate": {
+        "sampleRate": 48000,
+        "channels": 1,
+        "codec": "aac",
+        "sampleCount": 483264,
+        "durationSeconds": 10.068,
+        "peakMagnitude": 0.6956052184104919,
+        "peakSeconds": 4.753291666666667,
+        "samplesAboveFullScale": 0,
+        "samplesAtOrAbove1_5": 0,
+        "samplesAtOrAbove3": 0,
+        "nonfiniteSamples": 0,
+        "firstFullScaleSeconds": null,
+        "lastFullScaleSeconds": null,
+        "maxSamplesAtOrAbove1_5In10ms": 0,
+        "sustainedBurstStartSeconds": null,
+        "firstExtremeSpikeSeconds": null
+      },
+      "resampled24000Hz": {
+        "durationSeconds": 10.068,
+        "peakMagnitude": 0.695609450340271,
+        "peakSeconds": 4.753291666666667,
+        "samplesAboveFullScale": 0,
+        "samplesAtOrAbove1_5": 0,
+        "samplesAtOrAbove3": 0,
+        "nonfiniteSamples": 0,
+        "firstFullScaleSeconds": null,
+        "lastFullScaleSeconds": null,
+        "maxSamplesAtOrAbove1_5In10ms": 0,
+        "sustainedBurstStartSeconds": null,
+        "firstExtremeSpikeSeconds": null
+      },
+      "byteSizeMatches": true,
+      "failsSignalCriteria": false
+    },
+    {
+      "group": 42,
+      "text": "她狠心地把可怜的拉普恩泽尔带到一片荒野，让她在那里悲伤凄苦地生活。",
+      "available": true,
+      "artifact": {
+        "key": "s1-a1bf66f88df235d80c5507440e7d2bcd2b2d0f3fa90617e0fc90c5ff5a768db7",
+        "jobId": "5ed3c771a986c78d3a81d41538d35e1f508393e9028ec4736f0dc7e7e77f1514",
+        "url": "https://api.freeappstore.online/v1/apps/lingualisten/generation/artifacts/5ed3c771a986c78d3a81d41538d35e1f508393e9028ec4736f0dc7e7e77f1514?v=2aff077891a17e92",
+        "metaUrl": "https://api.freeappstore.online/v1/apps/lingualisten/generation/artifacts/5ed3c771a986c78d3a81d41538d35e1f508393e9028ec4736f0dc7e7e77f1514/meta?v=2aff077891a17e92",
+        "bytes": 25151,
+        "contentType": "audio/mp4",
+        "durationMs": 5737,
+        "sha256": "2aff077891a17e9267f6f6f654eb77b96d6df1d37aa9aeef9f9bec77ea2fab36",
+        "model": "kokoro",
+        "modelVersion": "v1.0",
+        "acceptedAt": 1797595720061
+      },
+      "actualSha256": "2aff077891a17e9267f6f6f654eb77b96d6df1d37aa9aeef9f9bec77ea2fab36",
+      "actualBytes": 25151,
+      "manifestHashMatches": true,
+      "metadata": {
+        "segments": [
+          [
+            0,
+            33,
+            0,
+            5.701
+          ]
+        ]
+      },
+      "nativeRate": {
+        "sampleRate": 48000,
+        "channels": 1,
+        "codec": "aac",
+        "sampleCount": 275392,
+        "durationSeconds": 5.737333333333333,
+        "peakMagnitude": 0.5853452086448669,
+        "peakSeconds": 3.3631041666666666,
+        "samplesAboveFullScale": 0,
+        "samplesAtOrAbove1_5": 0,
+        "samplesAtOrAbove3": 0,
+        "nonfiniteSamples": 0,
+        "firstFullScaleSeconds": null,
+        "lastFullScaleSeconds": null,
+        "maxSamplesAtOrAbove1_5In10ms": 0,
+        "sustainedBurstStartSeconds": null,
+        "firstExtremeSpikeSeconds": null
+      },
+      "resampled24000Hz": {
+        "durationSeconds": 5.737333333333333,
+        "peakMagnitude": 0.581389307975769,
+        "peakSeconds": 3.3630833333333334,
+        "samplesAboveFullScale": 0,
+        "samplesAtOrAbove1_5": 0,
+        "samplesAtOrAbove3": 0,
+        "nonfiniteSamples": 0,
+        "firstFullScaleSeconds": null,
+        "lastFullScaleSeconds": null,
+        "maxSamplesAtOrAbove1_5In10ms": 0,
+        "sustainedBurstStartSeconds": null,
+        "firstExtremeSpikeSeconds": null
+      },
+      "byteSizeMatches": true,
+      "failsSignalCriteria": false
+    },
+    {
+      "group": 43,
+      "text": "就在赶走拉普恩泽尔的当天晚上，女巫把剪下的辫子系在窗边的钩子上。王子来了，喊道：“拉普恩泽尔，拉普恩泽尔，把你的头发放下来。”女巫便把头发放了下去。",
+      "available": true,
+      "artifact": {
+        "key": "s1-a146cba2623cfd1769905e6c1729cdaa1e62b6475759857d22b85966ed97f305",
+        "jobId": "a3cdce8a478560db95582d792fe6617f45b05a72bda894a92e4d8d7686ad32dd",
+        "url": "https://api.freeappstore.online/v1/apps/lingualisten/generation/artifacts/a3cdce8a478560db95582d792fe6617f45b05a72bda894a92e4d8d7686ad32dd?v=5bb3784880c011b6",
+        "metaUrl": "https://api.freeappstore.online/v1/apps/lingualisten/generation/artifacts/a3cdce8a478560db95582d792fe6617f45b05a72bda894a92e4d8d7686ad32dd/meta?v=5bb3784880c011b6",
+        "bytes": 59487,
+        "contentType": "audio/mp4",
+        "durationMs": 13951,
+        "sha256": "5bb3784880c011b6df13ae2d048da9cb9bcb7f1f185031178f8328c69c24139c",
+        "model": "kokoro",
+        "modelVersion": "v1.0",
+        "acceptedAt": 1797595750105
+      },
+      "actualSha256": "5bb3784880c011b6df13ae2d048da9cb9bcb7f1f185031178f8328c69c24139c",
+      "actualBytes": 59487,
+      "manifestHashMatches": true,
+      "metadata": {
+        "segments": [
+          [
+            0,
+            32,
+            0,
+            5.453
+          ],
+          [
+            32,
+            63,
+            5.853,
+            11.616
+          ],
+          [
+            63,
+            74,
+            12.016,
+            13.913
+          ]
+        ]
+      },
+      "nativeRate": {
+        "sampleRate": 48000,
+        "channels": 1,
+        "codec": "aac",
+        "sampleCount": 669632,
+        "durationSeconds": 13.950666666666667,
+        "peakMagnitude": 0.6694660782814026,
+        "peakSeconds": 0.17047916666666665,
+        "samplesAboveFullScale": 0,
+        "samplesAtOrAbove1_5": 0,
+        "samplesAtOrAbove3": 0,
+        "nonfiniteSamples": 0,
+        "firstFullScaleSeconds": null,
+        "lastFullScaleSeconds": null,
+        "maxSamplesAtOrAbove1_5In10ms": 0,
+        "sustainedBurstStartSeconds": null,
+        "firstExtremeSpikeSeconds": null
+      },
+      "resampled24000Hz": {
+        "durationSeconds": 13.950666666666667,
+        "peakMagnitude": 0.6686667203903198,
+        "peakSeconds": 0.1705,
+        "samplesAboveFullScale": 0,
+        "samplesAtOrAbove1_5": 0,
+        "samplesAtOrAbove3": 0,
+        "nonfiniteSamples": 0,
+        "firstFullScaleSeconds": null,
+        "lastFullScaleSeconds": null,
+        "maxSamplesAtOrAbove1_5In10ms": 0,
+        "sustainedBurstStartSeconds": null,
+        "firstExtremeSpikeSeconds": null
+      },
+      "byteSizeMatches": true,
+      "failsSignalCriteria": false
+    },
+    {
+      "group": 44,
+      "text": "王子爬上来，却没有见到心爱的拉普恩泽尔，只有女巫恶狠狠地瞪着他。",
+      "available": true,
+      "artifact": {
+        "key": "s1-9f77f6ef19af6c96dee95a29cb2228872175d38c9786a22fdc13f9df253aa935",
+        "jobId": "3d114467ebf18376c047c5a19d48d044026fa2dc4375e7d80f0cf9d557e1af63",
+        "url": "https://api.freeappstore.online/v1/apps/lingualisten/generation/artifacts/3d114467ebf18376c047c5a19d48d044026fa2dc4375e7d80f0cf9d557e1af63?v=67af391297ef8544",
+        "metaUrl": "https://api.freeappstore.online/v1/apps/lingualisten/generation/artifacts/3d114467ebf18376c047c5a19d48d044026fa2dc4375e7d80f0cf9d557e1af63/meta?v=67af391297ef8544",
+        "bytes": 24429,
+        "contentType": "audio/mp4",
+        "durationMs": 5481,
+        "sha256": "67af391297ef854414bf69169d11c9e94d053d351f276f6a4a6956849fdfce89",
+        "model": "kokoro",
+        "modelVersion": "v1.0",
+        "acceptedAt": 1797595758386
+      },
+      "actualSha256": "67af391297ef854414bf69169d11c9e94d053d351f276f6a4a6956849fdfce89",
+      "actualBytes": 24429,
+      "manifestHashMatches": true,
+      "metadata": {
+        "segments": [
+          [
+            0,
+            32,
+            0,
+            5.456
+          ]
+        ]
+      },
+      "nativeRate": {
+        "sampleRate": 48000,
+        "channels": 1,
+        "codec": "aac",
+        "sampleCount": 263104,
+        "durationSeconds": 5.481333333333334,
+        "peakMagnitude": 0.6894605159759521,
+        "peakSeconds": 0.12833333333333333,
+        "samplesAboveFullScale": 0,
+        "samplesAtOrAbove1_5": 0,
+        "samplesAtOrAbove3": 0,
+        "nonfiniteSamples": 0,
+        "firstFullScaleSeconds": null,
+        "lastFullScaleSeconds": null,
+        "maxSamplesAtOrAbove1_5In10ms": 0,
+        "sustainedBurstStartSeconds": null,
+        "firstExtremeSpikeSeconds": null
+      },
+      "resampled24000Hz": {
+        "durationSeconds": 5.481333333333334,
+        "peakMagnitude": 0.6894658207893372,
+        "peakSeconds": 0.12833333333333333,
+        "samplesAboveFullScale": 0,
+        "samplesAtOrAbove1_5": 0,
+        "samplesAtOrAbove3": 0,
+        "nonfiniteSamples": 0,
+        "firstFullScaleSeconds": null,
+        "lastFullScaleSeconds": null,
+        "maxSamplesAtOrAbove1_5In10ms": 0,
+        "sustainedBurstStartSeconds": null,
+        "firstExtremeSpikeSeconds": null
+      },
+      "byteSizeMatches": true,
+      "failsSignalCriteria": false
+    },
+    {
+      "group": 45,
+      "text": "她嘲讽地叫道：“啊哈！你想来接心爱的人，可那只美丽的小鸟已经不在窝里唱歌了。猫抓住了她，也会抓瞎你的眼睛。你失去拉普恩泽尔了，再也见不到她了。”",
+      "available": true,
+      "artifact": {
+        "key": "s1-f3d08904837763f575c2ed5db6ecaf529a5fd8c7a4d54e59bc28d69d5af9b72a",
+        "jobId": "771733acdc5131218c034abb640d410c06ab629b80884aa3c318dff912db37d4",
+        "url": "https://api.freeappstore.online/v1/apps/lingualisten/generation/artifacts/771733acdc5131218c034abb640d410c06ab629b80884aa3c318dff912db37d4?v=66d15204642cbb73",
+        "metaUrl": "https://api.freeappstore.online/v1/apps/lingualisten/generation/artifacts/771733acdc5131218c034abb640d410c06ab629b80884aa3c318dff912db37d4/meta?v=66d15204642cbb73",
+        "bytes": 60069,
+        "contentType": "audio/mp4",
+        "durationMs": 14036,
+        "sha256": "66d15204642cbb73302052d510c0163dee7c669d89ceca9e019568b9ca0e2b3e",
+        "model": "kokoro",
+        "modelVersion": "v1.0",
+        "acceptedAt": 1797595787926
+      },
+      "actualSha256": "66d15204642cbb73302052d510c0163dee7c669d89ceca9e019568b9ca0e2b3e",
+      "actualBytes": 60069,
+      "manifestHashMatches": true,
+      "metadata": {
+        "segments": [
+          [
+            0,
+            11,
+            0,
+            2.334
+          ],
+          [
+            11,
+            38,
+            2.734,
+            7.242
+          ],
+          [
+            38,
+            53,
+            7.642,
+            10.539
+          ],
+          [
+            53,
+            72,
+            10.939,
+            14.011
+          ]
+        ]
+      },
+      "nativeRate": {
+        "sampleRate": 48000,
+        "channels": 1,
+        "codec": "aac",
+        "sampleCount": 673728,
+        "durationSeconds": 14.036,
+        "peakMagnitude": 3.446415424346924,
+        "peakSeconds": 10.5009375,
+        "samplesAboveFullScale": 14,
+        "samplesAtOrAbove1_5": 10,
+        "samplesAtOrAbove3": 4,
+        "nonfiniteSamples": 0,
+        "firstFullScaleSeconds": 7.213666666666667,
+        "lastFullScaleSeconds": 10.500958333333333,
+        "maxSamplesAtOrAbove1_5In10ms": 5,
+        "sustainedBurstStartSeconds": null,
+        "firstExtremeSpikeSeconds": 7.215583333333333
+      },
+      "resampled24000Hz": {
+        "durationSeconds": 14.036,
+        "peakMagnitude": 3.360872268676758,
+        "peakSeconds": 10.500916666666667,
+        "samplesAboveFullScale": 8,
+        "samplesAtOrAbove1_5": 4,
+        "samplesAtOrAbove3": 2,
+        "nonfiniteSamples": 0,
+        "firstFullScaleSeconds": 7.213666666666667,
+        "lastFullScaleSeconds": 10.500958333333333,
+        "maxSamplesAtOrAbove1_5In10ms": 2,
+        "sustainedBurstStartSeconds": null,
+        "firstExtremeSpikeSeconds": 7.215583333333333
+      },
+      "byteSizeMatches": true,
+      "failsSignalCriteria": true
+    },
+    {
+      "group": 46,
+      "text": "王子痛苦得失去理智，绝望地从塔上跳了下去。",
+      "available": true,
+      "artifact": {
+        "key": "s1-edae9fc11886513ae9d15e4c3a96c06628f9d579b65441a5a410ba9becc2c1b6",
+        "jobId": "aa6285b254cd14af40b0a8e235c193c73755276e8979eb4be06e8129659a61d8",
+        "url": "https://api.freeappstore.online/v1/apps/lingualisten/generation/artifacts/aa6285b254cd14af40b0a8e235c193c73755276e8979eb4be06e8129659a61d8?v=156a75437f4bd7a6",
+        "metaUrl": "https://api.freeappstore.online/v1/apps/lingualisten/generation/artifacts/aa6285b254cd14af40b0a8e235c193c73755276e8979eb4be06e8129659a61d8/meta?v=156a75437f4bd7a6",
+        "bytes": 18222,
+        "contentType": "audio/mp4",
+        "durationMs": 3967,
+        "sha256": "156a75437f4bd7a6f7875ccf427cc46e9ffe7b1ca99cad2df88d6a778192e0eb",
+        "model": "kokoro",
+        "modelVersion": "v1.0",
+        "acceptedAt": 1797595793972
+      },
+      "actualSha256": "156a75437f4bd7a6f7875ccf427cc46e9ffe7b1ca99cad2df88d6a778192e0eb",
+      "actualBytes": 18222,
+      "manifestHashMatches": true,
+      "metadata": {
+        "segments": [
+          [
+            0,
+            21,
+            0,
+            3.942
+          ]
+        ]
+      },
+      "nativeRate": {
+        "sampleRate": 48000,
+        "channels": 1,
+        "codec": "aac",
+        "sampleCount": 190400,
+        "durationSeconds": 3.966666666666667,
+        "peakMagnitude": 0.8246102333068848,
+        "peakSeconds": 0.13441666666666666,
+        "samplesAboveFullScale": 0,
+        "samplesAtOrAbove1_5": 0,
+        "samplesAtOrAbove3": 0,
+        "nonfiniteSamples": 0,
+        "firstFullScaleSeconds": null,
+        "lastFullScaleSeconds": null,
+        "maxSamplesAtOrAbove1_5In10ms": 0,
+        "sustainedBurstStartSeconds": null,
+        "firstExtremeSpikeSeconds": null
+      },
+      "resampled24000Hz": {
+        "durationSeconds": 3.966666666666667,
+        "peakMagnitude": 0.8246163725852966,
+        "peakSeconds": 0.13441666666666666,
+        "samplesAboveFullScale": 0,
+        "samplesAtOrAbove1_5": 0,
+        "samplesAtOrAbove3": 0,
+        "nonfiniteSamples": 0,
+        "firstFullScaleSeconds": null,
+        "lastFullScaleSeconds": null,
+        "maxSamplesAtOrAbove1_5In10ms": 0,
+        "sustainedBurstStartSeconds": null,
+        "firstExtremeSpikeSeconds": null
+      },
+      "byteSizeMatches": true,
+      "failsSignalCriteria": false
+    },
+    {
+      "group": 47,
+      "text": "他保住了性命，可落进荆棘丛时，眼睛被刺瞎了。",
+      "available": true,
+      "artifact": {
+        "key": "s1-c5ca3e8d2f3f258f0c716f22b2f906742506cb928bba77b8ee089a57b072d651",
+        "jobId": "73c81aee4f36701ad5b10e113f650fa61d38699a5649225bf0d590f940f58c55",
+        "url": "https://api.freeappstore.online/v1/apps/lingualisten/generation/artifacts/73c81aee4f36701ad5b10e113f650fa61d38699a5649225bf0d590f940f58c55?v=a4b75f1736a93706",
+        "metaUrl": "https://api.freeappstore.online/v1/apps/lingualisten/generation/artifacts/73c81aee4f36701ad5b10e113f650fa61d38699a5649225bf0d590f940f58c55/meta?v=a4b75f1736a93706",
+        "bytes": 20327,
+        "contentType": "audio/mp4",
+        "durationMs": 4415,
+        "sha256": "a4b75f1736a93706002bce06ee834865cb538b2fb25fff4fbb36bb749de8d8d5",
+        "model": "kokoro",
+        "modelVersion": "v1.0",
+        "acceptedAt": 1797595802525
+      },
+      "actualSha256": "a4b75f1736a93706002bce06ee834865cb538b2fb25fff4fbb36bb749de8d8d5",
+      "actualBytes": 20327,
+      "manifestHashMatches": true,
+      "metadata": {
+        "segments": [
+          [
+            0,
+            22,
+            0,
+            4.382
+          ]
+        ]
+      },
+      "nativeRate": {
+        "sampleRate": 48000,
+        "channels": 1,
+        "codec": "aac",
+        "sampleCount": 211904,
+        "durationSeconds": 4.414666666666666,
+        "peakMagnitude": 0.5909078121185303,
+        "peakSeconds": 1.6261041666666667,
+        "samplesAboveFullScale": 0,
+        "samplesAtOrAbove1_5": 0,
+        "samplesAtOrAbove3": 0,
+        "nonfiniteSamples": 0,
+        "firstFullScaleSeconds": null,
+        "lastFullScaleSeconds": null,
+        "maxSamplesAtOrAbove1_5In10ms": 0,
+        "sustainedBurstStartSeconds": null,
+        "firstExtremeSpikeSeconds": null
+      },
+      "resampled24000Hz": {
+        "durationSeconds": 4.414666666666666,
+        "peakMagnitude": 0.5841774940490723,
+        "peakSeconds": 1.6260833333333333,
+        "samplesAboveFullScale": 0,
+        "samplesAtOrAbove1_5": 0,
+        "samplesAtOrAbove3": 0,
+        "nonfiniteSamples": 0,
+        "firstFullScaleSeconds": null,
+        "lastFullScaleSeconds": null,
+        "maxSamplesAtOrAbove1_5In10ms": 0,
+        "sustainedBurstStartSeconds": null,
+        "firstExtremeSpikeSeconds": null
+      },
+      "byteSizeMatches": true,
+      "failsSignalCriteria": false
+    },
+    {
+      "group": 48,
+      "text": "从此，他双目失明，在森林里四处流浪，只吃树根和浆果，整天为失去心爱的妻子哀叹哭泣。",
+      "available": true,
+      "artifact": {
+        "key": "s1-324c4267ad0432d2dcab6cf4b549d0419c53891a6057886746d0abc5af977921",
+        "jobId": "55becd552ec79d5b30eec18f23df09590ca031731c26fc65d9e9ef53b2cb0b45",
+        "url": "https://api.freeappstore.online/v1/apps/lingualisten/generation/artifacts/55becd552ec79d5b30eec18f23df09590ca031731c26fc65d9e9ef53b2cb0b45?v=eb85a044f9f98fa7",
+        "metaUrl": "https://api.freeappstore.online/v1/apps/lingualisten/generation/artifacts/55becd552ec79d5b30eec18f23df09590ca031731c26fc65d9e9ef53b2cb0b45/meta?v=eb85a044f9f98fa7",
+        "bytes": 34293,
+        "contentType": "audio/mp4",
+        "durationMs": 7807,
+        "sha256": "eb85a044f9f98fa7f9804b3b9e03dc406208e3ec805ae82a9d28ca645a680690",
+        "model": "kokoro",
+        "modelVersion": "v1.0",
+        "acceptedAt": 1797595813562
+      },
+      "actualSha256": "eb85a044f9f98fa7f9804b3b9e03dc406208e3ec805ae82a9d28ca645a680690",
+      "actualBytes": 34293,
+      "manifestHashMatches": true,
+      "metadata": {
+        "segments": [
+          [
+            0,
+            41,
+            0,
+            7.773
+          ]
+        ]
+      },
+      "nativeRate": {
+        "sampleRate": 48000,
+        "channels": 1,
+        "codec": "aac",
+        "sampleCount": 374720,
+        "durationSeconds": 7.806666666666667,
+        "peakMagnitude": 3.630600690841675,
+        "peakSeconds": 0.9109583333333333,
+        "samplesAboveFullScale": 147,
+        "samplesAtOrAbove1_5": 73,
+        "samplesAtOrAbove3": 7,
+        "nonfiniteSamples": 0,
+        "firstFullScaleSeconds": 0.8967291666666667,
+        "lastFullScaleSeconds": 0.9152708333333334,
+        "maxSamplesAtOrAbove1_5In10ms": 56,
+        "sustainedBurstStartSeconds": 0.8991666666666667,
+        "firstExtremeSpikeSeconds": 0.90875
+      },
+      "resampled24000Hz": {
+        "durationSeconds": 7.806666666666667,
+        "peakMagnitude": 3.630615711212158,
+        "peakSeconds": 0.9109583333333333,
+        "samplesAboveFullScale": 71,
+        "samplesAtOrAbove1_5": 39,
+        "samplesAtOrAbove3": 4,
+        "nonfiniteSamples": 0,
+        "firstFullScaleSeconds": 0.89675,
+        "lastFullScaleSeconds": 0.91525,
+        "maxSamplesAtOrAbove1_5In10ms": 30,
+        "sustainedBurstStartSeconds": 0.8991666666666667,
+        "firstExtremeSpikeSeconds": 0.90875
+      },
+      "byteSizeMatches": true,
+      "failsSignalCriteria": true
+    },
+    {
+      "group": 49,
+      "text": "他这样悲惨地流浪了几年，终于来到那片荒野。拉普恩泽尔生了一对龙凤胎，一个男孩，一个女孩，正带着他们在那里过着凄苦的日子。",
+      "available": true,
+      "artifact": {
+        "key": "s1-9806167dfee18c5d6365c86a1d6da81b9dfe82831aeedbba294c34e85d71688e",
+        "jobId": "069b7c034ac1616285e5da9a34d8930f37fa04db2d9ad966afe65a0f7563f114",
+        "url": "https://api.freeappstore.online/v1/apps/lingualisten/generation/artifacts/069b7c034ac1616285e5da9a34d8930f37fa04db2d9ad966afe65a0f7563f114?v=9e91fed45c47436d",
+        "metaUrl": "https://api.freeappstore.online/v1/apps/lingualisten/generation/artifacts/069b7c034ac1616285e5da9a34d8930f37fa04db2d9ad966afe65a0f7563f114/meta?v=9e91fed45c47436d",
+        "bytes": 46410,
+        "contentType": "audio/mp4",
+        "durationMs": 10537,
+        "sha256": "9e91fed45c47436df06e22f43f4188a79fcc1fa7a820987ab0c0965eca73e604",
+        "model": "kokoro",
+        "modelVersion": "v1.0",
+        "acceptedAt": 1797595832662
+      },
+      "actualSha256": "9e91fed45c47436df06e22f43f4188a79fcc1fa7a820987ab0c0965eca73e604",
+      "actualBytes": 46410,
+      "manifestHashMatches": true,
+      "metadata": {
+        "segments": [
+          [
+            0,
+            21,
+            0,
+            3.781
+          ],
+          [
+            21,
+            60,
+            4.181,
+            10.508
+          ]
+        ]
+      },
+      "nativeRate": {
+        "sampleRate": 48000,
+        "channels": 1,
+        "codec": "aac",
+        "sampleCount": 505792,
+        "durationSeconds": 10.537333333333333,
+        "peakMagnitude": 1.8922505378723145,
+        "peakSeconds": 0.8844791666666667,
+        "samplesAboveFullScale": 18,
+        "samplesAtOrAbove1_5": 9,
+        "samplesAtOrAbove3": 0,
+        "nonfiniteSamples": 0,
+        "firstFullScaleSeconds": 0.8838541666666667,
+        "lastFullScaleSeconds": 0.8869166666666667,
+        "maxSamplesAtOrAbove1_5In10ms": 9,
+        "sustainedBurstStartSeconds": null,
+        "firstExtremeSpikeSeconds": null
+      },
+      "resampled24000Hz": {
+        "durationSeconds": 10.537333333333333,
+        "peakMagnitude": 1.8855547904968262,
+        "peakSeconds": 0.8862916666666667,
+        "samplesAboveFullScale": 9,
+        "samplesAtOrAbove1_5": 5,
+        "samplesAtOrAbove3": 0,
+        "nonfiniteSamples": 0,
+        "firstFullScaleSeconds": 0.883875,
+        "lastFullScaleSeconds": 0.8869166666666667,
+        "maxSamplesAtOrAbove1_5In10ms": 5,
+        "sustainedBurstStartSeconds": null,
+        "firstExtremeSpikeSeconds": null
+      },
+      "byteSizeMatches": true,
+      "failsSignalCriteria": false
+    },
+    {
+      "group": 50,
+      "text": "他听见一个声音，觉得十分熟悉，便循声走去。他走近时，拉普恩泽尔认出了他，扑上去搂住他的脖子哭了起来。",
+      "available": true,
+      "artifact": {
+        "key": "s1-e20d486de947256bc13c9b1b1214e3976a38d6ec67edc1af7b7be4a8724c9235",
+        "jobId": "3508cf6c3669bbec309ce28a4fda435996c4cb47bc3dc6e7cb3108786f80d052",
+        "url": "https://api.freeappstore.online/v1/apps/lingualisten/generation/artifacts/3508cf6c3669bbec309ce28a4fda435996c4cb47bc3dc6e7cb3108786f80d052?v=3616dd6bd2984c4d",
+        "metaUrl": "https://api.freeappstore.online/v1/apps/lingualisten/generation/artifacts/3508cf6c3669bbec309ce28a4fda435996c4cb47bc3dc6e7cb3108786f80d052/meta?v=3616dd6bd2984c4d",
+        "bytes": 40808,
+        "contentType": "audio/mp4",
+        "durationMs": 9321,
+        "sha256": "3616dd6bd2984c4d50e0373c6eaabfaf1f7384662a3e651617bee715ef41afa0",
+        "model": "kokoro",
+        "modelVersion": "v1.0",
+        "acceptedAt": 1797595850364
+      },
+      "actualSha256": "3616dd6bd2984c4d50e0373c6eaabfaf1f7384662a3e651617bee715ef41afa0",
+      "actualBytes": 40808,
+      "manifestHashMatches": true,
+      "metadata": {
+        "segments": [
+          [
+            0,
+            21,
+            0,
+            4.171
+          ],
+          [
+            21,
+            50,
+            4.571,
+            9.29
+          ]
+        ]
+      },
+      "nativeRate": {
+        "sampleRate": 48000,
+        "channels": 1,
+        "codec": "aac",
+        "sampleCount": 447424,
+        "durationSeconds": 9.321333333333333,
+        "peakMagnitude": 0.5901572704315186,
+        "peakSeconds": 0.19308333333333333,
+        "samplesAboveFullScale": 0,
+        "samplesAtOrAbove1_5": 0,
+        "samplesAtOrAbove3": 0,
+        "nonfiniteSamples": 0,
+        "firstFullScaleSeconds": null,
+        "lastFullScaleSeconds": null,
+        "maxSamplesAtOrAbove1_5In10ms": 0,
+        "sustainedBurstStartSeconds": null,
+        "firstExtremeSpikeSeconds": null
+      },
+      "resampled24000Hz": {
+        "durationSeconds": 9.321333333333333,
+        "peakMagnitude": 0.5901608467102051,
+        "peakSeconds": 0.19308333333333333,
+        "samplesAboveFullScale": 0,
+        "samplesAtOrAbove1_5": 0,
+        "samplesAtOrAbove3": 0,
+        "nonfiniteSamples": 0,
+        "firstFullScaleSeconds": null,
+        "lastFullScaleSeconds": null,
+        "maxSamplesAtOrAbove1_5In10ms": 0,
+        "sustainedBurstStartSeconds": null,
+        "firstExtremeSpikeSeconds": null
+      },
+      "byteSizeMatches": true,
+      "failsSignalCriteria": false
+    },
+    {
+      "group": 51,
+      "text": "她的两滴眼泪落在他的眼睛上，眼睛便重新明亮起来，又像从前一样能看见了。",
+      "available": true,
+      "artifact": {
+        "key": "s1-9effd4f0e89705304cef47c4cab7e812b6a6aa9c625fddb8af4d6204abc07091",
+        "jobId": "38d959250dc1961f061fa13c6320bf4aceb27170c651ba03653adc07b2268fd0",
+        "url": "https://api.freeappstore.online/v1/apps/lingualisten/generation/artifacts/38d959250dc1961f061fa13c6320bf4aceb27170c651ba03653adc07b2268fd0?v=fac7f84d450cda9b",
+        "metaUrl": "https://api.freeappstore.online/v1/apps/lingualisten/generation/artifacts/38d959250dc1961f061fa13c6320bf4aceb27170c651ba03653adc07b2268fd0/meta?v=fac7f84d450cda9b",
+        "bytes": 27549,
+        "contentType": "audio/mp4",
+        "durationMs": 6356,
+        "sha256": "fac7f84d450cda9b5bce3088a336cdced50eaabcdca003b5a5db8858c5a15acd",
+        "model": "kokoro",
+        "modelVersion": "v1.0",
+        "acceptedAt": 1797595860087
+      },
+      "actualSha256": "fac7f84d450cda9b5bce3088a336cdced50eaabcdca003b5a5db8858c5a15acd",
+      "actualBytes": 27549,
+      "manifestHashMatches": true,
+      "metadata": {
+        "segments": [
+          [
+            0,
+            35,
+            0,
+            6.334
+          ]
+        ]
+      },
+      "nativeRate": {
+        "sampleRate": 48000,
+        "channels": 1,
+        "codec": "aac",
+        "sampleCount": 305088,
+        "durationSeconds": 6.356,
+        "peakMagnitude": 0.6935566663742065,
+        "peakSeconds": 4.385729166666667,
+        "samplesAboveFullScale": 0,
+        "samplesAtOrAbove1_5": 0,
+        "samplesAtOrAbove3": 0,
+        "nonfiniteSamples": 0,
+        "firstFullScaleSeconds": null,
+        "lastFullScaleSeconds": null,
+        "maxSamplesAtOrAbove1_5In10ms": 0,
+        "sustainedBurstStartSeconds": null,
+        "firstExtremeSpikeSeconds": null
+      },
+      "resampled24000Hz": {
+        "durationSeconds": 6.356,
+        "peakMagnitude": 0.6932746171951294,
+        "peakSeconds": 4.38575,
+        "samplesAboveFullScale": 0,
+        "samplesAtOrAbove1_5": 0,
+        "samplesAtOrAbove3": 0,
+        "nonfiniteSamples": 0,
+        "firstFullScaleSeconds": null,
+        "lastFullScaleSeconds": null,
+        "maxSamplesAtOrAbove1_5In10ms": 0,
+        "sustainedBurstStartSeconds": null,
+        "firstExtremeSpikeSeconds": null
+      },
+      "byteSizeMatches": true,
+      "failsSignalCriteria": false
+    },
+    {
+      "group": 52,
+      "text": "他带她回到自己的王国，受到人们欢欢喜喜的迎接。从此，他们幸福满足地生活了很久。",
+      "available": true,
+      "artifact": {
+        "key": "s1-8e058dac7b97aa03f3a94aab0faea1023610b0d423b80eb8838a06fd8eb744d2",
+        "jobId": "6d7c5bc5faeb0961203162bd24e89cf8a89d43c78f61d16d1de3bc33346ca31a",
+        "url": "https://api.freeappstore.online/v1/apps/lingualisten/generation/artifacts/6d7c5bc5faeb0961203162bd24e89cf8a89d43c78f61d16d1de3bc33346ca31a?v=171ad5680b915832",
+        "metaUrl": "https://api.freeappstore.online/v1/apps/lingualisten/generation/artifacts/6d7c5bc5faeb0961203162bd24e89cf8a89d43c78f61d16d1de3bc33346ca31a/meta?v=171ad5680b915832",
+        "bytes": 31847,
+        "contentType": "audio/mp4",
+        "durationMs": 7316,
+        "sha256": "171ad5680b9158321a3f0b28a1b610e7926b376b24705ee7265ea6ee9b1d3dd2",
+        "model": "kokoro",
+        "modelVersion": "v1.0",
+        "acceptedAt": 1797595874513
+      },
+      "actualSha256": "171ad5680b9158321a3f0b28a1b610e7926b376b24705ee7265ea6ee9b1d3dd2",
+      "actualBytes": 31847,
+      "manifestHashMatches": true,
+      "metadata": {
+        "segments": [
+          [
+            0,
+            23,
+            0,
+            4.212
+          ],
+          [
+            23,
+            39,
+            4.612,
+            7.294
+          ]
+        ]
+      },
+      "nativeRate": {
+        "sampleRate": 48000,
+        "channels": 1,
+        "codec": "aac",
+        "sampleCount": 351168,
+        "durationSeconds": 7.316,
+        "peakMagnitude": 0.6096878051757812,
+        "peakSeconds": 2.2687083333333335,
+        "samplesAboveFullScale": 0,
+        "samplesAtOrAbove1_5": 0,
+        "samplesAtOrAbove3": 0,
+        "nonfiniteSamples": 0,
+        "firstFullScaleSeconds": null,
+        "lastFullScaleSeconds": null,
+        "maxSamplesAtOrAbove1_5In10ms": 0,
+        "sustainedBurstStartSeconds": null,
+        "firstExtremeSpikeSeconds": null
+      },
+      "resampled24000Hz": {
+        "durationSeconds": 7.316,
+        "peakMagnitude": 0.6096920371055603,
+        "peakSeconds": 2.2687083333333335,
+        "samplesAboveFullScale": 0,
+        "samplesAtOrAbove1_5": 0,
+        "samplesAtOrAbove3": 0,
+        "nonfiniteSamples": 0,
+        "firstFullScaleSeconds": null,
+        "lastFullScaleSeconds": null,
+        "maxSamplesAtOrAbove1_5In10ms": 0,
+        "sustainedBurstStartSeconds": null,
+        "firstExtremeSpikeSeconds": null
+      },
+      "byteSizeMatches": true,
+      "failsSignalCriteria": false
+    }
+  ],
+  "decoder": "FFmpeg 9.0.2; AAC decoded to float32 PCM both at native sample rate and resampled to 24000 Hz. Native-rate values are in nativeRate; top-level per-artifact numeric values are resampled comparisons.",
+  "summary": {
+    "defaultGroups": 52,
+    "acceptedDownloaded": 52,
+    "matchingHashesAndSizes": 52,
+    "nonfiniteSamples": 0,
+    "failsSignalCriteria": 12,
+    "extremeSpikeGroups": [
+      6,
+      8,
+      11,
+      17,
+      20,
+      24,
+      29,
+      37,
+      45,
+      48
+    ],
+    "sustainedBurstGroups": [
+      3,
+      6,
+      8,
+      11,
+      17,
+      24,
+      28,
+      29,
+      37,
+      48
+    ],
+    "reportedGroups": [
+      8,
+      11,
+      17
+    ]
+  }
+}
