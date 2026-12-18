@@ -1,0 +1,195 @@
+{
+  "verifiedAt": "2026-12-18T06:00:34.784Z",
+  "limitations": "Muted desktop WebKit native audio, iPhone user-agent/standalone display emulation and synthetic visibility only. Not physical iPhone OS lock/unlock, audible output, call/headset or native OS media-control certification.",
+  "results": [
+    {
+      "mode": "browser",
+      "engine": "WebKit",
+      "version": "27.2",
+      "before": {
+        "plays": 0,
+        "audios": 0,
+        "entry": "/assets/index-BLH0IeMD.js",
+        "standalone": false,
+        "displayMode": false
+      },
+      "downloads": [
+        {
+          "url": "https://api.freeappstore.online/v1/apps/lingualisten/generation/artifacts/f052ce50a1c11963de020d4c8503027884fcb2deb35adbf95364e8ffefcf6d2d?v=d2369240142e1814",
+          "status": 200
+        },
+        {
+          "url": "https://api.freeappstore.online/v1/apps/lingualisten/generation/artifacts/73ecb757ecabac1dbad23eab320122e9ef4446ab0c55c7bb9937cb6faaa3c659?v=823df9dfb408c1dd",
+          "status": 200
+        },
+        {
+          "url": "https://api.freeappstore.online/v1/apps/lingualisten/generation/artifacts/6d9bd4a47681e9abfd3a1ae996e4a782288847608201ab4fbe8a28184b4c4e8f?v=4414257e2288545b",
+          "status": 200
+        },
+        {
+          "url": "https://api.freeappstore.online/v1/apps/lingualisten/generation/artifacts/4a73b0a8b61e46779aed625d79a8cc30ed45f36dd482b13e46d4e8b35fc12e4c?v=5d1505d8e51d622c",
+          "status": 200
+        },
+        {
+          "url": "https://api.freeappstore.online/v1/apps/lingualisten/generation/artifacts/832abeda54946b2d265120e4a2babc9690088af42d405701392d16d92ce5a177?v=11ab3675cd9d1a3a",
+          "status": 200
+        },
+        {
+          "url": "https://api.freeappstore.online/v1/apps/lingualisten/generation/artifacts/988cc52f01084f48edb11236384906a07d5260428f7f53a37f310b1d2d266109?v=899d5daf82b79cef",
+          "status": 200
+        }
+      ],
+      "initial": {
+        "audios": [
+          {
+            "src": "blob:https://lingualisten.freeappstore.online/2e3f444f-9840-4cd6-992a-98361ea4eda3",
+            "duration": 40.10241666666667,
+            "rate": 1,
+            "muted": true
+          }
+        ],
+        "plays": [
+          {
+            "src": "blob:https://lingualisten.freeappstore.online/2e3f444f-9840-4cd6-992a-98361ea4eda3",
+            "inSynchronousClickListener": true,
+            "rate": 1
+          }
+        ],
+        "metadata": {
+          "title": "The Fox and the Grapes",
+          "artist": "Aesop · translated by George Fyler Townsend"
+        }
+      },
+      "finished": {
+        "count": 1,
+        "ended": true,
+        "currentTime": 40.10241666666667,
+        "duration": 40.10241666666667,
+        "rate": 1,
+        "plays": [
+          {
+            "src": "blob:https://lingualisten.freeappstore.online/2e3f444f-9840-4cd6-992a-98361ea4eda3",
+            "inSynchronousClickListener": true,
+            "rate": 1
+          }
+        ],
+        "events": [
+          {
+            "type": "playing",
+            "time": 0,
+            "src": "blob:https://lingualisten.freeappstore.online/2e3f444f-9840-4cd6-992a-98361ea4eda3"
+          },
+          {
+            "type": "pause",
+            "time": 40.10241666666667,
+            "src": "blob:https://lingualisten.freeappstore.online/2e3f444f-9840-4cd6-992a-98361ea4eda3"
+          },
+          {
+            "type": "ended",
+            "time": 40.10241666666667,
+            "src": "blob:https://lingualisten.freeappstore.online/2e3f444f-9840-4cd6-992a-98361ea4eda3"
+          }
+        ],
+        "spoken": [],
+        "mediaState": "none",
+        "alerts": []
+      },
+      "errors": []
+    },
+    {
+      "mode": "standalone-emulated",
+      "engine": "WebKit",
+      "version": "27.2",
+      "before": {
+        "plays": 0,
+        "audios": 0,
+        "entry": "/assets/index-DbPI3JBL.js",
+        "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E148 Safari/604.1",
+        "standalone": true,
+        "displayMode": true
+      },
+      "downloads": [
+        {
+          "url": "https://api.freeappstore.online/v1/apps/lingualisten/generation/artifacts/f052ce50a1c11963de020d4c8503027884fcb2deb35adbf95364e8ffefcf6d2d?v=d2369240142e1814",
+          "status": 200
+        },
+        {
+          "url": "https://api.freeappstore.online/v1/apps/lingualisten/generation/artifacts/73ecb757ecabac1dbad23eab320122e9ef4446ab0c55c7bb9937cb6faaa3c659?v=823df9dfb408c1dd",
+          "status": 200
+        },
+        {
+          "url": "https://api.freeappstore.online/v1/apps/lingualisten/generation/artifacts/6d9bd4a47681e9abfd3a1ae996e4a782288847608201ab4fbe8a28184b4c4e8f?v=4414257e2288545b",
+          "status": 200
+        },
+        {
+          "url": "https://api.freeappstore.online/v1/apps/lingualisten/generation/artifacts/4a73b0a8b61e46779aed625d79a8cc30ed45f36dd482b13e46d4e8b35fc12e4c?v=5d1505d8e51d622c",
+          "status": 200
+        },
+        {
+          "url": "https://api.freeappstore.online/v1/apps/lingualisten/generation/artifacts/832abeda54946b2d265120e4a2babc9690088af42d405701392d16d92ce5a177?v=11ab3675cd9d1a3a",
+          "status": 200
+        },
+        {
+          "url": "https://api.freeappstore.online/v1/apps/lingualisten/generation/artifacts/988cc52f01084f48edb11236384906a07d5260428f7f53a37f310b1d2d266109?v=899d5daf82b79cef",
+          "status": 200
+        }
+      ],
+      "initial": {
+        "audios": [
+          {
+            "src": "blob:https://lingualisten.freeappstore.online/3677dd03-e4a0-45f4-ab2e-f36006d822cf",
+            "duration": 40.10241666666667,
+            "rate": 1,
+            "muted": true
+          }
+        ],
+        "plays": [
+          {
+            "src": "blob:https://lingualisten.freeappstore.online/3677dd03-e4a0-45f4-ab2e-f36006d822cf",
+            "inSynchronousClickListener": true,
+            "rate": 1
+          }
+        ],
+        "metadata": {
+          "title": "The Fox and the Grapes",
+          "artist": "Aesop · translated by George Fyler Townsend"
+        }
+      },
+      "finished": {
+        "count": 1,
+        "ended": true,
+        "currentTime": 40.10241666666667,
+        "duration": 40.10241666666667,
+        "rate": 1,
+        "plays": [
+          {
+            "src": "blob:https://lingualisten.freeappstore.online/3677dd03-e4a0-45f4-ab2e-f36006d822cf",
+            "inSynchronousClickListener": true,
+            "rate": 1
+          }
+        ],
+        "events": [
+          {
+            "type": "playing",
+            "time": 0,
+            "src": "blob:https://lingualisten.freeappstore.online/3677dd03-e4a0-45f4-ab2e-f36006d822cf"
+          },
+          {
+            "type": "pause",
+            "time": 40.10241666666667,
+            "src": "blob:https://lingualisten.freeappstore.online/3677dd03-e4a0-45f4-ab2e-f36006d822cf"
+          },
+          {
+            "type": "ended",
+            "time": 40.10241666666667,
+            "src": "blob:https://lingualisten.freeappstore.online/3677dd03-e4a0-45f4-ab2e-f36006d822cf"
+          }
+        ],
+        "spoken": [],
+        "mediaState": "none",
+        "alerts": []
+      },
+      "errors": []
+    }
+  ]
+}

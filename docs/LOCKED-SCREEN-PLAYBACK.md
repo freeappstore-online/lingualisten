@@ -134,3 +134,12 @@ cache revalidation, older in-flight results are aborted/ignored, and newly
 complete plans automatically begin whole-story preparation. Checking is manual;
 there is no repeating background poll. Private local translations never query
 these public manifests, including through the refresh callback.
+
+Production verification on 2026-12-18 used WebKit 27.2 in a normal browser and
+with iPhone/standalone display emulation. Both fetched six real Fox recordings,
+prepared automatically without autoplay, started one native file inside the tap
+handler, and reached its native ended event at 40.102417 seconds at 1× while
+offline and synthetically hidden. No speech fallback, alerts or page errors
+occurred. [Raw evidence](locked-screen-webkit-evidence.json) records the actual
+entries, requests and events. Playback was muted; this verifies browser mechanics,
+not audible quality or physical iPhone locking.
