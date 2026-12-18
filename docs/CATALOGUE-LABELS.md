@@ -68,3 +68,18 @@ Being part of African Storybook does not by itself supply a country of origin.
 To extend the annotations, add an explicit sourced rule in the helper and a
 regression case. Preserve the distinction among country, region, culture, and
 publication provenance; keep unknown entries unknown until evidence exists.
+
+## Coordinated filters
+
+Each filter option shows its result count within the current search, collection,
+and other selected filters. Options with no matches are disabled; choosing a
+filter therefore cannot empty an otherwise matching selection. Reset options
+broaden the selection. The library also guards stale selections against changes
+between render and selection.
+
+When saved filters conflict, or a search/language/collection change leaves texts
+outside the selected filters, the library retains the largest compatible subset
+of filters and explains the adjustments. Ties prefer catalogue view, author,
+type, label, origin, then length. This recovery never changes the typed search.
+A search with no matching catalogue text or a genuinely empty saved collection
+still has an honest empty state.

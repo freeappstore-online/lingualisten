@@ -2,7 +2,7 @@ import { StoryIllustration } from "../components/StoryIllustration";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { PageHeader, useSetting } from "@freeappstore/sdk/ui";
 import { authorProfile } from "../data/authors";
-import { catalogueSearchText, classicDiscoveryRank, normalizeCatalogueSearch } from "../data/classicDiscovery";
+import { classicDiscoveryRank } from "../data/classicDiscovery";
 import { catalogueMetadata } from "../data/catalogueMetadata";
 import {
   DEFAULT_LIBRARY_FILTERS,
@@ -29,12 +29,8 @@ export const CATEGORY_LABELS: Record<TextCategory, string> = {
   fable: "Fable",
   proverb: "Proverbs",
 };
+import { filterContext, filterCount, recoverFilters, matchesLibraryFilters, FILTER_NAMES, readingLanguage as chooseReadingLanguage, textLength } from "../data/libraryFiltering";
 const PAGE_SIZE = 24;
-// Chinese text is not delimited into words by spaces; display character counts.
-const textLength = (passages: string[], language: string) =>
-  language === "zh"
-    ? Array.from(passages.join("").replace(/\s/gu, "")).length
-    : passages.join(" ").split(/\s+/u).length;
 export function LibraryScreen({
   onSelect,
   state,
@@ -63,34 +59,14 @@ export function LibraryScreen({
   const limit = view.limit;
   const setQuery = (query: string) => update({ ...view, query, limit: 24 });
   const setLimit = (next: number) => update({ ...view, limit: next });
-  const [category, setCategory] = useSetting<string>("filterType");
-  const [coverage, setCoverage] = useSetting<string>("filterCatalogueCoverage");
-  const [length, setLength] = useSetting<string>("filterLength");
+  const [savedCategory, setCategory] = useSetting<string>("filterType");
+  const [savedCoverage, setCoverage] = useSetting<string>("filterCatalogueCoverage");
+  const [savedLength, setLength] = useSetting<string>("filterLength");
   const [savedAuthor, setAuthor] = useSetting<string>("filterAuthor");
   const [savedLabel, setLabel] = useSetting<string>("filterLabel");
   const [savedOrigin, setOrigin] = useSetting<string>("filterOrigin");
-  // Saved selections from removed collections must not strand existing installs.
-  // Validate against the whole active catalogue, not a language or collection subset.
-  const metadata = useMemo(() => TEXT_TEMPLATES.map(catalogueMetadata), []);
-  const author = savedAuthor === "all" || metadata.some(m => m.author === savedAuthor) ? savedAuthor : "all";
-  const label = savedLabel === "all" || metadata.some(m => m.labels.includes(savedLabel)) ? savedLabel : "all";
-  const origin = savedOrigin === "all" || metadata.some(m =>
-    savedOrigin.startsWith("author-country:")
-      ? authorProfile(m.author).countries?.some(c => `author-country:${c.code}` === savedOrigin)
-      : (m.origin?.id ?? "unknown") === savedOrigin) ? savedOrigin : "all";
-  useEffect(() => {
-    if (savedAuthor !== author) setAuthor(author);
-    if (savedLabel !== label) setLabel(label);
-    if (savedOrigin !== origin) setOrigin(origin);
-  }, [savedAuthor, author, savedLabel, label, savedOrigin, origin, setAuthor, setLabel, setOrigin]);
-  const filters: LibraryFilterValues = {
-    type: category,
-    coverage,
-    length,
-    author,
-    label,
-    origin,
-  };
+  const [adjustment, setAdjustment] = useState("");
+  const savedFilters: LibraryFilterValues = {type:savedCategory, coverage:savedCoverage, length:savedLength, author:savedAuthor, label:savedLabel, origin:savedOrigin};
   const setters = {
     type: setCategory,
     coverage: setCoverage,
@@ -99,11 +75,20 @@ export function LibraryScreen({
     label: setLabel,
     origin: setOrigin,
   };
+  const saveFilters = (next: LibraryFilterValues) => {
+    for (const key of Object.keys(DEFAULT_LIBRARY_FILTERS) as LibraryFilterKey[]) if (next[key] !== savedFilters[key]) setters[key](next[key]);
+  };
   const changeFilter = (key: LibraryFilterKey, value: string) => {
-    setters[key](value);
+    if (filterCount(context, {...filters, [key]:value}) === 0 && context.length) {
+      setAdjustment("That choice has no matching texts with your other filters. Choose an available option or reset filters.");
+      return;
+    }
+    saveFilters({...filters,[key]:value});
+    setAdjustment("");
     setLimit(PAGE_SIZE);
   };
   const resetFilters = () => {
+    setAdjustment("");
     for (const key of Object.keys(
       DEFAULT_LIBRARY_FILTERS,
     ) as LibraryFilterKey[]) {
@@ -148,33 +133,25 @@ export function LibraryScreen({
     }
     return selected;
   }, [available, collection, collections.favourites, collections.history]);
-  const readingLanguage = (t: TextTemplate) => t.translations[learnLang] ? learnLang : t.translations[knownLang] ? knownLang : t.translations.en ? "en" : Object.keys(t.translations)[0];
-  const matchesFilters = (t: TextTemplate, requireTranslation = true) => {
-    const metadata = catalogueMetadata(t);
-    const reading = readingLanguage(t);
-    const words = textLength(t.translations[reading]!, reading);
-    const searchable = catalogueSearchText(t);
-    return (
-      searchable.includes(normalizeCatalogueSearch(query)) &&
-      (category === "all" || t.category === category) &&
-      (author === "all" || metadata.author === author) &&
-      (label === "all" || metadata.labels.includes(label)) &&
-      (origin === "all" || (origin.startsWith("author-country:") ? authorProfile(metadata.author).countries?.some(country => `author-country:${country.code}` === origin) : (metadata.origin?.id ?? "unknown") === origin)) &&
-      (coverage === "catalogue" ||
-        (!!t.translations[learnLang] && (!requireTranslation || coverage === "all" ||
-          t.translations[knownLang]?.length === t.translations[learnLang]?.length))) &&
-      (length === "all" ||
-        (length === "tiny" ? words <= 100 : words > 100 && words <= 300))
-    );
-  };
+  const context = useMemo(() => filterContext(collectionTexts, learnLang, knownLang, query), [collectionTexts,learnLang,knownLang,query]);
+  const filters = recoverFilters(context,savedFilters);
+  const {author,label,origin,type:category,coverage,length} = filters;
+  useEffect(() => {
+    const adjusted = (Object.keys(DEFAULT_LIBRARY_FILTERS) as LibraryFilterKey[]).filter(key=>savedFilters[key]!==filters[key]);
+    if (adjusted.length) {
+      saveFilters(filters);
+      setAdjustment(`Adjusted ${adjusted.map(key=>FILTER_NAMES[key]).join(", ")} to keep matching texts available. Your search was kept.`);
+    }
+  }, [savedCategory,savedCoverage,savedLength,savedAuthor,savedLabel,savedOrigin,context]);
+  const readingLanguage = (text: TextTemplate) => chooseReadingLanguage(text,learnLang,knownLang);
   const texts = useMemo(
     () => {
-      const matched = collectionTexts.filter((t) => matchesFilters(t));
+      const matched = context.filter(row=>matchesLibraryFilters(row,filters)).map(row=>row.text);
       if (collection !== "all") return matched;
       return matched.sort((a,b) => classicDiscoveryRank(a, learnLang) - classicDiscoveryRank(b, learnLang));
     },
     [
-      collectionTexts,
+      context,
       category,
       coverage,
       length,
@@ -186,10 +163,6 @@ export function LibraryScreen({
       origin,
     ],
   );
-  const hasUntranslatedMatches =
-    coverage === "bilingual" &&
-    texts.length === 0 &&
-    collectionTexts.some((t) => matchesFilters(t, false));
   const learnLabel =
     SUPPORTED_LANGUAGES.find((l) => l.code === learnLang)?.nativeName ??
     learnLang;
@@ -275,11 +248,13 @@ export function LibraryScreen({
             language={learnLang}
             filters={filters}
             onChange={changeFilter}
+            count={(key,value)=>filterCount(context,{...filters,[key]:value})}
             onReset={resetFilters}
             onClose={closeFilters}
           />
         )}
       </div>
+      {adjustment && <p role="status" className="border-b border-line px-4 py-2 text-sm text-muted">{adjustment}</p>}
       {summary && (
         <p className="border-b border-line px-4 py-2 text-sm text-muted">
           {summary}
@@ -348,11 +323,7 @@ export function LibraryScreen({
               Language settings
             </button>
           )}
-          {hasUntranslatedMatches && (
-            <p className="mt-2 text-sm text-muted">
-              Choose “Full catalogue” in Filters to read an available source edition.
-            </p>
-          )}
+
         </div>
       ) : (
         <ul className="divide-y divide-line" aria-label="Short texts">

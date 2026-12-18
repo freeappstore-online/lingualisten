@@ -3,29 +3,22 @@ import { authorProfile } from "../data/authors";
 import { catalogueMetadata } from "../data/catalogueMetadata";
 import type { TextTemplate } from "../data/texts";
 
-export type LibraryFilterKey =
-  "type" | "coverage" | "length" | "author" | "label" | "origin";
-export type LibraryFilterValues = Record<LibraryFilterKey, string>;
-export const DEFAULT_LIBRARY_FILTERS: LibraryFilterValues = {
-  type: "all",
-  coverage: "catalogue",
-  length: "all",
-  author: "all",
-  label: "all",
-  origin: "all",
-};
+import { DEFAULT_LIBRARY_FILTERS, type LibraryFilterKey, type LibraryFilterValues } from "../data/libraryFiltering";
+export { DEFAULT_LIBRARY_FILTERS, type LibraryFilterKey, type LibraryFilterValues } from "../data/libraryFiltering";
 
 export function LibraryFilters({
   available,
   language,
   filters,
   onChange,
+  count,
   onReset,
   onClose,
 }: {
   available: TextTemplate[];
   language: string;
   filters: LibraryFilterValues;
+  count: (key: LibraryFilterKey, value: string) => number;
   onChange: (key: LibraryFilterKey, value: string) => void;
   onReset: () => void;
   onClose: () => void;
@@ -121,6 +114,7 @@ export function LibraryFilters({
           Close filters
         </button>
       </div>
+      <p className="mb-3 text-sm text-muted">Counts reflect your search, collection and other filters. Choices with no matching texts are unavailable.</p>
       <div className="grid min-w-0 gap-4 sm:grid-cols-2">
         {fields.map(({ key, label, options }) => (
           <label
@@ -140,8 +134,8 @@ export function LibraryFilters({
                 </option>
               )}
               {options.map((option) => (
-                <option key={option.value} value={option.value}>
-                  {option.label}
+                <option key={option.value} value={option.value} disabled={count(key, option.value) === 0 && option.value !== DEFAULT_LIBRARY_FILTERS[key]}>
+                  {option.label} ({count(key, option.value)})
                 </option>
               ))}
             </select>
