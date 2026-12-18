@@ -12,7 +12,7 @@ export function LanguageControl({
 }) {
   const [preferredLearn] = useSetting<string>("learnLang");
   const [preferredKnown] = useSetting<string>("knownLang");
-  const { learnLang, knownLang, sourceReading } = readingLanguages(
+  const { learnLang, sourceReading } = readingLanguages(
     preferredLearn,
     preferredKnown,
     readingLanguage,
@@ -23,26 +23,26 @@ export function LanguageControl({
   const short = (code: string) => (code === "zh" ? "中文" : code.toUpperCase());
   const description = sourceReading
     ? `Reading ${label(learnLang)} source text. Open language settings.`
-    : `Change languages. Learning ${label(learnLang)}; known ${label(knownLang)}`;
+    : `Learning ${label(learnLang)}. Open language settings.`;
   return (
     <button
       type="button"
       onClick={onOpen}
       aria-label={description}
       title={description}
-      className="flex h-[44px] min-w-[64px] shrink-0 flex-col items-center justify-center gap-[1px] rounded-xl border border-line bg-paper px-[6px] text-ink hover:bg-accent-soft focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+      className="flex size-[44px] min-w-[44px] shrink-0 flex-col items-center justify-center gap-[1px] rounded-xl border border-line bg-paper px-[4px] text-ink hover:bg-accent-soft focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
     >
       <span
         aria-hidden="true"
         className="text-[10px] leading-[12px] text-muted"
       >
-        {sourceReading ? "Reading" : "Languages"}
+        {sourceReading ? "Read" : "Learn"}
       </span>
       <span
         aria-hidden="true"
         className="whitespace-nowrap text-[12px] font-semibold leading-[14px]"
       >
-        {short(learnLang)} <span aria-hidden="true">→</span> {short(knownLang)}
+        {short(learnLang)}
       </span>
     </button>
   );

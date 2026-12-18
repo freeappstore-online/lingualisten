@@ -89,6 +89,7 @@ it("reads an explicitly chosen English original without changing saved Mandarin,
   await render();
   expect(host.textContent).toContain("Reading the English source text");
   expect(host.querySelector('[aria-label="Reading English source text. Open language settings."]')).not.toBeNull();
+  expect(host.querySelector('header button[aria-label^="Reading English"]')?.textContent).toBe("ReadEN");
   const firstPassageParts = [...host.querySelectorAll('[aria-label="Text passages"] > li:first-child button span[lang="en"]')].map(part => part.textContent);
   expect(firstPassageParts.join(" ").replace(/\s+/g, " ").trim()).toBe(story.translations.en![0].replace(/\s+/g, " ").trim());
   await click("Settings");
@@ -143,7 +144,8 @@ it("shows unavailable text feedback for an unknown player URL", async () => {
   expect(host.textContent).toContain("texts available");
 });
 
-it("exposes both language roles in the header and preserves the player URL through a saved language change", async () => {
+it("shows only the learning language in the header and preserves the player URL through a saved language change", async () => {
+  setPreference("lingualisten.settings", "knownLang", "en");
   window.history.replaceState(
     {},
     "",
@@ -152,11 +154,14 @@ it("exposes both language roles in the header and preserves the player URL throu
   await render();
   const control = () =>
     host.querySelector<HTMLButtonElement>(
-      'header button[aria-label^="Change languages."]',
+      'header button[aria-label^="Learning "]',
     )!;
   expect(control().getAttribute("aria-label")).toContain(
-    "Learning Français; known English",
+    "Learning Français. Open language settings.",
   );
+  expect(control().textContent).toBe("LearnFR");
+  expect(control().textContent).not.toContain("EN");
+  expect(control().textContent).not.toContain("→");
   await act(async () => control().click());
   expect(window.location.pathname).toBe("/settings");
   expect(new URLSearchParams(window.location.search).get("returnTo")).toBe(
@@ -192,8 +197,11 @@ it("exposes both language roles in the header and preserves the player URL throu
   await act(async () => root.render(null));
   await render();
   expect(control().getAttribute("aria-label")).toContain(
-    "Learning 普通话（简体中文）; known English",
+    "Learning 普通话（简体中文）. Open language settings.",
   );
+  expect(control().textContent).toBe("Learn中文");
+  const known = getPreference("lingualisten.settings", "knownLang");
+  expect(known.ok && known.value).toBe("en");
 });
 
 it("keeps author filtering in Library and persists it across Settings", async () => {
