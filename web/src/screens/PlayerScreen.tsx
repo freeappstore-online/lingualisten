@@ -288,24 +288,24 @@ export function PlayerScreen({
         <PageHeader title={template?.translationCredits?.[learnLang]?.title ?? bilingualText.title} />
       </div>
 
-      <div className="flex min-w-0 items-start gap-3 px-4 py-3">
+      <div className="flex min-w-0 items-start gap-[8px] px-[8px] py-[4px] sm:gap-3 sm:px-4 sm:py-3">
         <div className="min-w-0 flex-1 break-words">
           <p className="text-sm text-muted">{bilingualText.author}</p>
         </div>
         {!localTranslation && <StoryFavouriteButton templateId={templateId} />}
       </div>
-      {storyIllustration(templateId) && <div className="px-4 pb-3"><StoryIllustration key={templateId} id={templateId} /></div>}
+      {storyIllustration(templateId) && <div className="px-[8px] pb-[8px] sm:px-4 sm:pb-3"><StoryIllustration key={templateId} id={templateId} /></div>}
       {speedError && (
-        <p role="alert" className="mx-4 mb-3 text-sm text-danger">
+        <p role="alert" className="mx-[8px] mb-[8px] sm:mx-4 sm:mb-3 text-sm text-danger">
           {speedError}
         </p>
       )}
       {collectionsError && (
-        <p role="alert" className="mx-4 mb-3 text-sm text-danger">
+        <p role="alert" className="mx-[8px] mb-[8px] sm:mx-4 sm:mb-3 text-sm text-danger">
           {collectionsError}
         </p>
       )}
-      {localTranslation && <p className="mx-4 mb-3 text-sm text-muted">Private machine translation. Review its meaning; sentence-by-sentence translation may miss context. Audio uses offline device voices only. Install local voices if playback is unavailable.</p>}
+      {localTranslation && <p className="mx-[8px] mb-[8px] sm:mx-4 sm:mb-3 text-sm text-muted">Private machine translation. Review its meaning; sentence-by-sentence translation may miss context. Audio uses offline device voices only. Install local voices if playback is unavailable.</p>}
       {template && !localTranslation && (
         <StoryDetails
           template={template}
@@ -316,7 +316,7 @@ export function PlayerScreen({
         />
       )}
       {(template?.id.startsWith("aesop-linshu-") || template?.id.startsWith("classic-grimm-shixie-")) && (
-        <p role="note" className="mx-4 mb-3 text-sm text-muted">
+        <p role="note" className="mx-[8px] mb-[8px] sm:mx-4 sm:mb-3 text-sm text-muted">
           Historical Classical Chinese in simplified characters. This source
           edition has no aligned English version here; it is not a modern
           Mandarin translation. Translator and edition notes are in Story details.
@@ -325,16 +325,16 @@ export function PlayerScreen({
       {session.error && (
         <p
           role="alert"
-          className="mx-4 mb-4 rounded-xl bg-danger-soft p-4 text-danger"
+          className="mx-[8px] mb-[8px] sm:mx-4 sm:mb-4 rounded-xl bg-danger-soft p-4 text-danger"
         >
           {session.error}
         </p>
       )}
 
-      {pinyin.error && <p role="alert" className="mx-4 mb-3 text-sm text-danger">{pinyin.error}</p>}
+      {pinyin.error && <p role="alert" className="mx-[8px] mb-[8px] sm:mx-4 sm:mb-3 text-sm text-danger">{pinyin.error}</p>}
       {/* Sentence list */}
       <ol
-        className="flex flex-col divide-y divide-line px-4"
+        className="flex flex-col divide-y divide-line px-[8px] sm:px-4"
         aria-label="Text passages"
       >
         {sentences.map((sentence, i) => {
@@ -348,25 +348,25 @@ export function PlayerScreen({
                 sentenceRefs.current[i] = el;
               }}
               className={[
-                "py-4 transition-colors",
+                "py-[8px] transition-colors sm:py-4",
                 isActive ? "bg-accent-soft" : "bg-paper",
               ].join(" ")}
             >
-              <div className="flex min-w-0 items-start gap-2">
+              <div className="flex min-w-0 items-start gap-[4px] sm:gap-2">
                 <span
-                  className="text-xs font-bold text-[var(--muted)] mt-1 w-5 shrink-0 tabular-nums"
+                  className="text-[11px] font-bold text-[var(--muted)] mt-1 w-[16px] sm:text-xs sm:w-5 shrink-0 tabular-nums"
                   aria-hidden="true"
                 >
                   {i + 1}
                 </span>
-                <div className="min-w-0 flex-1 flex flex-col gap-2">
+                <div className="min-w-0 flex-1 flex flex-col gap-[4px] sm:gap-2">
                   {passagePlans[i].blocked && <>
                     <p className="rounded-xl border border-line p-3 text-sm text-muted" role="note">{alignmentUnavailableMessage}</p>
-                    <p className="px-3 text-sm text-ink" lang={learnLang}>{sentence.learn}</p>
-                    {pinyin.transcripts[sentence.learn.normalize("NFC").trim()] && <p lang="zh-Latn-pinyin" className="px-3 text-muted leading-relaxed break-words" style={{fontSize: `${Math.max(12, Math.min(32, pinyinFontSize)) / 16}rem`}}>{pinyin.transcripts[sentence.learn.normalize("NFC").trim()]}</p>}
-                    <p className="px-3 text-sm text-muted" lang={knownLang}>{sentence.known}</p>
+                    <p className="px-[6px] sm:px-3 text-sm text-ink" lang={learnLang}>{sentence.learn}</p>
+                    {pinyin.transcripts[sentence.learn.normalize("NFC").trim()] && <p lang="zh-Latn-pinyin" className="px-[6px] sm:px-3 text-muted leading-relaxed break-words" style={{fontSize: `${Math.max(12, Math.min(32, pinyinFontSize)) / 16}rem`}}>{pinyin.transcripts[sentence.learn.normalize("NFC").trim()]}</p>}
+                    <p className="px-[6px] sm:px-3 text-sm text-muted" lang={knownLang}>{sentence.known}</p>
                   </>}
-                  {passagePlans[i].parts.map((part, chunkIndex) => <div key={chunkIndex} className="flex min-w-0 flex-col gap-2 rounded-xl border border-line p-2">
+                  {passagePlans[i].parts.map((part, chunkIndex) => <div key={chunkIndex} className="flex min-w-0 flex-col gap-[4px] sm:gap-2 sm:rounded-xl sm:border sm:border-line sm:p-2">
                     {passagePlans[i].parts.length > 1 && <span className="text-xs text-muted">Part {chunkIndex + 1} / {passagePlans[i].parts.length}</span>}
                     {((effectiveMode === "learnOnly" ? ["learn"] : effectiveMode === "reversed" ? ["known", "learn"] : ["learn", "known"]) as ("learn" | "known")[]).map(half => {
                       const language = half === "learn" ? learnLang : knownLang;
@@ -374,17 +374,17 @@ export function PlayerScreen({
                       const chunk = part[half];
                       const active = isActive && session.activeHalf === half && session.activeChunkIndex === chunkIndex;
                       const transcript = half === "learn" ? pinyin.transcripts[chunk.normalize("NFC").trim()] : undefined;
-                      return <div key={half} className="flex min-w-0 flex-col gap-2">
+                      return <div key={half} className="flex min-w-0 flex-col gap-[4px] sm:gap-2">
                         <button
                           ref={el => { chunkRefs.current[`${i}:${half}:${chunkIndex}`] = el; }}
                           onClick={() => handleSentenceClick(i, half, chunkIndex)}
                           disabled={!ttsSupported}
                           aria-label={`Replay passage ${i + 1}${passagePlans[i].parts.length > 1 ? `, part ${chunkIndex + 1} of ${passagePlans[i].parts.length}` : ""} in ${label}. ${chunk}`}
-                          className={`w-full min-h-11 break-words rounded-xl border border-line px-3 py-2 text-left text-sm transition-colors ${active ? "bg-accent text-white font-semibold" : half === "learn" ? "bg-paper text-ink hover:bg-accent-soft" : "bg-paper text-muted hover:bg-accent-soft"}`}
+                          className={`w-full min-h-[44px] break-words rounded-lg border border-line px-[6px] py-[6px] sm:min-h-11 sm:rounded-xl sm:px-3 sm:py-2 text-left text-sm transition-colors ${active ? "bg-accent text-white font-semibold" : half === "learn" ? "bg-paper text-ink hover:bg-accent-soft" : "bg-paper text-muted hover:bg-accent-soft"}`}
                         >
                           <SpokenText text={chunk} language={language} word={active ? session.activeWord : null} />
                         </button>
-                        {transcript && <p lang="zh-Latn-pinyin" className="px-3 text-muted leading-relaxed break-words" style={{fontSize: `${Math.max(12, Math.min(32, pinyinFontSize)) / 16}rem`}}>{transcript}</p>}
+                        {transcript && <p lang="zh-Latn-pinyin" className="px-[6px] sm:px-3 text-muted leading-relaxed break-words" style={{fontSize: `${Math.max(12, Math.min(32, pinyinFontSize)) / 16}rem`}}>{transcript}</p>}
                       </div>;
                     })}
                   </div>)}

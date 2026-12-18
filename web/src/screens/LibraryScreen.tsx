@@ -221,7 +221,7 @@ export function LibraryScreen({
       </div>
       <div
         ref={toolbar}
-        className="sticky top-[var(--fas-header-height,49px)] z-20 border-b border-line bg-paper px-4 py-3"
+        className="sticky top-[var(--fas-header-height,49px)] z-20 border-b border-line bg-paper px-[8px] py-[8px] sm:px-4 sm:py-3"
       >
         <label className="sr-only" htmlFor="story-search">
           Search stories and authors
@@ -252,7 +252,7 @@ export function LibraryScreen({
             : `${texts.length} texts available`}
         </p>
       </div>
-      {collection === "all" && <div className="flex flex-wrap gap-2 border-b border-line px-4 py-2" aria-label="Browse catalogue">
+      {collection === "all" && <div className="flex flex-wrap gap-2 border-b border-line px-[8px] py-[6px] sm:px-4 sm:py-2" aria-label="Browse catalogue">
         <button type="button" className="min-h-11 rounded-xl border border-line px-3" onClick={resetFilters}>All texts</button>
         <button type="button" aria-pressed={label === "Classics" && coverage === "catalogue"} className="min-h-11 rounded-xl border border-line px-3" onClick={() => { resetFilters(); setLabel("Classics"); setQuery(""); }}>Famous classics</button>
         <button type="button" aria-label={`Show all ${pairCount} translations`} aria-pressed={showingAllTranslations} className={`min-h-11 rounded-xl border px-3 ${showingAllTranslations ? "border-accent bg-accent-soft text-accent" : "border-line"}`} onClick={showAllTranslations}>Translations · {pairCount}</button>
@@ -270,9 +270,9 @@ export function LibraryScreen({
           />
         )}
       </div>
-      {adjustment && <p role="status" className="border-b border-line px-4 py-2 text-sm text-muted">{adjustment}</p>}
+      {adjustment && <p role="status" className="border-b border-line px-[8px] py-[6px] sm:px-4 sm:py-2 text-sm text-muted">{adjustment}</p>}
       {activeFacets.length > 0 && (
-        <div aria-label="Active filters" className="flex flex-wrap gap-1 border-b border-line px-4 py-1">
+        <div aria-label="Active filters" className="flex flex-wrap gap-1 border-b border-line px-[8px] py-1 sm:px-4">
           {activeFacets.map(([key, text]) => <button key={key} type="button"
             aria-label={`Remove ${FILTER_NAMES[key]} filter: ${text}`}
             className="min-h-11 max-w-full break-words rounded-full border border-line bg-panel px-3 text-left text-xs text-muted"
@@ -359,7 +359,7 @@ export function LibraryScreen({
                 <button
                   type="button"
                   onClick={() => onSelect(t.id, reading === learnLang ? undefined : reading)}
-                  className="flex min-h-11 min-w-0 flex-1 items-start gap-3 p-4 text-left hover:bg-accent-soft focus-visible:outline-2 focus-visible:outline-accent"
+                  className="flex min-h-11 min-w-0 flex-1 items-start gap-[8px] p-[8px] sm:gap-3 sm:p-4 text-left hover:bg-accent-soft focus-visible:outline-2 focus-visible:outline-accent"
                 >
                   <StoryIllustration id={t.id} thumbnail />
                   <span className="flex min-w-0 flex-1 flex-col gap-1 break-words">

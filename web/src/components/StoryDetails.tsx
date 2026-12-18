@@ -36,10 +36,10 @@ export function StoryDetails({
       : text.trim().split(/\s+/).filter(Boolean).length;
   return (
     <details
-      className="mx-4 mb-4 min-w-0 rounded-xl border border-line bg-panel px-4"
+      className="mx-[8px] mb-[8px] min-w-0 rounded-xl border border-line bg-panel px-[8px] sm:mx-4 sm:mb-4 sm:px-4"
       open={false}
     >
-      <summary className="min-h-11 cursor-pointer py-3 font-semibold">
+      <summary className="min-h-[44px] cursor-pointer py-[8px] sm:min-h-11 sm:py-3 font-semibold">
         Story details
       </summary>
       <div className="flex min-w-0 flex-col gap-4 pb-4">
