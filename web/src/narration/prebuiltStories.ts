@@ -28,8 +28,15 @@ export async function findPrebuiltStory(
 	segments: StorySegment[],
 	signal: AbortSignal,
 ): Promise<PreparedStory | null> {
-	const key = await preparedStoryKey(segments),
-		data = await (index ??= loadIndex());
+	signal.throwIfAborted();
+	let key: string;
+	try {
+		key = await preparedStoryKey(segments);
+	} catch {
+		signal.throwIfAborted();
+		return null;
+	}
+	const data = await (index ??= loadIndex());
 	signal.throwIfAborted();
 	const track = data?.tracks[key];
 	if (

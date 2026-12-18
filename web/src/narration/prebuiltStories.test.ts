@@ -39,6 +39,12 @@ beforeEach(async () => {
 afterEach(() => {
 	vi.unstubAllGlobals();
 });
+it("preserves normal preparation when WebCrypto is unavailable", async () => {
+	vi.stubGlobal("crypto", {});
+	const { findPrebuiltStory } = await import("./prebuiltStories");
+	expect(await findPrebuiltStory(segments, new AbortController().signal)).toBeNull();
+	expect(fetch).not.toHaveBeenCalled();
+});
 it("returns matching streaming media without downloading the audio", async () => {
 	const { findPrebuiltStory } = await import("./prebuiltStories");
 	const value = await findPrebuiltStory(segments, new AbortController().signal);
