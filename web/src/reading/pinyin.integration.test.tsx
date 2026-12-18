@@ -12,7 +12,7 @@ const story = TEXT_TEMPLATES.find(
   (t) => t.translations.zh && t.translations.en,
 )!;
 const transcript = () =>
-  host.querySelector<HTMLElement>('p[lang="zh-Latn-pinyin"]');
+  host.querySelector<HTMLElement>('.pinyin-text');
 const save = (key: string, value: string | number | boolean) =>
   setPreference("lingualisten.settings", key, value);
 beforeEach(() => {
@@ -69,17 +69,15 @@ it("enables pinyin from Settings, places it below target text, and retains size 
     save("pinyinFontSize", 24);
   });
   await click("Close settings");
-  expect(transcript()?.style.fontSize).toBe("1.5rem");
-  expect(
-    transcript()?.previousElementSibling?.getAttribute("aria-label"),
-  ).toContain(story.translations.zh![0]);
-  expect(
-    transcript()?.parentElement?.nextElementSibling?.querySelector("button")?.getAttribute("aria-label"),
-  ).toContain(story.translations.en![0]);
+  expect(transcript()?.style.getPropertyValue("--pinyin-size")).toBe("1.5rem");
+  const hanzi = [...transcript()!.querySelectorAll('[data-hanzi]')].map(node => node.textContent).join('');
+  expect(hanzi).toBe(story.translations.zh![0]);
+  expect(transcript()?.closest('button')?.getAttribute('aria-label')).toContain(hanzi);
+  expect(host.querySelector('p[lang="zh-Latn-pinyin"]')).toBeNull();
   expect(transcript()?.textContent).toMatch(/[āáǎàēéěèīíǐìōóǒòūúǔù]/);
   await act(async () => root.render(null));
   await render();
-  expect(transcript()?.style.fontSize).toBe("1.5rem");
+  expect(transcript()?.style.getPropertyValue("--pinyin-size")).toBe("1.5rem");
   await click("Settings");
   await act(async () =>
     host

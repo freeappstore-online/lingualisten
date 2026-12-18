@@ -25,12 +25,12 @@ it('shows the reported Red-Cap passage as matching pairs with pinyin attached to
     expect(plan.parts).toHaveLength(1);
     const passage=host.querySelectorAll('[aria-label="Text passages"] > li')[1];
     const buttons=[...passage.querySelectorAll('button')];
-    expect(buttons.map(b=>b.textContent)).toEqual(plan.parts.flatMap(p=>[p.known,p.learn]));
+    expect(buttons.map(b=>b.querySelector('.pinyin-text') ? [...b.querySelectorAll('[data-hanzi]')].map(c=>c.textContent).join('') : b.textContent)).toEqual(plan.parts.flatMap(p=>[p.known,p.learn]));
     expect(buttons.every(b=>!b.getAttribute('aria-label')?.includes('part'))).toBe(true);
-    await vi.waitFor(()=>expect(passage.querySelectorAll('p[lang="zh-Latn-pinyin"]').length).toBe(plan.parts.length));
-    const transcripts=[...passage.querySelectorAll<HTMLElement>('p[lang="zh-Latn-pinyin"]')];
-    expect(transcripts.every(p=>p.style.fontSize==='1.5rem')).toBe(true);
-    expect(transcripts.map(p=>p.previousElementSibling?.textContent)).toEqual(plan.parts.map(p=>p.learn));
+    await vi.waitFor(()=>expect(passage.querySelectorAll('.pinyin-text').length).toBe(plan.parts.length));
+    const transcripts=[...passage.querySelectorAll<HTMLElement>('.pinyin-text')];
+    expect(transcripts.every(p=>p.style.getPropertyValue('--pinyin-size')==='1.5rem')).toBe(true);
+    expect(transcripts.map(p=>[...p.querySelectorAll('[data-hanzi]')].map(c=>c.textContent).join(''))).toEqual(plan.parts.map(p=>p.learn));
     expect(passage.textContent).not.toContain('穿不到其他衣服');
   } finally {await act(async()=>root.unmount());host.remove();}
 });

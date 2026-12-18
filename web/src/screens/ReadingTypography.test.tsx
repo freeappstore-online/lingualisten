@@ -16,7 +16,7 @@ it('keeps each language text and transcription size independent across a fresh m
   const check=()=>{
    expect(host.querySelector<HTMLSpanElement>('[aria-label="Text passages"] span[lang="zh"]')?.closest('button')?.style.fontSize).toBe('1.75rem');
    expect(host.querySelector<HTMLSpanElement>('[aria-label="Text passages"] span[lang="en"]')?.closest('button')?.style.fontSize).toBe('1.25rem');
-   expect(host.querySelector<HTMLParagraphElement>('p[lang="zh-Latn-pinyin"]')?.style.fontSize).toBe('1.5rem');
+   expect(host.querySelector<HTMLElement>('.pinyin-text')?.style.getPropertyValue('--pinyin-size')).toBe('1.5rem');
   };check();
   await act(async()=>root.unmount());root=createRoot(host);await mount();check();
  }finally{await act(async()=>root.unmount());host.remove();localStorage.clear();vi.unstubAllGlobals();}

@@ -1,4 +1,5 @@
 import { SpokenText } from '../components/SpokenText';
+import { PinyinText } from '../components/PinyinText';
 import { storySegments } from '../narration/storyAudio';
 import { usePreparedStoryAudio } from '../hooks/usePreparedStoryAudio';
 import { storyIllustration } from "../data/storyIllustrations";
@@ -380,8 +381,8 @@ export function PlayerScreen({
                 <div className="min-w-0 flex-1 flex flex-col gap-[4px] sm:gap-2">
                   {passagePlans[i].blocked && <>
                     <p className="rounded-xl border border-line p-3 text-sm text-muted" role="note">{alignmentUnavailableMessage}</p>
-                    <p className="px-[6px] sm:px-3 text-ink" style={{fontSize: `${learnTypography.text / 16}rem`}} lang={learnLang}>{sentence.learn}</p>
-                    {learnTranscripts[sentence.learn.normalize("NFC").trim()] && <p lang={learnLang === "zh" ? "zh-Latn-pinyin" : `${learnLang}-fonipa`} className="px-[6px] sm:px-3 text-muted leading-relaxed break-words" style={{fontSize: `${learnTypography.transcription / 16}rem`}}>{learnTranscripts[sentence.learn.normalize("NFC").trim()]}</p>}
+                    <p className="px-[6px] sm:px-3 text-ink" style={{fontSize: `${learnTypography.text / 16}rem`}} lang={learnLang}>{learnLang === "zh" && learnTranscripts[sentence.learn.normalize("NFC").trim()] ? <PinyinText text={sentence.learn} transcript={learnTranscripts[sentence.learn.normalize("NFC").trim()]} size={learnTypography.transcription} word={null} /> : sentence.learn}</p>
+                    {learnLang !== "zh" && learnTranscripts[sentence.learn.normalize("NFC").trim()] && <p lang={`${learnLang}-fonipa`} className="px-[6px] sm:px-3 text-muted leading-relaxed break-words" style={{fontSize: `${learnTypography.transcription / 16}rem`}}>{learnTranscripts[sentence.learn.normalize("NFC").trim()]}</p>}
                     <p className="px-[6px] sm:px-3 text-muted" style={{fontSize: `${knownTypography.text / 16}rem`}} lang={knownLang}>{sentence.known}</p>
                   </>}
                   {passagePlans[i].parts.map((part, chunkIndex) => <div key={chunkIndex} className="flex min-w-0 flex-col gap-[4px] sm:gap-2 sm:rounded-xl sm:border sm:border-line sm:p-2">
@@ -402,9 +403,9 @@ export function PlayerScreen({
                           aria-label={`Replay passage ${i + 1}${passagePlans[i].parts.length > 1 ? `, part ${chunkIndex + 1} of ${passagePlans[i].parts.length}` : ""} in ${label}. ${chunk}`}
                           className={`w-full min-h-[44px] break-words rounded-lg border border-line px-[6px] py-[6px] sm:min-h-11 sm:rounded-xl sm:px-3 sm:py-2 text-left text-sm transition-colors ${active ? "bg-accent text-white font-semibold" : half === "learn" ? "bg-paper text-ink hover:bg-accent-soft" : "bg-paper text-muted hover:bg-accent-soft"}`}
                         >
-                          <SpokenText text={chunk} language={language} word={active ? session.activeWord : null} />
+                          {language === "zh" && transcript ? <PinyinText text={chunk} transcript={transcript} size={typography.transcription} word={active ? session.activeWord : null} /> : <SpokenText text={chunk} language={language} word={active ? session.activeWord : null} />}
                         </button>
-                        {transcript && <p aria-label={`${label} transcription`} lang={language === "zh" ? "zh-Latn-pinyin" : `${language}-fonipa`} className="px-[6px] sm:px-3 text-muted leading-relaxed break-words" style={{fontSize: `${typography.transcription / 16}rem`}}>{transcript}</p>}
+                        {transcript && language !== "zh" && <p aria-label={`${label} transcription`} lang={`${language}-fonipa`} className="px-[6px] sm:px-3 text-muted leading-relaxed break-words" style={{fontSize: `${typography.transcription / 16}rem`}}>{transcript}</p>}
                       </div>;
                     })}
                   </div>)}

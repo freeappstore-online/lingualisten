@@ -176,6 +176,29 @@ input, select, textarea {
 }
 
 @layer components {
+  /* One indivisible character/annotation pair per line-wrap opportunity.
+     Use explicit rows: iPhone ruby-position support varies between engines. */
+  .pinyin-character {
+    display: inline-grid;
+    grid-template-rows: auto auto;
+    justify-items: center;
+    vertical-align: top;
+    white-space: pre;
+    line-height: 1.45;
+  }
+
+  .pinyin-annotated {
+    padding-inline: 0.08em;
+  }
+
+  .pinyin-syllable {
+    font-size: var(--pinyin-size);
+    font-weight: normal;
+    line-height: 1.4;
+    padding-inline: 0.08em;
+    opacity: 0.8;
+  }
+
   .authors-toolbar {
     padding: 1rem;
   }
