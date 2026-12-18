@@ -45,3 +45,22 @@ it('registers the actual direct rendition for narration rather than its supersed
     for (const target of work.translations) expect(clips.some(clip => clip.text === target)).toBe(true);
   }
 });
+
+it('maps paragraph-first editions without cutting dialogue or forcing equal sentence counts', () => {
+  const dog = DIRECT_MANDARIN.works['aesop-the-dog-and-the-shadow-e24a05de'];
+  const wolf = DIRECT_MANDARIN.works['aesop-the-wolf-and-the-lamb-e7abcebc'];
+  const crow = DIRECT_MANDARIN.works['aesop-the-crow-and-the-pitcher-705cabc5'];
+  for (const work of [dog, wolf, crow]) {
+    expect(work.provenance.reviewStatus).toContain('Separately model-reviewed');
+    for (const entry of Object.values(work.passages)) {
+      expect(entry.provenance.alignmentGranularity).toBe('sentence-groups-v1');
+      expect(entry.parts).toEqual([{ source: entry.sourceText, target: entry.targetText }]);
+    }
+  }
+  expect(dog.sourcePassages[0].match(/\.(?=\s|$)/gu)).toHaveLength(1);
+  expect(dog.translations[0].match(/。/gu)).toHaveLength(2);
+  expect(wolf.sourcePassages).toHaveLength(9);
+  expect(wolf.sourcePassages[7]).toContain('“Well! I won’t remain supperless');
+  expect(wolf.translations[7]).toContain('“好吧！就算');
+  expect(crow.translations[3]).toContain('尽可能多地搬来石子');
+});

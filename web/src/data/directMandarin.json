@@ -568,6 +568,400 @@
         "reviewStatus": "Semantically reviewed by a separate GPT-6 model agent; not independently human-reviewed.",
         "reviewDocument": "docs/TOWN-MOUSE-MANDARIN-REVIEW.md"
       }
+    },
+    "aesop-the-crow-and-the-pitcher-705cabc5": {
+      "sourceSha256": "ea7bb7a56b3275f15499cc67791c12913786e7a65d47f0197e77ad82f87d79c3",
+      "sourcePassages": [
+        "A CROW perishing with thirst saw a pitcher, and hoping to find water, flew to it with delight.",
+        "When he reached it, he discovered to his grief that it contained so little water that he could not possibly get at it.",
+        "He tried everything he could think of to reach the water, but all his efforts were in vain.",
+        "At last he collected as many stones as he could carry and dropped them one by one with his beak into the pitcher, until he brought the water within his reach and thus saved his life.",
+        "Necessity is the mother of invention."
+      ],
+      "targetSha256": "3243cf37cc9c6c8659322e25291bc507c6861c2d2755f7ad3aa9abcd7976468f",
+      "translations": [
+        "一只乌鸦渴得快死了，看见一个水罐，满心希望里面有水，便高兴地飞了过去。",
+        "到了跟前，他才难过地发现，罐里的水少得可怜，他根本够不着。",
+        "他想尽一切办法去够水，却都白费力气。",
+        "最后，他尽可能多地搬来石子，用嘴一颗一颗地把它们投入罐中，直到水面升到他能够喝到的位置，就这样救了自己的命。",
+        "需要是发明之母。"
+      ],
+      "passages": {
+        "0": {
+          "sourceText": "A CROW perishing with thirst saw a pitcher, and hoping to find water, flew to it with delight.",
+          "targetText": "一只乌鸦渴得快死了，看见一个水罐，满心希望里面有水，便高兴地飞了过去。",
+          "parts": [
+            {
+              "source": "A CROW perishing with thirst saw a pitcher, and hoping to find water, flew to it with delight.",
+              "target": "一只乌鸦渴得快死了，看见一个水罐，满心希望里面有水，便高兴地飞了过去。"
+            }
+          ],
+          "provenance": {
+            "origin": "assistant-direct",
+            "review": "model-reviewed; not independently human-reviewed",
+            "alignmentGranularity": "sentence-groups-v1",
+            "sourceSha256": "6fecc1c49a0bf52311c7bd68a9d0852e68734547351ae465702388a66b5c0061",
+            "targetSha256": "99cc550fc9d028f0ffebec962133145c7ba415b7e2d7c8bd9d3784ae521a935f",
+            "translationMethod": "whole-paragraph with full-story context; posthoc semantic sentence mapping"
+          }
+        },
+        "1": {
+          "sourceText": "When he reached it, he discovered to his grief that it contained so little water that he could not possibly get at it.",
+          "targetText": "到了跟前，他才难过地发现，罐里的水少得可怜，他根本够不着。",
+          "parts": [
+            {
+              "source": "When he reached it, he discovered to his grief that it contained so little water that he could not possibly get at it.",
+              "target": "到了跟前，他才难过地发现，罐里的水少得可怜，他根本够不着。"
+            }
+          ],
+          "provenance": {
+            "origin": "assistant-direct",
+            "review": "model-reviewed; not independently human-reviewed",
+            "alignmentGranularity": "sentence-groups-v1",
+            "sourceSha256": "40492d80e139db4a3d7db9f5acf0359ca0327eaa8e6aaa7b8841cae1a2a7eeaa",
+            "targetSha256": "519582663c95e950b4979f6a41c7957e11557cec81486cf8f705a1a56bab9384",
+            "translationMethod": "whole-paragraph with full-story context; posthoc semantic sentence mapping"
+          }
+        },
+        "2": {
+          "sourceText": "He tried everything he could think of to reach the water, but all his efforts were in vain.",
+          "targetText": "他想尽一切办法去够水，却都白费力气。",
+          "parts": [
+            {
+              "source": "He tried everything he could think of to reach the water, but all his efforts were in vain.",
+              "target": "他想尽一切办法去够水，却都白费力气。"
+            }
+          ],
+          "provenance": {
+            "origin": "assistant-direct",
+            "review": "model-reviewed; not independently human-reviewed",
+            "alignmentGranularity": "sentence-groups-v1",
+            "sourceSha256": "a52195cb2dd5a2786e207f784f33fabe413881222ae028d12ebb4a975e9beacb",
+            "targetSha256": "25e8134f87e54ec597b6f2bf5ead7f2518708afcc19cd682538097ca58698d0b",
+            "translationMethod": "whole-paragraph with full-story context; posthoc semantic sentence mapping"
+          }
+        },
+        "3": {
+          "sourceText": "At last he collected as many stones as he could carry and dropped them one by one with his beak into the pitcher, until he brought the water within his reach and thus saved his life.",
+          "targetText": "最后，他尽可能多地搬来石子，用嘴一颗一颗地把它们投入罐中，直到水面升到他能够喝到的位置，就这样救了自己的命。",
+          "parts": [
+            {
+              "source": "At last he collected as many stones as he could carry and dropped them one by one with his beak into the pitcher, until he brought the water within his reach and thus saved his life.",
+              "target": "最后，他尽可能多地搬来石子，用嘴一颗一颗地把它们投入罐中，直到水面升到他能够喝到的位置，就这样救了自己的命。"
+            }
+          ],
+          "provenance": {
+            "origin": "assistant-direct",
+            "review": "model-reviewed; not independently human-reviewed",
+            "alignmentGranularity": "sentence-groups-v1",
+            "sourceSha256": "f315d8328dc589393aaa17dbf14a1c2c8ded1e004394cab8fbd2e1c657b2645f",
+            "targetSha256": "37d8f269d6abf65fc7e43c941ae489134c1614446f07eee63f89da7c6949722c",
+            "translationMethod": "whole-paragraph with full-story context; posthoc semantic sentence mapping"
+          }
+        },
+        "4": {
+          "sourceText": "Necessity is the mother of invention.",
+          "targetText": "需要是发明之母。",
+          "parts": [
+            {
+              "source": "Necessity is the mother of invention.",
+              "target": "需要是发明之母。"
+            }
+          ],
+          "provenance": {
+            "origin": "assistant-direct",
+            "review": "model-reviewed; not independently human-reviewed",
+            "alignmentGranularity": "sentence-groups-v1",
+            "sourceSha256": "bdad9121e6b7555036d481e570f8470a43a755719e4c848b822c23a8e5e2096b",
+            "targetSha256": "c7eb8671406c06838944d882a984db066b090259cb9c1e7b8b0140b10f151aaa",
+            "translationMethod": "whole-paragraph with full-story context; posthoc semantic sentence mapping"
+          }
+        }
+      },
+      "provenance": {
+        "translator": "GPT-6 / OpenAI assistant",
+        "license": "CC0-1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "reviewStatus": "Separately model-reviewed by root GPT-6 agent; not independently human-reviewed.",
+        "humanReviewed": false,
+        "reviewDocument": "docs/PARAGRAPH-MANDARIN-REVIEW.md"
+      }
+    },
+    "aesop-the-dog-and-the-shadow-e24a05de": {
+      "sourceSha256": "465f58e17754050b7cf369ee2ca7882f822f4298c42959b330d64097eaf43409",
+      "sourcePassages": [
+        "A DOG, crossing a bridge over a stream with a piece of flesh in his mouth, saw his own shadow in the water and took it for that of another Dog, with a piece of meat double his own in size.",
+        "He immediately let go of his own, and fiercely attacked the other Dog to get his larger piece from him.",
+        "He thus lost both: that which he grasped at in the water, because it was a shadow; and his own, because the stream swept it away."
+      ],
+      "targetSha256": "cad6b90de5c7cc079372b3b7fb010595ec0eddda80f8f724026e92059cfb3539",
+      "translations": [
+        "一只狗嘴里叼着一块肉，正从溪流上的一座桥走过。他看见水中自己的倒影，却以为那是另一只狗，嘴里的肉有自己这块的两倍大。",
+        "他立刻松开了自己嘴里的肉，凶猛地扑向那只狗，想把那块更大的肉抢过来。",
+        "结果，两块肉他都失去了：他想从水里抢来的那块，本来只是个倒影；而他自己的那块，则被溪水冲走了。"
+      ],
+      "passages": {
+        "0": {
+          "sourceText": "A DOG, crossing a bridge over a stream with a piece of flesh in his mouth, saw his own shadow in the water and took it for that of another Dog, with a piece of meat double his own in size.",
+          "targetText": "一只狗嘴里叼着一块肉，正从溪流上的一座桥走过。他看见水中自己的倒影，却以为那是另一只狗，嘴里的肉有自己这块的两倍大。",
+          "parts": [
+            {
+              "source": "A DOG, crossing a bridge over a stream with a piece of flesh in his mouth, saw his own shadow in the water and took it for that of another Dog, with a piece of meat double his own in size.",
+              "target": "一只狗嘴里叼着一块肉，正从溪流上的一座桥走过。他看见水中自己的倒影，却以为那是另一只狗，嘴里的肉有自己这块的两倍大。"
+            }
+          ],
+          "provenance": {
+            "origin": "assistant-direct",
+            "review": "model-reviewed; not independently human-reviewed",
+            "alignmentGranularity": "sentence-groups-v1",
+            "sourceSha256": "acb141ccb37826db9e06b36d0c4de68f7e1b4a9680a8c48a9fc6004f9afa3572",
+            "targetSha256": "7e949988feee1086d1b53cd01f9d30f71780e37747c456493e9f010362f9292a",
+            "translationMethod": "whole-paragraph with full-story context; posthoc semantic sentence mapping"
+          }
+        },
+        "1": {
+          "sourceText": "He immediately let go of his own, and fiercely attacked the other Dog to get his larger piece from him.",
+          "targetText": "他立刻松开了自己嘴里的肉，凶猛地扑向那只狗，想把那块更大的肉抢过来。",
+          "parts": [
+            {
+              "source": "He immediately let go of his own, and fiercely attacked the other Dog to get his larger piece from him.",
+              "target": "他立刻松开了自己嘴里的肉，凶猛地扑向那只狗，想把那块更大的肉抢过来。"
+            }
+          ],
+          "provenance": {
+            "origin": "assistant-direct",
+            "review": "model-reviewed; not independently human-reviewed",
+            "alignmentGranularity": "sentence-groups-v1",
+            "sourceSha256": "b0560e9c98382d1b9d611a61fb225736f6a9bdce312c2fef0ddfb298fe788c5e",
+            "targetSha256": "bdbad1e57c52a1ff6ee82649ac7ea8bf505e94d3673874492802f8cefa0c7c38",
+            "translationMethod": "whole-paragraph with full-story context; posthoc semantic sentence mapping"
+          }
+        },
+        "2": {
+          "sourceText": "He thus lost both: that which he grasped at in the water, because it was a shadow; and his own, because the stream swept it away.",
+          "targetText": "结果，两块肉他都失去了：他想从水里抢来的那块，本来只是个倒影；而他自己的那块，则被溪水冲走了。",
+          "parts": [
+            {
+              "source": "He thus lost both: that which he grasped at in the water, because it was a shadow; and his own, because the stream swept it away.",
+              "target": "结果，两块肉他都失去了：他想从水里抢来的那块，本来只是个倒影；而他自己的那块，则被溪水冲走了。"
+            }
+          ],
+          "provenance": {
+            "origin": "assistant-direct",
+            "review": "model-reviewed; not independently human-reviewed",
+            "alignmentGranularity": "sentence-groups-v1",
+            "sourceSha256": "a0347bacf603f7753a714dfc8da528f767df98004dbfe8678eed8f819b3360df",
+            "targetSha256": "9a43fd57814d6d07030f0dcad1340faa070b3e096bc2d8a32adf1465c8e3867a",
+            "translationMethod": "whole-paragraph with full-story context; posthoc semantic sentence mapping"
+          }
+        }
+      },
+      "provenance": {
+        "translator": "GPT-6 / OpenAI assistant",
+        "license": "CC0-1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "reviewStatus": "Separately model-reviewed by root GPT-6 agent; not independently human-reviewed.",
+        "humanReviewed": false,
+        "reviewDocument": "docs/PARAGRAPH-MANDARIN-REVIEW.md"
+      }
+    },
+    "aesop-the-wolf-and-the-lamb-e7abcebc": {
+      "sourceSha256": "752d947dae17c85aab13c6ccca83bda4d7a231ea0637854ec836c5cef11d7c87",
+      "sourcePassages": [
+        "WOLF, meeting with a Lamb astray from the fold, resolved not to lay violent hands on him, but to find some plea to justify to the Lamb the Wolf’s right to eat him.",
+        "He thus addressed him: “Sirrah, last year you grossly insulted me.”",
+        "“Indeed,” bleated the Lamb in a mournful tone of voice, “I was not then born.”",
+        "Then said the Wolf, “You feed in my pasture.”",
+        "“No, good sir,” replied the Lamb, “I have not yet tasted grass.”",
+        "Again said the Wolf, “You drink of my well.”",
+        "“No,” exclaimed the Lamb, “I never yet drank water, for as yet my mother’s milk is both food and drink to me.”",
+        "Upon which the Wolf seized him and ate him up, saying, “Well! I won’t remain supperless, even though you refute every one of my imputations.”",
+        "The tyrant will always find a pretext for his tyranny."
+      ],
+      "targetSha256": "a3f4ed042557b6089d4fff2b3e3aa8dc646bcf20d82047fb5b14b2d829c46d2b",
+      "translations": [
+        "一只狼遇见一只从羊圈走失的小羊，决定不直接动手行凶，而要找个借口，好向小羊证明自己有权吃掉他。",
+        "他这样对小羊说道：“小子，你去年狠狠地侮辱了我。”",
+        "小羊用悲伤的声音咩咩叫着说：“可是，那时我还没出生呢。”",
+        "狼又说：“你在我的牧场上吃草。”",
+        "小羊回答：“没有啊，先生，我还从来没尝过草呢。”",
+        "狼接着说：“你喝了我井里的水。”",
+        "小羊大声说道：“没有，我从来没喝过水，到现在我吃的喝的都还是妈妈的奶。”",
+        "狼于是抓住小羊，把他吃掉了，还说道：“好吧！就算你把我的每一项指控都驳倒了，我也不会饿着肚子不吃晚饭。”",
+        "暴君总能为自己的暴行找到借口。"
+      ],
+      "passages": {
+        "0": {
+          "sourceText": "WOLF, meeting with a Lamb astray from the fold, resolved not to lay violent hands on him, but to find some plea to justify to the Lamb the Wolf’s right to eat him.",
+          "targetText": "一只狼遇见一只从羊圈走失的小羊，决定不直接动手行凶，而要找个借口，好向小羊证明自己有权吃掉他。",
+          "parts": [
+            {
+              "source": "WOLF, meeting with a Lamb astray from the fold, resolved not to lay violent hands on him, but to find some plea to justify to the Lamb the Wolf’s right to eat him.",
+              "target": "一只狼遇见一只从羊圈走失的小羊，决定不直接动手行凶，而要找个借口，好向小羊证明自己有权吃掉他。"
+            }
+          ],
+          "provenance": {
+            "origin": "assistant-direct",
+            "review": "model-reviewed; not independently human-reviewed",
+            "alignmentGranularity": "sentence-groups-v1",
+            "sourceSha256": "011a62f964ec7e4d1e4cc8df9010d270a45416f0d5b51584ebbe0029761d0406",
+            "targetSha256": "693e942db7d7f1c2e61515a5ac0598840448aede83567892eb2fbbfa1ba6e4fb",
+            "translationMethod": "whole-paragraph with full-story context; posthoc semantic sentence mapping"
+          }
+        },
+        "1": {
+          "sourceText": "He thus addressed him: “Sirrah, last year you grossly insulted me.”",
+          "targetText": "他这样对小羊说道：“小子，你去年狠狠地侮辱了我。”",
+          "parts": [
+            {
+              "source": "He thus addressed him: “Sirrah, last year you grossly insulted me.”",
+              "target": "他这样对小羊说道：“小子，你去年狠狠地侮辱了我。”"
+            }
+          ],
+          "provenance": {
+            "origin": "assistant-direct",
+            "review": "model-reviewed; not independently human-reviewed",
+            "alignmentGranularity": "sentence-groups-v1",
+            "sourceSha256": "d6c51a666d56d4489d1a09b5e452b7ca94f3abaaa427142b33669851eaecc541",
+            "targetSha256": "dffd006e3fbaa9b850b6395fe3518c618f44ead3554d2ab70b9cd80dc117a8da",
+            "translationMethod": "whole-paragraph with full-story context; posthoc semantic sentence mapping"
+          }
+        },
+        "2": {
+          "sourceText": "“Indeed,” bleated the Lamb in a mournful tone of voice, “I was not then born.”",
+          "targetText": "小羊用悲伤的声音咩咩叫着说：“可是，那时我还没出生呢。”",
+          "parts": [
+            {
+              "source": "“Indeed,” bleated the Lamb in a mournful tone of voice, “I was not then born.”",
+              "target": "小羊用悲伤的声音咩咩叫着说：“可是，那时我还没出生呢。”"
+            }
+          ],
+          "provenance": {
+            "origin": "assistant-direct",
+            "review": "model-reviewed; not independently human-reviewed",
+            "alignmentGranularity": "sentence-groups-v1",
+            "sourceSha256": "b5cadb8758f0865afe0f08219ed5d9d5f75311f2144d8f1b41d256c0b39b20a2",
+            "targetSha256": "4f41f59499682ce8d5351a41570d9db93b1ec164eee68393b3ee081d75139689",
+            "translationMethod": "whole-paragraph with full-story context; posthoc semantic sentence mapping"
+          }
+        },
+        "3": {
+          "sourceText": "Then said the Wolf, “You feed in my pasture.”",
+          "targetText": "狼又说：“你在我的牧场上吃草。”",
+          "parts": [
+            {
+              "source": "Then said the Wolf, “You feed in my pasture.”",
+              "target": "狼又说：“你在我的牧场上吃草。”"
+            }
+          ],
+          "provenance": {
+            "origin": "assistant-direct",
+            "review": "model-reviewed; not independently human-reviewed",
+            "alignmentGranularity": "sentence-groups-v1",
+            "sourceSha256": "3e2fb50190d49446bb8f7415cc3cf99aad2574b0f5e828589ac243f8abc5b140",
+            "targetSha256": "4124f18f3d3a8966ccc5a13ffa219631980e2f8d2b88123879c336318a0996c4",
+            "translationMethod": "whole-paragraph with full-story context; posthoc semantic sentence mapping"
+          }
+        },
+        "4": {
+          "sourceText": "“No, good sir,” replied the Lamb, “I have not yet tasted grass.”",
+          "targetText": "小羊回答：“没有啊，先生，我还从来没尝过草呢。”",
+          "parts": [
+            {
+              "source": "“No, good sir,” replied the Lamb, “I have not yet tasted grass.”",
+              "target": "小羊回答：“没有啊，先生，我还从来没尝过草呢。”"
+            }
+          ],
+          "provenance": {
+            "origin": "assistant-direct",
+            "review": "model-reviewed; not independently human-reviewed",
+            "alignmentGranularity": "sentence-groups-v1",
+            "sourceSha256": "4a73162c59e07e09ffa23b0da16a948ba2b6076d9da94c0ccbd94e907d391c9a",
+            "targetSha256": "f87ae909cea47feb73786ba40b208983c898fa473b89cdf0521bd887ab37cc36",
+            "translationMethod": "whole-paragraph with full-story context; posthoc semantic sentence mapping"
+          }
+        },
+        "5": {
+          "sourceText": "Again said the Wolf, “You drink of my well.”",
+          "targetText": "狼接着说：“你喝了我井里的水。”",
+          "parts": [
+            {
+              "source": "Again said the Wolf, “You drink of my well.”",
+              "target": "狼接着说：“你喝了我井里的水。”"
+            }
+          ],
+          "provenance": {
+            "origin": "assistant-direct",
+            "review": "model-reviewed; not independently human-reviewed",
+            "alignmentGranularity": "sentence-groups-v1",
+            "sourceSha256": "a3fe61f0fd7cfcf1d1faca95f0d36dca30ba7245ce8c672deee3ddbf0da01051",
+            "targetSha256": "fe9ce80a4d20a5af2a5fcefc5a61880c3f8df424d21f0e5727f9b00835e695e1",
+            "translationMethod": "whole-paragraph with full-story context; posthoc semantic sentence mapping"
+          }
+        },
+        "6": {
+          "sourceText": "“No,” exclaimed the Lamb, “I never yet drank water, for as yet my mother’s milk is both food and drink to me.”",
+          "targetText": "小羊大声说道：“没有，我从来没喝过水，到现在我吃的喝的都还是妈妈的奶。”",
+          "parts": [
+            {
+              "source": "“No,” exclaimed the Lamb, “I never yet drank water, for as yet my mother’s milk is both food and drink to me.”",
+              "target": "小羊大声说道：“没有，我从来没喝过水，到现在我吃的喝的都还是妈妈的奶。”"
+            }
+          ],
+          "provenance": {
+            "origin": "assistant-direct",
+            "review": "model-reviewed; not independently human-reviewed",
+            "alignmentGranularity": "sentence-groups-v1",
+            "sourceSha256": "e6b8585f51c4713c1ea89933313b53c3c1ef4a9275029d8eb6fe799a2bbc9759",
+            "targetSha256": "0b4dcc6820d517a532040a2dac157d8b7d819cc650c64bf8a9a703484e5162f9",
+            "translationMethod": "whole-paragraph with full-story context; posthoc semantic sentence mapping"
+          }
+        },
+        "7": {
+          "sourceText": "Upon which the Wolf seized him and ate him up, saying, “Well! I won’t remain supperless, even though you refute every one of my imputations.”",
+          "targetText": "狼于是抓住小羊，把他吃掉了，还说道：“好吧！就算你把我的每一项指控都驳倒了，我也不会饿着肚子不吃晚饭。”",
+          "parts": [
+            {
+              "source": "Upon which the Wolf seized him and ate him up, saying, “Well! I won’t remain supperless, even though you refute every one of my imputations.”",
+              "target": "狼于是抓住小羊，把他吃掉了，还说道：“好吧！就算你把我的每一项指控都驳倒了，我也不会饿着肚子不吃晚饭。”"
+            }
+          ],
+          "provenance": {
+            "origin": "assistant-direct",
+            "review": "model-reviewed; not independently human-reviewed",
+            "alignmentGranularity": "sentence-groups-v1",
+            "sourceSha256": "d67b20cf79fae6efabd01530e166994e268fc8424115ffd78c0da1f68dd13270",
+            "targetSha256": "4ec0dfc9726e538e9b66303f75279f43409a36046c3f8cd41c98e6e22ae6b1cf",
+            "translationMethod": "whole-paragraph with full-story context; posthoc semantic sentence mapping"
+          }
+        },
+        "8": {
+          "sourceText": "The tyrant will always find a pretext for his tyranny.",
+          "targetText": "暴君总能为自己的暴行找到借口。",
+          "parts": [
+            {
+              "source": "The tyrant will always find a pretext for his tyranny.",
+              "target": "暴君总能为自己的暴行找到借口。"
+            }
+          ],
+          "provenance": {
+            "origin": "assistant-direct",
+            "review": "model-reviewed; not independently human-reviewed",
+            "alignmentGranularity": "sentence-groups-v1",
+            "sourceSha256": "4bf5daa7b1baa36d0f66f2a9ce049b9f74e152a3e322731bc8166e2cc21bd7a7",
+            "targetSha256": "68fa487bf51eb3830e74f1f00cadc6b78c574c90f77392133abae999a0ec9361",
+            "translationMethod": "whole-paragraph with full-story context; posthoc semantic sentence mapping"
+          }
+        }
+      },
+      "provenance": {
+        "translator": "GPT-6 / OpenAI assistant",
+        "license": "CC0-1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "reviewStatus": "Separately model-reviewed by root GPT-6 agent; not independently human-reviewed.",
+        "humanReviewed": false,
+        "reviewDocument": "docs/PARAGRAPH-MANDARIN-REVIEW.md"
+      }
     }
   }
 }
