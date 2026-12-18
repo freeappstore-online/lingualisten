@@ -1,0 +1,110 @@
+{
+  "version": 1,
+  "works": [
+    {
+      "id": "aesop-the-crow-and-the-pitcher-705cabc5",
+      "sourceSnapshot": "scripts/sources/aesop-pg21.txt",
+      "originalSourcePassages": [
+        "A CROW perishing with thirst saw a pitcher, and hoping to find water, flew to it with delight.",
+        "When he reached it, he discovered to his grief that it contained so little water that he could not possibly get at it.",
+        "He tried everything he could think of to reach the water, but all his efforts were in vain.",
+        "At last he collected as many stones as he could carry and dropped them one by one with his beak into the pitcher, until he brought the water within his reach and thus saved his life.",
+        "Necessity is the mother of invention."
+      ],
+      "sourceParagraphs": [
+        "A CROW perishing with thirst saw a pitcher, and hoping to find water, flew to it with delight. When he reached it, he discovered to his grief that it contained so little water that he could not possibly get at it. He tried everything he could think of to reach the water, but all his efforts were in vain. At last he collected as many stones as he could carry and dropped them one by one with his beak into the pitcher, until he brought the water within his reach and thus saved his life.",
+        "Necessity is the mother of invention."
+      ],
+      "paragraphTranslations": [
+        "一只乌鸦渴得快死了，看见一个水罐，满心希望里面有水，便高兴地飞了过去。到了跟前，他才难过地发现，罐里的水少得可怜，他根本够不着。他想尽一切办法去够水，却都白费力气。最后，他尽自己所能搬来许多石子，用嘴一颗一颗地把它们投入罐中，直到水面升到他能够喝到的位置，就这样救了自己的命。",
+        "需要是发明之母。"
+      ],
+      "sourcePassages": [
+        "A CROW perishing with thirst saw a pitcher, and hoping to find water, flew to it with delight.",
+        "When he reached it, he discovered to his grief that it contained so little water that he could not possibly get at it.",
+        "He tried everything he could think of to reach the water, but all his efforts were in vain.",
+        "At last he collected as many stones as he could carry and dropped them one by one with his beak into the pitcher, until he brought the water within his reach and thus saved his life.",
+        "Necessity is the mother of invention."
+      ],
+      "translations": [
+        "一只乌鸦渴得快死了，看见一个水罐，满心希望里面有水，便高兴地飞了过去。",
+        "到了跟前，他才难过地发现，罐里的水少得可怜，他根本够不着。",
+        "他想尽一切办法去够水，却都白费力气。",
+        "最后，他尽自己所能搬来许多石子，用嘴一颗一颗地把它们投入罐中，直到水面升到他能够喝到的位置，就这样救了自己的命。",
+        "需要是发明之母。"
+      ],
+      "method": "Full-story context read; whole paragraphs translated first; complete semantic sentence groups mapped afterwards. Frozen blind before access to local model outputs. Self-audit only; independent model review pending."
+    },
+    {
+      "id": "aesop-the-dog-and-the-shadow-e24a05de",
+      "sourceSnapshot": "scripts/sources/aesop-pg21.txt",
+      "originalSourcePassages": [
+        "A DOG, crossing a bridge over a stream with a piece of flesh in his mouth, saw his own shadow in the water and took it for that of another Dog, with a piece of meat double his own in size.",
+        "He immediately let go of his own, and fiercely attacked the other Dog to get his larger piece from him.",
+        "He thus lost both: that which he grasped at in the water, because it was a shadow; and his own, because the stream swept it away."
+      ],
+      "sourceParagraphs": [
+        "A DOG, crossing a bridge over a stream with a piece of flesh in his mouth, saw his own shadow in the water and took it for that of another Dog, with a piece of meat double his own in size. He immediately let go of his own, and fiercely attacked the other Dog to get his larger piece from him. He thus lost both: that which he grasped at in the water, because it was a shadow; and his own, because the stream swept it away."
+      ],
+      "paragraphTranslations": [
+        "一只狗嘴里叼着一块肉，正从溪流上的一座桥走过。他看见水中自己的倒影，却以为那是另一只狗，嘴里的肉有自己这块的两倍大。他立刻松开了自己嘴里的肉，凶猛地扑向那只狗，想把那块更大的肉抢过来。结果，两块肉他都失去了：他想从水里抢来的那块，本来只是个倒影；而他自己的那块，则被溪水冲走了。"
+      ],
+      "sourcePassages": [
+        "A DOG, crossing a bridge over a stream with a piece of flesh in his mouth, saw his own shadow in the water and took it for that of another Dog, with a piece of meat double his own in size.",
+        "He immediately let go of his own, and fiercely attacked the other Dog to get his larger piece from him.",
+        "He thus lost both: that which he grasped at in the water, because it was a shadow; and his own, because the stream swept it away."
+      ],
+      "translations": [
+        "一只狗嘴里叼着一块肉，正从溪流上的一座桥走过。他看见水中自己的倒影，却以为那是另一只狗，嘴里的肉有自己这块的两倍大。",
+        "他立刻松开了自己嘴里的肉，凶猛地扑向那只狗，想把那块更大的肉抢过来。",
+        "结果，两块肉他都失去了：他想从水里抢来的那块，本来只是个倒影；而他自己的那块，则被溪水冲走了。"
+      ],
+      "method": "Full-story context read; whole paragraphs translated first; complete semantic sentence groups mapped afterwards. Frozen blind before access to local model outputs. Self-audit only; independent model review pending."
+    },
+    {
+      "id": "aesop-the-wolf-and-the-lamb-e7abcebc",
+      "sourceSnapshot": "scripts/sources/aesop-pg21.txt",
+      "originalSourcePassages": [
+        "WOLF, meeting with a Lamb astray from the fold, resolved not to lay violent hands on him, but to find some plea to justify to the Lamb the Wolf’s right to eat him.",
+        "He thus addressed him: “Sirrah, last year you grossly insulted me.”",
+        "“Indeed,” bleated the Lamb in a mournful tone of voice, “I was not then born.”",
+        "Then said the Wolf, “You feed in my pasture.”",
+        "“No, good sir,” replied the Lamb, “I have not yet tasted grass.”",
+        "Again said the Wolf, “You drink of my well.”",
+        "“No,” exclaimed the Lamb, “I never yet drank water, for as yet my mother’s milk is both food and drink to me.”",
+        "Upon which the Wolf seized him and ate him up, saying, “Well!",
+        "I won’t remain supperless, even though you refute every one of my imputations.”",
+        "The tyrant will always find a pretext for his tyranny."
+      ],
+      "sourceParagraphs": [
+        "WOLF, meeting with a Lamb astray from the fold, resolved not to lay violent hands on him, but to find some plea to justify to the Lamb the Wolf’s right to eat him. He thus addressed him: “Sirrah, last year you grossly insulted me.” “Indeed,” bleated the Lamb in a mournful tone of voice, “I was not then born.” Then said the Wolf, “You feed in my pasture.” “No, good sir,” replied the Lamb, “I have not yet tasted grass.” Again said the Wolf, “You drink of my well.” “No,” exclaimed the Lamb, “I never yet drank water, for as yet my mother’s milk is both food and drink to me.” Upon which the Wolf seized him and ate him up, saying, “Well! I won’t remain supperless, even though you refute every one of my imputations.” The tyrant will always find a pretext for his tyranny."
+      ],
+      "paragraphTranslations": [
+        "一只狼遇见一只走离羊圈的小羊，决定不直接动手行凶，而要找个借口，好向小羊证明自己有权吃掉他。他这样对小羊说道：“小子，你去年狠狠地侮辱了我。”小羊用悲伤的声音咩咩叫着说：“可是，那时我还没出生呢。”狼又说：“你在我的牧场上吃草。”小羊回答：“没有啊，先生，我还从来没尝过草呢。”狼接着说：“你喝了我井里的水。”小羊大声说道：“没有，我从来没喝过水，到现在我吃的喝的都还是妈妈的奶。”狼于是抓住小羊，把他吃掉了，还说道：“好吧！就算你把我的每一项指控都驳倒了，我也不会饿着肚子不吃晚饭。”暴君总能为自己的暴行找到借口。"
+      ],
+      "sourcePassages": [
+        "WOLF, meeting with a Lamb astray from the fold, resolved not to lay violent hands on him, but to find some plea to justify to the Lamb the Wolf’s right to eat him.",
+        "He thus addressed him: “Sirrah, last year you grossly insulted me.”",
+        "“Indeed,” bleated the Lamb in a mournful tone of voice, “I was not then born.”",
+        "Then said the Wolf, “You feed in my pasture.”",
+        "“No, good sir,” replied the Lamb, “I have not yet tasted grass.”",
+        "Again said the Wolf, “You drink of my well.”",
+        "“No,” exclaimed the Lamb, “I never yet drank water, for as yet my mother’s milk is both food and drink to me.”",
+        "Upon which the Wolf seized him and ate him up, saying, “Well! I won’t remain supperless, even though you refute every one of my imputations.”",
+        "The tyrant will always find a pretext for his tyranny."
+      ],
+      "translations": [
+        "一只狼遇见一只走离羊圈的小羊，决定不直接动手行凶，而要找个借口，好向小羊证明自己有权吃掉他。",
+        "他这样对小羊说道：“小子，你去年狠狠地侮辱了我。”",
+        "小羊用悲伤的声音咩咩叫着说：“可是，那时我还没出生呢。”",
+        "狼又说：“你在我的牧场上吃草。”",
+        "小羊回答：“没有啊，先生，我还从来没尝过草呢。”",
+        "狼接着说：“你喝了我井里的水。”",
+        "小羊大声说道：“没有，我从来没喝过水，到现在我吃的喝的都还是妈妈的奶。”",
+        "狼于是抓住小羊，把他吃掉了，还说道：“好吧！就算你把我的每一项指控都驳倒了，我也不会饿着肚子不吃晚饭。”",
+        "暴君总能为自己的暴行找到借口。"
+      ],
+      "method": "Full-story context read; whole paragraphs translated first; complete semantic sentence groups mapped afterwards. Frozen blind before access to local model outputs. Self-audit only; independent model review pending."
+    }
+  ]
+}
