@@ -161,6 +161,7 @@ export function PlayerScreen({
     SUPPORTED_LANGUAGES.find((item) => item.code === language)?.name ??
     language;
   const session = useListenSession({
+    active,
     title: template?.title,
     preparedStory: wholeStory.prepared,
     author: template?.author,

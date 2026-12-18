@@ -13,6 +13,8 @@ import {
 
 export type PlayMode = "alternating" | "reversed" | "learnOnly";
 export interface ListenSessionOptions {
+  /** Reading-route ownership only; a locked/hidden document remains active. */
+  active?: boolean;
   title?: string;
   preparedStory?: PreparedStory | null;
   author?: string;
@@ -51,6 +53,9 @@ const supported = () =>
   typeof window !== "undefined" &&
   "speechSynthesis" in window &&
   "SpeechSynthesisUtterance" in window;
+
+// Media Session belongs to the active reading route, even while its page is locked.
+let mediaSessionOwner: symbol | null = null;
 
 export function useListenSession(opts: ListenSessionOptions): ListenSession {
   const [state, setState] = useState<SessionState>("idle");
@@ -362,26 +367,30 @@ export function useListenSession(opts: ListenSessionOptions): ListenSession {
     setActiveChunkIndex(0);
   }, [cancel]);
 
+  const ownerToken = useRef(Symbol("listen-session"));
+  const routeActive = opts.active !== false;
   const controls = useRef({ pause, resume, stop });
   controls.current = { pause, resume, stop };
   useEffect(() => {
-    if (!("mediaSession" in navigator)) return;
+    if (!routeActive || !("mediaSession" in navigator)) return;
     const media = navigator.mediaSession;
+    const owner = ownerToken.current;
+    mediaSessionOwner = owner;
     const handlers: [MediaSessionAction, () => void][] = [
-      ["play", () => { if (stateRef.current === "paused") controls.current.resume(); }],
-      ["pause", () => { if (stateRef.current === "playing") controls.current.pause(); }],
-      ["stop", () => controls.current.stop()],
+      ["play", () => { if (mediaSessionOwner === owner && stateRef.current === "paused") controls.current.resume(); }],
+      ["pause", () => { if (mediaSessionOwner === owner && stateRef.current === "playing") controls.current.pause(); }],
+      ["stop", () => { if (mediaSessionOwner === owner) controls.current.stop(); }],
     ];
     for (const [action, handler] of handlers) { try { media.setActionHandler(action, handler); } catch { /* Optional browser action. */ } }
-    return () => { for (const [action] of handlers) { try { media.setActionHandler(action, null); } catch { /* Optional browser action. */ } } media.metadata = null; media.playbackState = "none"; };
-  }, []);
+    return () => { if (mediaSessionOwner !== owner) return; mediaSessionOwner = null; for (const [action] of handlers) { try { media.setActionHandler(action, null); } catch { /* Optional browser action. */ } } media.metadata = null; media.playbackState = "none"; };
+  }, [routeActive]);
   useEffect(() => {
-    if (!("mediaSession" in navigator)) return;
+    if (!routeActive || mediaSessionOwner !== ownerToken.current || !("mediaSession" in navigator)) return;
     const active = state === "playing" || state === "paused";
     navigator.mediaSession.playbackState = state === "playing" ? "playing" : state === "paused" ? "paused" : "none";
     navigator.mediaSession.metadata = active && typeof MediaMetadata !== "undefined"
       ? new MediaMetadata({ title: opts.title ?? "LinguaListen", artist: opts.author ?? "LinguaListen", album: `Passage ${activeSentenceIndex + 1} · ${activeHalf === "learn" ? opts.learnLang : opts.knownLang}` }) : null;
-  }, [state, opts.title, opts.author, opts.learnLang, opts.knownLang, activeSentenceIndex, activeHalf]);
+  }, [routeActive, state, opts.title, opts.author, opts.learnLang, opts.knownLang, activeSentenceIndex, activeHalf]);
 
   useEffect(() => cancel, [cancel]);
   // A changed reading plan cannot resume a sequence built with the old content or order.

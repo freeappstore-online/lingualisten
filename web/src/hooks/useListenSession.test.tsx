@@ -525,3 +525,33 @@ it('plays the prepared entire story as one media resource until its single ended
  await action(()=>session.resume());expect(GeneratedAudio.instances).toHaveLength(1);expect(spoken).toHaveLength(0);
  await action(()=>audio.onended?.call(audio,new Event('ended')));expect(session.state).toBe('done');expect(GeneratedAudio.instances).toHaveLength(1);
 });
+
+it('hands Media Session between mounted reading routes and restores it when the original becomes active', async () => {
+ const handlers=new Map<string,(()=>void)|null>();
+ const media={setActionHandler:(action:string,run:(()=>void)|null)=>handlers.set(action,run),playbackState:'none',metadata:null as MediaMetadata|null};
+ vi.stubGlobal('navigator',{mediaSession:media});
+ vi.stubGlobal('MediaMetadata',class {constructor(value:object){Object.assign(this,value);}});
+ await action(()=>root.render(null));
+ let original!:ListenSession,privateReader!:ListenSession;
+ let originalOptions={...options,active:true,title:'Original classic'};
+ const privateOptions={...options,active:true,title:'Private reader'};
+ function Original(){original=useListenSession(originalOptions);return null;}
+ function Private(){privateReader=useListenSession(privateOptions);return null;}
+ const secondHost=document.createElement('div');document.body.append(secondHost);const secondRoot=createRoot(secondHost);
+ try{
+  await action(()=>root.render(<Original/>));await action(()=>original.play());
+  await action(()=>secondRoot.render(<Private/>));await action(()=>privateReader.play());
+  const stalePrivatePause=handlers.get('pause');
+  expect(media.metadata?.title).toBe('Private reader');
+  originalOptions={...originalOptions,active:false};await action(()=>root.render(<Original/>));
+  await action(()=>original.pause());
+  expect(media.metadata?.title).toBe('Private reader');expect(media.playbackState).toBe('playing');
+  await action(()=>handlers.get('pause')?.());expect(privateReader.state).toBe('paused');
+  originalOptions={...originalOptions,active:true};await action(()=>root.render(<Original/>));
+  expect(media.metadata?.title).toBe('Original classic');expect(media.playbackState).toBe('paused');
+  await action(()=>secondRoot.unmount());
+  expect(handlers.get('play')).not.toBeNull();expect(media.metadata?.title).toBe('Original classic');
+  await action(()=>handlers.get('play')?.());expect(original.state).toBe('playing');
+  await action(()=>stalePrivatePause?.());expect(original.state).toBe('playing');expect(media.playbackState).toBe('playing');
+ }finally{secondHost.remove();}
+});
