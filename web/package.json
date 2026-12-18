@@ -12,9 +12,10 @@
   },
   "dependencies": {
     "@freeappstore/sdk": "^0.22.27",
+    "ephone": "1.0.2",
+    "pinyin-pro": "3.29.5",
     "react": "^19",
     "react-dom": "^19",
-    "pinyin-pro": "3.29.5",
     "soundtouchjs": "0.3.0"
   },
   "devDependencies": {

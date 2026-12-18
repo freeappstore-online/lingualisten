@@ -1,0 +1,7 @@
+Pronunciation guides use unmodified ephone 1.0.2 and eSpeak NG, licensed GPL-3.0-or-later.
+Copyright belongs to the eSpeak NG contributors and ephone author sjmik.
+License: /licenses/ephone-GPL-3.0.txt
+Corresponding source and build scripts: https://github.com/sjmik/ephone-js
+Exact distributed package: https://registry.npmjs.org/ephone/-/ephone-1.0.2.tgz
+App source and integration: https://github.com/freeappstore-online/lingualisten
+No pronunciation data is sent to a server. Mandarin pinyin uses pinyin-pro.

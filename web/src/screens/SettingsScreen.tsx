@@ -1,3 +1,4 @@
+import { ReadingTypographySettings } from '../components/ReadingTypographySettings';
 import { usePlaybackRateMigration } from "../hooks/usePlaybackRateMigration";
 import { ProfilePage, useSetting } from "@freeappstore/sdk/ui";
 import type { FreeAppStore } from "@freeappstore/sdk";
@@ -32,6 +33,7 @@ export function SettingsScreen({
       settings={PREFERENCES}
       about={about}
     >
+      <ReadingTypographySettings />
       {onLocalTranslations && (
         <section className="mb-4 rounded-xl border border-line bg-panel p-4" aria-labelledby="optional-features-heading">
           <h2 id="optional-features-heading" className="font-semibold">Optional features</h2>

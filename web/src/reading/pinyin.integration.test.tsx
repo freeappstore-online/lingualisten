@@ -92,12 +92,12 @@ it("enables pinyin from Settings, places it below target text, and retains size 
   expect(transcript()).toBeNull();
 });
 
-it("does not render pinyin when Mandarin is only the known language", async () => {
+it("renders Mandarin transcription when it is the known language too", async () => {
   save("showPinyin", true);
   save("learnLang", "en");
   save("knownLang", "zh");
   await render();
-  expect(transcript()).toBeNull();
+  expect(transcript()?.textContent).toMatch(/[āáǎàēéěèīíǐìōóǒòūúǔù]/);
   expect(
     host.querySelector('[aria-label="Text passages"]')?.textContent,
   ).toContain(story.translations.zh![0]);

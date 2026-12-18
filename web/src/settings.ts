@@ -23,15 +23,15 @@ export const PREFERENCES: SettingDefinition[] = [
   },
   {
     key: "showPinyin",
-    label: "Show Mandarin pinyin",
+    label: "Show transcription",
     description:
-      "Show a tone-marked transcript below Mandarin learning passages.",
+      "Pinyin for Mandarin; IPA pronunciation guides for other languages.",
     type: "toggle",
     default: false,
   },
   {
     key: "pinyinFontSize",
-    label: "Pinyin font size",
+    label: "Default transcription size",
     description: "Base size in pixels; follows your app text-size preference.",
     type: "number",
     min: 12,
@@ -96,6 +96,7 @@ export const FILTER_KEYS = [
 ] as const;
 export const SETTINGS: SettingDefinition[] = [
   ...PREFERENCES,
+  ...SUPPORTED_LANGUAGES.flatMap(language => [{key: `textSize-${language.code}`, label: `${language.nativeName} text size`, type: "number" as const, min: 12, max: 40, step: 1, default: 18}, {key: `transcriptionSize-${language.code}`, label: `${language.nativeName} transcription size`, type: "number" as const, min: 0, max: 40, step: 1, default: 0}]),
   ...FILTER_KEYS.map((key) => ({
     key,
     label: key,

@@ -23,7 +23,8 @@ import { StoryFavouriteButton } from "../components/StoryFavouriteButton";
 import { useStoryCollections } from "../hooks/useStoryCollections";
 import { sanitizePassageLimits } from "../reading/passageChunks";
 import { planPairedPassage, alignmentUnavailableMessage } from "../reading/pairedPassages";
-import { usePassagePinyin } from "../hooks/usePassagePinyin";
+import { usePassageTranscription } from "../hooks/usePassageTranscription";
+import { useReadingTypography } from "../hooks/useReadingTypography";
 import { useNarration } from "../narration/useNarration";
 import {
   selectDeviceVoice,
@@ -111,7 +112,8 @@ export function PlayerScreen({
   const passageLimits = useMemo(() => ({ ...sanitizePassageLimits({maxWords:preferredWords,maxCharacters:preferredCharacters}),splitAtSemicolons }), [preferredWords,preferredCharacters,splitAtSemicolons]);
   const [pauseMs] = useSetting<number>("playbackPause");
   const [showPinyin] = useSetting<boolean>("showPinyin");
-  const [pinyinFontSize] = useSetting<number>("pinyinFontSize");
+  const learnTypography = useReadingTypography(learnLang);
+  const knownTypography = useReadingTypography(knownLang);
   const { choices: voiceChoices } = useDeviceVoicePreferences();
   const { recordPlayed, error: collectionsError } = useStoryCollections();
 
@@ -142,7 +144,9 @@ export function PlayerScreen({
     ...chunks.known.map(known => ({ learn: "", known })),
   ]), [passageChunks]);
   const pinyinInputs = useMemo(() => passagePlans.flatMap((plan, index) => plan.blocked ? [sentences[index].learn] : plan.parts.map(part => part.learn)), [passagePlans, sentences]);
-  const pinyin = usePassagePinyin(pinyinInputs, showPinyin && learnLang === "zh");
+  const knownTranscriptionInputs = useMemo(() => passagePlans.flatMap((plan, index) => plan.blocked ? [sentences[index].known] : plan.parts.map(part => part.known)), [passagePlans, sentences]);
+  const learnTranscripts = usePassageTranscription(pinyinInputs, learnLang, showPinyin);
+  const knownTranscripts = usePassageTranscription(knownTranscriptionInputs, knownLang, showPinyin && effectiveMode !== "learnOnly");
   const narration = useNarration(narrationInputs, learnLang, knownLang, !localTranslation);
   const wholeStoryPlan=useMemo(()=>{if(localTranslation||narration.loading)return {segments:null,error:null};try{return {segments:storySegments(passagePlans,narration.clips,learnLang,knownLang,effectiveMode,sessionLearningRate,sessionKnownRate,pauseMs),error:null};}catch(failure){return {segments:null,error:(failure as Error).message};}},[localTranslation,narration.loading,narration.clips,passagePlans,learnLang,knownLang,effectiveMode,sessionLearningRate,sessionKnownRate,pauseMs]);
   const wholeStory=usePreparedStoryAudio(wholeStoryPlan.segments);
@@ -331,7 +335,6 @@ export function PlayerScreen({
         </p>
       )}
 
-      {pinyin.error && <p role="alert" className="mx-[8px] mb-[8px] sm:mx-4 sm:mb-3 text-sm text-danger">{pinyin.error}</p>}
       {/* Sentence list */}
       <ol
         className="flex flex-col divide-y divide-line px-[8px] sm:px-4"
@@ -362,9 +365,9 @@ export function PlayerScreen({
                 <div className="min-w-0 flex-1 flex flex-col gap-[4px] sm:gap-2">
                   {passagePlans[i].blocked && <>
                     <p className="rounded-xl border border-line p-3 text-sm text-muted" role="note">{alignmentUnavailableMessage}</p>
-                    <p className="px-[6px] sm:px-3 text-sm text-ink" lang={learnLang}>{sentence.learn}</p>
-                    {pinyin.transcripts[sentence.learn.normalize("NFC").trim()] && <p lang="zh-Latn-pinyin" className="px-[6px] sm:px-3 text-muted leading-relaxed break-words" style={{fontSize: `${Math.max(12, Math.min(32, pinyinFontSize)) / 16}rem`}}>{pinyin.transcripts[sentence.learn.normalize("NFC").trim()]}</p>}
-                    <p className="px-[6px] sm:px-3 text-sm text-muted" lang={knownLang}>{sentence.known}</p>
+                    <p className="px-[6px] sm:px-3 text-ink" style={{fontSize: `${learnTypography.text / 16}rem`}} lang={learnLang}>{sentence.learn}</p>
+                    {learnTranscripts[sentence.learn.normalize("NFC").trim()] && <p lang={learnLang === "zh" ? "zh-Latn-pinyin" : `${learnLang}-fonipa`} className="px-[6px] sm:px-3 text-muted leading-relaxed break-words" style={{fontSize: `${learnTypography.transcription / 16}rem`}}>{learnTranscripts[sentence.learn.normalize("NFC").trim()]}</p>}
+                    <p className="px-[6px] sm:px-3 text-muted" style={{fontSize: `${knownTypography.text / 16}rem`}} lang={knownLang}>{sentence.known}</p>
                   </>}
                   {passagePlans[i].parts.map((part, chunkIndex) => <div key={chunkIndex} className="flex min-w-0 flex-col gap-[4px] sm:gap-2 sm:rounded-xl sm:border sm:border-line sm:p-2">
                     {passagePlans[i].parts.length > 1 && <span className="text-xs text-muted">Part {chunkIndex + 1} / {passagePlans[i].parts.length}</span>}
@@ -373,18 +376,20 @@ export function PlayerScreen({
                       const label = half === "learn" ? learnLabel : knownLabel;
                       const chunk = part[half];
                       const active = isActive && session.activeHalf === half && session.activeChunkIndex === chunkIndex;
-                      const transcript = half === "learn" ? pinyin.transcripts[chunk.normalize("NFC").trim()] : undefined;
+                      const typography = half === "learn" ? learnTypography : knownTypography;
+                      const transcript = (half === "learn" ? learnTranscripts : knownTranscripts)[chunk.normalize("NFC").trim()];
                       return <div key={half} className="flex min-w-0 flex-col gap-[4px] sm:gap-2">
                         <button
                           ref={el => { chunkRefs.current[`${i}:${half}:${chunkIndex}`] = el; }}
                           onClick={() => handleSentenceClick(i, half, chunkIndex)}
                           disabled={!ttsSupported}
+                          style={{fontSize: `${typography.text / 16}rem`}}
                           aria-label={`Replay passage ${i + 1}${passagePlans[i].parts.length > 1 ? `, part ${chunkIndex + 1} of ${passagePlans[i].parts.length}` : ""} in ${label}. ${chunk}`}
                           className={`w-full min-h-[44px] break-words rounded-lg border border-line px-[6px] py-[6px] sm:min-h-11 sm:rounded-xl sm:px-3 sm:py-2 text-left text-sm transition-colors ${active ? "bg-accent text-white font-semibold" : half === "learn" ? "bg-paper text-ink hover:bg-accent-soft" : "bg-paper text-muted hover:bg-accent-soft"}`}
                         >
                           <SpokenText text={chunk} language={language} word={active ? session.activeWord : null} />
                         </button>
-                        {transcript && <p lang="zh-Latn-pinyin" className="px-[6px] sm:px-3 text-muted leading-relaxed break-words" style={{fontSize: `${Math.max(12, Math.min(32, pinyinFontSize)) / 16}rem`}}>{transcript}</p>}
+                        {transcript && <p aria-label={`${label} transcription`} lang={language === "zh" ? "zh-Latn-pinyin" : `${language}-fonipa`} className="px-[6px] sm:px-3 text-muted leading-relaxed break-words" style={{fontSize: `${typography.transcription / 16}rem`}}>{transcript}</p>}
                       </div>;
                     })}
                   </div>)}
