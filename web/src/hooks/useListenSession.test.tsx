@@ -801,3 +801,29 @@ it.each(['speed', 'pause'] as const)('releases a paused prepared track after cha
   expect(replacement.src).toBe('blob:new-settings');
   expect(replacement.currentTime).toBe(9.5);
 });
+
+it('tracks genuine word boundaries and ignores stale speech events',async()=>{
+ await action(()=>session.play());
+ const first=spoken[0] as unknown as SpeechSynthesisUtterance;
+ await action(()=>first.onboundary?.call(first,{name:'word',charIndex:0} as SpeechSynthesisEvent));
+ expect(session.activeWord).toEqual({from:0,to:7});
+ await action(()=>session.replaySentence(1,'known'));
+ const next=spoken.at(-1) as unknown as SpeechSynthesisUtterance;
+ await action(()=>next.onboundary?.call(next,{name:'word',charIndex:0} as SpeechSynthesisEvent));
+ expect(session.activeWord).toEqual({from:0,to:2});
+ await action(()=>first.onend?.call(first,new Event('end') as SpeechSynthesisEvent));
+ expect(session.activeWord).toEqual({from:0,to:2});
+ await action(()=>session.stop());expect(session.activeWord).toBeNull();
+});
+it('uses version-bound measured words during native prepared playback and seeking',async()=>{
+ GeneratedAudio.instances=[];vi.stubGlobal('Audio',GeneratedAudio);
+ const text='Then he put on her clothes, dressed himself in her cap, laid himself in bed and drew the curtains.';
+ const words=(await import('../narration/fixtures/redcap-curtains.words.json')).default;
+ options={...options,sentences:[{learn:text,known:''}],learnLang:'en',mode:'learnOnly',audioWordTimings:{'/exact-recording?v=hash':words},preparedStory:{url:'blob:measured',duration:12,timeline:[{index:0,chunk:0,half:'learn',start:2,end:12,recordingUrl:'/exact-recording?v=hash',rate:.85}]}};
+ await action(()=>root.render(<Harness/>));await action(()=>session.play());
+ const audio=GeneratedAudio.instances[0] as unknown as HTMLAudioElement;
+ Object.assign(audio,{currentTime:2+4.8/.85});await action(()=>audio.ontimeupdate?.call(audio,new Event('timeupdate')));
+ expect(session.activeWord).toEqual({from:89,to:97});
+ Object.assign(audio,{currentTime:2});await action(()=>audio.ontimeupdate?.call(audio,new Event('timeupdate')));expect(session.activeWord).toBeNull();
+ await action(()=>session.stop());expect(session.activeWord).toBeNull();
+});

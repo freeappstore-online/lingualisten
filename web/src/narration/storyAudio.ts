@@ -10,6 +10,8 @@ export interface StorySegment {
   pauseMs: number;
 }
 export interface StoryTimeline {
+  recordingUrl?: string;
+  rate?: number;
   index: number;
   chunk: number;
   half: "learn" | "known";

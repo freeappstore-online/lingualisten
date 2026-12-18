@@ -133,3 +133,25 @@ it('starts automatic whole-story preparation after a manual recording check beco
     expect(vi.mocked(prepareStoryAudio).mock.calls[0][0][0].url).toContain('/artifacts/ready');
   } finally { await act(async () => root.unmount()); }
 });
+
+it('does not delay audio for measured word metadata and ignores a stale version after refresh',async()=>{
+ vi.stubGlobal('IS_REACT_ACT_ENVIRONMENT',true);vi.stubGlobal('crypto',webcrypto);
+ const key=await narrationKey('Bonjour'),base='https://api.freeappstore.online/v1/apps/lingualisten/generation/artifacts/clip';
+ let finish!: (response:Response)=>void,version='one';
+ vi.stubGlobal('fetch',async(input:string)=>{
+  if(input==='/narration.json')return Response.json({sets:{fr:{id:'french'}}});
+  if(input.includes('/sets/'))return Response.json({artifacts:[{key,url:`${base}?v=${version}`,metaUrl:`${base}/meta?v=${version}`}]});
+  if(input.endsWith('v=one'))return new Promise<Response>(resolve=>{finish=resolve;});
+  return Response.json({words:[{from:0,to:7,start:.1,end:.7}]});
+ });
+ const sentences=[{learn:'Bonjour',known:''}];let result!:ReturnType<typeof useNarration>;
+ function Harness(){result=useNarration(sentences,'fr','en');return null;}
+ const root=createRoot(document.createElement('div'));
+ try{
+  await act(async()=>root.render(<Harness/>));await vi.waitFor(()=>expect(result.loading).toBe(false));
+  expect(result.clips['fr\u0000Bonjour']).toBe(base+'?v=one');expect(result.wordTimings).toEqual({});
+  version='two';await act(async()=>result.refresh());await vi.waitFor(()=>expect(result.wordTimings[base+'?v=two']).toHaveLength(1));
+  await act(async()=>finish(Response.json({words:[{from:0,to:7,start:1,end:2}]})));
+  expect(result.wordTimings[base+'?v=one']).toBeUndefined();
+ }finally{await act(async()=>root.unmount());}
+});

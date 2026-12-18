@@ -1,3 +1,4 @@
+import { SpokenText } from '../components/SpokenText';
 import { storySegments } from '../narration/storyAudio';
 import { usePreparedStoryAudio } from '../hooks/usePreparedStoryAudio';
 import { storyIllustration } from "../data/storyIllustrations";
@@ -173,6 +174,7 @@ export function PlayerScreen({
     knownLang,
     mode: effectiveMode,
     audioClips: narration.clips,
+    audioWordTimings: narration.wordTimings,
     localVoicesOnly: !!localTranslation,
     voiceChoices,
     learningRate: sessionLearningRate,
@@ -380,7 +382,7 @@ export function PlayerScreen({
                           aria-label={`Replay passage ${i + 1}${passagePlans[i].parts.length > 1 ? `, part ${chunkIndex + 1} of ${passagePlans[i].parts.length}` : ""} in ${label}. ${chunk}`}
                           className={`w-full min-h-11 break-words rounded-xl border border-line px-3 py-2 text-left text-sm transition-colors ${active ? "bg-accent text-white font-semibold" : half === "learn" ? "bg-paper text-ink hover:bg-accent-soft" : "bg-paper text-muted hover:bg-accent-soft"}`}
                         >
-                          <span lang={language}>{chunk}</span>
+                          <SpokenText text={chunk} language={language} word={active ? session.activeWord : null} />
                         </button>
                         {transcript && <p lang="zh-Latn-pinyin" className="px-3 text-muted leading-relaxed break-words" style={{fontSize: `${Math.max(12, Math.min(32, pinyinFontSize)) / 16}rem`}}>{transcript}</p>}
                       </div>;

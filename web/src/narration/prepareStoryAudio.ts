@@ -73,6 +73,8 @@ export async function prepareStoryAudio(
     const silentFrames = frames[i] - audio.length;
     if (silentFrames) parts.push(new Uint8Array(silentFrames * 2));
     timeline.push({
+      recordingUrl: s.url,
+      rate: s.rate,
       index: s.index,
       chunk: s.chunk,
       half: s.half,
