@@ -1,0 +1,353 @@
+{
+  "method": "Intl.Segmenter sentence boundaries; UTF-16 half-open offsets; no translation or semantic alignment inferred.",
+  "models": [
+    {
+      "file": "opus-raw.json",
+      "model": "Xenova/opus-mt-en-zh",
+      "paragraphs": [
+        {
+          "workId": "aesop-the-crow-and-the-pitcher-705cabc5",
+          "paragraphIndex": 0,
+          "source": "A CROW perishing with thirst saw a pitcher, and hoping to find water, flew to it with delight. When he reached it, he discovered to his grief that it contained so little water that he could not possibly get at it. He tried everything he could think of to reach the water, but all his efforts were in vain. At last he collected as many stones as he could carry and dropped them one by one with his beak into the pitcher, until he brought the water within his reach and thus saved his life.",
+          "target": "怀着渴气而灭亡的CROW看到一个投手,他希望找到水,他愉快地飞到它。当他到达它的时候,他发现它所装的水太少,他无法取到它。他想尽一切办法去得到水,但他的努力都是徒劳的。他终于收集了尽可能多的石头,用他的嘴把石头一个一个扔进投手间,直到他把水拿到他手边,从而救了他的生命。",
+          "sourceSentences": [
+            {
+              "id": 0,
+              "start": 0,
+              "end": 95,
+              "text": "A CROW perishing with thirst saw a pitcher, and hoping to find water, flew to it with delight. "
+            },
+            {
+              "id": 1,
+              "start": 95,
+              "end": 214,
+              "text": "When he reached it, he discovered to his grief that it contained so little water that he could not possibly get at it. "
+            },
+            {
+              "id": 2,
+              "start": 214,
+              "end": 306,
+              "text": "He tried everything he could think of to reach the water, but all his efforts were in vain. "
+            },
+            {
+              "id": 3,
+              "start": 306,
+              "end": 488,
+              "text": "At last he collected as many stones as he could carry and dropped them one by one with his beak into the pitcher, until he brought the water within his reach and thus saved his life."
+            }
+          ],
+          "targetSentences": [
+            {
+              "id": 0,
+              "start": 0,
+              "end": 34,
+              "text": "怀着渴气而灭亡的CROW看到一个投手,他希望找到水,他愉快地飞到它。"
+            },
+            {
+              "id": 1,
+              "start": 34,
+              "end": 61,
+              "text": "当他到达它的时候,他发现它所装的水太少,他无法取到它。"
+            },
+            {
+              "id": 2,
+              "start": 61,
+              "end": 84,
+              "text": "他想尽一切办法去得到水,但他的努力都是徒劳的。"
+            },
+            {
+              "id": 3,
+              "start": 84,
+              "end": 135,
+              "text": "他终于收集了尽可能多的石头,用他的嘴把石头一个一个扔进投手间,直到他把水拿到他手边,从而救了他的生命。"
+            }
+          ]
+        },
+        {
+          "workId": "aesop-the-crow-and-the-pitcher-705cabc5",
+          "paragraphIndex": 1,
+          "source": "Necessity is the mother of invention.",
+          "target": "危急是发明之母",
+          "sourceSentences": [
+            {
+              "id": 0,
+              "start": 0,
+              "end": 37,
+              "text": "Necessity is the mother of invention."
+            }
+          ],
+          "targetSentences": [
+            {
+              "id": 0,
+              "start": 0,
+              "end": 7,
+              "text": "危急是发明之母"
+            }
+          ]
+        },
+        {
+          "workId": "aesop-the-dog-and-the-shadow-e24a05de",
+          "paragraphIndex": 0,
+          "source": "A DOG, crossing a bridge over a stream with a piece of flesh in his mouth, saw his own shadow in the water and took it for that of another Dog, with a piece of meat double his own in size. He immediately let go of his own, and fiercely attacked the other Dog to get his larger piece from him. He thus lost both: that which he grasped at in the water, because it was a shadow; and his own, because the stream swept it away.",
+          "target": "一个DOG在河上越过一条桥,嘴里有一块肉,看到自己的影子,然后用一块肉把水当做另一条狗,然后用一块肉把自己的肉翻一番。他立即放走,并猛烈攻击另一只狗,以便从他身上取回更大的肉。他因此失去了两个东西:他从水中抓取的东西,因为水是影子;他自己的,因为水是水。",
+          "sourceSentences": [
+            {
+              "id": 0,
+              "start": 0,
+              "end": 189,
+              "text": "A DOG, crossing a bridge over a stream with a piece of flesh in his mouth, saw his own shadow in the water and took it for that of another Dog, with a piece of meat double his own in size. "
+            },
+            {
+              "id": 1,
+              "start": 189,
+              "end": 293,
+              "text": "He immediately let go of his own, and fiercely attacked the other Dog to get his larger piece from him. "
+            },
+            {
+              "id": 2,
+              "start": 293,
+              "end": 422,
+              "text": "He thus lost both: that which he grasped at in the water, because it was a shadow; and his own, because the stream swept it away."
+            }
+          ],
+          "targetSentences": [
+            {
+              "id": 0,
+              "start": 0,
+              "end": 59,
+              "text": "一个DOG在河上越过一条桥,嘴里有一块肉,看到自己的影子,然后用一块肉把水当做另一条狗,然后用一块肉把自己的肉翻一番。"
+            },
+            {
+              "id": 1,
+              "start": 59,
+              "end": 88,
+              "text": "他立即放走,并猛烈攻击另一只狗,以便从他身上取回更大的肉。"
+            },
+            {
+              "id": 2,
+              "start": 88,
+              "end": 127,
+              "text": "他因此失去了两个东西:他从水中抓取的东西,因为水是影子;他自己的,因为水是水。"
+            }
+          ]
+        },
+        {
+          "workId": "aesop-the-wolf-and-the-lamb-e7abcebc",
+          "paragraphIndex": 0,
+          "source": "WOLF, meeting with a Lamb astray from the fold, resolved not to lay violent hands on him, but to find some plea to justify to the Lamb the Wolf’s right to eat him. He thus addressed him: “Sirrah, last year you grossly insulted me.” “Indeed,” bleated the Lamb in a mournful tone of voice, “I was not then born.” Then said the Wolf, “You feed in my pasture.” “No, good sir,” replied the Lamb, “I have not yet tasted grass.” Again said the Wolf, “You drink of my well.” “No,” exclaimed the Lamb, “I never yet drank water, for as yet my mother’s milk is both food and drink to me.” Upon which the Wolf seized him and ate him up, saying, “Well! I won’t remain supperless, even though you refute every one of my imputations.” The tyrant will always find a pretext for his tyranny.",
+          "target": "狼群与一只迷途的羔羊会面,他没有恶意地伤害他,而是为狼群的饮食权找借口。他这样对他说:\"长官,去年你对我大肆侮辱了。\"他用悲伤的口吻使羊群发抖,“那时我还没有出生。” 狼群说:你在我的牧场里吃东西。他说:不,好先生。 狼群说:我还没有尝过草。他又说:你喝我的井吧!\"他说:我还没有喝过水,因为我妈妈的牛奶是给我的。 狼队抓住他,把他吃了,说:我一定吃不饱,你必定不吃。暴君总是为他的暴虐找借口。",
+          "sourceSentences": [
+            {
+              "id": 0,
+              "start": 0,
+              "end": 164,
+              "text": "WOLF, meeting with a Lamb astray from the fold, resolved not to lay violent hands on him, but to find some plea to justify to the Lamb the Wolf’s right to eat him. "
+            },
+            {
+              "id": 1,
+              "start": 164,
+              "end": 232,
+              "text": "He thus addressed him: “Sirrah, last year you grossly insulted me.” "
+            },
+            {
+              "id": 2,
+              "start": 232,
+              "end": 311,
+              "text": "“Indeed,” bleated the Lamb in a mournful tone of voice, “I was not then born.” "
+            },
+            {
+              "id": 3,
+              "start": 311,
+              "end": 357,
+              "text": "Then said the Wolf, “You feed in my pasture.” "
+            },
+            {
+              "id": 4,
+              "start": 357,
+              "end": 422,
+              "text": "“No, good sir,” replied the Lamb, “I have not yet tasted grass.” "
+            },
+            {
+              "id": 5,
+              "start": 422,
+              "end": 467,
+              "text": "Again said the Wolf, “You drink of my well.” "
+            },
+            {
+              "id": 6,
+              "start": 467,
+              "end": 578,
+              "text": "“No,” exclaimed the Lamb, “I never yet drank water, for as yet my mother’s milk is both food and drink to me.” "
+            },
+            {
+              "id": 7,
+              "start": 578,
+              "end": 640,
+              "text": "Upon which the Wolf seized him and ate him up, saying, “Well! "
+            },
+            {
+              "id": 8,
+              "start": 640,
+              "end": 720,
+              "text": "I won’t remain supperless, even though you refute every one of my imputations.” "
+            },
+            {
+              "id": 9,
+              "start": 720,
+              "end": 774,
+              "text": "The tyrant will always find a pretext for his tyranny."
+            }
+          ],
+          "targetSentences": [
+            {
+              "id": 0,
+              "start": 0,
+              "end": 36,
+              "text": "狼群与一只迷途的羔羊会面,他没有恶意地伤害他,而是为狼群的饮食权找借口。"
+            },
+            {
+              "id": 1,
+              "start": 36,
+              "end": 59,
+              "text": "他这样对他说:\"长官,去年你对我大肆侮辱了。\""
+            },
+            {
+              "id": 2,
+              "start": 59,
+              "end": 84,
+              "text": "他用悲伤的口吻使羊群发抖,“那时我还没有出生。” "
+            },
+            {
+              "id": 3,
+              "start": 84,
+              "end": 99,
+              "text": "狼群说:你在我的牧场里吃东西。"
+            },
+            {
+              "id": 4,
+              "start": 99,
+              "end": 109,
+              "text": "他说:不,好先生。 "
+            },
+            {
+              "id": 5,
+              "start": 109,
+              "end": 121,
+              "text": "狼群说:我还没有尝过草。"
+            },
+            {
+              "id": 6,
+              "start": 121,
+              "end": 133,
+              "text": "他又说:你喝我的井吧!\""
+            },
+            {
+              "id": 7,
+              "start": 133,
+              "end": 158,
+              "text": "他说:我还没有喝过水,因为我妈妈的牛奶是给我的。 "
+            },
+            {
+              "id": 8,
+              "start": 158,
+              "end": 184,
+              "text": "狼队抓住他,把他吃了,说:我一定吃不饱,你必定不吃。"
+            },
+            {
+              "id": 9,
+              "start": 184,
+              "end": 197,
+              "text": "暴君总是为他的暴虐找借口。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "llama-raw.json",
+      "model": "llama3.2:latest",
+      "paragraphs": [
+        {
+          "workId": "aesop-the-crow-and-the-pitcher-705cabc5",
+          "paragraphIndex": 0,
+          "source": "A CROW perishing with thirst saw a pitcher, and hoping to find water, flew to it with delight. When he reached it, he discovered to his grief that it contained so little water that he could not possibly get at it. He tried everything he could think of to reach the water, but all his efforts were in vain. At last he collected as many stones as he could carry and dropped them one by one with his beak into the pitcher, until he brought the water within his reach and thus saved his life.",
+          "target": "一只渴死的 crow 见到一个 pitchers，希望找到水就飞去了。它飞到 pitchers 后发现很遗憾， pitchers 中只有那么少水，他根本无法接近。它尝试了 everything 可以想象的方法来接近水，但所有努力都无效。最后，它收集了可以携带的石子，然后用嘴巴一个一个地扔进 pitchers，直到把水挤到了自己可以接触的距离里，从而救了自己的生命。",
+          "sourceSentences": [
+            {
+              "id": 0,
+              "start": 0,
+              "end": 95,
+              "text": "A CROW perishing with thirst saw a pitcher, and hoping to find water, flew to it with delight. "
+            },
+            {
+              "id": 1,
+              "start": 95,
+              "end": 214,
+              "text": "When he reached it, he discovered to his grief that it contained so little water that he could not possibly get at it. "
+            },
+            {
+              "id": 2,
+              "start": 214,
+              "end": 306,
+              "text": "He tried everything he could think of to reach the water, but all his efforts were in vain. "
+            },
+            {
+              "id": 3,
+              "start": 306,
+              "end": 488,
+              "text": "At last he collected as many stones as he could carry and dropped them one by one with his beak into the pitcher, until he brought the water within his reach and thus saved his life."
+            }
+          ],
+          "targetSentences": [
+            {
+              "id": 0,
+              "start": 0,
+              "end": 35,
+              "text": "一只渴死的 crow 见到一个 pitchers，希望找到水就飞去了。"
+            },
+            {
+              "id": 1,
+              "start": 35,
+              "end": 81,
+              "text": "它飞到 pitchers 后发现很遗憾， pitchers 中只有那么少水，他根本无法接近。"
+            },
+            {
+              "id": 2,
+              "start": 81,
+              "end": 118,
+              "text": "它尝试了 everything 可以想象的方法来接近水，但所有努力都无效。"
+            },
+            {
+              "id": 3,
+              "start": 118,
+              "end": 183,
+              "text": "最后，它收集了可以携带的石子，然后用嘴巴一个一个地扔进 pitchers，直到把水挤到了自己可以接触的距离里，从而救了自己的生命。"
+            }
+          ]
+        },
+        {
+          "workId": "aesop-the-crow-and-the-pitcher-705cabc5",
+          "paragraphIndex": 1,
+          "source": "Necessity is the mother of invention.",
+          "target": "需要是发明的母亲。",
+          "sourceSentences": [
+            {
+              "id": 0,
+              "start": 0,
+              "end": 37,
+              "text": "Necessity is the mother of invention."
+            }
+          ],
+          "targetSentences": [
+            {
+              "id": 0,
+              "start": 0,
+              "end": 9,
+              "text": "需要是发明的母亲。"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,173 @@
+{
+  "model": "Xenova/opus-mt-en-zh",
+  "revision": "046f55aec303cdee3e0318604406d4df20f1e8ea",
+  "files": [
+    {
+      "path": "config.json",
+      "bytes": 1503,
+      "sha256": "4727d1229a04f95bf6f39abf949d8080615433d99d6ebd85f81c09edd247d5fa"
+    },
+    {
+      "path": "generation_config.json",
+      "bytes": 293,
+      "sha256": "b743baabb7da4c1a2f19fe558bd6b4c0c7c3b0762fcb5ca7a48fe5a2c2219803"
+    },
+    {
+      "path": "tokenizer.json",
+      "bytes": 6380952,
+      "sha256": "d0c7da27056e8f42adce9e76d8e792e5daa64e15f5acd2e7aabf0121877dd4c1"
+    },
+    {
+      "path": "tokenizer_config.json",
+      "bytes": 282,
+      "sha256": "a914596e6bff113a8428d4793b586da87cd0b95697a0e72aba90cc1d95858481"
+    },
+    {
+      "path": "special_tokens_map.json",
+      "bytes": 74,
+      "sha256": "5e4d1f5e759d74cb1c2fe1d165cfc62b5237aa904de759380cd6f43042eec723"
+    },
+    {
+      "path": "source.spm",
+      "bytes": 806435,
+      "sha256": "5775ddc9e3ff2fae91554da56468ad35ff56edaba870fea74447bc7234bfdaa8"
+    },
+    {
+      "path": "target.spm",
+      "bytes": 804600,
+      "sha256": "81dc94efa84e4025ef38d25d5d07429fe41e3eb29d44003f1db6fe98487b0052"
+    },
+    {
+      "path": "vocab.json",
+      "bytes": 1747795,
+      "sha256": "22c957348eed495ee925afc40a36da3e387c8a34a734c8486967c2dca271613e"
+    },
+    {
+      "path": "onnx/encoder_model_quantized.onnx",
+      "bytes": 52899742,
+      "sha256": "d3b7912bf6a9bd27e4c074c2df91d4ff3d5b4bc5f7f6c8d7cc9c805c98fbafee"
+    },
+    {
+      "path": "onnx/decoder_model_merged_quantized.onnx",
+      "bytes": 60212804,
+      "sha256": "023be4f841f4c47cd65fffcbaa81c0d99d7f7e0138f7ba0e03fa220a4e688aff"
+    }
+  ],
+  "runtime": "@huggingface/transformers 3.8.1",
+  "device": "cpu",
+  "dtype": "q8",
+  "generation": {
+    "max_new_tokens": 384,
+    "do_sample": false,
+    "num_beams": 4
+  },
+  "context": "Complete requested paragraph only; no instruction/story-context channel.",
+  "results": [
+    {
+      "workId": "aesop-the-dog-and-the-shadow-e24a05de",
+      "paragraphIndex": 0,
+      "source": "A DOG, crossing a bridge over a stream with a piece of flesh in his mouth, saw his own shadow in the water and took it for that of another Dog, with a piece of meat double his own in size. He immediately let go of his own, and fiercely attacked the other Dog to get his larger piece from him. He thus lost both: that which he grasped at in the water, because it was a shadow; and his own, because the stream swept it away.",
+      "sourceSha256": "e24a05de9571b48d12863b8b89aad1f94bb4fd9b6051033be0b0864f580f66a5",
+      "inputTokens": 103,
+      "outputTokenIds": [
+        65000,
+        3339,
+        778,
+        2283,
+        1401,
+        38,
+        4471,
+        158,
+        32401,
+        6537,
+        17156,
+        2,
+        10071,
+        571,
+        122,
+        19652,
+        8390,
+        2,
+        2987,
+        2077,
+        43512,
+        2,
+        4453,
+        641,
+        19652,
+        8390,
+        514,
+        1026,
+        1894,
+        947,
+        4548,
+        237,
+        5396,
+        2,
+        4453,
+        641,
+        19652,
+        8390,
+        514,
+        2077,
+        8390,
+        10899,
+        336,
+        19614,
+        10,
+        183,
+        2640,
+        3181,
+        1421,
+        2,
+        93,
+        48625,
+        3437,
+        4548,
+        1572,
+        5396,
+        2,
+        607,
+        235,
+        183,
+        8295,
+        3763,
+        2506,
+        6667,
+        8390,
+        10,
+        183,
+        895,
+        14422,
+        1775,
+        4555,
+        37,
+        183,
+        235,
+        1026,
+        82,
+        8024,
+        3763,
+        6003,
+        2,
+        643,
+        1026,
+        72,
+        43512,
+        27,
+        183,
+        2077,
+        2,
+        643,
+        1026,
+        72,
+        1026,
+        10,
+        0
+      ],
+      "eosSeen": true,
+      "target": "一个DOG在河上越过一条桥,嘴里有一块肉,看到自己的影子,然后用一块肉把水当做另一条狗,然后用一块肉把自己的肉翻一番。他立即放走,并猛烈攻击另一只狗,以便从他身上取回更大的肉。他因此失去了两个东西:他从水中抓取的东西,因为水是影子;他自己的,因为水是水。",
+      "elapsedSeconds": 7.514816275000001
+    }
+  ]
+}

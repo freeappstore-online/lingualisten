@@ -1,0 +1,143 @@
+{
+  "model": "llama3.2:latest",
+  "runtime": {
+    "version": "0.15.4"
+  },
+  "models": {
+    "models": [
+      {
+        "name": "llama3.2:1b",
+        "model": "llama3.2:1b",
+        "modified_at": "2026-02-03T14:21:58.93370127+11:00",
+        "size": 1321098329,
+        "digest": "baf6a787fdffd633537aa2eb51cfd54cb93ff08e28040095462bb63daf552878",
+        "details": {
+          "parent_model": "",
+          "format": "gguf",
+          "family": "llama",
+          "families": [
+            "llama"
+          ],
+          "parameter_size": "1.2B",
+          "quantization_level": "Q8_0"
+        }
+      },
+      {
+        "name": "llama3.2:latest",
+        "model": "llama3.2:latest",
+        "modified_at": "2025-02-27T22:15:22.554701631+11:00",
+        "size": 2019393189,
+        "digest": "a80c4f17acd55265feec403c7aef86be0c25983ab279d83f3bcd3abbcb5b8b72",
+        "details": {
+          "parent_model": "",
+          "format": "gguf",
+          "family": "llama",
+          "families": [
+            "llama"
+          ],
+          "parameter_size": "3.2B",
+          "quantization_level": "Q4_K_M"
+        }
+      }
+    ]
+  },
+  "settings": {
+    "temperature": 0,
+    "seed": 37,
+    "num_ctx": 4096,
+    "num_predict": 1600,
+    "num_thread": 6
+  },
+  "results": [
+    {
+      "workId": "aesop-the-crow-and-the-pitcher-705cabc5",
+      "paragraphIndex": 0,
+      "source": "A CROW perishing with thirst saw a pitcher, and hoping to find water, flew to it with delight. When he reached it, he discovered to his grief that it contained so little water that he could not possibly get at it. He tried everything he could think of to reach the water, but all his efforts were in vain. At last he collected as many stones as he could carry and dropped them one by one with his beak into the pitcher, until he brought the water within his reach and thus saved his life.",
+      "sourceSha256": "24fbd6dbb66baa3f8ba611d828e0490566a782a1d48200f43dbae598603f501f",
+      "request": {
+        "model": "llama3.2:latest",
+        "stream": false,
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are a careful English to Simplified Chinese literary translator. Read the whole story for context. Translate ONLY the requested complete paragraph faithfully into fluent modern Mandarin. Preserve all facts, dialogue, negation and causal relations. Do not summarize, explain, add a title or add any other text. Output only the Chinese paragraph."
+          },
+          {
+            "role": "user",
+            "content": "Complete source story (context):\nA CROW perishing with thirst saw a pitcher, and hoping to find water, flew to it with delight. When he reached it, he discovered to his grief that it contained so little water that he could not possibly get at it. He tried everything he could think of to reach the water, but all his efforts were in vain. At last he collected as many stones as he could carry and dropped them one by one with his beak into the pitcher, until he brought the water within his reach and thus saved his life.\n\nNecessity is the mother of invention.\n\nTranslate this complete paragraph (number 1):\nA CROW perishing with thirst saw a pitcher, and hoping to find water, flew to it with delight. When he reached it, he discovered to his grief that it contained so little water that he could not possibly get at it. He tried everything he could think of to reach the water, but all his efforts were in vain. At last he collected as many stones as he could carry and dropped them one by one with his beak into the pitcher, until he brought the water within his reach and thus saved his life."
+          }
+        ],
+        "options": {
+          "temperature": 0,
+          "seed": 37,
+          "num_ctx": 4096,
+          "num_predict": 1600,
+          "num_thread": 6
+        },
+        "keep_alive": "10m"
+      },
+      "response": {
+        "model": "llama3.2:latest",
+        "created_at": "2026-12-18T01:45:02.078116Z",
+        "message": {
+          "role": "assistant",
+          "content": "一只渴死的 crow 见到一个 pitchers，希望找到水就飞去了。它飞到 pitchers 后发现很遗憾， pitchers 中只有那么少水，他根本无法接近。它尝试了 everything 可以想象的方法来接近水，但所有努力都无效。最后，它收集了可以携带的石子，然后用嘴巴一个一个地扔进 pitchers，直到把水挤到了自己可以接触的距离里，从而救了自己的生命。"
+        },
+        "done": true,
+        "done_reason": "stop",
+        "total_duration": 132868669331,
+        "load_duration": 2922171245,
+        "prompt_eval_count": 327,
+        "prompt_eval_duration": 90705576346,
+        "eval_count": 112,
+        "eval_duration": 39018946143
+      },
+      "elapsedSeconds": 132.8698447909992
+    },
+    {
+      "workId": "aesop-the-crow-and-the-pitcher-705cabc5",
+      "paragraphIndex": 1,
+      "source": "Necessity is the mother of invention.",
+      "sourceSha256": "bdad9121e6b7555036d481e570f8470a43a755719e4c848b822c23a8e5e2096b",
+      "request": {
+        "model": "llama3.2:latest",
+        "stream": false,
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are a careful English to Simplified Chinese literary translator. Read the whole story for context. Translate ONLY the requested complete paragraph faithfully into fluent modern Mandarin. Preserve all facts, dialogue, negation and causal relations. Do not summarize, explain, add a title or add any other text. Output only the Chinese paragraph."
+          },
+          {
+            "role": "user",
+            "content": "Complete source story (context):\nA CROW perishing with thirst saw a pitcher, and hoping to find water, flew to it with delight. When he reached it, he discovered to his grief that it contained so little water that he could not possibly get at it. He tried everything he could think of to reach the water, but all his efforts were in vain. At last he collected as many stones as he could carry and dropped them one by one with his beak into the pitcher, until he brought the water within his reach and thus saved his life.\n\nNecessity is the mother of invention.\n\nTranslate this complete paragraph (number 2):\nNecessity is the mother of invention."
+          }
+        ],
+        "options": {
+          "temperature": 0,
+          "seed": 37,
+          "num_ctx": 4096,
+          "num_predict": 1600,
+          "num_thread": 6
+        },
+        "keep_alive": "10m"
+      },
+      "response": {
+        "model": "llama3.2:latest",
+        "created_at": "2026-12-18T01:45:07.477336Z",
+        "message": {
+          "role": "assistant",
+          "content": "需要是发明的母亲。"
+        },
+        "done": true,
+        "done_reason": "stop",
+        "total_duration": 5397163969,
+        "load_duration": 183354130,
+        "prompt_eval_count": 229,
+        "prompt_eval_duration": 3426267901,
+        "eval_count": 8,
+        "eval_duration": 1773818968
+      },
+      "elapsedSeconds": 5.398228195001138
+    }
+  ]
+}
