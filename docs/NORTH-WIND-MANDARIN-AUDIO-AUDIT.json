@@ -1,0 +1,259 @@
+{
+  "checkedAt": "2026-12-18T07:22:39.992728+00:00",
+  "method": "Public accepted artifact download; FFmpeg decode to mono float32 PCM at 24000Hz; finite/full-scale sample counts. Before LinguaListen DSP or playback. No listening/subjective pronunciation evaluation.",
+  "work": "aesop-the-north-wind-and-the-sun-220d9885",
+  "artifacts": [
+    {
+      "i": 0,
+      "text": "北风和太阳争论谁的力量最强，并约定：谁能先让一个过路人脱掉衣服，谁就是胜者。",
+      "artifact": {
+        "key": "s1-7896b274f332ab8c5ee6c556391c1ef81cad11f9ca72732b5a1da12d7eecd166",
+        "jobId": "95b45123505a1c6a191284f00b8914b8bf4188bf793c0ca4d55ef419963a4de2",
+        "url": "https://api.freeappstore.online/v1/apps/lingualisten/generation/artifacts/95b45123505a1c6a191284f00b8914b8bf4188bf793c0ca4d55ef419963a4de2?v=1c6d978ad925a8be",
+        "metaUrl": "https://api.freeappstore.online/v1/apps/lingualisten/generation/artifacts/95b45123505a1c6a191284f00b8914b8bf4188bf793c0ca4d55ef419963a4de2/meta?v=1c6d978ad925a8be",
+        "bytes": 29332,
+        "contentType": "audio/mp4",
+        "durationMs": 6740,
+        "sha256": "1c6d978ad925a8be49e2b94bbf75a83807779081fd40daf990b0759ee3309528",
+        "model": "kokoro",
+        "modelVersion": "v1.0",
+        "acceptedAt": 1797551479257
+      },
+      "duration": 6.74,
+      "max": 0.44310277700424194,
+      "over1": 0,
+      "over1_5": 0
+    },
+    {
+      "i": 1,
+      "text": "北风先试了试自己的本领，使出全力猛吹。可是，风刮得越猛烈，过路人就把斗篷裹得越紧。最后，北风放弃了获胜的一切希望，便请太阳试试，看他能做些什么。",
+      "artifact": {
+        "key": "s1-76f9cdd889dc302bfe57ee70f934afeb0cf541913dd011d5ea88eb207de0d58a",
+        "jobId": "aaf6f3d786ae53465eaf9e114da501ccd5716ff72bd26881d98950f6476f5d56",
+        "url": "https://api.freeappstore.online/v1/apps/lingualisten/generation/artifacts/aaf6f3d786ae53465eaf9e114da501ccd5716ff72bd26881d98950f6476f5d56?v=03bb7e5fa616302f",
+        "metaUrl": "https://api.freeappstore.online/v1/apps/lingualisten/generation/artifacts/aaf6f3d786ae53465eaf9e114da501ccd5716ff72bd26881d98950f6476f5d56/meta?v=03bb7e5fa616302f",
+        "bytes": 59827,
+        "contentType": "audio/mp4",
+        "durationMs": 13844,
+        "sha256": "03bb7e5fa616302f8f3bc757ecb27a9fbdcc92da38c998b6bb47980aac6d1d21",
+        "model": "kokoro",
+        "modelVersion": "v1.0",
+        "acceptedAt": 1797553928370
+      },
+      "duration": 13.844,
+      "max": 3.360530376434326,
+      "over1": 4,
+      "over1_5": 2
+    },
+    {
+      "i": 2,
+      "text": "太阳突然放射出光芒，尽情地散发着温暖。",
+      "artifact": {
+        "key": "s1-ccc6efdae0d8eaaaac17bd69d94c562f24bfd0aff05e31ab0d2c93cc7294251e",
+        "jobId": "dd96d9fa2d562983f262f30bde18911c84a4fd10f0394b49896e36ce6f28ef2d",
+        "url": "https://api.freeappstore.online/v1/apps/lingualisten/generation/artifacts/dd96d9fa2d562983f262f30bde18911c84a4fd10f0394b49896e36ce6f28ef2d?v=463500af8f2d0db6",
+        "metaUrl": "https://api.freeappstore.online/v1/apps/lingualisten/generation/artifacts/dd96d9fa2d562983f262f30bde18911c84a4fd10f0394b49896e36ce6f28ef2d/meta?v=463500af8f2d0db6",
+        "bytes": 17289,
+        "contentType": "audio/mp4",
+        "durationMs": 3711,
+        "sha256": "463500af8f2d0db6205c28a469a65ade7bb0bedbcd807a8563f17704c2423419",
+        "model": "kokoro",
+        "modelVersion": "v1.0",
+        "acceptedAt": 1797553099696
+      },
+      "duration": 3.7106666666666666,
+      "max": 0.47495609521865845,
+      "over1": 0,
+      "over1_5": 0
+    },
+    {
+      "i": 3,
+      "text": "过路人一感受到那和煦的阳光，就一件接一件地脱下衣服。最后，他实在热得受不了，便脱光衣服，在他途中遇到的一条溪流里洗起澡来。",
+      "artifact": {
+        "key": "s1-4cbdea621f228ddac71c5a48ac6ddfc1bbc0803c1837aa2675f3bea0053aa220",
+        "jobId": "585c46cdc2a5fcb6aa5f167be9927b530af22ab6ebc37e1b618a1c7d72a8246b",
+        "url": "https://api.freeappstore.online/v1/apps/lingualisten/generation/artifacts/585c46cdc2a5fcb6aa5f167be9927b530af22ab6ebc37e1b618a1c7d72a8246b?v=42d588804795a5a0",
+        "metaUrl": "https://api.freeappstore.online/v1/apps/lingualisten/generation/artifacts/585c46cdc2a5fcb6aa5f167be9927b530af22ab6ebc37e1b618a1c7d72a8246b/meta?v=42d588804795a5a0",
+        "bytes": 48925,
+        "contentType": "audio/mp4",
+        "durationMs": 11220,
+        "sha256": "42d588804795a5a0fac1d56a4a6812c9499a091b58e696204879147d088cbe60",
+        "model": "kokoro",
+        "modelVersion": "v1.0",
+        "acceptedAt": 1797553836794
+      },
+      "duration": 11.22,
+      "max": 3.557461738586426,
+      "over1": 172,
+      "over1_5": 90
+    },
+    {
+      "i": 4,
+      "text": "劝说胜过强迫。",
+      "artifact": {
+        "key": "s1-e45bc8c133c21e6044031248fa6d146c8b8e48a0b185c878ca8856c9d9ce749c",
+        "jobId": "65dba29636646ed2ec38c65b56dc59536fd6c4c6c602066dfa80b40feed444f1",
+        "url": "https://api.freeappstore.online/v1/apps/lingualisten/generation/artifacts/65dba29636646ed2ec38c65b56dc59536fd6c4c6c602066dfa80b40feed444f1?v=0b9af0d8e9219162",
+        "metaUrl": "https://api.freeappstore.online/v1/apps/lingualisten/generation/artifacts/65dba29636646ed2ec38c65b56dc59536fd6c4c6c602066dfa80b40feed444f1/meta?v=0b9af0d8e9219162",
+        "bytes": 7632,
+        "contentType": "audio/mp4",
+        "durationMs": 1577,
+        "sha256": "0b9af0d8e9219162022fbe4fb78a8716da6f905f59b5776ec4c1f6f748f915ee",
+        "model": "kokoro",
+        "modelVersion": "v1.0",
+        "acceptedAt": 1797553850328
+      },
+      "duration": 1.5773333333333333,
+      "max": 0.4658673107624054,
+      "over1": 0,
+      "over1_5": 0
+    },
+    {
+      "i": "part-0-0",
+      "text": "北风和太阳争论谁的力量最强，",
+      "artifact": {
+        "key": "s1-a5087eb9a7b59faedecb7510ec13e5c52ce8b167cd59fa666ce7dbb1aa3beaca",
+        "jobId": "3a4ed05c3e91a96ff4ccc52a8974503903c88039a3b58efd27af4b901091a039",
+        "url": "https://api.freeappstore.online/v1/apps/lingualisten/generation/artifacts/3a4ed05c3e91a96ff4ccc52a8974503903c88039a3b58efd27af4b901091a039?v=b070ef6d15485e7d",
+        "metaUrl": "https://api.freeappstore.online/v1/apps/lingualisten/generation/artifacts/3a4ed05c3e91a96ff4ccc52a8974503903c88039a3b58efd27af4b901091a039/meta?v=b070ef6d15485e7d",
+        "bytes": 12036,
+        "contentType": "audio/mp4",
+        "durationMs": 2537,
+        "sha256": "b070ef6d15485e7d710ef045560fb72b66e772513f955d58a3880e628b786785",
+        "model": "kokoro",
+        "modelVersion": "v1.0",
+        "acceptedAt": 1797551455508
+      },
+      "duration": 2.537333333333333,
+      "max": 0.45029956102371216,
+      "over1": 0,
+      "over1_5": 0
+    },
+    {
+      "i": "part-0-1",
+      "text": "并约定：谁能先让一个过路人脱掉衣服，谁就是胜者。",
+      "artifact": {
+        "key": "s1-e340fb13c0821a4a475a6713ae6fbd32b7b81ec6a7ce37217a94d8a195bcd82b",
+        "jobId": "0b7c002d4ce7c126d5d42a7f298bdd52c8db5d612ced0a77582ad6d4c0f93d96",
+        "url": "https://api.freeappstore.online/v1/apps/lingualisten/generation/artifacts/0b7c002d4ce7c126d5d42a7f298bdd52c8db5d612ced0a77582ad6d4c0f93d96?v=e3024e02ebb127d2",
+        "metaUrl": "https://api.freeappstore.online/v1/apps/lingualisten/generation/artifacts/0b7c002d4ce7c126d5d42a7f298bdd52c8db5d612ced0a77582ad6d4c0f93d96/meta?v=e3024e02ebb127d2",
+        "bytes": 18783,
+        "contentType": "audio/mp4",
+        "durationMs": 4223,
+        "sha256": "e3024e02ebb127d207d73adbc1d9ded48097dfac28ef68df8e266b2f9a7f781b",
+        "model": "kokoro",
+        "modelVersion": "v1.0",
+        "acceptedAt": 1797551466050
+      },
+      "duration": 4.222666666666667,
+      "max": 0.4541096091270447,
+      "over1": 0,
+      "over1_5": 0
+    },
+    {
+      "i": "part-1-0",
+      "text": "北风先试了试自己的本领，使出全力猛吹。",
+      "artifact": {
+        "key": "s1-4a0e84b45c5adb4d8da2b63054e3bf8c775e59923809cbd7ac5007bbf6bfbb5a",
+        "jobId": "fd87cc9f09a0a63b550c292a458bc401ece45c222accab95944c88e6524b70fa",
+        "url": "https://api.freeappstore.online/v1/apps/lingualisten/generation/artifacts/fd87cc9f09a0a63b550c292a458bc401ece45c222accab95944c88e6524b70fa?v=01dcd963fee5e516",
+        "metaUrl": "https://api.freeappstore.online/v1/apps/lingualisten/generation/artifacts/fd87cc9f09a0a63b550c292a458bc401ece45c222accab95944c88e6524b70fa/meta?v=01dcd963fee5e516",
+        "bytes": 17158,
+        "contentType": "audio/mp4",
+        "durationMs": 3647,
+        "sha256": "01dcd963fee5e51686436e4f37710467766ee70bb4d28647d705daec1f17d6cc",
+        "model": "kokoro",
+        "modelVersion": "v1.0",
+        "acceptedAt": 1797551488231
+      },
+      "duration": 3.6466666666666665,
+      "max": 0.5391408205032349,
+      "over1": 0,
+      "over1_5": 0
+    },
+    {
+      "i": "part-1-1",
+      "text": "可是，风刮得越猛烈，过路人就把斗篷裹得越紧。",
+      "artifact": {
+        "key": "s1-7d37e64004b5609085ae4ba59ef1a93eb76326b9d960576075a5c4aff040e9e8",
+        "jobId": "4b6830c553410c921b1041074fa8962443a9a279eb5c9e72be2a0413e81f59d7",
+        "url": "https://api.freeappstore.online/v1/apps/lingualisten/generation/artifacts/4b6830c553410c921b1041074fa8962443a9a279eb5c9e72be2a0413e81f59d7?v=26f6a0fe79a4ae0f",
+        "metaUrl": "https://api.freeappstore.online/v1/apps/lingualisten/generation/artifacts/4b6830c553410c921b1041074fa8962443a9a279eb5c9e72be2a0413e81f59d7/meta?v=26f6a0fe79a4ae0f",
+        "bytes": 17885,
+        "contentType": "audio/mp4",
+        "durationMs": 3839,
+        "sha256": "26f6a0fe79a4ae0f830ebc5e9a31b937d149980eb3f3bcafc145c6697cbef0b0",
+        "model": "kokoro",
+        "modelVersion": "v1.0",
+        "acceptedAt": 1797551498583
+      },
+      "duration": 3.8386666666666667,
+      "max": 0.6487453579902649,
+      "over1": 0,
+      "over1_5": 0
+    },
+    {
+      "i": "part-1-2",
+      "text": "最后，北风放弃了获胜的一切希望，便请太阳试试，看他能做些什么。",
+      "artifact": {
+        "key": "s1-44e071bdbffb9e7d6cadeb1ad6f28e4205551cdbda58487614e9db1e36cc1925",
+        "jobId": "a4b7e26566eb36b8344fa57f123463bb45409ae8804e7b56386866d88247b69a",
+        "url": "https://api.freeappstore.online/v1/apps/lingualisten/generation/artifacts/a4b7e26566eb36b8344fa57f123463bb45409ae8804e7b56386866d88247b69a?v=60b295da2b07e77e",
+        "metaUrl": "https://api.freeappstore.online/v1/apps/lingualisten/generation/artifacts/a4b7e26566eb36b8344fa57f123463bb45409ae8804e7b56386866d88247b69a/meta?v=60b295da2b07e77e",
+        "bytes": 24388,
+        "contentType": "audio/mp4",
+        "durationMs": 5609,
+        "sha256": "60b295da2b07e77e1d95ecdd5c34870f1423226497c3d8f445c3c2acc2393e52",
+        "model": "kokoro",
+        "modelVersion": "v1.0",
+        "acceptedAt": 1797551509766
+      },
+      "duration": 5.609333333333334,
+      "max": 0.6286723613739014,
+      "over1": 0,
+      "over1_5": 0
+    },
+    {
+      "i": "part-3-0",
+      "text": "过路人一感受到那和煦的阳光，就一件接一件地脱下衣服。",
+      "artifact": {
+        "key": "s1-b3624d7a21da38a81d1df36704a2a61541abed9a1f993f6052b77f13bcc3ba46",
+        "jobId": "4149985a2ba5fa69c540330f9a71c010b75a2c0b2ad664be0a69262029a340b1",
+        "url": "https://api.freeappstore.online/v1/apps/lingualisten/generation/artifacts/4149985a2ba5fa69c540330f9a71c010b75a2c0b2ad664be0a69262029a340b1?v=12d8bc8360cdd9e2",
+        "metaUrl": "https://api.freeappstore.online/v1/apps/lingualisten/generation/artifacts/4149985a2ba5fa69c540330f9a71c010b75a2c0b2ad664be0a69262029a340b1/meta?v=12d8bc8360cdd9e2",
+        "bytes": 20602,
+        "contentType": "audio/mp4",
+        "durationMs": 4500,
+        "sha256": "12d8bc8360cdd9e26a68bf139efaf14c62413b814003485d961095544f45bdf0",
+        "model": "kokoro",
+        "modelVersion": "v1.0",
+        "acceptedAt": 1797553754417
+      },
+      "duration": 4.5,
+      "max": 0.7078636288642883,
+      "over1": 0,
+      "over1_5": 0
+    },
+    {
+      "i": "part-3-1",
+      "text": "最后，他实在热得受不了，便脱光衣服，在他途中遇到的一条溪流里洗起澡来。",
+      "artifact": {
+        "key": "s1-a2387abb694c62be56cc2244a32ae177f84fda270b43f418d0a5d9e8ff2560e5",
+        "jobId": "6a507831bfbb815dc011c7d9499c85d3fc21e1f0be9f231e04a1cfbceb19d0b8",
+        "url": "https://api.freeappstore.online/v1/apps/lingualisten/generation/artifacts/6a507831bfbb815dc011c7d9499c85d3fc21e1f0be9f231e04a1cfbceb19d0b8?v=0742755ed7a5e53c",
+        "metaUrl": "https://api.freeappstore.online/v1/apps/lingualisten/generation/artifacts/6a507831bfbb815dc011c7d9499c85d3fc21e1f0be9f231e04a1cfbceb19d0b8/meta?v=0742755ed7a5e53c",
+        "bytes": 27798,
+        "contentType": "audio/mp4",
+        "durationMs": 6356,
+        "sha256": "0742755ed7a5e53c3dc301801e33196fcbdcf6d81ffd3fcf2e7af33c05832b74",
+        "model": "kokoro",
+        "modelVersion": "v1.0",
+        "acceptedAt": 1797553780164
+      },
+      "duration": 6.356,
+      "max": 0.5968585014343262,
+      "over1": 0,
+      "over1_5": 0
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "verifiedAt": "2026-12-18T07:29:19.313Z",
+  "results": [
+    {
+      "i": 1,
+      "artifact": {
+        "key": "s1-76f9cdd889dc302bfe57ee70f934afeb0cf541913dd011d5ea88eb207de0d58a",
+        "jobId": "aaf6f3d786ae53465eaf9e114da501ccd5716ff72bd26881d98950f6476f5d56",
+        "url": "https://api.freeappstore.online/v1/apps/lingualisten/generation/artifacts/aaf6f3d786ae53465eaf9e114da501ccd5716ff72bd26881d98950f6476f5d56?v=7e8644e03e5b8bfb",
+        "metaUrl": "https://api.freeappstore.online/v1/apps/lingualisten/generation/artifacts/aaf6f3d786ae53465eaf9e114da501ccd5716ff72bd26881d98950f6476f5d56/meta?v=7e8644e03e5b8bfb",
+        "bytes": 60246,
+        "contentType": "audio/mp4",
+        "durationMs": 13844,
+        "sha256": "7e8644e03e5b8bfb8e6967bb6889f1cc5b857312cd4674a63e8683ea4463f5ba",
+        "model": "kokoro",
+        "modelVersion": "v1.0",
+        "acceptedAt": 1797578919344
+      },
+      "duration": 13.844,
+      "peak": 0.650600790977478,
+      "over1": 0,
+      "over1_5": 0,
+      "over3": 0
+    },
+    {
+      "i": 3,
+      "artifact": {
+        "key": "s1-4cbdea621f228ddac71c5a48ac6ddfc1bbc0803c1837aa2675f3bea0053aa220",
+        "jobId": "585c46cdc2a5fcb6aa5f167be9927b530af22ab6ebc37e1b618a1c7d72a8246b",
+        "url": "https://api.freeappstore.online/v1/apps/lingualisten/generation/artifacts/585c46cdc2a5fcb6aa5f167be9927b530af22ab6ebc37e1b618a1c7d72a8246b?v=58b242878eb24328",
+        "metaUrl": "https://api.freeappstore.online/v1/apps/lingualisten/generation/artifacts/585c46cdc2a5fcb6aa5f167be9927b530af22ab6ebc37e1b618a1c7d72a8246b/meta?v=58b242878eb24328",
+        "bytes": 48782,
+        "contentType": "audio/mp4",
+        "durationMs": 11220,
+        "sha256": "58b242878eb24328f8e76e44fbc3e6a99cc5ea041463fcc75927568cd3a4a15e",
+        "model": "kokoro",
+        "modelVersion": "v1.0",
+        "acceptedAt": 1797578890302
+      },
+      "duration": 11.22,
+      "peak": 0.711678683757782,
+      "over1": 0,
+      "over1_5": 0,
+      "over3": 0
+    }
+  ]
+}
