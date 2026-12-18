@@ -234,11 +234,12 @@ it('puts available Chinese-English pairs before untranslated classics on the fir
     expect(storyButtons().some(button=>button.textContent?.toLowerCase().includes(name.toLowerCase()))).toBe(true);
 });
 
-it('offers all translations when a valid Grimm filter leaves only Little Red-Cap', async () => {
+it('offers all translations while Grimm story filtering exposes the expanded fairy-tale sample', async () => {
   Object.assign(store.prefs,{learnLang:'zh',knownLang:'en',filterAuthor:'Brothers Grimm',filterType:'story',filterCatalogueCoverage:'bilingual'});
   await act(async()=>root.render(<LibraryScreen onSelect={vi.fn()}/>));
-  expect(storyButtons()).toHaveLength(1);
-  expect(storyButtons()[0].textContent).toContain('Little Red-Cap');
+  expect(storyButtons()).toHaveLength(3);
+  for (const title of ['Little Red-Cap', 'The Elves', 'Sweet Porridge'])
+    expect(storyButtons().some(button => button.textContent?.includes(title))).toBe(true);
   expect(store.prefs.filterAuthor).toBe('Brothers Grimm');
   await click(`Show all ${chineseEnglishPairs().length} translations`);
   expect(visibleChinesePairs()).toHaveLength(chineseEnglishPairs().length);

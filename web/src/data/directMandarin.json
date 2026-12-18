@@ -2098,6 +2098,954 @@
         "humanReviewed": false,
         "reviewDocument": "docs/RED-CAP-DIRECT-REVIEW.md"
       }
+    },
+    "classic-grimm-the-elves-d95fd5ce": {
+      "sourceSha256": "5e3454e2098833cb54ec69ea79b6d749d265bf08bce31d45feedea6b97b6b48b",
+      "sourcePassages": [
+        "FIRST STORY A shoemaker, by no fault of his own, had become so poor that at last he had nothing left but leather for one pair of shoes.",
+        "So in the evening, he cut out the shoes which he wished to begin to make the next morning, and as he had a good conscience, he lay down quietly in his bed, commended himself to God, and fell asleep.",
+        "In the morning, after he had said his prayers, and was just going to sit down to work, the two shoes stood quite finished on his table.",
+        "He was astounded, and knew not what to say to it.",
+        "He took the shoes in his hands to observe them closer, and they were so neatly made that there was not one bad stitch in them, just as if they were intended as a masterpiece.",
+        "Soon after, a buyer came in, and as the shoes pleased him so well, he paid more for them than was customary, and, with the money, the shoemaker was able to purchase leather for two pairs of shoes.",
+        "He cut them out at night, and next morning was about to set to work with fresh courage; but he had no need to do so, for, when he got up, they were already made, and buyers also were not wanting, who gave him money enough to buy leather for four pairs of shoes.",
+        "The following morning, too, he found the four pairs made; and so it went on constantly, what he cut out in the evening was finished by the morning, so that he soon had his honest independence again, and at last became a wealthy man.",
+        "Now it befell that one evening not long before Christmas, when the man had been cutting out, he said to his wife, before going to bed, “What think you if we were to stay up to-night to see who it is that lends us this helping hand?”",
+        "The woman liked the idea, and lighted a candle, and then they hid themselves in a corner of the room, behind some clothes which were hanging up there, and watched.",
+        "When it was midnight, two pretty little naked men came, sat down by the shoemaker’s table, took all the work which was cut out before them and began to stitch, and sew, and hammer so skilfully and so quickly with their little fingers that the shoemaker could not turn away his eyes for astonishment.",
+        "They did not stop until all was done, and stood finished on the table, and they ran quickly away.",
+        "Next morning the woman said, “The little men have made us rich, and we really must show that we are grateful for it.",
+        "They run about so, and have nothing on, and must be cold.",
+        "I’ll tell thee what I’ll do: I will make them little shirts, and coats, and vests, and trousers, and knit both of them a pair of stockings, and do thou, too, make them two little pairs of shoes.”",
+        "The man said, “I shall be very glad to do it;” and one night, when everything was ready, they laid their presents all together on the table instead of the cut-out work, and then concealed themselves to see how the little men would behave.",
+        "At midnight they came bounding in, and wanted to get to work at once, but as they did not find any leather cut out, but only the pretty little articles of clothing, they were at first astonished, and then they showed intense delight.",
+        "They dressed themselves with the greatest rapidity, putting the pretty clothes on, and singing, “Now we are boys so fine to see, Why should we longer cobblers be?”",
+        "Then they danced and skipped and leapt over chairs and benches.",
+        "At last they danced out of doors.",
+        "From that time forth they came no more, but as long as the shoemaker lived all went well with him, and all his undertakings prospered.",
+        "SECOND STORY There was once a poor servant-girl, who was industrious and cleanly, and swept the house every day, and emptied her sweepings on the great heap in front of the door.",
+        "One morning when she was just going back to her work, she found a letter on this heap, and as she could not read, she put her broom in the corner, and took the letter to her master and mistress, and behold it was an invitation from the elves, who asked the girl to hold a child for them at its christening.",
+        "The girl did not know what to do, but at length, after much persuasion, and as they told her that it was not right to refuse an invitation of this kind, she consented.",
+        "Then three elves came and conducted her to a hollow mountain, where the little folks lived.",
+        "Everything there was small, but more elegant and beautiful than can be described.",
+        "The baby’s mother lay in a bed of black ebony ornamented with pearls, the coverlids were embroidered with gold, the cradle was of ivory, the bath of gold.",
+        "The girl stood as godmother, and then wanted to go home again, but the little elves urgently entreated her to stay three days with them.",
+        "So she stayed, and passed the time in pleasure and gaiety, and the little folks did all they could to make her happy.",
+        "At last she set out on her way home.",
+        "Then first they filled her pockets quite full of money, and after that they led her out of the mountain again.",
+        "When she got home, she wanted to begin her work, and took the broom, which was still standing in the corner, in her hand and began to sweep.",
+        "Then some strangers came out of the house, who asked her who she was, and what business she had there?",
+        "And she had not, as she thought, been three days with the little men in the mountains, but seven years, and in the meantime her former masters had died.",
+        "THIRD STORY A certain mother’s child had been taken away out of its cradle by the elves, and a changeling with a large head and staring eyes, which would do nothing but eat and drink, laid in its place.",
+        "In her trouble she went to her neighbour, and asked her advice.",
+        "The neighbour said that she was to carry the changeling into the kitchen, set it down on the hearth, light a fire, and boil some water in two egg-shells, which would make the changeling laugh, and if he laughed, all would be over with him.",
+        "The woman did everything that her neighbour bade her.",
+        "When she put the egg-shells with water on the fire, the imp said, “I am as old now as the Wester forest, but never yet have I seen any one boil anything in an egg-shell!”",
+        "And he began to laugh at it.",
+        "Whilst he was laughing, suddenly came a host of little elves, who brought the right child, set it down on the hearth, and took the changeling away with them."
+      ],
+      "targetSha256": "4becbff56a695ffb7d387953dd5bfebdf641c59d12e832eb168eb4eedf3747dd",
+      "translations": [
+        "第一则故事：有个鞋匠，并不是因为自己有什么过错，却变得十分贫穷，到最后只剩下够做一双鞋的皮革。",
+        "于是，傍晚时分，他裁好打算第二天早上动手做的鞋料。他问心无愧，便安安静静地躺到床上，把自己托付给上帝，睡着了。",
+        "早上，他做完祷告，正准备坐下干活，却发现那双鞋已经做好，整整齐齐地放在桌上。",
+        "他惊讶极了，不知道该说什么。",
+        "他把鞋拿在手里仔细查看，只见做工精细，没有一针不好，简直像是为了展示手艺而做的杰作。",
+        "不久，一个顾客来了，对这双鞋十分满意，付的钱比平常还多。有了这笔钱，鞋匠就能买够做两双鞋的皮革了。",
+        "晚上，他把鞋料裁好。第二天早上，他正准备鼓起勇气开工，却发现根本不用自己动手：他起床时，鞋早已做好了。而且也不缺买主，他们付的钱足够他再买做四双鞋的皮革。",
+        "第二天早上，他又发现四双鞋都做好了。以后一直如此：他晚上裁好的鞋料，到早上就变成了成品。很快，他便又能正正当当地维持生计，最后成了富人。",
+        "圣诞节前不久的一个晚上，鞋匠裁完鞋料，临睡前对妻子说：“你看，我们今晚不睡，看看是谁一直在这样帮我们，好不好？”",
+        "妻子赞成这个主意，点起蜡烛，两人便藏在屋角挂着的衣服后面，悄悄观察。",
+        "到了半夜，两个漂亮的、光着身子的小人来了。他们坐到鞋匠的桌前，拿起裁好的鞋料，用小小的手指灵巧又飞快地缝啊、钉啊。鞋匠看得惊奇不已，眼睛都舍不得移开。",
+        "他们一直干到所有的鞋都做好，整齐地摆在桌上，才飞快地跑走。",
+        "第二天早上，妻子说：“小人们让我们富裕起来了，我们实在该表示感谢。",
+        "他们这样光着身子跑来跑去，一定很冷。",
+        "我告诉你我打算怎么办：我要给他们做小衬衫、外套、背心和裤子，再给他们每人织一双袜子；你也给他们各做一双小鞋吧。”",
+        "鞋匠说：“我很乐意！”一天晚上，一切准备妥当，他们把礼物一起放在桌上，代替裁好的鞋料，接着藏起来，看看小人们会有什么反应。",
+        "半夜，小人们蹦蹦跳跳地来了，本想立刻开工，却没有看到裁好的皮革，只见那些漂亮的小衣服。他们先是惊讶，接着欢喜得不得了。",
+        "他们飞快地穿上漂亮的衣服，唱道：“如今我们成了漂亮的小伙，何必还来做鞋匠的活？”",
+        "随后，他们又跳又蹦，从椅子和长凳上跃过。",
+        "最后，他们一路跳着出了门。",
+        "从那以后，他们再也没有来过。不过，鞋匠在世的日子里，一切都很顺利，做什么都兴旺。",
+        "第二则故事：从前有个贫穷的女仆，勤劳又爱干净，每天都打扫屋子，把扫出来的垃圾倒在门前的大垃圾堆上。",
+        "一天早上，她正要回去干活，在垃圾堆上发现了一封信。她不识字，就把扫帚放在角落里，拿着信去找男主人和女主人。原来，那是小精灵的邀请，请她去参加孩子的洗礼，在仪式上替他们抱着孩子。",
+        "姑娘不知道该怎么办。经过一番劝说，主人们又告诉她，这种邀请不该拒绝，她终于答应了。",
+        "随后，三个小精灵来了，带她进入一座空心山，小精灵们就住在那里。",
+        "那里的一切都小小的，却精美漂亮得难以形容。",
+        "孩子的母亲躺在一张镶着珍珠的乌木床上，床上的被子绣着金线，摇篮是象牙做的，澡盆则是金的。",
+        "姑娘做了孩子的教母，之后便想回家。可是，小精灵们恳切地请她再住三天。",
+        "于是她留了下来，过得愉快又欢乐，小精灵们也想尽办法让她开心。",
+        "最后，她动身回家。",
+        "小精灵们先把她的口袋装得满满的，全是钱，然后才带她走出山去。",
+        "回到家，她想接着干活，就拿起仍放在角落里的扫帚，开始扫地。",
+        "这时，屋里走出几个陌生人，问她是谁，来这里干什么。",
+        "原来，她在山里和小人们待的，并不是自己以为的三天，而是七年。在这期间，她原来的主人们都已经去世了。",
+        "第三则故事：有个母亲的孩子被小精灵从摇篮里抱走了。他们放了一个替身在里面，脑袋很大，两眼直瞪着，除了吃喝什么也不会。",
+        "母亲十分苦恼，便去找邻居，请她出个主意。",
+        "邻居说，让她把那个替身抱进厨房，放在炉边，生起火，用两个蛋壳烧一点水。这样会把替身逗笑；只要他笑起来，就能摆脱他了。",
+        "母亲照着邻居的话一一做了。",
+        "她把装着水的蛋壳放到火上时，那小妖怪说：“我和韦斯特森林一样老了，可从没见过有人用蛋壳煮东西！”",
+        "说着，他笑了起来。",
+        "就在他笑的时候，忽然来了一大群小精灵，带回了真正的孩子，把孩子放在炉边，又把那个替身带走了。"
+      ],
+      "passages": {
+        "0": {
+          "sourceText": "FIRST STORY A shoemaker, by no fault of his own, had become so poor that at last he had nothing left but leather for one pair of shoes.",
+          "targetText": "第一则故事：有个鞋匠，并不是因为自己有什么过错，却变得十分贫穷，到最后只剩下够做一双鞋的皮革。",
+          "parts": [
+            {
+              "source": "FIRST STORY A shoemaker, by no fault of his own, had become so poor that at last he had nothing left but leather for one pair of shoes.",
+              "target": "第一则故事：有个鞋匠，并不是因为自己有什么过错，却变得十分贫穷，到最后只剩下够做一双鞋的皮革。"
+            }
+          ],
+          "provenance": {
+            "origin": "assistant-direct",
+            "review": "model-reviewed by separate root GPT-6 agent; not independently human-reviewed",
+            "alignmentGranularity": "sentence-groups-v1",
+            "sourceSha256": "c19fe6699377a63f7dd1d662e309163c18dd8b5393c8b09961f84c1799496ccf",
+            "targetSha256": "24bf7d65e8124ec64cab79699ebc8c2530fb822db8544490ec49d9533f1e82d4"
+          }
+        },
+        "1": {
+          "sourceText": "So in the evening, he cut out the shoes which he wished to begin to make the next morning, and as he had a good conscience, he lay down quietly in his bed, commended himself to God, and fell asleep.",
+          "targetText": "于是，傍晚时分，他裁好打算第二天早上动手做的鞋料。他问心无愧，便安安静静地躺到床上，把自己托付给上帝，睡着了。",
+          "parts": [
+            {
+              "source": "So in the evening, he cut out the shoes which he wished to begin to make the next morning, and as he had a good conscience, he lay down quietly in his bed, commended himself to God, and fell asleep.",
+              "target": "于是，傍晚时分，他裁好打算第二天早上动手做的鞋料。他问心无愧，便安安静静地躺到床上，把自己托付给上帝，睡着了。"
+            }
+          ],
+          "provenance": {
+            "origin": "assistant-direct",
+            "review": "model-reviewed by separate root GPT-6 agent; not independently human-reviewed",
+            "alignmentGranularity": "sentence-groups-v1",
+            "sourceSha256": "5227627424e938c9520fb7476020b0d2e272300b1a8a35cf8fe8002a9a64a075",
+            "targetSha256": "03bbddf40432ab29931ff0106882d81b5af82f54f3920306793ef15289ce3398"
+          }
+        },
+        "2": {
+          "sourceText": "In the morning, after he had said his prayers, and was just going to sit down to work, the two shoes stood quite finished on his table.",
+          "targetText": "早上，他做完祷告，正准备坐下干活，却发现那双鞋已经做好，整整齐齐地放在桌上。",
+          "parts": [
+            {
+              "source": "In the morning, after he had said his prayers, and was just going to sit down to work, the two shoes stood quite finished on his table.",
+              "target": "早上，他做完祷告，正准备坐下干活，却发现那双鞋已经做好，整整齐齐地放在桌上。"
+            }
+          ],
+          "provenance": {
+            "origin": "assistant-direct",
+            "review": "model-reviewed by separate root GPT-6 agent; not independently human-reviewed",
+            "alignmentGranularity": "sentence-groups-v1",
+            "sourceSha256": "9207ee3d15a87aa8144eec7e11e206b439880d450d7505b4ba55897651f5be21",
+            "targetSha256": "49f2dc5d38bbe8d3c68781dde363ccee88fe0dae1745ee8f0e2943e4f93fc9a8"
+          }
+        },
+        "3": {
+          "sourceText": "He was astounded, and knew not what to say to it.",
+          "targetText": "他惊讶极了，不知道该说什么。",
+          "parts": [
+            {
+              "source": "He was astounded, and knew not what to say to it.",
+              "target": "他惊讶极了，不知道该说什么。"
+            }
+          ],
+          "provenance": {
+            "origin": "assistant-direct",
+            "review": "model-reviewed by separate root GPT-6 agent; not independently human-reviewed",
+            "alignmentGranularity": "sentence-groups-v1",
+            "sourceSha256": "add4d78fe0c35923a7d85d59559571f34902d7dfe0f7f17aaf68e399ea20e18c",
+            "targetSha256": "9be6c3e7d0be084895455cda3a5f53c5ce1247aa3bdd0e2b09ec428620184554"
+          }
+        },
+        "4": {
+          "sourceText": "He took the shoes in his hands to observe them closer, and they were so neatly made that there was not one bad stitch in them, just as if they were intended as a masterpiece.",
+          "targetText": "他把鞋拿在手里仔细查看，只见做工精细，没有一针不好，简直像是为了展示手艺而做的杰作。",
+          "parts": [
+            {
+              "source": "He took the shoes in his hands to observe them closer, and they were so neatly made that there was not one bad stitch in them, just as if they were intended as a masterpiece.",
+              "target": "他把鞋拿在手里仔细查看，只见做工精细，没有一针不好，简直像是为了展示手艺而做的杰作。"
+            }
+          ],
+          "provenance": {
+            "origin": "assistant-direct",
+            "review": "model-reviewed by separate root GPT-6 agent; not independently human-reviewed",
+            "alignmentGranularity": "sentence-groups-v1",
+            "sourceSha256": "d2a068ade244cfb9f8bbf2b2468bf5fece6cf21e3d2e934febb59510ee7b1ca7",
+            "targetSha256": "fa4973ea1d1f8991e8ec9ec45ca3ad9e901b0c2fceae959f816e79f8f1d893b3"
+          }
+        },
+        "5": {
+          "sourceText": "Soon after, a buyer came in, and as the shoes pleased him so well, he paid more for them than was customary, and, with the money, the shoemaker was able to purchase leather for two pairs of shoes.",
+          "targetText": "不久，一个顾客来了，对这双鞋十分满意，付的钱比平常还多。有了这笔钱，鞋匠就能买够做两双鞋的皮革了。",
+          "parts": [
+            {
+              "source": "Soon after, a buyer came in, and as the shoes pleased him so well, he paid more for them than was customary, and, with the money, the shoemaker was able to purchase leather for two pairs of shoes.",
+              "target": "不久，一个顾客来了，对这双鞋十分满意，付的钱比平常还多。有了这笔钱，鞋匠就能买够做两双鞋的皮革了。"
+            }
+          ],
+          "provenance": {
+            "origin": "assistant-direct",
+            "review": "model-reviewed by separate root GPT-6 agent; not independently human-reviewed",
+            "alignmentGranularity": "sentence-groups-v1",
+            "sourceSha256": "ce41a4a203c6e8625673eb47f279ff525605a76f397774188abe55f97b6ff771",
+            "targetSha256": "821c85a952bd7fe9a80c53abf489bfcf6ef6dae1513d074c23df4b354865e999"
+          }
+        },
+        "6": {
+          "sourceText": "He cut them out at night, and next morning was about to set to work with fresh courage; but he had no need to do so, for, when he got up, they were already made, and buyers also were not wanting, who gave him money enough to buy leather for four pairs of shoes.",
+          "targetText": "晚上，他把鞋料裁好。第二天早上，他正准备鼓起勇气开工，却发现根本不用自己动手：他起床时，鞋早已做好了。而且也不缺买主，他们付的钱足够他再买做四双鞋的皮革。",
+          "parts": [
+            {
+              "source": "He cut them out at night, and next morning was about to set to work with fresh courage; but he had no need to do so, for, when he got up, they were already made, and buyers also were not wanting, who gave him money enough to buy leather for four pairs of shoes.",
+              "target": "晚上，他把鞋料裁好。第二天早上，他正准备鼓起勇气开工，却发现根本不用自己动手：他起床时，鞋早已做好了。而且也不缺买主，他们付的钱足够他再买做四双鞋的皮革。"
+            }
+          ],
+          "provenance": {
+            "origin": "assistant-direct",
+            "review": "model-reviewed by separate root GPT-6 agent; not independently human-reviewed",
+            "alignmentGranularity": "sentence-groups-v1",
+            "sourceSha256": "4ed2d67f802de5b4d7fc3ef677318559a4e1b4cc9c2c1f8c18b4d335d430cbef",
+            "targetSha256": "c731efa60cef4fcf9bbe6a58e9f64bf76a6ed56e9ab09d051904137baf448708"
+          }
+        },
+        "7": {
+          "sourceText": "The following morning, too, he found the four pairs made; and so it went on constantly, what he cut out in the evening was finished by the morning, so that he soon had his honest independence again, and at last became a wealthy man.",
+          "targetText": "第二天早上，他又发现四双鞋都做好了。以后一直如此：他晚上裁好的鞋料，到早上就变成了成品。很快，他便又能正正当当地维持生计，最后成了富人。",
+          "parts": [
+            {
+              "source": "The following morning, too, he found the four pairs made; and so it went on constantly, what he cut out in the evening was finished by the morning, so that he soon had his honest independence again, and at last became a wealthy man.",
+              "target": "第二天早上，他又发现四双鞋都做好了。以后一直如此：他晚上裁好的鞋料，到早上就变成了成品。很快，他便又能正正当当地维持生计，最后成了富人。"
+            }
+          ],
+          "provenance": {
+            "origin": "assistant-direct",
+            "review": "model-reviewed by separate root GPT-6 agent; not independently human-reviewed",
+            "alignmentGranularity": "sentence-groups-v1",
+            "sourceSha256": "ea35cfb268eb7e8c45df98b45635a185d4bd728774efb9658a203ff41b9d8d01",
+            "targetSha256": "2bf762874f83854b64ced0137e44f08eee5c9a8b2de9d60385d3e98bbc8b634a"
+          }
+        },
+        "8": {
+          "sourceText": "Now it befell that one evening not long before Christmas, when the man had been cutting out, he said to his wife, before going to bed, “What think you if we were to stay up to-night to see who it is that lends us this helping hand?”",
+          "targetText": "圣诞节前不久的一个晚上，鞋匠裁完鞋料，临睡前对妻子说：“你看，我们今晚不睡，看看是谁一直在这样帮我们，好不好？”",
+          "parts": [
+            {
+              "source": "Now it befell that one evening not long before Christmas, when the man had been cutting out, he said to his wife, before going to bed, “What think you if we were to stay up to-night to see who it is that lends us this helping hand?”",
+              "target": "圣诞节前不久的一个晚上，鞋匠裁完鞋料，临睡前对妻子说：“你看，我们今晚不睡，看看是谁一直在这样帮我们，好不好？”"
+            }
+          ],
+          "provenance": {
+            "origin": "assistant-direct",
+            "review": "model-reviewed by separate root GPT-6 agent; not independently human-reviewed",
+            "alignmentGranularity": "sentence-groups-v1",
+            "sourceSha256": "0896961376fd268b2ca0af5a80cdeac2c14476b2e101b6d6d518b6a54cf54d2d",
+            "targetSha256": "8efd8380e7ac7f6303a693b5e8895d79fdcb1ebaeed476482363db4c6a570c06"
+          }
+        },
+        "9": {
+          "sourceText": "The woman liked the idea, and lighted a candle, and then they hid themselves in a corner of the room, behind some clothes which were hanging up there, and watched.",
+          "targetText": "妻子赞成这个主意，点起蜡烛，两人便藏在屋角挂着的衣服后面，悄悄观察。",
+          "parts": [
+            {
+              "source": "The woman liked the idea, and lighted a candle, and then they hid themselves in a corner of the room, behind some clothes which were hanging up there, and watched.",
+              "target": "妻子赞成这个主意，点起蜡烛，两人便藏在屋角挂着的衣服后面，悄悄观察。"
+            }
+          ],
+          "provenance": {
+            "origin": "assistant-direct",
+            "review": "model-reviewed by separate root GPT-6 agent; not independently human-reviewed",
+            "alignmentGranularity": "sentence-groups-v1",
+            "sourceSha256": "f3fa3a588c76988c949212507faa255f0b47633dab3fe0f8d36a00dafbd8e32b",
+            "targetSha256": "b6029216ee9448230f8ec5e90ce28b41010e95b02a39e7e1f26ce28eca11a14c"
+          }
+        },
+        "10": {
+          "sourceText": "When it was midnight, two pretty little naked men came, sat down by the shoemaker’s table, took all the work which was cut out before them and began to stitch, and sew, and hammer so skilfully and so quickly with their little fingers that the shoemaker could not turn away his eyes for astonishment.",
+          "targetText": "到了半夜，两个漂亮的、光着身子的小人来了。他们坐到鞋匠的桌前，拿起裁好的鞋料，用小小的手指灵巧又飞快地缝啊、钉啊。鞋匠看得惊奇不已，眼睛都舍不得移开。",
+          "parts": [
+            {
+              "source": "When it was midnight, two pretty little naked men came, sat down by the shoemaker’s table, took all the work which was cut out before them and began to stitch, and sew, and hammer so skilfully and so quickly with their little fingers that the shoemaker could not turn away his eyes for astonishment.",
+              "target": "到了半夜，两个漂亮的、光着身子的小人来了。他们坐到鞋匠的桌前，拿起裁好的鞋料，用小小的手指灵巧又飞快地缝啊、钉啊。鞋匠看得惊奇不已，眼睛都舍不得移开。"
+            }
+          ],
+          "provenance": {
+            "origin": "assistant-direct",
+            "review": "model-reviewed by separate root GPT-6 agent; not independently human-reviewed",
+            "alignmentGranularity": "sentence-groups-v1",
+            "sourceSha256": "925c088fb28f7f8b963b3574d793b763e7b10b8ca4a4fcbe4e2b32283635bd5a",
+            "targetSha256": "bfbc705e27b7bdaff4467265452ac9c2cfae0f68a3216b31c4c4c5898085f4e3"
+          }
+        },
+        "11": {
+          "sourceText": "They did not stop until all was done, and stood finished on the table, and they ran quickly away.",
+          "targetText": "他们一直干到所有的鞋都做好，整齐地摆在桌上，才飞快地跑走。",
+          "parts": [
+            {
+              "source": "They did not stop until all was done, and stood finished on the table, and they ran quickly away.",
+              "target": "他们一直干到所有的鞋都做好，整齐地摆在桌上，才飞快地跑走。"
+            }
+          ],
+          "provenance": {
+            "origin": "assistant-direct",
+            "review": "model-reviewed by separate root GPT-6 agent; not independently human-reviewed",
+            "alignmentGranularity": "sentence-groups-v1",
+            "sourceSha256": "bf1cf82ce32733beeacb9a9fb0a22c9da0841bc52cb41373cb4361c0c3c3cebc",
+            "targetSha256": "d8031894df59ef0bdc9239f0f6a6b6517ff36df245727260aba2f3068db2e6ae"
+          }
+        },
+        "12": {
+          "sourceText": "Next morning the woman said, “The little men have made us rich, and we really must show that we are grateful for it.",
+          "targetText": "第二天早上，妻子说：“小人们让我们富裕起来了，我们实在该表示感谢。",
+          "parts": [
+            {
+              "source": "Next morning the woman said, “The little men have made us rich, and we really must show that we are grateful for it.",
+              "target": "第二天早上，妻子说：“小人们让我们富裕起来了，我们实在该表示感谢。"
+            }
+          ],
+          "provenance": {
+            "origin": "assistant-direct",
+            "review": "model-reviewed by separate root GPT-6 agent; not independently human-reviewed",
+            "alignmentGranularity": "sentence-groups-v1",
+            "sourceSha256": "bb15476f5504bd642de3b22c33a9ced2913daa53699067a409a5a88fa59d8e91",
+            "targetSha256": "a60a60b8862d3aa0875bf4a993788d8ed97d0dd6671c87c0a77d875bb4a2a0b5"
+          }
+        },
+        "13": {
+          "sourceText": "They run about so, and have nothing on, and must be cold.",
+          "targetText": "他们这样光着身子跑来跑去，一定很冷。",
+          "parts": [
+            {
+              "source": "They run about so, and have nothing on, and must be cold.",
+              "target": "他们这样光着身子跑来跑去，一定很冷。"
+            }
+          ],
+          "provenance": {
+            "origin": "assistant-direct",
+            "review": "model-reviewed by separate root GPT-6 agent; not independently human-reviewed",
+            "alignmentGranularity": "sentence-groups-v1",
+            "sourceSha256": "ded476ac6a6e85e04a0cc342e9458a71cad15423527e226cf2183db9d85af14d",
+            "targetSha256": "8d54b39292afacebd342ccdf08279df3b6e796397c718ca9e8debd631dfd790a"
+          }
+        },
+        "14": {
+          "sourceText": "I’ll tell thee what I’ll do: I will make them little shirts, and coats, and vests, and trousers, and knit both of them a pair of stockings, and do thou, too, make them two little pairs of shoes.”",
+          "targetText": "我告诉你我打算怎么办：我要给他们做小衬衫、外套、背心和裤子，再给他们每人织一双袜子；你也给他们各做一双小鞋吧。”",
+          "parts": [
+            {
+              "source": "I’ll tell thee what I’ll do: I will make them little shirts, and coats, and vests, and trousers, and knit both of them a pair of stockings, and do thou, too, make them two little pairs of shoes.”",
+              "target": "我告诉你我打算怎么办：我要给他们做小衬衫、外套、背心和裤子，再给他们每人织一双袜子；你也给他们各做一双小鞋吧。”"
+            }
+          ],
+          "provenance": {
+            "origin": "assistant-direct",
+            "review": "model-reviewed by separate root GPT-6 agent; not independently human-reviewed",
+            "alignmentGranularity": "sentence-groups-v1",
+            "sourceSha256": "e08223b618980579ae60182e316355d91b92d2f50b3746aabf97ae9de1eb8427",
+            "targetSha256": "c5e629d80af6fdb9f3d888b2d8ccd1576a7df4c45ae68f76c3ee0d8f7bb4df0a"
+          }
+        },
+        "15": {
+          "sourceText": "The man said, “I shall be very glad to do it;” and one night, when everything was ready, they laid their presents all together on the table instead of the cut-out work, and then concealed themselves to see how the little men would behave.",
+          "targetText": "鞋匠说：“我很乐意！”一天晚上，一切准备妥当，他们把礼物一起放在桌上，代替裁好的鞋料，接着藏起来，看看小人们会有什么反应。",
+          "parts": [
+            {
+              "source": "The man said, “I shall be very glad to do it;” and one night, when everything was ready, they laid their presents all together on the table instead of the cut-out work, and then concealed themselves to see how the little men would behave.",
+              "target": "鞋匠说：“我很乐意！”一天晚上，一切准备妥当，他们把礼物一起放在桌上，代替裁好的鞋料，接着藏起来，看看小人们会有什么反应。"
+            }
+          ],
+          "provenance": {
+            "origin": "assistant-direct",
+            "review": "model-reviewed by separate root GPT-6 agent; not independently human-reviewed",
+            "alignmentGranularity": "sentence-groups-v1",
+            "sourceSha256": "02c97a08e5024438221e2774b6ab2960407a6124e5a5d3e7f9484c594ca2b075",
+            "targetSha256": "2474456b6223e8d839339f21f32c43fd291110a7f26387aa6085fd7a319d1c4b"
+          }
+        },
+        "16": {
+          "sourceText": "At midnight they came bounding in, and wanted to get to work at once, but as they did not find any leather cut out, but only the pretty little articles of clothing, they were at first astonished, and then they showed intense delight.",
+          "targetText": "半夜，小人们蹦蹦跳跳地来了，本想立刻开工，却没有看到裁好的皮革，只见那些漂亮的小衣服。他们先是惊讶，接着欢喜得不得了。",
+          "parts": [
+            {
+              "source": "At midnight they came bounding in, and wanted to get to work at once, but as they did not find any leather cut out, but only the pretty little articles of clothing, they were at first astonished, and then they showed intense delight.",
+              "target": "半夜，小人们蹦蹦跳跳地来了，本想立刻开工，却没有看到裁好的皮革，只见那些漂亮的小衣服。他们先是惊讶，接着欢喜得不得了。"
+            }
+          ],
+          "provenance": {
+            "origin": "assistant-direct",
+            "review": "model-reviewed by separate root GPT-6 agent; not independently human-reviewed",
+            "alignmentGranularity": "sentence-groups-v1",
+            "sourceSha256": "8207aa7a31ef1ddf44be13b0886ddc030e71a8418de54adcc20d18d06e67034f",
+            "targetSha256": "efd4abc15f88eb959f9016debc6fe90cd485582446c07e9fc062bf7acf0ac65d"
+          }
+        },
+        "17": {
+          "sourceText": "They dressed themselves with the greatest rapidity, putting the pretty clothes on, and singing, “Now we are boys so fine to see, Why should we longer cobblers be?”",
+          "targetText": "他们飞快地穿上漂亮的衣服，唱道：“如今我们成了漂亮的小伙，何必还来做鞋匠的活？”",
+          "parts": [
+            {
+              "source": "They dressed themselves with the greatest rapidity, putting the pretty clothes on, and singing, “Now we are boys so fine to see, Why should we longer cobblers be?”",
+              "target": "他们飞快地穿上漂亮的衣服，唱道：“如今我们成了漂亮的小伙，何必还来做鞋匠的活？”"
+            }
+          ],
+          "provenance": {
+            "origin": "assistant-direct",
+            "review": "model-reviewed by separate root GPT-6 agent; not independently human-reviewed",
+            "alignmentGranularity": "sentence-groups-v1",
+            "sourceSha256": "f75cd7c5e63b58cadd87029f7cb18771aa43eb870daa30efef3f54264f1f0298",
+            "targetSha256": "c041816c9323c7829ccd54cbb925e91e3760da9b17b1dc83e995b7ba4188868b"
+          }
+        },
+        "18": {
+          "sourceText": "Then they danced and skipped and leapt over chairs and benches.",
+          "targetText": "随后，他们又跳又蹦，从椅子和长凳上跃过。",
+          "parts": [
+            {
+              "source": "Then they danced and skipped and leapt over chairs and benches.",
+              "target": "随后，他们又跳又蹦，从椅子和长凳上跃过。"
+            }
+          ],
+          "provenance": {
+            "origin": "assistant-direct",
+            "review": "model-reviewed by separate root GPT-6 agent; not independently human-reviewed",
+            "alignmentGranularity": "sentence-groups-v1",
+            "sourceSha256": "995f3451dcfd7fb94d346ff04d3af23d4b42fa287f69f50cd54a9d33282d04b8",
+            "targetSha256": "86b90c503989d806e89f195a3d7df8d6c98e4f4d330e295246e2be71cf267fa5"
+          }
+        },
+        "19": {
+          "sourceText": "At last they danced out of doors.",
+          "targetText": "最后，他们一路跳着出了门。",
+          "parts": [
+            {
+              "source": "At last they danced out of doors.",
+              "target": "最后，他们一路跳着出了门。"
+            }
+          ],
+          "provenance": {
+            "origin": "assistant-direct",
+            "review": "model-reviewed by separate root GPT-6 agent; not independently human-reviewed",
+            "alignmentGranularity": "sentence-groups-v1",
+            "sourceSha256": "99f8401812d2910ac454444cc80ed2412b8e990ebb810f959561f50d50124ecc",
+            "targetSha256": "64188f1a2df919e28c95fb8c5e8bd41077136702e06f1468cefd91213350c598"
+          }
+        },
+        "20": {
+          "sourceText": "From that time forth they came no more, but as long as the shoemaker lived all went well with him, and all his undertakings prospered.",
+          "targetText": "从那以后，他们再也没有来过。不过，鞋匠在世的日子里，一切都很顺利，做什么都兴旺。",
+          "parts": [
+            {
+              "source": "From that time forth they came no more, but as long as the shoemaker lived all went well with him, and all his undertakings prospered.",
+              "target": "从那以后，他们再也没有来过。不过，鞋匠在世的日子里，一切都很顺利，做什么都兴旺。"
+            }
+          ],
+          "provenance": {
+            "origin": "assistant-direct",
+            "review": "model-reviewed by separate root GPT-6 agent; not independently human-reviewed",
+            "alignmentGranularity": "sentence-groups-v1",
+            "sourceSha256": "dffcf34dd12db7b0e2be33fc9e13cce27e80b20b9da0be881fe5485474594279",
+            "targetSha256": "9e3e7a92d1e1f2435739eb18ccf33a97720b48e03ad6abd2ea49d95882035950"
+          }
+        },
+        "21": {
+          "sourceText": "SECOND STORY There was once a poor servant-girl, who was industrious and cleanly, and swept the house every day, and emptied her sweepings on the great heap in front of the door.",
+          "targetText": "第二则故事：从前有个贫穷的女仆，勤劳又爱干净，每天都打扫屋子，把扫出来的垃圾倒在门前的大垃圾堆上。",
+          "parts": [
+            {
+              "source": "SECOND STORY There was once a poor servant-girl, who was industrious and cleanly, and swept the house every day, and emptied her sweepings on the great heap in front of the door.",
+              "target": "第二则故事：从前有个贫穷的女仆，勤劳又爱干净，每天都打扫屋子，把扫出来的垃圾倒在门前的大垃圾堆上。"
+            }
+          ],
+          "provenance": {
+            "origin": "assistant-direct",
+            "review": "model-reviewed by separate root GPT-6 agent; not independently human-reviewed",
+            "alignmentGranularity": "sentence-groups-v1",
+            "sourceSha256": "54da860057025404e4c42bed55075e2531978d4381ed47c12febf09f2dcf50c7",
+            "targetSha256": "34a927fe5fb951df5142ffae08c2f52f1d230f0063f161ed7e33f1248fd5fc6f"
+          }
+        },
+        "22": {
+          "sourceText": "One morning when she was just going back to her work, she found a letter on this heap, and as she could not read, she put her broom in the corner, and took the letter to her master and mistress, and behold it was an invitation from the elves, who asked the girl to hold a child for them at its christening.",
+          "targetText": "一天早上，她正要回去干活，在垃圾堆上发现了一封信。她不识字，就把扫帚放在角落里，拿着信去找男主人和女主人。原来，那是小精灵的邀请，请她去参加孩子的洗礼，在仪式上替他们抱着孩子。",
+          "parts": [
+            {
+              "source": "One morning when she was just going back to her work, she found a letter on this heap, and as she could not read, she put her broom in the corner, and took the letter to her master and mistress, and behold it was an invitation from the elves, who asked the girl to hold a child for them at its christening.",
+              "target": "一天早上，她正要回去干活，在垃圾堆上发现了一封信。她不识字，就把扫帚放在角落里，拿着信去找男主人和女主人。原来，那是小精灵的邀请，请她去参加孩子的洗礼，在仪式上替他们抱着孩子。"
+            }
+          ],
+          "provenance": {
+            "origin": "assistant-direct",
+            "review": "model-reviewed by separate root GPT-6 agent; not independently human-reviewed",
+            "alignmentGranularity": "sentence-groups-v1",
+            "sourceSha256": "31333c32f25e0135873b9422a345bfc743de7b1be79a417856c4a9c6c42c6d8f",
+            "targetSha256": "b3c7c3ec1581b00ee633b8e1a8070d0be607c090079dc6fd1e82ec4088e1b5cc"
+          }
+        },
+        "23": {
+          "sourceText": "The girl did not know what to do, but at length, after much persuasion, and as they told her that it was not right to refuse an invitation of this kind, she consented.",
+          "targetText": "姑娘不知道该怎么办。经过一番劝说，主人们又告诉她，这种邀请不该拒绝，她终于答应了。",
+          "parts": [
+            {
+              "source": "The girl did not know what to do, but at length, after much persuasion, and as they told her that it was not right to refuse an invitation of this kind, she consented.",
+              "target": "姑娘不知道该怎么办。经过一番劝说，主人们又告诉她，这种邀请不该拒绝，她终于答应了。"
+            }
+          ],
+          "provenance": {
+            "origin": "assistant-direct",
+            "review": "model-reviewed by separate root GPT-6 agent; not independently human-reviewed",
+            "alignmentGranularity": "sentence-groups-v1",
+            "sourceSha256": "2326757a15fdeaabefe5d2f79258e8ecd1c6a362359446428446f93603d109fc",
+            "targetSha256": "fa1b935c52388cb8f6ff57268b055206c0cf416d3043f4b6933892c2c7584e8d"
+          }
+        },
+        "24": {
+          "sourceText": "Then three elves came and conducted her to a hollow mountain, where the little folks lived.",
+          "targetText": "随后，三个小精灵来了，带她进入一座空心山，小精灵们就住在那里。",
+          "parts": [
+            {
+              "source": "Then three elves came and conducted her to a hollow mountain, where the little folks lived.",
+              "target": "随后，三个小精灵来了，带她进入一座空心山，小精灵们就住在那里。"
+            }
+          ],
+          "provenance": {
+            "origin": "assistant-direct",
+            "review": "model-reviewed by separate root GPT-6 agent; not independently human-reviewed",
+            "alignmentGranularity": "sentence-groups-v1",
+            "sourceSha256": "f69087e94349d14115e1c77dca1874580caf166b2ded2738e88028c1b16650f0",
+            "targetSha256": "a0f3e166c03af380c71f6d82b1d673d15460dfc0e56137db49eba9beba07d129"
+          }
+        },
+        "25": {
+          "sourceText": "Everything there was small, but more elegant and beautiful than can be described.",
+          "targetText": "那里的一切都小小的，却精美漂亮得难以形容。",
+          "parts": [
+            {
+              "source": "Everything there was small, but more elegant and beautiful than can be described.",
+              "target": "那里的一切都小小的，却精美漂亮得难以形容。"
+            }
+          ],
+          "provenance": {
+            "origin": "assistant-direct",
+            "review": "model-reviewed by separate root GPT-6 agent; not independently human-reviewed",
+            "alignmentGranularity": "sentence-groups-v1",
+            "sourceSha256": "ebfac91681ccde4cfb480f8337921575d168de5e730cc13e46a97eaecd53bb0d",
+            "targetSha256": "b22bf626a6ca4cc844a1160a36fa90432ea2de9f46eb654255c4c0e863b7b931"
+          }
+        },
+        "26": {
+          "sourceText": "The baby’s mother lay in a bed of black ebony ornamented with pearls, the coverlids were embroidered with gold, the cradle was of ivory, the bath of gold.",
+          "targetText": "孩子的母亲躺在一张镶着珍珠的乌木床上，床上的被子绣着金线，摇篮是象牙做的，澡盆则是金的。",
+          "parts": [
+            {
+              "source": "The baby’s mother lay in a bed of black ebony ornamented with pearls, the coverlids were embroidered with gold, the cradle was of ivory, the bath of gold.",
+              "target": "孩子的母亲躺在一张镶着珍珠的乌木床上，床上的被子绣着金线，摇篮是象牙做的，澡盆则是金的。"
+            }
+          ],
+          "provenance": {
+            "origin": "assistant-direct",
+            "review": "model-reviewed by separate root GPT-6 agent; not independently human-reviewed",
+            "alignmentGranularity": "sentence-groups-v1",
+            "sourceSha256": "15f3001e20f9af843b7a1d15a1fbba8293d52f350fde1e5d98cf1f53f0497c20",
+            "targetSha256": "b2c632059fc0be916b4c240511dfe540f50f886f69209b9262666d3f591c6904"
+          }
+        },
+        "27": {
+          "sourceText": "The girl stood as godmother, and then wanted to go home again, but the little elves urgently entreated her to stay three days with them.",
+          "targetText": "姑娘做了孩子的教母，之后便想回家。可是，小精灵们恳切地请她再住三天。",
+          "parts": [
+            {
+              "source": "The girl stood as godmother, and then wanted to go home again, but the little elves urgently entreated her to stay three days with them.",
+              "target": "姑娘做了孩子的教母，之后便想回家。可是，小精灵们恳切地请她再住三天。"
+            }
+          ],
+          "provenance": {
+            "origin": "assistant-direct",
+            "review": "model-reviewed by separate root GPT-6 agent; not independently human-reviewed",
+            "alignmentGranularity": "sentence-groups-v1",
+            "sourceSha256": "cdff97fbbbce7eb02e0b2aa6873b92217d09dfd9f2b059e6d357c729253f1aba",
+            "targetSha256": "5e718aca3a5c0ceff3842910390f8f123beea4ee523f5e61c1548b68240e63eb"
+          }
+        },
+        "28": {
+          "sourceText": "So she stayed, and passed the time in pleasure and gaiety, and the little folks did all they could to make her happy.",
+          "targetText": "于是她留了下来，过得愉快又欢乐，小精灵们也想尽办法让她开心。",
+          "parts": [
+            {
+              "source": "So she stayed, and passed the time in pleasure and gaiety, and the little folks did all they could to make her happy.",
+              "target": "于是她留了下来，过得愉快又欢乐，小精灵们也想尽办法让她开心。"
+            }
+          ],
+          "provenance": {
+            "origin": "assistant-direct",
+            "review": "model-reviewed by separate root GPT-6 agent; not independently human-reviewed",
+            "alignmentGranularity": "sentence-groups-v1",
+            "sourceSha256": "ea0d0f73334656b6c763d239397bcd32e97b61b46eb9df3c845810cf2cbf54af",
+            "targetSha256": "e8a46d11159e4a1656bf1f363e8aaa279943f459552d827e0b3eed47fcc0fe0b"
+          }
+        },
+        "29": {
+          "sourceText": "At last she set out on her way home.",
+          "targetText": "最后，她动身回家。",
+          "parts": [
+            {
+              "source": "At last she set out on her way home.",
+              "target": "最后，她动身回家。"
+            }
+          ],
+          "provenance": {
+            "origin": "assistant-direct",
+            "review": "model-reviewed by separate root GPT-6 agent; not independently human-reviewed",
+            "alignmentGranularity": "sentence-groups-v1",
+            "sourceSha256": "0186beeb6a00ee74bf32f7ec2a3b286a30914a3a5ef3f8cfb3521206dc857c56",
+            "targetSha256": "518fb2078212bde971c740ea9c083eb490032ec5404c42350af27d23a11112ca"
+          }
+        },
+        "30": {
+          "sourceText": "Then first they filled her pockets quite full of money, and after that they led her out of the mountain again.",
+          "targetText": "小精灵们先把她的口袋装得满满的，全是钱，然后才带她走出山去。",
+          "parts": [
+            {
+              "source": "Then first they filled her pockets quite full of money, and after that they led her out of the mountain again.",
+              "target": "小精灵们先把她的口袋装得满满的，全是钱，然后才带她走出山去。"
+            }
+          ],
+          "provenance": {
+            "origin": "assistant-direct",
+            "review": "model-reviewed by separate root GPT-6 agent; not independently human-reviewed",
+            "alignmentGranularity": "sentence-groups-v1",
+            "sourceSha256": "a9524e4b52396fa94f2c514968a2eebd37864dd2306d2d5a12bb4d5413cca370",
+            "targetSha256": "7c63b07aca80233810545f1c1937b9a3236392d23eb3b26c8b06daa0c5e0e56b"
+          }
+        },
+        "31": {
+          "sourceText": "When she got home, she wanted to begin her work, and took the broom, which was still standing in the corner, in her hand and began to sweep.",
+          "targetText": "回到家，她想接着干活，就拿起仍放在角落里的扫帚，开始扫地。",
+          "parts": [
+            {
+              "source": "When she got home, she wanted to begin her work, and took the broom, which was still standing in the corner, in her hand and began to sweep.",
+              "target": "回到家，她想接着干活，就拿起仍放在角落里的扫帚，开始扫地。"
+            }
+          ],
+          "provenance": {
+            "origin": "assistant-direct",
+            "review": "model-reviewed by separate root GPT-6 agent; not independently human-reviewed",
+            "alignmentGranularity": "sentence-groups-v1",
+            "sourceSha256": "d5e4a6b919cf7d28d1a515d3d3f86fa55ad560418b217cc31553d1cb0bc3f19a",
+            "targetSha256": "9b3c10fba68de4aff55171c1477b24b4ed250c7bb5900f81af6c95374f18871e"
+          }
+        },
+        "32": {
+          "sourceText": "Then some strangers came out of the house, who asked her who she was, and what business she had there?",
+          "targetText": "这时，屋里走出几个陌生人，问她是谁，来这里干什么。",
+          "parts": [
+            {
+              "source": "Then some strangers came out of the house, who asked her who she was, and what business she had there?",
+              "target": "这时，屋里走出几个陌生人，问她是谁，来这里干什么。"
+            }
+          ],
+          "provenance": {
+            "origin": "assistant-direct",
+            "review": "model-reviewed by separate root GPT-6 agent; not independently human-reviewed",
+            "alignmentGranularity": "sentence-groups-v1",
+            "sourceSha256": "e2053e6e3e875c338fde6c4d0f405ba055e466033b969e2011e64aa79e1680d4",
+            "targetSha256": "dd2e895f5f74a8582f55e363b7badfdb80cfb735999b70dabbc8d9adf3b242a1"
+          }
+        },
+        "33": {
+          "sourceText": "And she had not, as she thought, been three days with the little men in the mountains, but seven years, and in the meantime her former masters had died.",
+          "targetText": "原来，她在山里和小人们待的，并不是自己以为的三天，而是七年。在这期间，她原来的主人们都已经去世了。",
+          "parts": [
+            {
+              "source": "And she had not, as she thought, been three days with the little men in the mountains, but seven years, and in the meantime her former masters had died.",
+              "target": "原来，她在山里和小人们待的，并不是自己以为的三天，而是七年。在这期间，她原来的主人们都已经去世了。"
+            }
+          ],
+          "provenance": {
+            "origin": "assistant-direct",
+            "review": "model-reviewed by separate root GPT-6 agent; not independently human-reviewed",
+            "alignmentGranularity": "sentence-groups-v1",
+            "sourceSha256": "e83a0c131af9b8f6b11d9f5abb2a2bfacbdfb1e18913df2d73247119321069aa",
+            "targetSha256": "250ee57277dcdfd2da7a191ae0bc9b5e8fd964fd59671cf05682f7c22b754ec3"
+          }
+        },
+        "34": {
+          "sourceText": "THIRD STORY A certain mother’s child had been taken away out of its cradle by the elves, and a changeling with a large head and staring eyes, which would do nothing but eat and drink, laid in its place.",
+          "targetText": "第三则故事：有个母亲的孩子被小精灵从摇篮里抱走了。他们放了一个替身在里面，脑袋很大，两眼直瞪着，除了吃喝什么也不会。",
+          "parts": [
+            {
+              "source": "THIRD STORY A certain mother’s child had been taken away out of its cradle by the elves, and a changeling with a large head and staring eyes, which would do nothing but eat and drink, laid in its place.",
+              "target": "第三则故事：有个母亲的孩子被小精灵从摇篮里抱走了。他们放了一个替身在里面，脑袋很大，两眼直瞪着，除了吃喝什么也不会。"
+            }
+          ],
+          "provenance": {
+            "origin": "assistant-direct",
+            "review": "model-reviewed by separate root GPT-6 agent; not independently human-reviewed",
+            "alignmentGranularity": "sentence-groups-v1",
+            "sourceSha256": "56d18d672895cf9a30c578793c170a18565dac029b77c45d6326bc34e5df0bf3",
+            "targetSha256": "179bcb96f6b919a9212add04f143d45318f8ab39bd8d76127c6a60febe2b9d9b"
+          }
+        },
+        "35": {
+          "sourceText": "In her trouble she went to her neighbour, and asked her advice.",
+          "targetText": "母亲十分苦恼，便去找邻居，请她出个主意。",
+          "parts": [
+            {
+              "source": "In her trouble she went to her neighbour, and asked her advice.",
+              "target": "母亲十分苦恼，便去找邻居，请她出个主意。"
+            }
+          ],
+          "provenance": {
+            "origin": "assistant-direct",
+            "review": "model-reviewed by separate root GPT-6 agent; not independently human-reviewed",
+            "alignmentGranularity": "sentence-groups-v1",
+            "sourceSha256": "8b483c42dd75dc0e74e1537c98e1ffd51cd783800468a440c09c89aeae28a795",
+            "targetSha256": "f8a3037769759d92904d3564ff78ceba9803cad9d5b1d5a795cf78baf19c4258"
+          }
+        },
+        "36": {
+          "sourceText": "The neighbour said that she was to carry the changeling into the kitchen, set it down on the hearth, light a fire, and boil some water in two egg-shells, which would make the changeling laugh, and if he laughed, all would be over with him.",
+          "targetText": "邻居说，让她把那个替身抱进厨房，放在炉边，生起火，用两个蛋壳烧一点水。这样会把替身逗笑；只要他笑起来，就能摆脱他了。",
+          "parts": [
+            {
+              "source": "The neighbour said that she was to carry the changeling into the kitchen, set it down on the hearth, light a fire, and boil some water in two egg-shells, which would make the changeling laugh, and if he laughed, all would be over with him.",
+              "target": "邻居说，让她把那个替身抱进厨房，放在炉边，生起火，用两个蛋壳烧一点水。这样会把替身逗笑；只要他笑起来，就能摆脱他了。"
+            }
+          ],
+          "provenance": {
+            "origin": "assistant-direct",
+            "review": "model-reviewed by separate root GPT-6 agent; not independently human-reviewed",
+            "alignmentGranularity": "sentence-groups-v1",
+            "sourceSha256": "e6677daa8dbc3ce6d230ebaeff70d3538b59e5ea3b8cd6808b227d192c796b78",
+            "targetSha256": "7b9734e24e577a4995b5fdeb77854e4052c9f0d59b801670a7cf0f8f707bc747"
+          }
+        },
+        "37": {
+          "sourceText": "The woman did everything that her neighbour bade her.",
+          "targetText": "母亲照着邻居的话一一做了。",
+          "parts": [
+            {
+              "source": "The woman did everything that her neighbour bade her.",
+              "target": "母亲照着邻居的话一一做了。"
+            }
+          ],
+          "provenance": {
+            "origin": "assistant-direct",
+            "review": "model-reviewed by separate root GPT-6 agent; not independently human-reviewed",
+            "alignmentGranularity": "sentence-groups-v1",
+            "sourceSha256": "b0a752737e2b7f01441b9cab320144e0e4bfc9ab348637da55ac981859807a0f",
+            "targetSha256": "d1bafec6011bd3f1e7d5f3c1cbc181999d53303817e6185d88b1962f4a17561f"
+          }
+        },
+        "38": {
+          "sourceText": "When she put the egg-shells with water on the fire, the imp said, “I am as old now as the Wester forest, but never yet have I seen any one boil anything in an egg-shell!”",
+          "targetText": "她把装着水的蛋壳放到火上时，那小妖怪说：“我和韦斯特森林一样老了，可从没见过有人用蛋壳煮东西！”",
+          "parts": [
+            {
+              "source": "When she put the egg-shells with water on the fire, the imp said, “I am as old now as the Wester forest, but never yet have I seen any one boil anything in an egg-shell!”",
+              "target": "她把装着水的蛋壳放到火上时，那小妖怪说：“我和韦斯特森林一样老了，可从没见过有人用蛋壳煮东西！”"
+            }
+          ],
+          "provenance": {
+            "origin": "assistant-direct",
+            "review": "model-reviewed by separate root GPT-6 agent; not independently human-reviewed",
+            "alignmentGranularity": "sentence-groups-v1",
+            "sourceSha256": "832856820f7c90e8e04ace44f768d19ff6e59dbdca6887421e88115fd7e1bfba",
+            "targetSha256": "1a1ceefbc1f9796644d029785335e24a73fed90146a5a91d52a988386dcfdaa5"
+          }
+        },
+        "39": {
+          "sourceText": "And he began to laugh at it.",
+          "targetText": "说着，他笑了起来。",
+          "parts": [
+            {
+              "source": "And he began to laugh at it.",
+              "target": "说着，他笑了起来。"
+            }
+          ],
+          "provenance": {
+            "origin": "assistant-direct",
+            "review": "model-reviewed by separate root GPT-6 agent; not independently human-reviewed",
+            "alignmentGranularity": "sentence-groups-v1",
+            "sourceSha256": "ae30176e27672e4d7338abfbff3064fd589f89d2e6327860076ef710f6ab83d4",
+            "targetSha256": "66aa8c57dc50dbed413d217da65c79f6edd22d71a209154d797101506d51eb51"
+          }
+        },
+        "40": {
+          "sourceText": "Whilst he was laughing, suddenly came a host of little elves, who brought the right child, set it down on the hearth, and took the changeling away with them.",
+          "targetText": "就在他笑的时候，忽然来了一大群小精灵，带回了真正的孩子，把孩子放在炉边，又把那个替身带走了。",
+          "parts": [
+            {
+              "source": "Whilst he was laughing, suddenly came a host of little elves, who brought the right child, set it down on the hearth, and took the changeling away with them.",
+              "target": "就在他笑的时候，忽然来了一大群小精灵，带回了真正的孩子，把孩子放在炉边，又把那个替身带走了。"
+            }
+          ],
+          "provenance": {
+            "origin": "assistant-direct",
+            "review": "model-reviewed by separate root GPT-6 agent; not independently human-reviewed",
+            "alignmentGranularity": "sentence-groups-v1",
+            "sourceSha256": "b79db88f9ebbdb27cff3dd5dddc6c3e50bdc43f04499040138b630d9eb89c1a7",
+            "targetSha256": "4bdfb463430227cd16ab23c7f6c1220a8b509273c2db8b7a89be9e6d4743a6ae"
+          }
+        }
+      },
+      "provenance": {
+        "translator": "GPT-6 / OpenAI assistant",
+        "license": "CC0-1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "reviewStatus": "Separately model-reviewed by root GPT-6 agent; not human-verified.",
+        "humanReviewed": false,
+        "reviewDocument": "docs/MORE-GRIMM-MANDARIN-REVIEW.md"
+      }
+    },
+    "classic-grimm-sweet-porridge-ab48a5d3": {
+      "sourceSha256": "287b37ae43cc3e6c915fe2ab29ee9059696a0a7c1e49a7440cc554ed2acf7947",
+      "sourcePassages": [
+        "There was a poor but good little girl who lived alone with her mother, and they no longer had anything to eat.",
+        "So the child went into the forest, and there an aged woman met her who was aware of her sorrow, and presented her with a little pot, which when she said, “Cook, little pot, cook,” would cook good, sweet porridge, and when she said, “Stop, little pot,” it ceased to cook.",
+        "The girl took the pot home to her mother, and now they were freed from their poverty and hunger, and ate sweet porridge as often as they chose.",
+        "Once on a time when the girl had gone out, her mother said, “Cook, little pot, cook.”",
+        "And it did cook and she ate till she was satisfied, and then she wanted the pot to stop cooking, but did not know the word.",
+        "So it went on cooking and the porridge rose over the edge, and still it cooked on until the kitchen and whole house were full, and then the next house, and then the whole street, just as if it wanted to satisfy the hunger of the whole world, and there was the greatest distress, but no one knew how to stop it.",
+        "At last when only one single house remained, the child came home and just said, “Stop, little pot,” and it stopped and gave up cooking, and whosoever wished to return to the town had to eat his way back."
+      ],
+      "targetSha256": "43736c3345b6e22e12e6ede5efa32ede517a89db8b3b3ebc17586c49ef9f17f0",
+      "translations": [
+        "从前，有个贫穷却善良的小女孩，和母亲相依为命。她们已经没有东西吃了。",
+        "于是，小女孩走进森林，遇到一位老太太。老太太知道她的苦楚，送给她一口小锅。只要她说“小锅，煮吧，煮吧”，小锅就会煮出香甜可口的粥；只要她说“小锅，停下来”，小锅就不煮了。",
+        "女孩把小锅带回家给母亲。从此，她们摆脱了贫穷和饥饿，想什么时候吃甜粥，就什么时候吃。",
+        "有一次，女孩出门去了，母亲说：“小锅，煮吧，煮吧。”",
+        "小锅果然煮起粥来。母亲一直吃到饱，接着想让小锅停下来，却不知道该说什么。",
+        "于是，小锅不停地煮，粥漫过锅沿，还在继续往外涌，填满了厨房和整座房子，又填满隔壁的房子，最后铺满整条街，仿佛要让全世界的人都吃饱。大家急得不得了，却没有人知道怎么让它停下来。",
+        "最后，只剩一座房子还没被粥淹没时，女孩回来了，只说了一句“小锅，停下来”，小锅就停止煮粥了。谁想回到镇上，都得一路吃着粥才能走回去。"
+      ],
+      "passages": {
+        "0": {
+          "sourceText": "There was a poor but good little girl who lived alone with her mother, and they no longer had anything to eat.",
+          "targetText": "从前，有个贫穷却善良的小女孩，和母亲相依为命。她们已经没有东西吃了。",
+          "parts": [
+            {
+              "source": "There was a poor but good little girl who lived alone with her mother, and they no longer had anything to eat.",
+              "target": "从前，有个贫穷却善良的小女孩，和母亲相依为命。她们已经没有东西吃了。"
+            }
+          ],
+          "provenance": {
+            "origin": "assistant-direct",
+            "review": "model-reviewed by separate root GPT-6 agent; not independently human-reviewed",
+            "alignmentGranularity": "sentence-groups-v1",
+            "sourceSha256": "6ff66e5819ef9b9ba55ac92c6cfbca7bf938751b02f9204b2932eddc0730960d",
+            "targetSha256": "e5998c2f0f970ac04cf49ce49b0d00645129a744d10e506db31e510a6e854aa6"
+          }
+        },
+        "1": {
+          "sourceText": "So the child went into the forest, and there an aged woman met her who was aware of her sorrow, and presented her with a little pot, which when she said, “Cook, little pot, cook,” would cook good, sweet porridge, and when she said, “Stop, little pot,” it ceased to cook.",
+          "targetText": "于是，小女孩走进森林，遇到一位老太太。老太太知道她的苦楚，送给她一口小锅。只要她说“小锅，煮吧，煮吧”，小锅就会煮出香甜可口的粥；只要她说“小锅，停下来”，小锅就不煮了。",
+          "parts": [
+            {
+              "source": "So the child went into the forest, and there an aged woman met her who was aware of her sorrow, and presented her with a little pot, which when she said, “Cook, little pot, cook,” would cook good, sweet porridge, and when she said, “Stop, little pot,” it ceased to cook.",
+              "target": "于是，小女孩走进森林，遇到一位老太太。老太太知道她的苦楚，送给她一口小锅。只要她说“小锅，煮吧，煮吧”，小锅就会煮出香甜可口的粥；只要她说“小锅，停下来”，小锅就不煮了。"
+            }
+          ],
+          "provenance": {
+            "origin": "assistant-direct",
+            "review": "model-reviewed by separate root GPT-6 agent; not independently human-reviewed",
+            "alignmentGranularity": "sentence-groups-v1",
+            "sourceSha256": "eaa355616e7d44e320cccc71ff6a8bdfe6db29a5dc212119979b7ec843334f1b",
+            "targetSha256": "767afef65fe89d04cdc3a56e321995fef7bfc5ddc781cbce0c74fdbbb65eccbc"
+          }
+        },
+        "2": {
+          "sourceText": "The girl took the pot home to her mother, and now they were freed from their poverty and hunger, and ate sweet porridge as often as they chose.",
+          "targetText": "女孩把小锅带回家给母亲。从此，她们摆脱了贫穷和饥饿，想什么时候吃甜粥，就什么时候吃。",
+          "parts": [
+            {
+              "source": "The girl took the pot home to her mother, and now they were freed from their poverty and hunger, and ate sweet porridge as often as they chose.",
+              "target": "女孩把小锅带回家给母亲。从此，她们摆脱了贫穷和饥饿，想什么时候吃甜粥，就什么时候吃。"
+            }
+          ],
+          "provenance": {
+            "origin": "assistant-direct",
+            "review": "model-reviewed by separate root GPT-6 agent; not independently human-reviewed",
+            "alignmentGranularity": "sentence-groups-v1",
+            "sourceSha256": "02deb793385ec4c4883082c23a246dc8e3a87140b097fd95266a90471caa1083",
+            "targetSha256": "2e6d108a08542b4d8dfa2ee097f60802cea3b385c04b569680f5d97eca68f248"
+          }
+        },
+        "3": {
+          "sourceText": "Once on a time when the girl had gone out, her mother said, “Cook, little pot, cook.”",
+          "targetText": "有一次，女孩出门去了，母亲说：“小锅，煮吧，煮吧。”",
+          "parts": [
+            {
+              "source": "Once on a time when the girl had gone out, her mother said, “Cook, little pot, cook.”",
+              "target": "有一次，女孩出门去了，母亲说：“小锅，煮吧，煮吧。”"
+            }
+          ],
+          "provenance": {
+            "origin": "assistant-direct",
+            "review": "model-reviewed by separate root GPT-6 agent; not independently human-reviewed",
+            "alignmentGranularity": "sentence-groups-v1",
+            "sourceSha256": "e76b7c4ec6f316b60a71a82c329ab147d33cdcbf0f689739ef4ab2f01d266800",
+            "targetSha256": "02a52f5af175361cb35dfe2877975c0609449ea13a6b684b1043398006a22129"
+          }
+        },
+        "4": {
+          "sourceText": "And it did cook and she ate till she was satisfied, and then she wanted the pot to stop cooking, but did not know the word.",
+          "targetText": "小锅果然煮起粥来。母亲一直吃到饱，接着想让小锅停下来，却不知道该说什么。",
+          "parts": [
+            {
+              "source": "And it did cook and she ate till she was satisfied, and then she wanted the pot to stop cooking, but did not know the word.",
+              "target": "小锅果然煮起粥来。母亲一直吃到饱，接着想让小锅停下来，却不知道该说什么。"
+            }
+          ],
+          "provenance": {
+            "origin": "assistant-direct",
+            "review": "model-reviewed by separate root GPT-6 agent; not independently human-reviewed",
+            "alignmentGranularity": "sentence-groups-v1",
+            "sourceSha256": "5cdcb0f439d2d8bff0e6ba3c268c1da8caca61c9e6ece014a470b0e8f13de558",
+            "targetSha256": "20cbdeb8890928bfa7c2b01f82b2fd9fd1cefef163840426e9862bd40fa95ec3"
+          }
+        },
+        "5": {
+          "sourceText": "So it went on cooking and the porridge rose over the edge, and still it cooked on until the kitchen and whole house were full, and then the next house, and then the whole street, just as if it wanted to satisfy the hunger of the whole world, and there was the greatest distress, but no one knew how to stop it.",
+          "targetText": "于是，小锅不停地煮，粥漫过锅沿，还在继续往外涌，填满了厨房和整座房子，又填满隔壁的房子，最后铺满整条街，仿佛要让全世界的人都吃饱。大家急得不得了，却没有人知道怎么让它停下来。",
+          "parts": [
+            {
+              "source": "So it went on cooking and the porridge rose over the edge, and still it cooked on until the kitchen and whole house were full, and then the next house, and then the whole street, just as if it wanted to satisfy the hunger of the whole world, and there was the greatest distress, but no one knew how to stop it.",
+              "target": "于是，小锅不停地煮，粥漫过锅沿，还在继续往外涌，填满了厨房和整座房子，又填满隔壁的房子，最后铺满整条街，仿佛要让全世界的人都吃饱。大家急得不得了，却没有人知道怎么让它停下来。"
+            }
+          ],
+          "provenance": {
+            "origin": "assistant-direct",
+            "review": "model-reviewed by separate root GPT-6 agent; not independently human-reviewed",
+            "alignmentGranularity": "sentence-groups-v1",
+            "sourceSha256": "8fef6683fdbbb18e0270b1d26afee2f16625c3ed4b01c8b92e2a2900e841b475",
+            "targetSha256": "bbd38ed4e96b60069184d02b0cc2014aa69e13746444a41fd419624918a96e7f"
+          }
+        },
+        "6": {
+          "sourceText": "At last when only one single house remained, the child came home and just said, “Stop, little pot,” and it stopped and gave up cooking, and whosoever wished to return to the town had to eat his way back.",
+          "targetText": "最后，只剩一座房子还没被粥淹没时，女孩回来了，只说了一句“小锅，停下来”，小锅就停止煮粥了。谁想回到镇上，都得一路吃着粥才能走回去。",
+          "parts": [
+            {
+              "source": "At last when only one single house remained, the child came home and just said, “Stop, little pot,” and it stopped and gave up cooking, and whosoever wished to return to the town had to eat his way back.",
+              "target": "最后，只剩一座房子还没被粥淹没时，女孩回来了，只说了一句“小锅，停下来”，小锅就停止煮粥了。谁想回到镇上，都得一路吃着粥才能走回去。"
+            }
+          ],
+          "provenance": {
+            "origin": "assistant-direct",
+            "review": "model-reviewed by separate root GPT-6 agent; not independently human-reviewed",
+            "alignmentGranularity": "sentence-groups-v1",
+            "sourceSha256": "9cf11e70a143d9e806db5e721bfe15aa2c4929f1dd5adc1343364f0b2bbdf4d6",
+            "targetSha256": "1555327169cd9f83aa5aefa0e9be2e56e8e9e4a11b87377c16ac608d0f88ec2b"
+          }
+        }
+      },
+      "provenance": {
+        "translator": "GPT-6 / OpenAI assistant",
+        "license": "CC0-1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "reviewStatus": "Separately model-reviewed by root GPT-6 agent; not human-verified.",
+        "humanReviewed": false,
+        "reviewDocument": "docs/MORE-GRIMM-MANDARIN-REVIEW.md"
+      }
     }
   }
 }
