@@ -1,5 +1,21 @@
 # Mobile navigation audit
 
+The reader now uses Shell's supported `renderNav` slot for its Back control and
+current reading-edition title (#33). The title stays in the existing pinned
+navbar, truncates on narrow screens with its full text available to accessibility
+and the title tooltip, and follows edition/language changes. The duplicate visible
+title below the navbar is removed; the page retains its hidden h1, author,
+favourite and Story details. The title component loads with the catalogue rather
+than adding the catalogue to the initial app bundle. Settings keeps its own
+header and returning restores the reader title.
+
+Issue #33 validation exercised 32 focused reader cases in Chromium and WebKit:
+long English and localized Russian titles, 320/390/844/1280px widths, normal and
+Huge text, and Settings return. The navbar remained 49px tall, titles stayed
+within it, controls retained 44px targets and no reader overflow appeared. The
+broader existing harness also exposed a separate WebKit 320px/Huge Settings-page
+overflow; this reader change does not alter that Settings layout.
+
 Issue18 reports the top navigation moving in an iPhone Home Screen PWA.
 Ordinary desktop Chromium and Playwright WebKit document scrolling did not
 reproduce iOS elastic scrolling: the original sticky header stayed at top0.

@@ -247,12 +247,11 @@ export function PlayerScreen({
     <div className="flex flex-col gap-0 pb-[calc(7rem+env(safe-area-inset-bottom,0px))]">
       {/* Header */}
       <div className="sr-only">
-        <PageHeader title={bilingualText.title} />
+        <PageHeader title={template?.translationCredits?.[learnLang]?.title ?? bilingualText.title} />
       </div>
 
       <div className="flex min-w-0 items-start gap-3 px-4 py-3">
         <div className="min-w-0 flex-1 break-words">
-          <p className="font-semibold text-ink">{bilingualText.title}</p>
           <p className="text-sm text-muted">{bilingualText.author}</p>
         </div>
         <StoryFavouriteButton templateId={templateId} />
