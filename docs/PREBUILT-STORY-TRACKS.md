@@ -21,3 +21,10 @@ previous deployment's matching public tracks only after verifying their full SHA
 The compiler revision invalidates this build cache when processing changes.
 Hosting limits are25MiB per file/250MiB total;32 tracks stay within those limits.
 Actual production MIME/range/startup checks belong to release verification.
+
+The compiler revision `ffmpeg-atempo-v2-24k-first` normalizes every input to24kHz
+before tempo processing and frame-counted silence. Older accepted Mandarin clips
+can be48kHz; counting19200 pause frames before resampling would otherwise add400ms
+instead of800ms. The deployment setup runs real FFmpeg regressions for both48kHz
+and24kHz inputs: a one-second signal plus800ms pause produces43200 output frames
+(1.8 seconds), with the signal ending intact. No speech is trimmed.

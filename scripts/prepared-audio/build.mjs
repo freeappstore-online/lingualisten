@@ -1,4 +1,5 @@
 import fs from "node:fs/promises";
+import { PREBUILT_COMPILER, componentFilter } from "./filter.mjs";
 import path from "node:path";
 import { createHash } from "node:crypto";
 import { execFileSync } from "node:child_process";
@@ -11,7 +12,7 @@ import { planPairedPassage } from "../../web/src/reading/pairedPassages.ts";
 const root = path.resolve(import.meta.dirname, "../.."),
 	output = path.join(root, "web/public/prepared"),
 	cache = path.join(root, ".prepared-cache");
-const compiler = "ffmpeg-atempo-v1",
+const compiler = PREBUILT_COMPILER,
 	hash = (b) => createHash("sha256").update(b).digest("hex");
 const config = JSON.parse(
 		await fs.readFile(path.join(root, "web/public/narration.json")),
@@ -73,9 +74,7 @@ async function component(segment) {
 		try {
 			await fs.access(pcm);
 		} catch {
-			const filter =
-				(segment.rate === 1 ? "" : `atempo=${segment.rate},`) +
-				`apad=pad_len=${Math.round(segment.pauseMs * 24)}`;
+			const filter = componentFilter(segment.rate, segment.pauseMs);
 			execFileSync("ffmpeg", [
 				"-nostdin",
 				"-v",

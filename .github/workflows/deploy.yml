@@ -27,4 +27,5 @@ jobs:
       vars: ${{ toJSON(vars) }}
       setup: |
         command -v ffmpeg >/dev/null || (sudo apt-get update && sudo apt-get install -y ffmpeg)
+        node --test scripts/prepared-audio/filter.test.mjs
         node --experimental-strip-types scripts/prepared-audio/build.mjs
