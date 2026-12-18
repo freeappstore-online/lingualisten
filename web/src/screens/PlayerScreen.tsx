@@ -17,7 +17,6 @@ import {
 } from "../data/texts";
 import { usePlaybackRateMigration } from "../hooks/usePlaybackRateMigration";
 import { StoryDetails } from "../components/StoryDetails";
-import { TaleEditions } from "../components/TaleEditions";
 import { readingLanguages } from "../data/readingLanguages";
 import { StoryFavouriteButton } from "../components/StoryFavouriteButton";
 import { useStoryCollections } from "../hooks/useStoryCollections";
@@ -77,10 +76,14 @@ export function PlayerScreen({
 }: PlayerScreenProps) {
   const [preferredLearn] = useSetting<string>("learnLang");
   const [preferredKnown] = useSetting<string>("knownLang");
+  const availableTranslations = TEXT_TEMPLATES.find(text => text.id === templateId)?.translations;
+  const effectiveReadingLanguage = !localTranslation && !readingLanguage && availableTranslations &&
+    !availableTranslations[preferredLearn] && availableTranslations[preferredKnown]
+      ? preferredKnown : readingLanguage;
   const reading = readingLanguages(
     preferredLearn,
     preferredKnown,
-    readingLanguage,
+    effectiveReadingLanguage,
   );
   const { learnLang, knownLang } = localTranslation ?? reading;
   const sourceReading = !localTranslation && reading.sourceReading;
@@ -260,7 +263,6 @@ export function PlayerScreen({
           <p className="text-[var(--muted)]">
             Text not available for this language pair.
           </p>
-          {onEdition && <TaleEditions templateId={templateId} language={learnLang} onSelect={(id, language) => { session.stop(); onEdition(id, language); }} />}
           <button
             onClick={onBack}
             className="mt-4 rounded-xl bg-[var(--accent)] text-white px-5 py-2 font-semibold text-sm hover:opacity-90 transition-opacity"
@@ -301,13 +303,13 @@ export function PlayerScreen({
         </p>
       )}
       {localTranslation && <p className="mx-4 mb-3 text-sm text-muted">Private machine translation. Review its meaning; sentence-by-sentence translation may miss context. Audio uses offline device voices only. Install local voices if playback is unavailable.</p>}
-      {onEdition && <TaleEditions templateId={templateId} language={learnLang} onSelect={(id, language) => { session.stop(); onEdition(id, language); }} />}
       {template && !localTranslation && (
         <StoryDetails
           template={template}
           learnLang={learnLang}
           knownLang={knownLang}
           onAuthor={onAuthor}
+          onEdition={onEdition ? (id, language) => { session.stop(); onEdition(id, language); } : undefined}
         />
       )}
       {(template?.id.startsWith("aesop-linshu-") || template?.id.startsWith("classic-grimm-shixie-")) && (

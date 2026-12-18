@@ -36,7 +36,7 @@ export function LibraryFilters({
       key: "coverage",
       label: "Catalogue view",
       options: [
-        { value: "catalogue", label: "Full catalogue · all languages" },
+        { value: "catalogue", label: "All stories in my languages" },
         { value: "bilingual", label: "Translated for my language pair" },
         { value: "all", label: "In my learning language" },
       ],

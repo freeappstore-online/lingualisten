@@ -263,3 +263,21 @@ it('keeps history playback order when only some saved works have translations', 
   expect(storyButtons()[0].textContent).toContain('The Road Not Taken');
   expect(storyButtons()[1].textContent?.toLowerCase()).toContain('the lion and the mouse');
 });
+
+it('opens Red-Cap directly in the selected pair and excludes unrelated Russian editions', async () => {
+  Object.assign(store.prefs, { learnLang: 'zh', knownLang: 'en' });
+  const onSelect = vi.fn();
+  await act(async () => root.render(<LibraryScreen onSelect={onSelect} state={{query:'Red',limit:100}} />));
+  const buttons = storyButtons();
+  expect(buttons.some(button => button.textContent?.includes('Little Red-Cap'))).toBe(true);
+  for (const button of buttons) await act(async () => button.click());
+  expect(onSelect.mock.calls.length).toBeGreaterThan(0);
+  for (const [id] of onSelect.mock.calls) {
+    const text = TEXT_TEMPLATES.find(text => text.id === id)!;
+    expect(!!text.translations.zh || !!text.translations.en).toBe(true);
+    expect(id).not.toBe('classic-russian-grimm-5fc9c05e');
+  }
+  const cap = buttons.find(button => button.textContent?.includes('Little Red-Cap'))!;
+  await act(async () => cap.click());
+  expect(onSelect).toHaveBeenLastCalledWith('classic-grimm-little-red-cap-6fd57228', undefined);
+});

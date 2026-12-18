@@ -1,3 +1,4 @@
+import { TaleEditions } from "./TaleEditions";
 import { storyIllustration } from "../data/storyIllustrations";
 import type { TextTemplate } from "../data/texts";
 import { SUPPORTED_LANGUAGES } from "../data/languages";
@@ -11,11 +12,13 @@ export function StoryDetails({
   learnLang,
   knownLang,
   onAuthor,
+  onEdition,
 }: {
   template: TextTemplate;
   learnLang: string;
   knownLang: string;
   onAuthor?: (id: string) => void;
+  onEdition?: (id: string, language: string) => void;
 }) {
   const illustration = storyIllustration(template.id);
   const author = authorProfile(storyAuthorName(template));
@@ -134,6 +137,7 @@ export function StoryDetails({
             </a>
           </p>
         )}
+        {onEdition && <TaleEditions templateId={template.id} language={learnLang} knownLanguage={knownLang} onSelect={onEdition} />}
         <SourceCredits
           template={template}
           learnLang={learnLang}

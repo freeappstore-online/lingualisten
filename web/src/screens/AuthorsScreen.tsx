@@ -6,6 +6,7 @@ import {
   authorStories,
   authorCountryGroups,
 } from "../data/authors";
+import { readingLanguage } from "../data/libraryFiltering";
 import { AuthorPortrait } from "../components/AuthorPortrait";
 export function AuthorsScreen({
   authorId,
@@ -31,6 +32,7 @@ export function AuthorsScreen({
   const query = search ?? localQuery;
   const setQuery = onSearch ?? setLocalQuery;
   const [learn] = useSetting<string>("learnLang");
+  const [known] = useSetting<string>("knownLang");
   const authors = useMemo(authorDirectory, []);
   const author = authors.find((a) => a.id === authorId);
   const [limit, setLimit] = useState(24);
@@ -42,7 +44,7 @@ export function AuthorsScreen({
           <p>This author is not in the current catalogue.</p>
         </div>
       );
-    const stories = authorStories(author.name).sort(
+    const stories = authorStories(author.name).filter(story => story.translations[learn] || story.translations[known]).sort(
       (a, b) =>
         Number(!!b.translations[learn]) - Number(!!a.translations[learn]),
     );
@@ -94,18 +96,12 @@ export function AuthorsScreen({
             Works in the library ({stories.length})
           </h2>
           <p className="my-2 text-sm text-muted">
-            All catalogue languages are shown, with your learning language
-            first. Reading another language here does not change your saved
-            learning language.
+            Stories available in your selected languages.
           </p>
           <ul className="divide-y divide-line">
             {stories.slice(0, limit).map((story) => {
-              const available = Object.keys(story.translations);
-              const language = story.translations[learn]
-                ? learn
-                : story.translations.en
-                  ? "en"
-                  : available[0];
+              const available = Object.keys(story.translations).filter(code => code === learn || code === known);
+              const language = readingLanguage(story, learn, known);
               const label =
                 SUPPORTED_LANGUAGES.find((l) => l.code === language)
                   ?.nativeName ?? language;

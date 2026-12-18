@@ -6,7 +6,7 @@ import { AuthorsScreen } from "./AuthorsScreen";
 import { StoryDetails } from "../components/StoryDetails";
 import { authorId } from "../data/authors";
 vi.mock("@freeappstore/sdk/ui", () => ({
-  useSetting: () => ["zh"],
+  useSetting: (key: string) => [key === "knownLang" ? "en" : "zh"],
   PageHeader: ({ title }: { title: string }) => <h1>{title}</h1>,
 }));
 it("offers all authors regardless of Mandarin availability and explicitly opens another reading language", async () => {
@@ -137,6 +137,30 @@ it("loads every remaining classic author in a selected country group", async () 
     expect(host.querySelectorAll("li")).toHaveLength(unknown.authors.length);
     expect(host.textContent).toContain(unknown.authors.at(-1)!.name);
     expect(host.textContent).not.toContain("Show more authors");
+  } finally {
+    await act(async () => root.unmount());
+    vi.unstubAllGlobals();
+  }
+});
+
+
+it("keeps unrelated Russian editions out of Grimm works for Mandarin–English", async () => {
+  vi.stubGlobal("IS_REACT_ACT_ENVIRONMENT", true);
+  const host = document.createElement("div");
+  const root = createRoot(host);
+  const onSelect = vi.fn();
+  try {
+    await act(async () => root.render(<AuthorsScreen authorId={authorId("Brothers Grimm")} onAuthor={() => {}} onSelect={onSelect} />));
+    const { TEXT_TEMPLATES } = await import("../data/texts");
+    for (const button of host.querySelectorAll<HTMLButtonElement>('ul li button')) {
+      await act(async () => button.click());
+    }
+    expect(onSelect.mock.calls.length).toBeGreaterThan(0);
+    for (const [id] of onSelect.mock.calls) {
+      const text = TEXT_TEMPLATES.find(text => text.id === id)!;
+      expect(!!text.translations.zh || !!text.translations.en).toBe(true);
+      expect(id).not.toBe("classic-russian-grimm-5fc9c05e");
+    }
   } finally {
     await act(async () => root.unmount());
     vi.unstubAllGlobals();

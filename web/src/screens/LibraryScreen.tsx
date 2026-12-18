@@ -120,8 +120,8 @@ export function LibraryScreen({
   };
 
   const available = useMemo(
-    () => TEXT_TEMPLATES,
-    [learnLang],
+    () => TEXT_TEMPLATES.filter(text => text.translations[learnLang] || text.translations[knownLang]),
+    [learnLang, knownLang],
   );
   const pairCount = available.filter(text => hasTranslationPair(text, learnLang, knownLang)).length;
   const collectionTexts = useMemo(() => {
@@ -140,7 +140,7 @@ export function LibraryScreen({
     return selected;
   }, [available, collection, collections.favourites, collections.history]);
   const context = useMemo(() => filterContext(collectionTexts, learnLang, knownLang, query), [collectionTexts,learnLang,knownLang,query]);
-  const catalogueContext = useMemo(() => filterContext(available, learnLang, knownLang, ''), [available, learnLang, knownLang]);
+  const catalogueContext = useMemo(() => filterContext(TEXT_TEMPLATES, learnLang, knownLang, ''), [learnLang, knownLang]);
   const rememberedFilters = normalizeSavedFilters(catalogueContext, savedFilters);
   const filters = recoverFilters(context,rememberedFilters);
   const {author,label,origin,type:category,coverage,length} = filters;
@@ -246,7 +246,7 @@ export function LibraryScreen({
           </button>
         </div>
         <p role="status" className="mt-2 text-sm text-muted">
-          {texts.length} texts available · {coverage === "catalogue" ? "all catalogue languages" : `${learnLabel} → ${knownLabel}`}
+          {texts.length} texts available · {coverage === "catalogue" ? `${learnLabel} / ${knownLabel}` : `${learnLabel} → ${knownLabel}`}
         </p>
       </div>
       {collection === "all" && <div className="flex flex-wrap gap-2 border-b border-line px-4 py-2" aria-label="Browse catalogue">
@@ -313,7 +313,7 @@ export function LibraryScreen({
           ) : (
             collection !== "all" && (
               <p className="mt-2 text-sm text-muted">
-                Your saved stories are still saved. Check the active filters or choose Full catalogue to show all source languages.
+                Your saved stories are still saved. Check the active filters or reset filters to show stories in your selected languages.
               </p>
             )
           )}

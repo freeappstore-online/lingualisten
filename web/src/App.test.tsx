@@ -227,7 +227,7 @@ it("keeps author filtering in Library and persists it across Settings", async ()
     host.querySelector<HTMLSelectElement>('select[aria-label="Author"]')?.value,
   ).toBe("Aesop");
   await click("Reset filters");
-  expect(host.textContent).toContain(`${TEXT_TEMPLATES.length} texts available`);
+  expect(host.textContent).toContain(`${TEXT_TEMPLATES.filter(text => text.translations.fr || text.translations.en).length} texts available`);
 });
 
 it("offers all, favourites and last-played history and returns a reader to its collection", async () => {
@@ -312,41 +312,55 @@ it("browses countries and author profiles and preserves the country and search w
   ).toBe(true);
 });
 
-it("opens the English Snow White edition from Chinese and returns without changing saved languages", async () => {
+it("keeps edition discovery inside collapsed details and preserves saved languages", async () => {
   setPreference("lingualisten.settings", "learnLang", "zh");
   setPreference("lingualisten.settings", "knownLang", "en");
   window.history.replaceState({}, "", "/player/classic-grimm-shixie-snow-white");
   await render();
   expect(host.querySelector('[aria-label="Text passages"] span[lang="zh"]')).not.toBeNull();
-  expect(host.textContent).toContain("Their passages are not aligned translations");
-  await click("Read English edition");
+  const section = host.querySelector('[aria-labelledby="tale-editions-heading"]')!;
+  expect(section.closest('details')?.open).toBe(false);
+  expect(section.textContent).not.toContain("Русский");
+  const details = section.closest('details')!;
+  await act(async () => { details.open = true; });
+  await click("Snow White");
   expect(window.location.pathname).toBe("/player/classic-famous-grimm-snow-white");
   expect(window.location.search).toBe("?readLanguage=en");
   expect(host.querySelector('[aria-label="Text passages"] span[lang="en"]')).not.toBeNull();
-  expect(host.querySelector('[aria-label="Text passages"] span[lang="zh"]')).toBeNull();
   await click("Settings");
   await click("Close settings");
-  expect(window.location.search).toBe("?readLanguage=en");
-  await click("Read 普通话（简体中文） edition");
+  const otherEdition = host.querySelector('[aria-labelledby="tale-editions-heading"] button') as HTMLButtonElement;
+  await act(async () => otherEdition.click());
   expect(window.location.pathname).toBe("/player/classic-grimm-shixie-snow-white");
   expect(host.querySelector('[aria-label="Text passages"] span[lang="zh"]')).not.toBeNull();
   expect(getPreference("lingualisten.settings", "learnLang")).toMatchObject({ ok: true, value: "zh" });
   expect(getPreference("lingualisten.settings", "knownLang")).toMatchObject({ ok: true, value: "en" });
 });
 
-it("recovers an English-only edition opened directly with Mandarin selected, including a query-only route change", async () => {
+it("opens a source-only direct link immediately without an edition picker", async () => {
   setPreference("lingualisten.settings", "learnLang", "zh");
   setPreference("lingualisten.settings", "knownLang", "en");
   window.history.replaceState({}, "", "/player/classic-famous-grimm-snow-white");
   await render();
-  const section = host.querySelector('[aria-labelledby="tale-editions-heading"]')!;
-  expect(section.textContent).toContain("Choose an available edition below");
-  expect(section.textContent).not.toContain("Current: 普通话");
-  await click("Read English edition");
   expect(window.location.pathname).toBe("/player/classic-famous-grimm-snow-white");
-  expect(window.location.search).toBe("?readLanguage=en");
+  expect(window.location.search).toBe("");
   expect(host.querySelector('[aria-label="Text passages"] span[lang="en"]')).not.toBeNull();
+  expect(host.querySelector('[aria-labelledby="tale-editions-heading"]')?.closest('details')?.open).toBe(false);
   expect(getPreference("lingualisten.settings", "learnLang")).toMatchObject({ ok: true, value: "zh" });
+});
+
+it("opens the aligned Red-Cap directly without suggesting Russian", async () => {
+  setPreference("lingualisten.settings", "learnLang", "zh");
+  setPreference("lingualisten.settings", "knownLang", "en");
+  window.history.replaceState({}, "", "/player/classic-grimm-little-red-cap-6fd57228");
+  await render();
+  expect(window.location.search).toBe("");
+  expect(host.querySelector('[aria-label="Text passages"] span[lang="en"]')).not.toBeNull();
+  expect(host.querySelector('[aria-label="Text passages"] span[lang="zh"]')).not.toBeNull();
+  expect(host.querySelector('button[aria-label*="Русский"]')).toBeNull();
+  const editions = host.querySelector('[aria-labelledby="tale-editions-heading"]');
+  expect(editions?.textContent).not.toContain("Русский");
+  expect(editions?.closest('details')?.open).toBe(false);
 });
 
 it("places the reading edition title in the navbar and keeps it through Settings and edition changes", async () => {
