@@ -26,3 +26,12 @@ it('makes enough tail space for a short final section, without retaining it on a
   scrollReadingSection(section);
   expect(content.style.paddingBottom).toBe('');
 });
+
+it('keeps the section below a safe-area header even before its CSS measurement catches up', () => {
+  const {section} = fixture(200,100);
+  const header = document.createElement('header');
+  header.getBoundingClientRect = () => ({bottom:96,height:49} as DOMRect);
+  document.body.prepend(header);
+  scrollReadingSection(section);
+  expect(section.style.scrollMarginTop).toBe('104px');
+});

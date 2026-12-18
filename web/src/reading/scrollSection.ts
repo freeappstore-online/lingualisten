@@ -3,8 +3,9 @@ import { readingScrollBehavior } from './scrollBehavior';
 export function scrollReadingSection(element: HTMLElement) {
   const content = element.closest<HTMLElement>('[data-reading-content]');
   if (content) content.style.paddingBottom = '';
-  const header = Number.parseFloat(getComputedStyle(element).getPropertyValue('--fas-header-height')) ||
-    document.querySelector('header')?.getBoundingClientRect().height || 49;
+  const header = Math.max(49,
+    Number.parseFloat(getComputedStyle(element).getPropertyValue('--fas-header-height')) || 0,
+    document.querySelector('header')?.getBoundingClientRect().bottom || 0);
   const inset = header + 8;
   element.style.scrollMarginTop = `${inset}px`;
   const scroll = document.scrollingElement;
