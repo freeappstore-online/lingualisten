@@ -31,7 +31,15 @@ for i,row in enumerate(rows):
     control_spans=aligner(emission[0],tokenizer(['music']*len(words)))
     control_scores=[sum(t.score*(t.end-t.start) for t in spans)/sum(t.end-t.start for t in spans) for spans in control_spans]
     control_mean=sum(control_scores)/len(control_scores)
-    report={'negativeControlMeanScore':control_mean,'pronunciationOverrides':row.get('pronunciationOverrides',{}),'language':row['lang'],'text':text,'artifact':artifact,'duration':waveform.shape[1]/16000,'method':'MMS_FA CTC source-reference alignment + pypinyin0.53.0/jieba0.42.1','modelLicense':'CC-BY-NC4.0 (research diagnostics)','words':measured,'minimumWordScore':min(w['score'] for w in measured),'meanWordScore':sum(w['score'] for w in measured)/len(measured)}
+    pronunciation_comparison=[]
+    if row.get('pronunciationOverrides'):
+        default_words=[re.sub('[^a-z\x27]','', ''.join(lazy_pinyin(w['text'])).lower()) for w in words]
+        default_spans=aligner(emission[0],tokenizer(default_words))
+        for word,default,tokens in zip(measured,default_words,default_spans):
+            if default==word['normalized']:continue
+            weight=sum(t.end-t.start for t in tokens)
+            pronunciation_comparison.append({'text':word['text'],'expected':word['normalized'],'expectedScore':word['score'],'romanizerDefault':default,'defaultScore':sum(t.score*(t.end-t.start) for t in tokens)/weight})
+    report={'negativeControlMeanScore':control_mean,'pronunciationOverrides':row.get('pronunciationOverrides',{}),'pronunciationComparison':pronunciation_comparison,'language':row['lang'],'text':text,'artifact':artifact,'duration':waveform.shape[1]/16000,'method':'MMS_FA CTC source-reference alignment + pypinyin0.53.0/jieba0.42.1','modelLicense':'CC-BY-NC4.0 (research diagnostics)','words':measured,'minimumWordScore':min(w['score'] for w in measured),'meanWordScore':sum(w['score'] for w in measured)/len(measured)}
     results.append(report)
     (out/'alignment.json').write_text(json.dumps(results,ensure_ascii=False,indent=2))
     print(json.dumps({'index':i,'words':len(measured),'minScore':report['minimumWordScore'],'meanScore':report['meanWordScore']},ensure_ascii=False),flush=True)
