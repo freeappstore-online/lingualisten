@@ -4,7 +4,7 @@ import { usePreparedStoryAudio } from '../hooks/usePreparedStoryAudio';
 import { storyIllustration } from "../data/storyIllustrations";
 import { StoryIllustration } from "../components/StoryIllustration";
 import { usePlaybackUpdateGuard } from '../hooks/usePlaybackUpdateGuard';
-import { readingScrollBehavior } from "../reading/scrollBehavior";
+import { scrollReadingSection } from "../reading/scrollSection";
 import { readingPlaybackRates } from "../hooks/readingPlaybackRates";
 import { useCallback, useEffect, useMemo, useRef } from "react";
 import { PageHeader, useSetting, useToast } from "@freeappstore/sdk/ui";
@@ -232,12 +232,21 @@ export function PlayerScreen({
   // Auto-scroll active sentence into view
   const sentenceRefs = useRef<(HTMLLIElement | null)[]>([]);
   const chunkRefs = useRef<Record<string, HTMLButtonElement | null>>({});
+  const scrolledSection = useRef<string | null>(null);
+  const scrollState = useRef(session.state);
   useEffect(() => {
+    const previousState = scrollState.current;
+    scrollState.current = session.state;
+    if (!active) return;
+    const key = `${templateId}:${session.activeSentenceIndex}:${session.activeHalf}:${session.activeChunkIndex}`;
     const el = chunkRefs.current[`${session.activeSentenceIndex}:${session.activeHalf}:${session.activeChunkIndex}`] ?? sentenceRefs.current[session.activeSentenceIndex];
-    if (el && (session.state === "playing" || (session.state === "idle" && session.activeSentenceIndex > 0))) {
-      el.scrollIntoView({ behavior: readingScrollBehavior(), block: "nearest" });
+    const starting = session.state === "playing" && (previousState === "idle" || previousState === "done");
+    const selected = session.state === "playing" || session.state === "paused" || (session.state === "idle" && session.activeSentenceIndex > 0);
+    if (el && selected && (key !== scrolledSection.current || starting)) {
+      scrolledSection.current = key;
+      scrollReadingSection(el);
     }
-  }, [session.activeSentenceIndex, session.activeHalf, session.activeChunkIndex, session.state]);
+  }, [active, templateId, session.activeSentenceIndex, session.activeHalf, session.activeChunkIndex, session.state]);
 
   const ttsSupported = (!localTranslation || missingLanguages.length === 0) && (
     Object.keys(narration.clips).length > 0 ||
@@ -293,7 +302,7 @@ export function PlayerScreen({
   const isDone = session.state === "done";
 
   return (
-    <div className="flex flex-col gap-0 pb-[calc(7rem+env(safe-area-inset-bottom,0px))]">
+    <div data-reading-content className="flex flex-col gap-0 pb-[calc(7rem+env(safe-area-inset-bottom,0px))]">
       {/* Header */}
       <div className="sr-only">
         <PageHeader title={template?.translationCredits?.[learnLang]?.title ?? bilingualText.title} />
