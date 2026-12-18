@@ -14,7 +14,7 @@ const missing = english.filter(text => !ready.includes(text)).map(text => ({
   passages: text.translations.en.length,
   sourceUrl: text.translationCredits?.en?.url ?? text.source?.url ?? null,
   status: 'awaiting_translation',
-  ...(priorities.has(text.id) ? { generationPriority: priorities.get(text.id), generationSchedule: 'GitHub Actions: mandarin-translations.yml' } : {}),
+  ...(priorities.has(text.id) ? { generationPriority: priorities.get(text.id), generationSchedule: 'Paused legacy automation; capable LLM drafting and separate review required (#62)' } : {}),
 })).sort((a, b) => (b.generationPriority ?? 0) - (a.generationPriority ?? 0) || a.englishWords - b.englishWords || a.id.localeCompare(b.id));
 const backlog = {
   version: 1,
@@ -26,10 +26,10 @@ const backlog = {
   awaitingTranslation: missing.length,
   readyIds: ready.map(text => text.id).sort(),
   acceptance: [
-    'Translate every source passage into Simplified Chinese for spoken Mandarin; preserve passage order and meaning.',
+    'Use capable LLM assistants to translate complete paragraphs with full-story context into modern Simplified Mandarin, then freeze the draft before mapping.',
     'Retain source author, translator credit and a compatible redistribution license.',
-    'Publish machine-labelled results after technical checks without mandatory human review; users report issues afterward.',
-    'Only actual published translations may enter the shared narration queue; pending records are not translated content.',
+    'Map complete sentences by meaning, allowing many-to-many groups, and require separate complete-text and mapping model review before publication; model review is not human verification.',
+    'Queue dedicated TTS only for the final published, reviewed text and reader playback units; queued clips are not ready recordings.',
   ],
   items: missing.map((item, index) => ({ rank: index + 1, ...item })),
 };

@@ -7,6 +7,10 @@ description: Add or repair complete English–Mandarin classic-story learning pa
 
 Resolve this skill's physical directory first: its repository source is `skills/lingualisten-story-translation/`, two levels below the repository root. Resolve the paths below from that root. If the skill was copied rather than linked, use the current LinguaListen checkout and confirm those files exist.
 
+## Current production choice (#62)
+
+The owner selected capable LLM assistants for new translations and sentence maps for now. Use this editorial workflow; the tested legacy OPUS runner is paused and cannot publish. Do not substitute a small local model or unreviewed automatic alignment for the separate review below. Existing benchmark results remain research evidence, not a claim that every dedicated translation model fails. Dedicated TTS is independent of the translator; only approved final text is queued for narration.
+
 ## Translate before segmenting
 
 - Read the complete exact source story and its source/rights credit. Pin the edition and snapshot; a familiar retelling can change animals, objects, dialogue or endings.

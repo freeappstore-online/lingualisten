@@ -1,56 +1,26 @@
-**Audio planning update (#35):** Isolated clause translation is disabled. Translate with context first; derive optional audio boundaries from fixed reviewed texts. Existing older versions remain unreviewed provenance, not newly certified translations.
+# Mandarin translation and narration workflow
 
-# Priority Mandarin translation batch
+## Current production choice — 18 December 2026 (#62)
 
-Issue #28 adds four owner-requested complete direct-assistant fables in `web/src/data/directMandarin.json`, with [separate full model review of the first three](DIRECT-MANDARIN-FABLES-REVIEW.md) and [Town Mouse](TOWN-MOUSE-MANDARIN-REVIEW.md). Their source-bound targets take precedence after generated overlays; their matching groups take precedence in the runtime alignment registry. The scheduled runner skips clause replacements for these exact source editions; original shared contributions remain unchanged. All 24 passages support default 35-word/200-character paired playback in both directions. Smaller custom caps may need larger minimum groups. This is model-only review, not human verification or an accuracy guarantee.
+Use capable LLM assistants for new story translations and sentence mapping for now. This follows the owner's decision after [the paragraph-first benchmark](PARAGRAPH-TRANSLATION-ASSESSMENT.md): the tested OPUS configuration corrupted meaning, and the tested small and larger local aligners failed. A stronger dedicated translation model plus a reliable aligner might work in future; that has not been demonstrated here.
 
-Issue #4 tracks English→Simplified Chinese text for spoken Mandarin. This batch
-prioritizes recognizable familiar works, with Little Red-Cap first because the
-owner explicitly requested it. It is an editorial choice, not measured reader
-popularity. The durable schedule is `scripts/translation-runner/manifest.json`.
+1. Select the complete exact source edition and record its text, attribution and rights.
+2. Read the full story and translate true paragraphs with that context into natural modern Mandarin. Freeze the complete paragraph draft before mapping.
+3. Map the frozen text into complete corresponding sentence groups, allowing one-to-many or many-to-one mappings. Preserve every source and target span exactly once. Audio preferences never justify cutting words or arbitrary sentence interiors.
+4. Have a separate reviewer compare the complete translation and every group against the source. Correct and re-review defects, retain exact hashes and the review decision, and identify the result as model-reviewed, not human-verified.
+5. Integrate the reviewed source-bound records, regenerate pinyin/backlog metadata, check both learning directions and publish through the normal app workflow.
+6. Submit the actual reader units to the independent narration queue through `community-narration.yml`. Dedicated TTS produces audio; a translation LLM does not need to synthesize voices. Queued recordings are distinct from generated, accepted and audited recordings.
 
-The first five complete works contain 94 source passages: Margaret Hunt's exact
-70-passage Little Red-Cap from Project Gutenberg #5314; then Townsend's Lion and
-Mouse (5), Fox and Grapes (3), North Wind and Sun (5), and Town Mouse and Country
-Mouse (11) from Project Gutenberg #21. Their existing author/English-translator
-credits and public-domain sources are retained. English text, IDs, source
-fingerprints, ordering and existing English audio identities are unchanged.
+The [translation skill](../skills/lingualisten-story-translation/SKILL.md) and [acceptance policy](TRANSLATION-QUALITY.md) define the checks. No hosted LLM endpoint or autonomous publication service is configured by this decision. Current delivery uses assistant drafting and a separate model reviewer; fully unattended translation/alignment remains future work.
 
-**Generate priority Mandarin translations** runs manually and daily at 03:17 UTC.
-It generates at most 100 new passages per run, one at a time, on a GitHub Actions
-CPU runner. It does not install a model on a user's phone or desktop. The isolated
-runtime lock pins Transformers.js 3.8.1; OPUS-MT eng-zho's Xenova q8 conversion is
-pinned to revision `046f55aec303cdee3e0318604406d4df20f1e8ea`. All ten model/config/
-tokenizer files are checked against committed byte sizes and SHA-256 digests and
-the platform's approved profile before local-only inference. Upstream OPUS-MT is
-Apache-2.0, credited to Helsinki-NLP/OPUS-MT, with the Xenova ONNX conversion.
-Generated translations are explicitly machine-generated and published as CC0 1.0;
-this does not relicense the model or source edition.
+## Legacy OPUS route is paused
 
-Input is NFC-normalized, prefixed with `>>cmn_Hans<<`, limited to 500 characters
-and checked against the model's 512-token input window without truncation. Output
-must finish with EOS before its 384-new-token limit, contain Han characters, be
-nonempty and satisfy the platform's placeholder/shape checks. These integrity
-checks do not establish semantic correctness. There is no required human review:
-published versions are unreviewed, and users report problems afterward.
+`.github/workflows/mandarin-translations.yml` is now manual read-only inspection. Its daily schedule, write/OIDC permissions, inference and commit/deploy/narration steps were removed. It invokes `run.mjs --dry-run` and retains an inspection artifact outside the checkout. The CLI also rejects every non-dry invocation before network access or writes, including an attempted GitHub Actions invocation. Inspection does not download a model, generate translations, publish shared versions, modify catalogue files or overwrite the historical progress snapshot.
 
-The runner first looks up the exact source edition, source text, language/script
-and stable passage ID. Matching published model versions are reused. Misses alone
-are inferred and published to FAS with model/runtime, input/output SHA-256 and
-the workflow run URL. Auth is pinned-main GitHub OIDC; no human secret is stored.
-The public library holds immutable version IDs. Interrupted runs reuse completed
-shared passages on retry rather than submitting a new copy.
+Run `node --experimental-strip-types scripts/translation-runner/run.mjs --dry-run` to inspect the retained manifest. Existing model files, runtime lock, old shared version IDs, `generatedMandarin.json`, and dated `mandarin-generation-state.json` remain historical evidence. The manifest is not an active production schedule. Benchmark scripts in `scripts/paragraph-benchmark/` remain available for explicit research, without automatic catalogue acceptance.
 
-`docs/mandarin-generation-state.json` records progress. A partially published
-work stays English-only in the app. Only a complete exact-source passage array
-enters `web/src/data/generatedMandarin.json`; its source passages, full-array
-digest, per-passage shared version IDs and model credit remain inspectable.
-The normal app deployment generates pinyin. The workflow explicitly dispatches
-app deployment and existing narration registration after committing outputs,
-because a GitHub-token push does not trigger another workflow automatically.
-Existing Mandarin narration priority applies to the new actual Chinese text.
-Queued narration is not a claim that recordings have already been generated.
+## Historical implementation (superseded by #62)
 
-`node --experimental-strip-types scripts/translation-runner/run.mjs --dry-run`
-only inspects the batch; it downloads no model, runs no inference and publishes
-nothing. Normal inference refuses to run outside GitHub Actions.
+The previous route used GitHub Actions CPU inference, Transformers.js 3.8.1 and the pinned OPUS-MT eng-zho Xenova q8 revision `046f55aec303cdee3e0318604406d4df20f1e8ea`. It generated and published unreviewed passages, retained input/output hashes and shared version IDs, and entered complete arrays into the app before dispatching narration. Integrity, EOS, token-window and shape checks did not establish semantic quality. The old source and immutable outputs remain inspectable; this description is not permission to resume that publication route.
+
+Reviewed direct-assistant renditions in `directMandarin.json` continue to take precedence for matching exact source editions. Old source versions are not silently rewritten or newly certified. A new or changed source, translation or map needs new review evidence.

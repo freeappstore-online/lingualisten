@@ -1,4 +1,4 @@
-// Inference runs on GitHub Actions only. --dry-run reads the durable manifest without loading a model.
+// Legacy publication is disabled by owner decision #62. --dry-run is read-only inspection.
 import { createHash } from 'node:crypto';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
@@ -18,6 +18,7 @@ const state = { version: 1, checkedAt: new Date().toISOString(), profileId: mani
 const normalize = value => value.normalize('NFC').trim();
 const digest = value => createHash('sha256').update(value).digest('hex');
 const dry = process.argv.includes('--dry-run');
+if (!dry) throw new Error('Legacy OPUS publication is disabled by owner decision #62. Use --dry-run for read-only inspection; new translations require capable LLM drafting, explicit mapping and separate model review.');
 const budget = Number(process.env.MAX_PASSAGES ?? 100);
 if (!Number.isSafeInteger(budget) || budget < 1 || budget > 100) throw new Error('MAX_PASSAGES must be 1–100');
 let generated = 0, reused = 0, credential, tokenizer, model;
@@ -104,7 +105,7 @@ try {
     const sourceCredit = work.translationCredits?.en ?? work.source;
     if (!sourceCredit || !['Public domain', 'Public domain in the USA'].includes(sourceCredit.license)) throw new Error(`Source is not explicitly public domain: ${spec.id}`);
     const progress = { id: spec.id, title: work.title, priority: spec.priority, sourceSha256: spec.sourceSha256,
-      edition: spec.edition, total: en.length, published: 0, state: dry ? 'scheduled' : 'pending' };
+      edition: spec.edition, total: en.length, published: 0, state: dry ? 'legacy-inspection' : 'pending' };
     state.works.push(progress);
     if (dry) continue;
     const translations = [], versions = [];
@@ -149,9 +150,9 @@ try {
 } catch (error) { failure = error; state.error = String(error.message); }
 finally {
   state.generated = generated; state.reused = reused;
-  await writeFile(statePath, JSON.stringify(state, null, 2) + '\n');
+  // Inspection must preserve the historical state snapshot and catalogue bytes.
   console.log(JSON.stringify(state, null, 2));
-  if (process.env.GITHUB_STEP_SUMMARY) await writeFile(process.env.GITHUB_STEP_SUMMARY, `## Mandarin translation batch\n\nMachine-generated, no pre-review. Complete works alone enter the app; published shared passages are reused on retry.\n\n\`\`\`json\n${JSON.stringify(state, null, 2)}\n\`\`\`\n`);
+  if (process.env.GITHUB_STEP_SUMMARY) await writeFile(process.env.GITHUB_STEP_SUMMARY, `## Mandarin translation batch\n\nRead-only legacy manifest inspection. No inference, publication or narration registration. New pairs require capable LLM translation, explicit mapping and separate model review (#62).\n\n\`\`\`json\n${JSON.stringify(state, null, 2)}\n\`\`\`\n`);
   await model?.dispose();
 }
 if (failure) throw failure;

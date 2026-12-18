@@ -1,6 +1,14 @@
 # English–Mandarin learning-pair acceptance policy
 
-This is the editorial acceptance policy requested in [issue #23](https://github.com/freeappstore-online/lingualisten/issues/23), dated 2026-12-17. It defines when a pair may be described as **semantically reviewed** or **verified**. It does not certify the existing catalogue or implement a publication gate. See the [bounded catalogue audit](CLASSIC-ALIGNMENT-AUDIT.md) and [current generation workflow](mandarin-generation.md).
+This is the editorial acceptance policy requested in [issue #23](https://github.com/freeappstore-online/lingualisten/issues/23), dated 2026-12-17. It defines when a pair may be described as **semantically reviewed** or **verified**. It does not certify the existing catalogue or implement a platform-wide review gate. See the [bounded catalogue audit](CLASSIC-ALIGNMENT-AUDIT.md) and [current generation workflow](mandarin-generation.md).
+
+## Current production choice — 18 December 2026 (#62)
+
+The owner selected capable LLM assistants for new story translations and meaning maps for now. Read the full exact edition, translate complete paragraphs with story context, freeze the paragraph draft, derive explicit complete-sentence groups, and have a separate reviewer check the entire text and every mapping. Correct and re-review any defect before publishing. Retain the frozen draft, source/target hashes, mappings and the identified review decision. Label accepted results **model-reviewed**, not human-verified.
+
+The tested OPUS configuration and small local aligners did not meet this standard; [the benchmark](PARAGRAPH-TRANSLATION-ASSESSMENT.md) records their actual failures. The legacy scheduled publication route is disabled, and its CLI rejects non-inspection execution. Existing immutable versions and benchmark artifacts remain provenance; this decision does not retroactively certify or replace them. A future automated producer needs its own demonstrated translation and mapping quality before resuming publication.
+
+Dedicated text-to-speech runs separately after final text is published. Queue the reader's exact reviewed listening units; generation registration is not audio readiness or physical iPhone playback verification. See [the production workflow](mandarin-generation.md) and [translation skill](../skills/lingualisten-story-translation/SKILL.md).
 
 ## What must match
 
@@ -59,7 +67,7 @@ Keep a versioned review record beside the content (or a linked durable issue/art
 
 A source change, translation correction, segmentation change or new shared version invalidates the affected review evidence. Recheck affected groups and their context, verify complete coverage and regenerate hashes; broader source/edition changes require a full review. Preserve the old decision and correction history. A user report opens a correction/review item, not an automatic replacement or proof of quality.
 
-## What the app enforces today
+## Historical enforcement baseline (before #62)
 
 At audit baseline `bacf75d`, the story importer preserves source pages and excludes translations with unequal page counts. `buildBilingualText` in `web/src/data/texts.ts` pairs equal-length arrays by index. Neither checks meaning. The 56 existing English–Chinese records have source correspondence, not a completed catalogue-wide semantic certification.
 
