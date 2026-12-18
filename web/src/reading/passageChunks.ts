@@ -1,44 +1,46 @@
-export interface PassageLimits { maxWords: number; maxCharacters: number }
+export interface PassageLimits { maxWords: number; maxCharacters: number; splitAtSemicolons?: boolean }
 export const DEFAULT_PASSAGE_LIMITS: PassageLimits = { maxWords: 35, maxCharacters: 200 };
 export function sanitizePassageLimits(limits: Partial<PassageLimits> = {}): PassageLimits {
   const valid = (value: unknown, fallback: number, min: number, max: number) =>
     typeof value === 'number' && Number.isFinite(value) ? Math.max(min, Math.min(max, Math.floor(value))) : fallback;
   return { maxWords: valid(limits.maxWords, 35, 5, 100), maxCharacters: valid(limits.maxCharacters, 200, 40, 600) };
 }
-/** Count whitespace-delimited words, consistently in publisher and browser. CJK is bounded by characters. */
+/** Count whitespace-delimited words, consistently in publisher and browser. CJK characters are counted separately for soft preferences. */
 export const passageWordCount = (text: string) => text.trim().match(/\S+/gu)?.length ?? 0;
 /** Characters are Unicode code points, including spaces/punctuation, never UTF-16 halves. */
 export const passageCharacterCount = (text: string) => Array.from(text).length;
-/** Preserve source content and punctuation, splitting only at boundaries. Whitespace at edges is trimmed. */
-export function splitVoicedPassage(text: string, requested: PassageLimits = DEFAULT_PASSAGE_LIMITS): string[] {
-  const limits = sanitizePassageLimits(requested);
-  let remaining = Array.from(text.trim());
-  const chunks: string[] = [];
-  while (remaining.length) {
-    let end = Math.min(remaining.length, limits.maxCharacters);
-    const candidate = remaining.slice(0, end).join('');
-    const words = [...candidate.matchAll(/\S+/gu)];
-    if (words.length > limits.maxWords) {
-      const offset = words[limits.maxWords].index!;
-      end = Array.from(candidate.slice(0, offset)).length;
+/** Legacy size preferences are ignored: sentence integrity always wins. */
+export function splitVoicedPassage(text: string, _requested?: PassageLimits): string[] {
+  const source = text.trim();
+  if (!source) return [];
+  const Segmenter = (Intl as typeof Intl & { Segmenter?: new (locale: undefined, options: { granularity: 'sentence' }) => { segment: (value: string) => Iterable<{ segment: string }> } }).Segmenter;
+  if (!Segmenter) return [source];
+  const segments = [...new Segmenter(undefined, { granularity: 'sentence' }).segment(source)].map(part => part.segment);
+  const parts: string[] = [];
+  let current = '';
+  const openQuote = (value: string) => (value.match(/“/gu)?.length ?? 0) > (value.match(/”/gu)?.length ?? 0) || (value.match(/"/gu)?.length ?? 0) % 2 === 1;
+  for (const segment of segments) {
+    const previous = current.trimEnd();
+    // A quoted speech turn, attribution or name must not become an orphan.
+    if (current && !openQuote(current) && !/\b(?:Mr|Mrs|Ms|Dr|Prof|St|Sr|Jr|vs|etc)\.$/iu.test(previous) && !/^\s*[\p{Ll}]/u.test(segment)) {
+      parts.push(current.trim()); current = '';
     }
-    if (end < remaining.length) {
-      const prefix = remaining.slice(0, end).join('');
-      // Prefer a full sentence, then a clause. Avoid tiny fragments when a later break fits.
-      const natural = [...prefix.matchAll(/[.!?。！？;；,，:：](?:[”’"')\]]*)\s*/gu)]
-        .map(m => Array.from(prefix.slice(0, m.index! + m[0].length)).length)
-        .filter(n => n >= end * 0.4);
-      const spaces = [...prefix.matchAll(/\s+/gu)].map(m => Array.from(prefix.slice(0, m.index!)).length);
-      end = natural.at(-1) ?? spaces.at(-1) ?? end;
-    }
-    // Keep combining marks and common joined emoji with their base when a hard cut is needed.
-    // A pathological grapheme larger than the limit still obeys the code-point cap.
-    let safeEnd = end;
-    while (safeEnd > 0 && (/\p{M}/u.test(remaining[safeEnd] ?? '') || remaining[safeEnd] === '\u200d' || remaining[safeEnd - 1] === '\u200d')) safeEnd--;
-    if (safeEnd > 0) end = safeEnd;
-    const chunk = remaining.slice(0, end).join('').trim();
-    if (chunk) chunks.push(chunk);
-    remaining = Array.from(remaining.slice(Math.max(1, end)).join('').trimStart());
+    current += segment;
   }
-  return chunks;
+  if (current.trim()) parts.push(current.trim());
+  if (!_requested?.splitAtSemicolons) return parts;
+  const preferred = sanitizePassageLimits(_requested);
+  return parts.flatMap(part => {
+    if (passageWordCount(part) <= preferred.maxWords && passageCharacterCount(part) <= preferred.maxCharacters) return [part];
+    // Semicolons mark complete clauses. Soft targets never license a word/comma cut.
+    const clauses: string[] = []; let start = 0;
+    for (const match of part.matchAll(/[;；](?:[”’"')\]]*)\s*/gu)) {
+      const prefix=part.slice(0,match.index);
+      if ((prefix.match(/\(/gu)?.length??0)>(prefix.match(/\)/gu)?.length??0)) continue;
+      const end=match.index!+match[0].length;
+      clauses.push(part.slice(start,end).trim());start=end;
+    }
+    if (part.slice(start).trim()) clauses.push(part.slice(start).trim());
+    return clauses.length ? clauses : [part];
+  });
 }

@@ -1,3 +1,5 @@
+**Audio planning update (#35):** Isolated clause translation is disabled. Translate with context first; derive optional audio boundaries from fixed reviewed texts. Existing older versions remain unreviewed provenance, not newly certified translations.
+
 # Priority Mandarin translation batch
 
 Issue #28 adds four owner-requested complete direct-assistant fables in `web/src/data/directMandarin.json`, with [separate full model review of the first three](DIRECT-MANDARIN-FABLES-REVIEW.md) and [Town Mouse](TOWN-MOUSE-MANDARIN-REVIEW.md). Their source-bound targets take precedence after generated overlays; their matching groups take precedence in the runtime alignment registry. The scheduled runner skips clause replacements for these exact source editions; original shared contributions remain unchanged. All 24 passages support default 35-word/200-character paired playback in both directions. Smaller custom caps may need larger minimum groups. This is model-only review, not human verification or an accuracy guarantee.

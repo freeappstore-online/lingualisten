@@ -6,7 +6,7 @@ import famousFairyTales from "./famousFairyTales.json" with { type: "json" };
 import shixie from "./shixie.json" with { type: "json" };
 import generatedMandarin from "./generatedMandarin.json" with { type: "json" };
 import { applyGeneratedMandarin, type GeneratedMandarinOverlay } from './generatedMandarin.ts';
-import { getAlignedPassageParts, matchesAlignedSource } from "./alignedPassages.ts";
+import { getAlignedPassageParts, matchesAlignedSource, ALIGNED_PASSAGES } from "./alignedPassages.ts";
 export { SUPPORTED_LANGUAGES, LANG_TO_LOCALE } from "./languages.ts";
 
 export type TextCategory = "poem" | "story" | "proverb" | "fable";
@@ -16,6 +16,7 @@ export interface BilingualSentence {
   known: string; // language the user knows
   /** Explicit source-bound semantic subpassages, never guessed from punctuation. */
   alignedParts?: { learn: string; known: string }[];
+  alignedPartsReviewed?: boolean;
 }
 
 export interface TextCredit {
@@ -265,6 +266,7 @@ export function buildBilingualText(
   const sentences: BilingualSentence[] = learnSentences.map((learn, i) => ({
     learn,
     known: hasKnownTranslation ? knownSentences![i] : "",
+    alignedPartsReviewed: /model-reviewed/iu.test(String(ALIGNED_PASSAGES.works[template.id]?.passages[i]?.provenance.review ?? "")),
     alignedParts: hasKnownTranslation && matchesAlignedSource(template.id, template.translations.en ?? []) ? getAlignedPassageParts(template.id, i, learnLang, knownLang, learn, knownSentences![i]) : undefined,
   }));
 

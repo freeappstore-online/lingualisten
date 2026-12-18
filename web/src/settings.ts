@@ -69,17 +69,13 @@ export const PREFERENCES: SettingDefinition[] = [
     default: 1,
   },
   {
-    key: "maxPassageWords",
-    label: "Maximum words per voiced passage",
-    description: "Choose smaller amounts while learning, or larger amounts when comfortable. Both languages use matching parts; Chinese also uses the character limit.",
-    type: "number", min: 5, max: 100, step: 1, default: 35,
+    key: "splitLongAtSemicolons", label: "Use semicolon pauses in long sentences", type: "toggle", default: false,
+    description: "Optional: use complete semicolon clauses for shorter listening turns. Words and names are never cut.",
   },
-  {
-    key: "maxPassageCharacters",
-    label: "Maximum characters per voiced passage",
-    description: "Both limits apply, including spaces and punctuation. A passage may need a larger limit until a smaller matching translation is ready.",
-    type: "number", min: 40, max: 600, step: 1, default: 200,
-  },
+  { key: "preferredPassageWords", label: "Preferred listening length (words)", type: "number", min: 5, max: 100, step: 1, default: 35,
+    description: "A soft preference for optional semicolon pauses, never a sentence limit." },
+  { key: "preferredPassageCharacters", label: "Preferred listening length (characters)", type: "number", min: 40, max: 600, step: 1, default: 200,
+    description: "A soft preference for optional semicolon pauses. Complete clauses may be longer." },
   {
     key: "playbackPause",
     label: "Pause between passages (ms)",

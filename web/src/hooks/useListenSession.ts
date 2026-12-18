@@ -396,7 +396,7 @@ export function useListenSession(opts: ListenSessionOptions): ListenSession {
   // A changed reading plan cannot resume a sequence built with the old content or order.
   useEffect(() => {
     stop();
-  }, [opts.sentences, opts.learnLang, opts.knownLang, opts.mode, opts.passageLimits?.maxWords, opts.passageLimits?.maxCharacters, opts.preparedStory, stop]);
+  }, [opts.sentences, opts.learnLang, opts.knownLang, opts.mode, opts.passageLimits?.maxWords, opts.passageLimits?.maxCharacters, opts.passageLimits?.splitAtSemicolons, opts.preparedStory, stop]);
 
   return {
     state,

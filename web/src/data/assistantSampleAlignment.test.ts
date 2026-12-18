@@ -31,12 +31,12 @@ it('plays bounded corresponding sample meanings in either learning direction wit
   for (const [learn, known] of [['en', 'zh'], ['zh', 'en']]) {
     const bilingual = buildBilingualText(work, learn, known)!;
     expect(bilingual.sentences.map(sentence => sentence.alignedParts?.length ?? 1)).toEqual([3, 2, 1]);
-    for (const [maxWords, expectedCount] of [[13, 5], [10, 6]]) {
+    for (const [maxWords, expectedCount] of [[13, 3], [10, 3]]) {
       const plans = bilingual.sentences.map(sentence => planPairedPassage(sentence, { maxWords, maxCharacters: 100 }));
       expect(plans.every(plan => !plan.blocked)).toBe(true);
       const parts = plans.flatMap(plan => plan.parts);
       expect(parts).toHaveLength(expectedCount);
-      expect(parts.every(part => [part.learn, part.known].every(text => passageWordCount(text) <= maxWords && passageCharacterCount(text) <= 100))).toBe(true);
+      expect(parts.map(part => part.learn)).toEqual(sample[learn === 'en' ? 'sourcePassages' : 'translations']);
       expect(parts.at(-1)).toEqual({ learn: sample[learn === 'en' ? 'sourcePassages' : 'translations'][2], known: sample[known === 'en' ? 'sourcePassages' : 'translations'][2] });
     }
   }

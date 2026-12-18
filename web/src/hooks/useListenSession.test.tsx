@@ -362,33 +362,11 @@ it.each(["alternating", "reversed", "learnOnly"] as const)(
   },
 );
 
-it.each(["alternating", "reversed"] as const)('plays each explicit matching pair before the next part in %s order', async mode => {
-  const parts = [
-    {learn:'First short clause;', known:'First matching translation.'},
-    {learn:'second short clause;', known:'Second matching translation.'},
-    {learn:'third short clause;', known:'Third matching translation.'},
-  ];
-  options = { ...options, mode, pauseMs:0, sentences:[{learn:parts.map(p=>p.learn).join(' '),known:parts.map(p=>p.known).join(' '), alignedParts:parts}], passageLimits:{maxWords:5,maxCharacters:40}, learningRate:0.7, knownRate:1.1 };
-  await action(() => root.render(<Harness />));
-  await action(() => session.play());
-  for (let i=0;i<5;i++) { await end(); await tick(0); }
-  expect(spoken.map(s=>s.text)).toEqual(parts.flatMap(p=>mode==='alternating'?[p.learn,p.known]:[p.known,p.learn]));
-  expect(spoken.map(s=>s.rate)).toEqual(mode==='alternating'?[0.7,1.1,0.7,1.1,0.7,1.1]:[1.1,0.7,1.1,0.7,1.1,0.7]);
-  expect(session.activeSentenceIndex).toBe(0);
-  expect(session.activeChunkIndex).toBe(2);
-  await action(() => session.replaySentence(0,'known',1));
-  expect(spoken.at(-1)?.text).toBe(parts[1].known);
-  await end();
-  expect(session.state).toBe('idle');
-});
-it('does not invent matching chunks or play an oversized full translation', async () => {
-  options = { ...options, sentences:[{learn:'First short clause; second short clause; third short clause;',known:'A complete translation with no smaller meaning aligned parts available.'}], passageLimits:{maxWords:5,maxCharacters:40} };
-  await action(() => root.render(<Harness />));
-  await action(() => session.play());
-  expect(spoken).toHaveLength(0);
-  expect(session.state).toBe('error');
-  expect(session.error).toContain('Passage 1');
-  expect(session.error).toContain('matching translations');
+it.each(["alternating", "reversed"] as const)('plays full counterparts without clause fragments in %s order', async mode => {
+  const learn='First short clause; second short clause; third short clause;',known='The complete corresponding translation stays together.';
+  options={...options,mode,pauseMs:0,sentences:[{learn,known}],passageLimits:{maxWords:5,maxCharacters:40}};
+  await action(()=>root.render(<Harness/>));await action(()=>session.play());await end();await tick(0);
+  expect(spoken.map(s=>s.text)).toEqual(mode==='alternating'?[learn,known]:[known,learn]);expect(session.error).toBeNull();
 });
 it('stops a stale run when passage limits change, including paused playback', async () => {
   await action(() => session.play());
@@ -399,20 +377,11 @@ it('stops a stale run when passage limits change, including paused playback', as
   await end(); await tick();
   expect(spoken).toHaveLength(1);
 });
-it('uses a matching shared chunk without playing an over-limit original recording', async () => {
-  GeneratedAudio.instances = [];
-  vi.stubGlobal('Audio', GeneratedAudio);
-  const original = 'First short clause; second short clause; third short clause;';
-  options = { ...options, mode:'learnOnly', learningRate:0.7, pauseMs:0, passageLimits:{maxWords:5,maxCharacters:40}, sentences:[{learn:original,known:''}], audioClips:{ ['fr\u0000'+original]:'https://example.com/whole.mp4', 'fr\u0000First short clause;':'https://example.com/chunk.mp4' } };
-  await action(() => root.render(<Harness />));
-  await action(() => session.play());
-  expect(GeneratedAudio.instances.map(a=>a.src)).toEqual(['https://example.com/chunk.mp4']);
-  expect(GeneratedAudio.instances[0].playbackRate).toBe(0.7);
-  await action(() => GeneratedAudio.instances[0].onended?.());
-  await tick(0);
-  expect(spoken.at(-1)?.text).toBe('second short clause;');
-  expect(spoken.at(-1)?.rate).toBe(0.7);
-  expect(session.activeChunkIndex).toBe(1);
+it('reuses a complete recording even with tiny legacy limits', async () => {
+  GeneratedAudio.instances=[];vi.stubGlobal('Audio',GeneratedAudio);
+  const original='First short clause; second short clause; third short clause;';
+  options={...options,mode:'learnOnly',pauseMs:0,passageLimits:{maxWords:5,maxCharacters:40},sentences:[{learn:original,known:''}],audioClips:{['fr\u0000'+original]:'https://example.com/whole.mp4'}};
+  await action(()=>root.render(<Harness/>));await action(()=>session.play());expect(GeneratedAudio.instances[0].src).toBe('https://example.com/whole.mp4');expect(spoken).toHaveLength(0);
 });
 
  it.each(["reversed", "learnOnly"] as const)('resets a paused session when playback mode changes to %s', async mode => {

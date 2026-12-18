@@ -1,3 +1,5 @@
+**Current policy (#35):** Hard caps are removed. Sentences stay intact by default; optional semicolon pauses use complete meaningful clauses. See [sentence integrity](SENTENCE-INTEGRITY.md). Earlier strict-limit descriptions below are historical.
+
 # Voiced passage sizes
 
 Settings has two device-local limits: **Maximum words per voiced passage**

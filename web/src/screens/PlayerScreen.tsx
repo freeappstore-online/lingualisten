@@ -100,9 +100,11 @@ export function PlayerScreen({
       learningRate,
       knownRate,
     });
-  const [maxWords] = useSetting<number>("maxPassageWords");
-  const [maxCharacters] = useSetting<number>("maxPassageCharacters");
-  const passageLimits = useMemo(() => sanitizePassageLimits({ maxWords, maxCharacters }), [maxWords, maxCharacters]);
+  // Old saved word/character caps no longer affect displayed or spoken text.
+  const [splitAtSemicolons] = useSetting<boolean>("splitLongAtSemicolons");
+  const [preferredWords] = useSetting<number>("preferredPassageWords");
+  const [preferredCharacters] = useSetting<number>("preferredPassageCharacters");
+  const passageLimits = useMemo(() => ({ ...sanitizePassageLimits({maxWords:preferredWords,maxCharacters:preferredCharacters}),splitAtSemicolons }), [preferredWords,preferredCharacters,splitAtSemicolons]);
   const [pauseMs] = useSetting<number>("playbackPause");
   const [showPinyin] = useSetting<boolean>("showPinyin");
   const [pinyinFontSize] = useSetting<number>("pinyinFontSize");
@@ -338,7 +340,7 @@ export function PlayerScreen({
         </p>
       )}
 
-      <p className="mx-4 mb-3 text-sm text-muted">{effectiveMode === "learnOnly" ? "Voiced parts" : "Matching voiced parts"}: up to {passageLimits.maxWords} words / {passageLimits.maxCharacters} characters. Change limits in Settings. Shared recordings are reused when ready; other parts use the device voice.</p>
+      <p className="mx-4 mb-3 text-sm text-muted">Complete sentences stay intact by default. Optional semicolon pauses use complete clauses and matching translations. Shared recordings are reused when ready; other passages use the device voice.</p>
       {pinyin.loading && <p role="status" className="mx-4 mb-3 text-sm text-muted">Preparing pinyin…</p>}
       {pinyin.error && <p role="alert" className="mx-4 mb-3 text-sm text-danger">{pinyin.error}</p>}
       {/* Sentence list */}

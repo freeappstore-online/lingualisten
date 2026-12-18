@@ -2,13 +2,11 @@ import { narrationBacklog } from "../src/narration/backlog.ts";
 import { readFile, writeFile } from "node:fs/promises";
 import { TEXT_TEMPLATES } from "../src/data/texts.ts";
 import { transcribeMandarin } from "../src/reading/transcribe.ts";
-import { ALIGNED_PASSAGES } from "../src/data/alignedPassages.ts";
 import { splitVoicedPassage } from "../src/reading/passageChunks.ts";
 
 const passages = [
   ...new Set(
-    [...narrationBacklog(TEXT_TEMPLATES, "zh").map(clip => clip.text),
-      ...Object.values(ALIGNED_PASSAGES.works).flatMap(work => Object.values(work.passages).flatMap(passage => passage.parts.map(part => part.target)))].flatMap((text) => [text, ...splitVoicedPassage(text)]).map((text) =>
+    [...narrationBacklog(TEXT_TEMPLATES, "zh").map(clip => clip.text)].flatMap((text) => [text, ...splitVoicedPassage(text)]).map((text) =>
       text.normalize("NFC").trim(),
     ),
   ),

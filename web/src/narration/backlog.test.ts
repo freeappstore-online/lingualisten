@@ -38,9 +38,9 @@ it("queues reusable default chunks ahead of long legacy clips without removing t
     translations: { en: [text], zh: ["中文。"] },
   }];
   const jobs = narrationBacklog(templates, "en");
-  expect(chunks.length).toBeGreaterThan(1);
+  expect(chunks).toEqual([text]);
   expect(jobs).toContainEqual({ text, priority: 900 });
-  for (const chunk of new Set(chunks)) expect(jobs).toContainEqual({ text: chunk, priority: 901 });
+  for (const chunk of new Set(chunks)) expect(jobs).toContainEqual({ text: chunk, priority: 900 });
   expect(new Set(jobs.map((job) => job.text)).size).toBe(jobs.length);
 });
 

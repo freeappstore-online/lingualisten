@@ -1,3 +1,5 @@
+**Current policy (#35):** Hard caps are removed. Sentences stay intact by default; optional semicolon pauses use complete meaningful clauses. See [sentence integrity](docs/SENTENCE-INTEGRITY.md). Earlier strict-limit descriptions below are historical.
+
 # LinguaListen
 
 Short stories, fables, poems and small texts for brief language-listening sessions.

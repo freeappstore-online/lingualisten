@@ -32,7 +32,7 @@ export function narrationBacklog(templates: TextTemplate[], language: string) {
         const alignedParts = getAlignedPassageParts(template.id, index, "en", "zh", learn, known);
         if (!alignedParts) return;
         const planned = planPairedPassage({ learn, known, alignedParts });
-        for (const part of [...alignedParts, ...planned.parts]) {
+        for (const part of planned.parts) {
           const text = narrationText(language === "en" ? part.learn : part.known);
           if (text) clips.set(text, Math.max(clips.get(text) ?? 0, Math.min(1000, priority + 1)));
         }

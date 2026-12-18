@@ -22,11 +22,11 @@ it('shows the reported Red-Cap passage as matching pairs with pinyin attached to
     const source=buildBilingualText(TEXT_TEMPLATES.find(t=>t.id===id)!,'zh','en')!.sentences[1];
     const plan=planPairedPassage(source,{maxWords:13,maxCharacters:100});
     expect(plan.blocked).toBe(false);
-    expect(plan.parts.length).toBeGreaterThan(1);
+    expect(plan.parts).toHaveLength(1);
     const passage=host.querySelectorAll('[aria-label="Text passages"] > li')[1];
     const buttons=[...passage.querySelectorAll('button')];
     expect(buttons.map(b=>b.textContent)).toEqual(plan.parts.flatMap(p=>[p.known,p.learn]));
-    expect(buttons.every(b=>b.getAttribute('aria-label')?.includes('part'))).toBe(true);
+    expect(buttons.every(b=>!b.getAttribute('aria-label')?.includes('part'))).toBe(true);
     await vi.waitFor(()=>expect(passage.querySelectorAll('p[lang="zh-Latn-pinyin"]').length).toBe(plan.parts.length));
     const transcripts=[...passage.querySelectorAll<HTMLElement>('p[lang="zh-Latn-pinyin"]')];
     expect(transcripts.every(p=>p.style.fontSize==='1.5rem')).toBe(true);
@@ -41,7 +41,7 @@ it('registers every exact atomic and default merged bilingual recording for shar
   expect(sentence.alignedParts?.length).toBeGreaterThan(1);
   for(const language of ['en','zh']) {
     const clips=narrationBacklog([template],language);
-    const wanted=[...sentence.alignedParts!,...planPairedPassage(sentence).parts];
+    const wanted=planPairedPassage(sentence).parts;
     for(const part of wanted) expect(clips.some(c=>c.text===(language==='en'?part.learn:part.known))).toBe(true);
     expect(new Set(clips.map(c=>c.text)).size).toBe(clips.length);
   }

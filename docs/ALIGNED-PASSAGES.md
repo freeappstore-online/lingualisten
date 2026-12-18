@@ -1,3 +1,5 @@
+**Current policy (#35):** Hard caps are removed. Sentences stay intact by default; optional semicolon pauses use complete meaningful clauses. See [sentence integrity](SENTENCE-INTEGRITY.md). Earlier strict-limit descriptions below are historical.
+
 # Learner passage limits and aligned translations
 
 Issue #28 adds four owner-requested complete direct-assistant fables in `web/src/data/directMandarin.json`, with [separate full model review of the first three](DIRECT-MANDARIN-FABLES-REVIEW.md) and [Town Mouse](TOWN-MOUSE-MANDARIN-REVIEW.md). Their source-bound targets take precedence after generated overlays; their matching groups take precedence in the runtime alignment registry. The scheduled runner skips clause replacements for these exact source editions; original shared contributions remain unchanged. All 24 passages support default 35-word/200-character paired playback in both directions. Smaller custom caps may need larger minimum groups. This is model-only review, not human verification or an accuracy guarantee.
