@@ -8,7 +8,7 @@ export function LibraryNavbar({ items, currentPath, onNavigate }: {
 }) {
   const path = new URL(currentPath, window.location.origin).pathname;
   return (
-    <nav aria-label="Main" className="flex shrink-0 items-center gap-1">
+    <nav aria-label="Main" className="flex shrink-0 items-center gap-[2px]">
       {items.map(item => {
         const active = path === item.href || item.href !== '/' && path.startsWith(`${item.href}/`);
         return (

@@ -21,7 +21,13 @@ Focused headless Chromium checks at 320px and 1280px verified direct link
 visibility, navigation to Favourites/Authors, active state, Settings return,
 reader title, no hamburger or bottom navigation, no sideways overflow and
 transport anchored to the bottom. At 320px the four links are 44×44px at
-x=8/56/104/152, y=2. These are browser checks, not physical iPhone certification.
+x=8/54/100/146, y=2. Their gaps are fixed at 2 CSS pixels so Huge text does
+not enlarge the gaps and wrap the remaining header controls. The follow-up
+`web/scripts/verify-library-navbar.mjs` reserves a scrollbar gutter: a 320px
+viewport then has a 305px header. All four links, the 44px language control and
+Settings must share one row, retain a 49px header and leave Filters clickable.
+Checks passed at 320/390/1280px, normal and Huge text. These are browser checks,
+not physical iPhone certification.
 
 The reader now uses Shell's supported `renderNav` slot for its Back control and
 current reading-edition title (#33). The title stays in the existing pinned
