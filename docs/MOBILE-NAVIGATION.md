@@ -29,6 +29,13 @@ Settings must share one row, retain a 49px header and leave Filters clickable.
 Checks passed at 320/390/1280px, normal and Huge text. These are browser checks,
 not physical iPhone certification.
 
+Author profiles reuse the Authors slot as a contextual Back to authors arrow.
+They do not add a seventh header control. The compact regression also covers
+Robert Frost's profile at every size/text setting, including opening a work,
+returning from its reader, returning to Authors and using the author search.
+The existing App regression verifies that country/search selections survive
+this return. All twelve library/profile geometry and interaction cases pass.
+
 The reader now uses Shell's supported `renderNav` slot for its Back control and
 current reading-edition title (#33). The title stays in the existing pinned
 navbar, truncates on narrow screens with its full text available to accessibility

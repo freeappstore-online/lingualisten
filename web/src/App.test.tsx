@@ -286,6 +286,9 @@ it("browses countries and author profiles and preserves the country and search w
   expect(window.location.pathname).toBe("/authors/Robert%20Frost");
   expect(host.textContent).toContain("Biography");
   expect(host.textContent).toContain("American poet");
+  expect(host.querySelectorAll('header nav a')).toHaveLength(4);
+  expect(host.querySelector("header button[aria-label='Back to authors']")).toBeNull();
+  expect(host.querySelector("header a[aria-label='Back to authors']")?.getAttribute('href')).toBe('/authors');
   await click("Back to authors");
   expect(window.location.pathname).toBe("/authors");
   expect(host.querySelector<HTMLInputElement>("#author-search")?.value).toBe(

@@ -11,8 +11,10 @@ export function LibraryNavbar({ items, currentPath, onNavigate }: {
     <nav aria-label="Main" className="flex shrink-0 items-center gap-[2px]">
       {items.map(item => {
         const active = path === item.href || item.href !== '/' && path.startsWith(`${item.href}/`);
+        const backToAuthors = item.href === '/authors' && path.startsWith('/authors/');
+        const label = backToAuthors ? 'Back to authors' : item.label;
         return (
-          <a key={item.href} href={item.href} aria-label={item.label} title={item.label}
+          <a key={item.href} href={item.href} aria-label={label} title={label}
             aria-current={active ? 'page' : undefined}
             className={`flex h-[44px] min-w-[44px] shrink-0 items-center justify-center gap-2 rounded-xl lg:px-3 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${active ? 'bg-accent-soft text-accent' : 'text-ink hover:bg-accent-soft'}`}
             onClick={event => {
@@ -20,8 +22,8 @@ export function LibraryNavbar({ items, currentPath, onNavigate }: {
               event.preventDefault();
               if (!active || path !== item.href) onNavigate(item.href);
             }}>
-            {item.icon}
-            <span className="sr-only lg:not-sr-only">{item.label}</span>
+            {backToAuthors ? <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="m12 5-7 7 7 7M5 12h14" /></svg> : item.icon}
+            <span className="sr-only lg:not-sr-only">{label}</span>
           </a>
         );
       })}

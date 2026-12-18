@@ -180,19 +180,6 @@ export default function App() {
           </button>
         ) : (
           <>
-            {currentAuthorId && (
-              <button
-                className="grid size-[44px] place-items-center rounded-full text-ink"
-                aria-label={
-                  currentAuthorId ? "Back to authors" : "Back to library"
-                }
-                onClick={() =>
-                  navigate(currentAuthorId ? "/authors" : readerReturn.current)
-                }
-              >
-                ←
-              </button>
-            )}
             <LanguageControl
               onOpen={openLanguages}
               readingLanguage={readingLanguage}

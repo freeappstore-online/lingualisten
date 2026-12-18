@@ -10,7 +10,8 @@ try {
     for (const huge of [false, true]) {
       const page = await browser.newPage({ viewport: { width, height: 720 } });
       try {
-        await page.goto(base);
+       for (const route of ['/', '/authors/Robert%20Frost']) {
+        await page.goto(base + route);
         await page.locator('header nav[aria-label="Main"] a').first().waitFor();
         await page.addStyleTag({ content: 'html { scrollbar-gutter: stable !important; overflow-y: scroll !important; }' });
         if (huge) await page.evaluate(() => { document.documentElement.style.fontSize = '175%'; });
@@ -22,7 +23,7 @@ try {
           controls: [...header.querySelectorAll('nav a, [data-fas-header-actions] button, a[href^="/settings"]')]
             .map(control => ({ label: control.getAttribute('aria-label'), ...control.getBoundingClientRect().toJSON() })),
         }));
-        const label = `${width}px ${huge ? 'Huge' : 'normal'}`;
+        const label = `${width}px ${huge ? 'Huge' : 'normal'} ${route}`;
         assert.equal(geometry.controls.length, 6, label);
         assert(geometry.controls.every(c => c.width >= 44 && c.height === 44), label);
         assert(geometry.controls.every(c => Math.abs(c.y - geometry.controls[0].y) < 1), label);
@@ -31,9 +32,19 @@ try {
         assert.equal(geometry.overflow, false, label);
         assert.equal(await page.getByRole('button', { name: 'Menu', exact: true }).count(), 0, label);
         // A wrapped fixed header previously covered this control despite its reserved offset.
-        await page.getByRole('button', { name: /^Filters/ }).click({ timeout: 5000 });
-        await page.getByRole('button', { name: 'Close filters', exact: true }).waitFor();
-        results.push({ width, huge, ...geometry });
+        if (route === '/') {
+          await page.getByRole('button', { name: /^Filters/ }).click({ timeout: 5000 });
+          await page.getByRole('button', { name: 'Close filters', exact: true }).waitFor();
+        } else {
+          await page.locator('section[aria-labelledby="author-works"] li button').first().click();
+          await page.locator('header [data-reader-title]').waitFor();
+          await page.getByRole('button', { name: 'Back to library', exact: true }).click();
+          await page.getByRole('link', { name: 'Back to authors', exact: true }).click();
+          await page.locator('#author-search').fill('Aesop');
+          assert.equal(new URL(page.url()).pathname, '/authors', label);
+        }
+        results.push({ width, huge, route, ...geometry });
+       }
       } finally { await page.close(); }
     }
   }
