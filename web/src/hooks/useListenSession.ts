@@ -1,5 +1,6 @@
+import { positionKey, readPosition, savePosition, type StoryPosition } from './storyPosition';
 import type { PreparedStory } from '../narration/storyAudio';
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { silenceUrl } from "../narration/silence";
 import { type PassageLimits } from "../reading/passageChunks";
 import { planPairedPassage, alignmentUnavailableMessage } from "../reading/pairedPassages";
@@ -15,6 +16,7 @@ export type PlayMode = "alternating" | "reversed" | "learnOnly";
 export interface ListenSessionOptions {
   /** Reading-route ownership only; a locked/hidden document remains active. */
   active?: boolean;
+  storyId?: string;
   title?: string;
   preparedStory?: PreparedStory | null;
   author?: string;
@@ -87,6 +89,30 @@ export function useListenSession(opts: ListenSessionOptions): ListenSession {
   const mediaElement = useRef<HTMLAudioElement | null>(null);
   const stateRef = useRef(state); stateRef.current = state;
   const element = () => mediaElement.current ??= new Audio();
+  const planKey = useMemo(() => positionKey(opts.storyId ?? '_transient', [opts.sentences, opts.learnLang, opts.knownLang, opts.mode, opts.passageLimits]), [opts.storyId, opts.sentences, opts.learnLang, opts.knownLang, opts.mode, opts.passageLimits]);
+  const storageKey = opts.storyId ? planKey : undefined;
+  const storedFor = useRef(storageKey);
+  const point = useRef<StoryPosition>({ index: 0, chunk: 0, half: opts.mode === 'reversed' ? 'known' : 'learn', fraction: 0, complete: false });
+  const lastWrite = useRef(0);
+  const remember = (next: StoryPosition, force = false) => {
+    const changed = point.current.index !== next.index || point.current.chunk !== next.chunk || point.current.half !== next.half;
+    point.current = next;
+    if (force || changed || Date.now() - lastWrite.current >= 1000) {
+      savePosition(storedFor.current, next); lastWrite.current = Date.now();
+    }
+  };
+  const flushPosition = () => {
+    const track = nativeTrack.current, current = audio.current;
+    if (track && current) {
+      const part = track.timeline.find(p => current.currentTime >= p.start && current.currentTime < p.end);
+      if (part) point.current = { index: part.index, chunk: part.chunk, half: part.half, fraction: (current.currentTime - part.start) / (part.end - part.start), complete: false };
+    } else if (current && Number.isFinite(current.duration) && current.duration > 0 && !current.src.includes('blob:')) {
+      point.current = { ...point.current, fraction: Math.min(1, current.currentTime / current.duration) };
+    }
+    savePosition(storedFor.current, point.current);
+  };
+  const flushRef = useRef(flushPosition); flushRef.current = flushPosition;
+
 
   const requestMediaPlay = (
     current: HTMLAudioElement, run: number, operation: number, onFailure: () => void,
@@ -208,6 +234,9 @@ export function useListenSession(opts: ListenSessionOptions): ListenSession {
         current.src = url;
         current.defaultPlaybackRate = current.playbackRate = rate;
         current.preservesPitch = true;
+        const fraction = point.current.fraction;
+        current.onloadedmetadata = () => { if (generation.current === run && mediaOperation.current === operation && fraction > 0 && Number.isFinite(current.duration)) current.currentTime = current.duration * fraction; };
+        current.ontimeupdate = () => { if (generation.current === run && mediaOperation.current === operation && Number.isFinite(current.duration) && current.duration > 0) remember({ ...point.current, fraction: Math.min(1, current.currentTime / current.duration) }); };
         audio.current = current;
         const finish = (failure = false) => {
           if (audio.current !== current || generation.current !== run || mediaOperation.current !== operation) return;
@@ -215,6 +244,7 @@ export function useListenSession(opts: ListenSessionOptions): ListenSession {
           current.onerror = null;
           current.onplaying = null;
           current.onpause = null;
+          current.ontimeupdate = current.onloadedmetadata = null;
           current.pause();
           audio.current = null;
           releasePending.current = null;
@@ -226,6 +256,7 @@ export function useListenSession(opts: ListenSessionOptions): ListenSession {
         };
         current.onpause = () => {
           if (generation.current === run && mediaOperation.current === operation && audio.current === current && !paused.current && current.paused && !current.ended) {
+            flushRef.current();
             paused.current = true;
             setState("paused");
           }
@@ -285,6 +316,8 @@ export function useListenSession(opts: ListenSessionOptions): ListenSession {
 
   const start = useCallback(
     (replay?: { index: number; half: "learn" | "known"; chunkIndex?: number }, fromIndex = cursor.current) => {
+      const saved = { ...point.current };
+      if (replay || saved.complete || saved.index !== fromIndex) point.current = { index: replay?.index ?? fromIndex, chunk: replay?.chunkIndex ?? 0, half: replay?.half ?? (optsRef.current.mode === 'reversed' ? 'known' : 'learn'), fraction: 0, complete: false };
       cancel();
       selectedWhilePaused.current = false;
       setError(null);
@@ -295,21 +328,21 @@ export function useListenSession(opts: ListenSessionOptions): ListenSession {
         if (prepared && !replay) {
           const current=element(),operation=++mediaOperation.current;
           nativeTrack.current=prepared;
-          const first=prepared.timeline.find(part=>part.index===fromIndex);
+          const first=prepared.timeline.find(part=>part.index===fromIndex && part.chunk===point.current.chunk && part.half===point.current.half) ?? prepared.timeline.find(part=>part.index===fromIndex);
           cursor.current=fromIndex;setActiveSentenceIndex(fromIndex);setActiveChunkIndex(first?.chunk??0);setActiveHalf(first?.half??(optsRef.current.mode==="reversed"?"known":"learn"));
           audio.current=current;current.src=prepared.url;
-          pendingNativeTime.current=first?.start??0;
+          pendingNativeTime.current=first ? first.start + point.current.fraction * (first.end-first.start) : 0;
           const seekStart=()=>{if(generation.current===run&&mediaOperation.current===operation)current.currentTime=pendingNativeTime.current;};
           current.onloadedmetadata=seekStart;try{seekStart();}catch{/* Safari applies the seek after metadata. */}
           current.defaultPlaybackRate=current.playbackRate=1;
-          current.ontimeupdate=()=>{if(generation.current!==run||mediaOperation.current!==operation)return;const part=prepared.timeline.find(p=>current.currentTime>=p.start&&current.currentTime<p.end)??prepared.timeline.at(-1);if(part){cursor.current=part.index;setActiveSentenceIndex(part.index);setActiveChunkIndex(part.chunk);setActiveHalf(part.half);}};
+          current.ontimeupdate=()=>{if(generation.current!==run||mediaOperation.current!==operation)return;const part=prepared.timeline.find(p=>current.currentTime>=p.start&&current.currentTime<p.end)??prepared.timeline.at(-1);if(part){remember({index:part.index,chunk:part.chunk,half:part.half,fraction:(current.currentTime-part.start)/(part.end-part.start),complete:false});cursor.current=part.index;setActiveSentenceIndex(part.index);setActiveChunkIndex(part.chunk);setActiveHalf(part.half);}};
           await new Promise<void>((resolve,reject)=>{
             const finish=(failure=false)=>{if(generation.current!==run||mediaOperation.current!==operation)return;current.onended=current.onerror=current.onplaying=current.onpause=current.ontimeupdate=current.onloadedmetadata=null;nativeTrack.current=null;audio.current=null;releasePending.current=null;failure?reject(new Error('Whole-story playback was interrupted. Tap Play to try again.')):resolve();};
             current.onended=()=>finish();current.onerror=()=>finish(true);current.onplaying=()=>{if(generation.current===run&&mediaOperation.current===operation)optsRef.current.onPlaybackStarted?.();};
-            current.onpause=()=>{if(generation.current===run&&mediaOperation.current===operation&&!paused.current&&current.paused&&!current.ended){paused.current=true;setState('paused');}};
+            current.onpause=()=>{if(generation.current===run&&mediaOperation.current===operation&&!paused.current&&current.paused&&!current.ended){flushRef.current();paused.current=true;setState('paused');}};
             releasePending.current=resolve;requestMediaPlay(current,run,operation,()=>finish(true));
           });
-          if(generation.current===run)setState('done');return;
+          if(generation.current===run){remember({...point.current,complete:true,fraction:0},true);setState('done');}return;
         }
         const sentences = optsRef.current.sentences;
         for (let i = replay?.index ?? fromIndex; i < sentences.length; i++) {
@@ -326,16 +359,20 @@ export function useListenSession(opts: ListenSessionOptions): ListenSession {
             ? { parts: planPairedPassage({ learn: sentences[i].known, known: "" }, current.passageLimits, true).parts.map(part => ({ learn: "", known: part.learn })), blocked: false }
             : planPairedPassage(sentences[i], current.passageLimits, mode === "learnOnly");
           if (plan.blocked) throw new Error(`Passage ${i + 1}: ${alignmentUnavailableMessage}`);
-          for (let chunkIndex = replay?.chunkIndex ?? 0; chunkIndex < plan.parts.length; chunkIndex++) {
-            for (const half of halves) {
+          for (let chunkIndex = replay?.chunkIndex ?? (i === fromIndex ? point.current.chunk : 0); chunkIndex < plan.parts.length; chunkIndex++) {
+            const resumeHalf = !replay && i === fromIndex && chunkIndex === point.current.chunk ? point.current.half : null;
+            for (const half of resumeHalf ? halves.slice(Math.max(0, halves.indexOf(resumeHalf))) : halves) {
               // Keep the first audio/speech call inside the Play gesture on iOS.
               if (paused.current) await waitForResume(run);
               if (generation.current !== run) return;
               const latest = optsRef.current;
+              const fraction = point.current.index === i && point.current.chunk === chunkIndex && point.current.half === half ? point.current.fraction : 0;
+              remember({index:i,chunk:chunkIndex,half,fraction,complete:false},true);
               cursor.current = i;
               setActiveSentenceIndex(i);
               setActiveHalf(half);
               setActiveChunkIndex(chunkIndex);
+              if (fraction >= 1) continue;
               await playPassage(
                 plan.parts[chunkIndex][half],
                 half === "learn" ? latest.learnLang : latest.knownLang,
@@ -345,6 +382,7 @@ export function useListenSession(opts: ListenSessionOptions): ListenSession {
                 run,
               );
               if (generation.current !== run) return;
+              remember({...point.current,fraction:1},true);
               await waitForResume(run);
               if (generation.current !== run) return;
               if (!replay) await delay(optsRef.current.pauseMs, run);
@@ -354,7 +392,7 @@ export function useListenSession(opts: ListenSessionOptions): ListenSession {
           if (replay) break;
         }
         await waitForResume(run);
-        if (generation.current === run) setState(replay ? "idle" : "done");
+        if (generation.current === run) { if (!replay) remember({...point.current,complete:true,fraction:0},true); setState(replay ? "idle" : "done"); }
       };
       void sequence().catch((failure: Error) => {
         if (generation.current !== run) return;
@@ -368,6 +406,7 @@ export function useListenSession(opts: ListenSessionOptions): ListenSession {
   const play = useCallback(() => start(undefined, stateRef.current === "done" ? 0 : cursor.current), [start]);
   const seekPassage = useCallback((index: number) => {
     if (!Number.isInteger(index) || index < 0 || index >= optsRef.current.sentences.length) return;
+    remember({index,chunk:0,half:optsRef.current.mode === "reversed" ? "known" : "learn",fraction:0,complete:false},true);
     const wasPlaying = stateRef.current === "playing";
     const wasPaused = stateRef.current === "paused";
     const track = nativeTrack.current;
@@ -399,6 +438,7 @@ export function useListenSession(opts: ListenSessionOptions): ListenSession {
     [start],
   );
   const pause = useCallback(() => {
+    flushRef.current();
     paused.current = true;
     if (audio.current) audio.current.pause();
     else if (supported()) window.speechSynthesis.pause();
@@ -417,14 +457,15 @@ export function useListenSession(opts: ListenSessionOptions): ListenSession {
     setState("playing");
   }, [start]);
   const stop = useCallback(() => {
+    flushRef.current();
     cancel();
     setState("idle");
     setError(null);
-    cursor.current = 0;
+    cursor.current = optsRef.current.storyId ? point.current.index : 0;
     selectedWhilePaused.current = false;
-    setActiveSentenceIndex(0);
-    setActiveHalf("learn");
-    setActiveChunkIndex(0);
+    setActiveSentenceIndex(cursor.current);
+    setActiveHalf(optsRef.current.storyId ? point.current.half : "learn");
+    setActiveChunkIndex(optsRef.current.storyId ? point.current.chunk : 0);
   }, [cancel]);
 
   const ownerToken = useRef(Symbol("listen-session"));
@@ -454,13 +495,19 @@ export function useListenSession(opts: ListenSessionOptions): ListenSession {
       ? new MediaMetadata({ title: opts.title ?? "LinguaListen", artist: opts.author ?? "LinguaListen", album: `Passage ${activeSentenceIndex + 1} · ${activeHalf === "learn" ? opts.learnLang : opts.knownLang}` }) : null;
   }, [routeActive, state, opts.title, opts.author, opts.learnLang, opts.knownLang, activeSentenceIndex, activeHalf]);
 
-  useEffect(() => cancel, [cancel]);
-  // A changed reading plan cannot resume a sequence built with the old content or order.
-  // A recording finishing preparation is not a plan change: keep foreground
-  // listening uninterrupted and use the whole track on the next Play gesture.
   useEffect(() => {
-    stop();
-  }, [opts.sentences, opts.learnLang, opts.knownLang, opts.mode, opts.passageLimits?.maxWords, opts.passageLimits?.maxCharacters, opts.passageLimits?.splitAtSemicolons, stop]);
+    cancel();
+    storedFor.current = storageKey;
+    const saved = readPosition(storageKey);
+    const restored = saved && saved.index < optsRef.current.sentences.length ? saved : null;
+    point.current = restored ?? { index: 0, chunk: 0, half: optsRef.current.mode === 'reversed' ? 'known' : 'learn', fraction: 0, complete: false };
+    cursor.current = point.current.index;
+    setActiveSentenceIndex(cursor.current); setActiveChunkIndex(point.current.chunk); setActiveHalf(restored ? point.current.half : "learn");
+    setState(point.current.complete ? 'done' : 'idle'); setError(null);
+    const save = () => flushRef.current();
+    window.addEventListener('pagehide', save); document.addEventListener('visibilitychange', save);
+    return () => { save(); cancel(); window.removeEventListener('pagehide', save); document.removeEventListener('visibilitychange', save); };
+  }, [planKey, cancel]);
 
   return {
     state,

@@ -703,3 +703,72 @@ it('starts a selected passage in the prepared track and exposes system passage c
   await action(()=>handlers.get('nexttrack')?.());expect(audio.currentTime).toBe(7);
   await action(()=>root.render(null));expect(handlers.get('nexttrack')).toBeNull();
 });
+
+it('restores independent passage positions for two stories across fresh mounts', async () => {
+  localStorage.clear();
+  options = {...options,storyId:'resume-a'};
+  await action(()=>root.render(<Harness/>));
+  await action(()=>session.nextPassage());
+  expect(session.activeSentenceIndex).toBe(1);
+  await action(()=>root.render(null));
+  options = {...options,storyId:'resume-b'};
+  await action(()=>root.render(<Harness/>));
+  expect(session.activeSentenceIndex).toBe(0);
+  await action(()=>session.play());
+  expect(spoken.at(-1)?.text).toBe('Bonjour');
+  await action(()=>root.render(null));
+  options = {...options,storyId:'resume-a'};
+  await action(()=>root.render(<Harness/>));
+  expect(session.activeSentenceIndex).toBe(1);
+  expect(session.state).toBe('idle');
+  await action(()=>session.play());
+  expect(spoken.at(-1)?.text).toBe('Salut');
+});
+
+it('resumes the saved bilingual role and does not autoplay or use stale source content', async () => {
+  localStorage.clear();
+  options={...options,storyId:'resume-roles',pauseMs:0};
+  await action(()=>root.render(<Harness/>));await action(()=>session.play());
+  await end();
+  expect(session.activeHalf).toBe('known');
+  await action(()=>session.pause());await action(()=>root.render(null));
+  const count=spoken.length;
+  await action(()=>root.render(<Harness/>));
+  expect(spoken).toHaveLength(count);expect(session.activeHalf).toBe('known');
+  await action(()=>session.play());expect(spoken.at(-1)?.text).toBe('Hello');
+  await action(()=>root.render(null));
+  options={...options,sentences:[{learn:'Nouveau',known:'New'}]};
+  await action(()=>root.render(<Harness/>));
+  expect(session.activeSentenceIndex).toBe(0);expect(session.activeHalf).toBe('learn');
+});
+
+it('saves native within-passage position on pagehide and resumes it in a new prepared file', async () => {
+  localStorage.clear();GeneratedAudio.instances=[];vi.stubGlobal('Audio',GeneratedAudio);
+  options={...options,storyId:'resume-native',preparedStory:{url:'blob:old',duration:12,timeline:[
+    {index:0,chunk:0,half:'learn',start:0,end:4},{index:0,chunk:0,half:'known',start:4,end:8},{index:1,chunk:0,half:'learn',start:8,end:12},
+  ]}};
+  await action(()=>root.render(<Harness/>));await action(()=>session.play());
+  const first=GeneratedAudio.instances.at(-1) as unknown as HTMLAudioElement;
+  first.currentTime=5.5;
+  await action(()=>window.dispatchEvent(new Event('pagehide')));
+  await action(()=>root.render(null));
+  options={...options,preparedStory:{...options.preparedStory!,url:'blob:new'}};
+  await action(()=>root.render(<Harness/>));
+  expect(session.activeHalf).toBe('known');
+  await action(()=>session.play());
+  const second=GeneratedAudio.instances.at(-1) as unknown as HTMLAudioElement;
+  expect(second.src).toBe('blob:new');expect(second.currentTime).toBe(5.5);
+  await action(()=>second.onended?.call(second,new Event('ended')));
+  expect(session.state).toBe('done');
+  await action(()=>root.render(null));await action(()=>root.render(<Harness/>));
+  expect(session.state).toBe('done');
+  await action(()=>session.play());
+  expect((GeneratedAudio.instances.at(-1) as unknown as HTMLAudioElement).currentTime).toBe(0);
+});
+
+it('continues after a completed spoken unit when closed during its pause', async () => {
+  localStorage.clear(); options={...options,storyId:'resume-gap'};
+  await action(()=>root.render(<Harness/>));await action(()=>session.play());await end();
+  await action(()=>root.render(null));await action(()=>root.render(<Harness/>));
+  await action(()=>session.play());expect(spoken.at(-1)?.text).toBe('Hello');
+});

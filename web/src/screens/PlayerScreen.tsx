@@ -163,6 +163,7 @@ export function PlayerScreen({
       }),
   );
   const session = useListenSession({
+    storyId: templateId,
     active,
     title: template?.title,
     preparedStory: wholeStory.prepared,
@@ -227,7 +228,7 @@ export function PlayerScreen({
   const chunkRefs = useRef<Record<string, HTMLButtonElement | null>>({});
   useEffect(() => {
     const el = chunkRefs.current[`${session.activeSentenceIndex}:${session.activeHalf}:${session.activeChunkIndex}`] ?? sentenceRefs.current[session.activeSentenceIndex];
-    if (el && session.state === "playing") {
+    if (el && (session.state === "playing" || (session.state === "idle" && session.activeSentenceIndex > 0))) {
       el.scrollIntoView({ behavior: readingScrollBehavior(), block: "nearest" });
     }
   }, [session.activeSentenceIndex, session.activeHalf, session.activeChunkIndex, session.state]);
