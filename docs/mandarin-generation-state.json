@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "checkedAt": "2026-12-17T13:08:40.262Z",
+  "checkedAt": "2026-12-18T09:42:19.510Z",
   "profileId": "opus-mt-en-zh-xenova-046f55a-q8-v1",
   "priorityBasis": "Editorial familiar-title selection; not measured reader popularity. Explicit owner request puts exact Little Red-Cap first.",
   "works": [
@@ -8,14 +8,12 @@
       "id": "classic-grimm-little-red-cap-6fd57228",
       "title": "Little Red-Cap",
       "priority": 100,
-      "sourceSha256": "89bff96b2ddb4e873e137c0fec48f71f6c6ccb5c93ea66058d03b82d91fbbb9c",
+      "sourceSha256": "fbe112b18cc9b1ed444b224f90ca986af5b99a123515913f152909ef37039a9f",
       "edition": "pg:5314:hunt-1884:89bff96b2ddb4e873e137c0fec48f71f6c6ccb5c93ea66058d03b82d91fbbb9c",
-      "total": 70,
-      "published": 70,
-      "state": "published",
-      "alignedPublished": 54,
-      "defaultOversized": 13,
-      "defaultOversizedAligned": 13
+      "total": 33,
+      "published": 0,
+      "state": "direct-reviewed",
+      "note": "Reviewed direct rendition retained; original machine manifest remains historical."
     },
     {
       "id": "aesop-the-lion-and-the-mouse-6913dde9",
@@ -25,10 +23,7 @@
       "edition": "pg:21:townsend:ad026e961dcfb0cafa113ae2e9d6beb1fb0e201cc03778826ff22dc8425677c1",
       "total": 5,
       "published": 5,
-      "state": "published",
-      "alignedPublished": 3,
-      "defaultOversized": 1,
-      "defaultOversizedAligned": 1
+      "state": "published"
     },
     {
       "id": "aesop-the-fox-and-the-grapes-f5ee9a14",
@@ -38,10 +33,7 @@
       "edition": "pg:21:townsend:931808a16cb5c9de215fd2737427dc7f8fe4206a2b2ba61b0e67760d12b3b19b",
       "total": 3,
       "published": 3,
-      "state": "published",
-      "alignedPublished": 2,
-      "defaultOversized": 0,
-      "defaultOversizedAligned": 0
+      "state": "published"
     },
     {
       "id": "aesop-the-north-wind-and-the-sun-220d9885",
@@ -51,10 +43,7 @@
       "edition": "pg:21:townsend:aeb6b2e939e63c118898743ae52e6ed6a4b730aa6027cb2ac93bda5c850925cc",
       "total": 5,
       "published": 5,
-      "state": "published",
-      "alignedPublished": 3,
-      "defaultOversized": 1,
-      "defaultOversizedAligned": 1
+      "state": "published"
     },
     {
       "id": "aesop-the-town-mouse-and-the-country-mouse-ca5f1d0f",
@@ -64,12 +53,9 @@
       "edition": "pg:21:townsend:876001a6b556c7b270cd66ea49a468d7f41948f95d795003ddd66c6b10c0feb2",
       "total": 11,
       "published": 11,
-      "state": "published",
-      "alignedPublished": 10,
-      "defaultOversized": 2,
-      "defaultOversizedAligned": 2
+      "state": "published"
     }
   ],
-  "generated": 84,
-  "reused": 294
+  "generated": 0,
+  "reused": 24
 }
