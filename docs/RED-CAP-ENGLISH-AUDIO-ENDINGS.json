@@ -1,0 +1,197 @@
+{
+  "inspectedAt": "2026-12-18T07:49:21.984Z",
+  "limitations": "Signal analysis and fallible base.en ASR corroborate reported omissions; no subjective listening or historical producer cause certified.",
+  "originals": [
+    {
+      "n": 0,
+      "text": "The wolf lifted the latch, the door flew open, and without saying a word he went straight to the grandmother’s bed, and devoured her. Then he put on her clothes, dressed himself in her cap, laid himself in bed and drew the curtains.",
+      "key": "s1-1e9fffc60a34d8b366f8b37e5f3adcf30d06ba896415e43592abdbfbae3e0bc6",
+      "artifact": {
+        "key": "s1-1e9fffc60a34d8b366f8b37e5f3adcf30d06ba896415e43592abdbfbae3e0bc6",
+        "jobId": "6690dd4ea34de46247e35a7107bff63481e20eab9891803f79fa028db51478df",
+        "url": "https://api.freeappstore.online/v1/apps/lingualisten/generation/artifacts/6690dd4ea34de46247e35a7107bff63481e20eab9891803f79fa028db51478df?v=6f880ae9f5bae071",
+        "metaUrl": "https://api.freeappstore.online/v1/apps/lingualisten/generation/artifacts/6690dd4ea34de46247e35a7107bff63481e20eab9891803f79fa028db51478df/meta?v=6f880ae9f5bae071",
+        "bytes": 48519,
+        "contentType": "audio/mp4",
+        "durationMs": 11071,
+        "sha256": "6f880ae9f5bae0716428d74f40dd22ee11b9b30f6135ada63820abab22a50701",
+        "model": "kokoro",
+        "modelVersion": "v1.0",
+        "acceptedAt": 1797576484188
+      }
+    },
+    {
+      "n": 1,
+      "text": "She was surprised to find the cottage-door standing open, and when she went into the room, she had such a strange feeling that she said to herself, “Oh dear! how uneasy I feel to-day, and at other times I like being with grandmother so much.” She called out, “Good morning,” but received no answer; so she went to the bed and drew back the curtains. There lay her grandmother with her cap pulled far over her face, and looking very strange.",
+      "key": "s1-e9cb895ca322735ccc261679d80c3cd3d8dbe8e0d6720cd0c5b429d98983f3f7",
+      "artifact": {
+        "key": "s1-e9cb895ca322735ccc261679d80c3cd3d8dbe8e0d6720cd0c5b429d98983f3f7",
+        "jobId": "8f48a52ae63a026a89f933356a3b20db97e8b6777d2dcab1edb2cb9009841134",
+        "url": "https://api.freeappstore.online/v1/apps/lingualisten/generation/artifacts/8f48a52ae63a026a89f933356a3b20db97e8b6777d2dcab1edb2cb9009841134?v=bc5e5afe9475af4c",
+        "metaUrl": "https://api.freeappstore.online/v1/apps/lingualisten/generation/artifacts/8f48a52ae63a026a89f933356a3b20db97e8b6777d2dcab1edb2cb9009841134/meta?v=bc5e5afe9475af4c",
+        "bytes": 95728,
+        "contentType": "audio/mp4",
+        "durationMs": 22228,
+        "sha256": "bc5e5afe9475af4c32258788ef2373bcb1873b018b186df1c25dc6bc83262fc1",
+        "model": "kokoro",
+        "modelVersion": "v1.0",
+        "acceptedAt": 1797576519447
+      }
+    },
+    {
+      "n": 2,
+      "text": "Then he put on her clothes, dressed himself in her cap, laid himself in bed and drew the curtains.",
+      "key": "s1-ba363f6044b2b01b92c18d0f4c1f06f5cf844e50a039e11ac3ecd6bf12087dee",
+      "artifact": {
+        "key": "s1-ba363f6044b2b01b92c18d0f4c1f06f5cf844e50a039e11ac3ecd6bf12087dee",
+        "jobId": "8010e8c9bbbc2eabbe96d1482a9b9614f137ad0a6a0709c8ce160c44e7d01ec3",
+        "url": "https://api.freeappstore.online/v1/apps/lingualisten/generation/artifacts/8010e8c9bbbc2eabbe96d1482a9b9614f137ad0a6a0709c8ce160c44e7d01ec3?v=fa4788077d1fa520",
+        "metaUrl": "https://api.freeappstore.online/v1/apps/lingualisten/generation/artifacts/8010e8c9bbbc2eabbe96d1482a9b9614f137ad0a6a0709c8ce160c44e7d01ec3/meta?v=fa4788077d1fa520",
+        "bytes": 22090,
+        "contentType": "audio/mp4",
+        "durationMs": 4863,
+        "sha256": "fa4788077d1fa5204d4918e313d905bc6b09676cb11ffe3b73bcb116277c0ea1",
+        "model": "kokoro",
+        "modelVersion": "v1.0",
+        "acceptedAt": 1797525239718
+      }
+    },
+    {
+      "n": 3,
+      "text": "She called out, “Good morning,” but received no answer; so she went to the bed and drew back the curtains.",
+      "key": "s1-bc4827804bda113af0e444858ed8357c170500de1b4622b81a4204ac55487408",
+      "artifact": {
+        "key": "s1-bc4827804bda113af0e444858ed8357c170500de1b4622b81a4204ac55487408",
+        "jobId": "5268910ae5fe813894e3f7dda7a0fbb03faf2a27e8fd0e3dbe71c2f1cb838733",
+        "url": "https://api.freeappstore.online/v1/apps/lingualisten/generation/artifacts/5268910ae5fe813894e3f7dda7a0fbb03faf2a27e8fd0e3dbe71c2f1cb838733?v=b85c239ef8406dda",
+        "metaUrl": "https://api.freeappstore.online/v1/apps/lingualisten/generation/artifacts/5268910ae5fe813894e3f7dda7a0fbb03faf2a27e8fd0e3dbe71c2f1cb838733/meta?v=b85c239ef8406dda",
+        "bytes": 22589,
+        "contentType": "audio/mp4",
+        "durationMs": 4927,
+        "sha256": "b85c239ef8406ddabc4a1ee4d054738ca21599ea4db2fbec999bbe3cec01b6d6",
+        "model": "kokoro",
+        "modelVersion": "v1.0",
+        "acceptedAt": 1797525261970
+      }
+    }
+  ],
+  "dsp": [
+    {
+      "n": 0,
+      "tempo": 0.6,
+      "duration": 18.451125,
+      "lastAudible": 18.183791666666668
+    },
+    {
+      "n": 0,
+      "tempo": 0.85,
+      "duration": 13.024333333333333,
+      "lastAudible": 12.842
+    },
+    {
+      "n": 0,
+      "tempo": 1,
+      "duration": 11.070666666666666,
+      "lastAudible": 10.933791666666666
+    },
+    {
+      "n": 0,
+      "tempo": 1.2,
+      "duration": 9.225583333333333,
+      "lastAudible": 9.1155
+    },
+    {
+      "n": 1,
+      "tempo": 0.6,
+      "duration": 37.04666666666667,
+      "lastAudible": 36.79029166666667
+    },
+    {
+      "n": 1,
+      "tempo": 0.85,
+      "duration": 26.150625,
+      "lastAudible": 25.980875
+    },
+    {
+      "n": 1,
+      "tempo": 1,
+      "duration": 22.228,
+      "lastAudible": 22.105083333333333
+    },
+    {
+      "n": 1,
+      "tempo": 1.2,
+      "duration": 18.523333333333333,
+      "lastAudible": 18.425083333333333
+    },
+    {
+      "n": 2,
+      "tempo": 0.6,
+      "duration": 8.104458333333334,
+      "lastAudible": 7.84175
+    },
+    {
+      "n": 2,
+      "tempo": 0.85,
+      "duration": 5.720791666666667,
+      "lastAudible": 5.547125
+    },
+    {
+      "n": 2,
+      "tempo": 1,
+      "duration": 4.862666666666667,
+      "lastAudible": 4.741375
+    },
+    {
+      "n": 2,
+      "tempo": 1.2,
+      "duration": 4.05225,
+      "lastAudible": 3.9526666666666666
+    },
+    {
+      "n": 3,
+      "tempo": 0.6,
+      "duration": 8.211125,
+      "lastAudible": 7.961375
+    },
+    {
+      "n": 3,
+      "tempo": 0.85,
+      "duration": 5.796083333333334,
+      "lastAudible": 5.624375
+    },
+    {
+      "n": 3,
+      "tempo": 1,
+      "duration": 4.926666666666667,
+      "lastAudible": 4.799875
+    },
+    {
+      "n": 3,
+      "tempo": 1.2,
+      "duration": 4.105583333333334,
+      "lastAudible": 3.998875
+    }
+  ],
+  "rawAsr": [
+    {
+      "n": 2,
+      "model": "whisper-cli base.en",
+      "text": "Then he put on her clothes, dressed himself in her cap, laid himself in bed, and drew thee."
+    },
+    {
+      "n": 3,
+      "model": "whisper-cli base.en",
+      "text": "She called out morning, but received no answer, so she went to the bed and drew back the."
+    }
+  ],
+  "currentPreprocessor": {
+    "package": "kokoro-js 1.2.1",
+    "method": "Real phonemization with mocked inference/tokenization; historical producer not certified",
+    "tails": [
+      "ðə kˈɜːtənz.",
+      "ðə kˈɜːtənz."
+    ],
+    "secondContainsGoodMorning": "ɡˈʊd mˈɔːɹnɪŋ"
+  }
+}
