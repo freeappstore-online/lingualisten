@@ -17,3 +17,10 @@ below a49px navbar, even with sections1114–1314px tall. No horizontal overflow
 Narration is stubbed for this layout check, not an audible-quality/phone-lock claim.
 The local full suite encountered existing5s timeouts under concurrent unrelated
 Vitest load; root's deployment CI remains the final full-suite check.
+
+Short-story follow-up: a one-unit proverb's entire content can be shorter than the
+shell's minimum viewport height. Tail-room calculation now uses the natural content
+bottom, rather than treating that empty shell space as scrollable content. The
+actual390×740 known-half reproduction improves from211px below viewport top
+(scrollY0) to57px (scrollY154), exactly8px beneath the49px navbar. Four targeted
+regressions, typecheck and build pass.

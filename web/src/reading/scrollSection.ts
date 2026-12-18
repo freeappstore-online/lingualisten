@@ -11,7 +11,11 @@ export function scrollReadingSection(element: HTMLElement) {
   const scroll = document.scrollingElement;
   if (content && scroll) {
     const desired = window.scrollY + element.getBoundingClientRect().top - inset;
-    const extra = Math.max(0, desired - (scroll.scrollHeight - window.innerHeight));
+    // Shell min-height can floor document height at the viewport even when
+    // the actual reading content ends much earlier. Account for that empty room.
+    const naturalBottom = window.scrollY + content.getBoundingClientRect().bottom;
+    const availableBottom = Math.min(scroll.scrollHeight, naturalBottom);
+    const extra = Math.max(0, desired + window.innerHeight - availableBottom);
     if (extra) content.style.paddingBottom = `${(Number.parseFloat(getComputedStyle(content).paddingBottom) || 0) + extra}px`;
   }
   element.scrollIntoView({ behavior: readingScrollBehavior(), block: 'start' });

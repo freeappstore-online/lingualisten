@@ -6,6 +6,7 @@ function fixture(top: number, height: number) {
   const content = document.createElement('div'); content.dataset.readingContent = ''; content.style.paddingBottom = '112px';
   const section = document.createElement('button'); section.style.setProperty('--fas-header-height','70px'); content.append(section); document.body.append(content);
   section.getBoundingClientRect = () => ({top,height} as DOMRect);
+  content.getBoundingClientRect = () => ({bottom:1000} as DOMRect);
   section.scrollIntoView = vi.fn();
   Object.defineProperty(document, 'scrollingElement', { configurable:true, value:{scrollHeight:1000} });
   vi.stubGlobal('innerHeight',800); vi.stubGlobal('scrollY',0); vi.stubGlobal('matchMedia',()=>({matches:true}));
@@ -34,4 +35,13 @@ it('keeps the section below a safe-area header even before its CSS measurement c
   document.body.prepend(header);
   scrollReadingSection(section);
   expect(section.style.scrollMarginTop).toBe('104px');
+});
+
+it('aligns a section when the entire story is shorter than the shell minimum height', () => {
+  const {section,content} = fixture(300,50);
+  Object.defineProperty(document, 'scrollingElement', { configurable:true, value:{scrollHeight:800} });
+  content.getBoundingClientRect = () => ({bottom:460} as DOMRect);
+  scrollReadingSection(section);
+  // 222px desired scroll needs a 1022px page, not merely padding up to 800px.
+  expect(Number.parseFloat(content.style.paddingBottom)).toBe(562);
 });
