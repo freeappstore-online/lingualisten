@@ -5,7 +5,10 @@ export const PREPARED_CACHE_ENTRIES = 4;
 export interface CachedStory { blob: Blob; duration: number; timeline: StoryTimeline[] }
 const request = (key: string) => new Request(new URL('/__prepared_audio__/' + key, location.origin));
 function metadata(response: Response) {
-  try { return JSON.parse(response.headers.get('X-Prepared-Meta') ?? 'null') as {duration:number;timeline:StoryTimeline[];used:number;size:number} | null; }
+  try {
+    const meta = JSON.parse(response.headers.get('X-Prepared-Meta') ?? 'null') as {duration:number;timeline:StoryTimeline[];used:number;size:number} | null;
+    return meta && Number.isSafeInteger(meta.size) && meta.size >= 44 && meta.size <= PREPARED_CACHE_BYTES && Number.isFinite(meta.used) && meta.used >= 0 ? meta : null;
+  }
   catch { return null; }
 }
 /** Storage is an optimization: private mode, eviction and quota errors never prevent playback. */
