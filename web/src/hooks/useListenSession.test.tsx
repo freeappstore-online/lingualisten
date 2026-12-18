@@ -772,3 +772,32 @@ it('continues after a completed spoken unit when closed during its pause', async
   await action(()=>root.render(null));await action(()=>root.render(<Harness/>));
   await action(()=>session.play());expect(spoken.at(-1)?.text).toBe('Hello');
 });
+
+it.each(['speed', 'pause'] as const)('releases a paused prepared track after changing %s without losing its position', async (setting) => {
+  localStorage.clear(); GeneratedAudio.instances=[]; vi.stubGlobal('Audio',GeneratedAudio);
+  options={...options,storyId:`changed-${setting}`,preparedStory:{url:'blob:old-settings',duration:12,timeline:[
+    {index:0,chunk:0,half:'learn',start:0,end:4},
+    {index:0,chunk:0,half:'known',start:4,end:8},
+    {index:1,chunk:0,half:'learn',start:8,end:12},
+  ]}};
+  await action(()=>root.render(<Harness/>)); await action(()=>session.play());
+  const old=GeneratedAudio.instances.at(-1) as unknown as HTMLAudioElement;
+  old.currentTime=5.5;
+  await action(()=>session.pause());
+  options={...options,preparedStory:null,...(setting==='speed'?{learningRate:0.6}:{pauseMs:1500})};
+  await action(()=>root.render(<Harness/>));
+  expect(session.state).toBe('idle');
+  expect(session.activeHalf).toBe('known');
+  const previousCalls=vi.mocked(old.play).mock.calls.length;
+  options={...options,preparedStory:{url:'blob:new-settings',duration:16,timeline:[
+    {index:0,chunk:0,half:'learn',start:0,end:8},
+    {index:0,chunk:0,half:'known',start:8,end:12},
+    {index:1,chunk:0,half:'learn',start:12,end:16},
+  ]}};
+  await action(()=>root.render(<Harness/>));
+  expect(old.play).toHaveBeenCalledTimes(previousCalls);
+  await action(()=>session.play());
+  const replacement=GeneratedAudio.instances.at(-1) as unknown as HTMLAudioElement;
+  expect(replacement.src).toBe('blob:new-settings');
+  expect(replacement.currentTime).toBe(9.5);
+});

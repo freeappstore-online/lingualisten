@@ -468,6 +468,13 @@ export function useListenSession(opts: ListenSessionOptions): ListenSession {
     setActiveChunkIndex(optsRef.current.storyId ? point.current.chunk : 0);
   }, [cancel]);
 
+  // A prepared file has its speeds and pauses baked in. It cannot adopt a
+  // changed setting like the foreground sequence does between spoken units.
+  // Keep the logical position, but release the old file before the next Play.
+  useEffect(() => {
+    if (nativeTrack.current) stop();
+  }, [opts.learningRate ?? opts.rate ?? 0.85, opts.knownRate ?? opts.rate ?? 1, opts.pauseMs, stop]);
+
   const ownerToken = useRef(Symbol("listen-session"));
   const routeActive = opts.active !== false;
   const controls = useRef({ pause, resume, stop, previousPassage, nextPassage });
