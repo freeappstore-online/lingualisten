@@ -309,7 +309,8 @@ export function useListenSession(opts: ListenSessionOptions): ListenSession {
           if (plan.blocked) throw new Error(`Passage ${i + 1}: ${alignmentUnavailableMessage}`);
           for (let chunkIndex = replay?.chunkIndex ?? 0; chunkIndex < plan.parts.length; chunkIndex++) {
             for (const half of halves) {
-              await waitForResume(run);
+              // Keep the first audio/speech call inside the Play gesture on iOS.
+              if (paused.current) await waitForResume(run);
               if (generation.current !== run) return;
               const latest = optsRef.current;
               setActiveSentenceIndex(i);
@@ -404,9 +405,11 @@ export function useListenSession(opts: ListenSessionOptions): ListenSession {
 
   useEffect(() => cancel, [cancel]);
   // A changed reading plan cannot resume a sequence built with the old content or order.
+  // A recording finishing preparation is not a plan change: keep foreground
+  // listening uninterrupted and use the whole track on the next Play gesture.
   useEffect(() => {
     stop();
-  }, [opts.sentences, opts.learnLang, opts.knownLang, opts.mode, opts.passageLimits?.maxWords, opts.passageLimits?.maxCharacters, opts.passageLimits?.splitAtSemicolons, opts.preparedStory, stop]);
+  }, [opts.sentences, opts.learnLang, opts.knownLang, opts.mode, opts.passageLimits?.maxWords, opts.passageLimits?.maxCharacters, opts.passageLimits?.splitAtSemicolons, stop]);
 
   return {
     state,

@@ -5,7 +5,7 @@ import { StoryIllustration } from "../components/StoryIllustration";
 import { usePlaybackUpdateGuard } from '../hooks/usePlaybackUpdateGuard';
 import { readingScrollBehavior } from "../reading/scrollBehavior";
 import { readingPlaybackRates } from "../hooks/readingPlaybackRates";
-import { useCallback, useEffect, useMemo, useRef } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { PageHeader, useSetting, useToast } from "@freeappstore/sdk/ui";
 import { getPreference, setPreference } from "@freeappstore/sdk/persist";
 import {
@@ -216,11 +216,16 @@ export function PlayerScreen({
       "speechSynthesis" in window &&
       "SpeechSynthesisUtterance" in window));
 
-  const handlePlay = useCallback(() => session.play(), [session]);
+  const [foregroundPlayback, setForegroundPlayback] = useState(false);
+  const handlePlay = useCallback(() => {
+    setForegroundPlayback(!wholeStory.prepared);
+    session.play();
+  }, [session, wholeStory.prepared]);
 
   const handleSentenceClick = useCallback(
     (index: number, half: "learn" | "known", chunkIndex?: number) => {
       if (!ttsSupported) return;
+      setForegroundPlayback(true);
       session.replaySentence(index, half, chunkIndex);
     },
     [session, ttsSupported],
@@ -256,9 +261,10 @@ export function PlayerScreen({
   const isPlaying = session.state === "playing";
   const isPaused = session.state === "paused";
   const isDone = session.state === "done";
+  const foregroundActive = foregroundPlayback && (isPlaying || isPaused);
 
   return (
-    <div className="flex flex-col gap-0 pb-[calc(7rem+env(safe-area-inset-bottom,0px))]">
+    <div className="flex flex-col gap-0 pb-[calc(10rem+env(safe-area-inset-bottom,0px))]">
       {/* Header */}
       <div className="sr-only">
         <PageHeader title={template?.translationCredits?.[learnLang]?.title ?? bilingualText.title} />
@@ -310,11 +316,10 @@ export function PlayerScreen({
         </p>
       )}
       {!localTranslation && <section aria-label="Whole-story locked-screen audio" className="mx-4 mb-3 text-sm text-muted">
-        <p role="status">{wholeStory.prepared ? 'Entire story prepared on this device. Tap Play, then lock the screen.' : wholeStory.busy ? `Preparing whole-story audio ${wholeStory.progress}… Keep the screen open.` : narration.loading ? 'Checking recordings for the entire story…' : wholeStoryPlan.error ?? 'Whole-story recordings are required to listen with the screen locked.'}</p>
+        <p role="status">{wholeStory.prepared ? foregroundActive ? 'Entire story prepared. Stop and play again before locking the screen.' : 'Entire story prepared on this device. Tap Play, then lock the screen.' : wholeStory.busy ? `Preparing whole-story audio ${wholeStory.progress}… Keep the screen open.` : narration.loading ? 'Checking recordings for the entire story…' : wholeStoryPlan.error ?? 'Whole-story recordings are required to listen with the screen locked.'}</p>
         {!wholeStory.prepared && !wholeStoryPlan.segments && <button type="button" className="min-h-11 underline text-accent disabled:opacity-50" disabled={narration.loading || wholeStory.busy} onClick={()=>{session.stop();narration.refresh();}}>Check recordings again</button>}
         {!wholeStory.prepared && !wholeStory.busy && wholeStoryPlan.segments && <button type="button" className="min-h-11 underline text-accent" onClick={()=>{session.stop();void wholeStory.prepare();}}>Retry whole-story preparation</button>}
-        {!wholeStory.prepared && !narration.loading && <p>Device speech cannot continue when an iPhone locks. Keep this screen open until the entire recording is ready.</p>}
-        {!wholeStory.prepared && !wholeStory.busy && !narration.loading && <button type="button" className="min-h-11 underline text-accent" onClick={handlePlay}>Listen with screen open</button>}
+        {!wholeStory.prepared && !narration.loading && <p>Play is available now with the screen open. Device speech cannot continue when an iPhone locks; wait for the entire recording before locking.</p>}
         {wholeStory.busy && <button type="button" className="min-h-11 underline text-accent" onClick={wholeStory.cancel}>Cancel preparation</button>}
         {wholeStory.error && <p role="alert">{wholeStory.error}</p>}
       </section>}
@@ -432,7 +437,7 @@ export function PlayerScreen({
 
           {/* Play / Pause / Resume */}
           <button
-            disabled={(!isPlaying && !isPaused && !localTranslation && !wholeStory.prepared) || (deviceVoices.loading && missingLanguages.length > 0)}
+            disabled={!isPlaying && !isPaused && !ttsSupported && !wholeStory.prepared}
             onClick={
               isPlaying ? session.pause : isPaused ? session.resume : handlePlay
             }
@@ -495,6 +500,12 @@ export function PlayerScreen({
               </p>
             )}
           </div>
+
+          {!localTranslation && (!wholeStory.prepared || foregroundActive) && (
+            <p role="status" className="order-last basis-full text-xs text-muted">
+              {wholeStory.prepared ? "Audio ready · stop and play again before locking." : `Keep screen open · ${wholeStory.busy ? "preparing audio" : "whole-story audio not ready"}.`}
+            </p>
+          )}
 
           {/* Speed badge */}
           <span

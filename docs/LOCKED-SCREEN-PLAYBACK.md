@@ -94,13 +94,21 @@ The normal Play path still used individual clips/device speech unless the user
 found and ran the separate preparation button. The original one-file test did
 not establish that the normal user flow selected that file.
 
-The reader now automatically prepares the complete native recording when every
-planned clip is available. Primary Play waits until it is ready and starts the
-single file synchronously in the tap handler, before any await. A failed or
-missing recording cannot silently turn primary Play into device speech. An
-explicit **Listen with screen open** action retains foreground testing of newly
-translated stories. Preparation failures have a retry action; cancellation and
-plan changes cannot publish stale/partial tracks.
+The reader automatically prepares the complete native recording when every
+planned clip is available. Primary Play remains usable while recordings are
+loading, preparation is running, or preparation failed: it starts ordinary
+passage playback, with an explicit screen-open status beside the bottom player.
+When the complete file is already ready at the tap, Play selects that file and
+starts native audio synchronously before any await. The first ordinary passage
+also starts synchronously, preserving iPhone gesture activation.
+
+Finishing preparation never stops or silently switches an ongoing passage
+session. If it finishes during foreground listening, the player says to stop
+and play again before locking; only that next explicit start selects the complete
+file. Failed preparation has a retry action; cancellation and plan changes
+cannot publish stale/partial tracks. The previous requirement to wait for an
+entire WAV before any primary Play was a regression, especially on long stories,
+and has been removed.
 
 Reference comparison:
 
@@ -122,9 +130,10 @@ recordings remain unavailable for locked-screen playback and are explained as
 such. The locally listed iPhone 15 Pro was still unavailable to `devicectl` on
 2026-12-18; physical iPhone lock/unlock verification remains blocked, not passed.
 Hook tests exercise automatic preparation, stale completion rejection, retry
-failure behavior and direct one-resource playback. The UI regression checks
-that missing recordings disable primary Play and expose the explicit foreground
-fallback. These simulated checks are not physical OS certification.
+failure behavior and direct one-resource playback. The UI regressions check that missing recordings, active preparation and
+preparation failure all leave primary foreground Play working. Hook regressions
+check synchronous gesture activation and that finishing preparation does not
+interrupt foreground listening; the next start selects the prepared file. These simulated checks are not physical OS certification.
 
 References inspected: Books e7c26b2 and Sayback c8c52ab. No reference app files were changed.
 

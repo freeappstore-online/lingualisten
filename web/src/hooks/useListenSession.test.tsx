@@ -596,3 +596,37 @@ it('hands Media Session between mounted reading routes and restores it when the 
   await action(()=>stalePrivatePause?.());expect(original.state).toBe('playing');expect(media.playbackState).toBe('playing');
  }finally{secondHost.remove();}
 });
+
+it('starts foreground speech and recordings synchronously inside the Play gesture', async () => {
+  await action(() => {
+    session.play();
+    expect(spoken.map(s => s.text)).toEqual(['Bonjour']);
+  });
+  GeneratedAudio.instances = [];
+  vi.stubGlobal('Audio', GeneratedAudio);
+  options = { ...options, audioClips: { 'fr\u0000Bonjour': '/clip.mp4' } };
+  await action(() => root.render(<Harness />));
+  await action(() => {
+    session.play();
+    expect(GeneratedAudio.instances[0].play).toHaveBeenCalledTimes(1);
+  });
+});
+
+it('does not interrupt foreground listening when the whole track finishes preparing', async () => {
+  await action(() => session.play());
+  const first = spoken[0];
+  options = { ...options, preparedStory: { url: 'blob:ready', duration: 10, timeline: [] } };
+  await action(() => root.render(<Harness />));
+  expect(session.state).toBe('playing');
+  await action(() => first.onend?.());
+  await tick();
+  expect(spoken.map(s => s.text)).toEqual(['Bonjour', 'Hello']);
+  GeneratedAudio.instances = [];
+  vi.stubGlobal('Audio', GeneratedAudio);
+  await action(() => session.stop());
+  await action(() => {
+    session.play();
+    expect(GeneratedAudio.instances[0].src).toBe('blob:ready');
+    expect(GeneratedAudio.instances[0].play).toHaveBeenCalledTimes(1);
+  });
+});
