@@ -30,6 +30,7 @@ async function render() {
     await Promise.all([
       import("./screens/LibraryScreen"),
       import("./screens/PlayerScreen"),
+      import("./components/ReaderNavbar"),
       import("./screens/ProgressScreen"),
       import("./screens/SettingsScreen"),
       import("./screens/AuthorsScreen"),
@@ -303,4 +304,27 @@ it("recovers an English-only edition opened directly with Mandarin selected, inc
   expect(window.location.search).toBe("?readLanguage=en");
   expect(host.querySelector('[aria-label="Text passages"] span[lang="en"]')).not.toBeNull();
   expect(getPreference("lingualisten.settings", "learnLang")).toMatchObject({ ok: true, value: "zh" });
+});
+
+it("places the reading edition title in the navbar and keeps it through Settings and edition changes", async () => {
+  const story = TEXT_TEMPLATES.find(text => text.id === "aesop-the-lion-and-the-mouse-6913dde9")!;
+  window.history.replaceState({}, "", `/player/${story.id}?readLanguage=zh`);
+  await render();
+  const navbarTitle = () => host.querySelector("header [data-reader-title]");
+  expect(navbarTitle()?.textContent).toBe(story.title);
+  expect(host.querySelector("main p.font-semibold")?.textContent).not.toBe(story.title);
+  expect(host.querySelector("main h1")?.textContent).toBe(story.title);
+  expect(host.querySelector('header [aria-label="Back to library"]')).not.toBeNull();
+  await click("Settings");
+  expect(navbarTitle()).toBeNull();
+  await click("Close settings");
+  expect(navbarTitle()?.textContent).toBe(story.title);
+  const russian = TEXT_TEMPLATES.find(text => text.id.startsWith("classic-russian-") && text.translationCredits?.ru?.title)!;
+  window.history.replaceState({}, "", `/player/${russian.id}?readLanguage=ru`);
+  await act(async () => window.dispatchEvent(new PopStateEvent("popstate")));
+  expect(navbarTitle()?.textContent).toBe(russian.translationCredits!.ru.title);
+  expect(navbarTitle()?.getAttribute("title")).toBe(russian.translationCredits!.ru.title);
+  await click("Back to library");
+  expect(navbarTitle()).toBeNull();
+  expect(host.textContent).toContain("texts available");
 });

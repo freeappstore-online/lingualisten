@@ -15,6 +15,8 @@ import {
 } from "@freeappstore/sdk/ui";
 import { SETTINGS } from "./settings";
 import { LanguageControl } from "./components/LanguageControl";
+const ReaderNavbar = lazy(() => import("./components/ReaderNavbar").then(m => ({ default: m.ReaderNavbar })));
+
 const LibraryScreen = lazy(() =>
   import("./screens/LibraryScreen").then((m) => ({ default: m.LibraryScreen })),
 );
@@ -186,7 +188,13 @@ export default function App() {
       app={fas}
       appName="LinguaListen"
       pinnedHeader
-      nav={templateId || path === "/settings" ? [] : NAV}
+      nav={path === "/settings" ? [] : templateId ? [{ label: "Reader", href: returnPath }] : NAV}
+      renderNav={templateId && path !== "/settings" ? () => (
+        <Suspense fallback={<span className="min-w-0 flex-1" />}>
+          <ReaderNavbar templateId={templateId} readingLanguage={readingLanguage}
+            onBack={() => navigate(readerReturn.current)} />
+        </Suspense>
+      ) : undefined}
       navPlacement="bottom"
       onNavigate={(href) =>
         href === "/settings" ? openLanguages() : navigate(href)
@@ -204,7 +212,7 @@ export default function App() {
           </button>
         ) : (
           <>
-            {(templateId || currentAuthorId) && (
+            {currentAuthorId && (
               <button
                 className="grid size-[44px] place-items-center rounded-full text-ink"
                 aria-label={
