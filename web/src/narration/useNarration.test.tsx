@@ -155,3 +155,31 @@ it('does not delay audio for measured word metadata and ignores a stale version 
   expect(result.wordTimings[base+'?v=one']).toBeUndefined();
  }finally{await act(async()=>root.unmount());}
 });
+it('retains the existing prepared story when measured word metadata arrives later',async()=>{
+ vi.stubGlobal('IS_REACT_ACT_ENVIRONMENT',true);vi.stubGlobal('crypto',webcrypto);
+ const recording=(await import('./fixtures/fox-mandarin.words.json')).default[0];
+ const key=await narrationKey(recording.text);
+ let finish!:(response:Response)=>void;
+ vi.stubGlobal('fetch',async(input:string)=>{
+  if(input==='/narration.json')return Response.json({sets:{zh:{id:'mandarin'}}});
+  if(input.includes('/sets/'))return Response.json({artifacts:[{key,url:recording.artifact.url,metaUrl:recording.artifact.metaUrl}]});
+  return new Promise<Response>(resolve=>{finish=resolve;});
+ });
+ vi.mocked(prepareStoryAudio).mockResolvedValue({url:'blob:already-prepared',duration:6,timeline:[]});
+ const sentences=[{learn:recording.text,known:''}];
+ let narration!:ReturnType<typeof useNarration>,whole!:ReturnType<typeof usePreparedStoryAudio>;
+ function Harness(){
+  narration=useNarration(sentences,'zh','en');
+  const plan=useMemo<StorySegment[]|null>(()=>{const url=narration.clips['zh\u0000'+recording.text];return url?[{index:0,chunk:0,half:'learn',url,rate:1,pauseMs:0}]:null;},[narration.clips]);
+  whole=usePreparedStoryAudio(plan);return null;
+ }
+ const root=createRoot(document.createElement('div'));
+ try{
+  await act(async()=>root.render(<Harness/>));await vi.waitFor(()=>expect(whole.prepared?.url).toBe('blob:already-prepared'));
+  const clips=narration.clips,prepared=whole.prepared;
+  await act(async()=>finish(Response.json({words:recording.words})));
+  await vi.waitFor(()=>expect(narration.wordTimings[recording.artifact.url]).toHaveLength(18));
+  expect(narration.clips).toBe(clips);expect(whole.prepared).toBe(prepared);
+  expect(prepareStoryAudio).toHaveBeenCalledTimes(1);
+ }finally{await act(async()=>root.unmount());}
+});

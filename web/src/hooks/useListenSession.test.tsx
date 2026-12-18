@@ -827,3 +827,21 @@ it('uses version-bound measured words during native prepared playback and seekin
  Object.assign(audio,{currentTime:2});await action(()=>audio.ontimeupdate?.call(audio,new Event('timeupdate')));expect(session.activeWord).toBeNull();
  await action(()=>session.stop());expect(session.activeWord).toBeNull();
 });
+it('follows measured Mandarin words across roles on visible frames without replaying media progress events',async()=>{
+ const recording=(await import('../narration/fixtures/fox-mandarin.words.json')).default[0];
+ let frame:FrameRequestCallback|undefined;
+ vi.stubGlobal('requestAnimationFrame',vi.fn((callback:FrameRequestCallback)=>{frame=callback;return 1;}));
+ vi.stubGlobal('cancelAnimationFrame',vi.fn());
+ GeneratedAudio.instances=[];vi.stubGlobal('Audio',GeneratedAudio);
+ options={...options,sentences:[{learn:recording.text,known:'Hello'}],learnLang:'zh',mode:'reversed',audioWordTimings:{[recording.artifact.url]:recording.words},preparedStory:{url:'blob:mandarin',duration:12,timeline:[{index:0,chunk:0,half:'known',start:0,end:2},{index:0,chunk:0,half:'learn',start:2,end:12,recordingUrl:recording.artifact.url,rate:.85}]}};
+ await action(()=>root.render(<Harness/>));await action(()=>session.play());
+ const audio=GeneratedAudio.instances[0] as unknown as HTMLAudioElement;
+ const mediaProgress=vi.fn(audio.ontimeupdate!);audio.ontimeupdate=mediaProgress;
+ Object.assign(audio,{currentTime:2+.5/.85});await action(()=>audio.onplaying?.call(audio,new Event('playing')));
+ await action(()=>frame!(0));
+ expect(mediaProgress).not.toHaveBeenCalled();
+ expect(session.activeHalf).toBe('learn');
+ expect(recording.text.slice(session.activeWord!.from,session.activeWord!.to)).toBe('饥肠辘辘');
+ await action(()=>session.pause());Object.assign(audio,{currentTime:2});await action(()=>session.resume());
+ await action(()=>frame!(0));expect(session.activeWord).toBeNull();
+});

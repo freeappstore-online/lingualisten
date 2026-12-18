@@ -72,9 +72,9 @@ export function useListenSession(opts: ListenSessionOptions): ListenSession {
   const setActiveWord = (next: WordRange | null) => updateActiveWord(old => old?.from === next?.from && old?.to === next?.to ? old : next);
   const wordFrame = useRef<number | null>(null);
   const stopWordFrames = () => { if (wordFrame.current !== null) cancelAnimationFrame(wordFrame.current); wordFrame.current = null; };
-  const followWords = (current: HTMLAudioElement) => {
+  const followWords = (current: HTMLAudioElement, updateWord: () => void) => {
     stopWordFrames();
-    const tick = () => { if (audio.current !== current || current.paused || current.ended) return; current.ontimeupdate?.call(current, new Event('timeupdate')); wordFrame.current = requestAnimationFrame(tick); };
+    const tick = () => { if (audio.current !== current || current.paused || current.ended) return; updateWord(); wordFrame.current = requestAnimationFrame(tick); };
     wordFrame.current = requestAnimationFrame(tick);
   };
   const [state, setState] = useState<SessionState>("idle");
@@ -252,7 +252,8 @@ export function useListenSession(opts: ListenSessionOptions): ListenSession {
         current.preservesPitch = true;
         const fraction = point.current.fraction;
         current.onloadedmetadata = () => { if (generation.current === run && mediaOperation.current === operation && fraction > 0 && Number.isFinite(current.duration)) current.currentTime = current.duration * fraction; };
-        current.ontimeupdate = () => { if (generation.current === run && mediaOperation.current === operation) setActiveWord(wordAt(optsRef.current.audioWordTimings?.[url], current.currentTime)); if (generation.current === run && mediaOperation.current === operation && Number.isFinite(current.duration) && current.duration > 0) remember({ ...point.current, fraction: Math.min(1, current.currentTime / current.duration) }); };
+        const updateWord = () => { if (generation.current === run && mediaOperation.current === operation) setActiveWord(wordAt(optsRef.current.audioWordTimings?.[url], current.currentTime)); };
+        current.ontimeupdate = () => { updateWord(); if (generation.current === run && mediaOperation.current === operation && Number.isFinite(current.duration) && current.duration > 0) remember({ ...point.current, fraction: Math.min(1, current.currentTime / current.duration) }); };
         audio.current = current;
         const finish = (failure = false) => {
           if (audio.current !== current || generation.current !== run || mediaOperation.current !== operation) return;
@@ -268,7 +269,7 @@ export function useListenSession(opts: ListenSessionOptions): ListenSession {
           failure ? reject(new Error("Narration playback failed")) : resolve();
         };
         current.onplaying = () => {
-          followWords(current);
+          followWords(current, updateWord);
           if (generation.current === run && mediaOperation.current === operation && audio.current === current)
             optsRef.current.onPlaybackStarted?.();
         };
@@ -353,10 +354,13 @@ export function useListenSession(opts: ListenSessionOptions): ListenSession {
           const seekStart=()=>{if(generation.current===run&&mediaOperation.current===operation)current.currentTime=pendingNativeTime.current;};
           current.onloadedmetadata=seekStart;try{seekStart();}catch{/* Safari applies the seek after metadata. */}
           current.defaultPlaybackRate=current.playbackRate=1;
-          current.ontimeupdate=()=>{if(generation.current!==run||mediaOperation.current!==operation)return;const part=prepared.timeline.find(p=>current.currentTime>=p.start&&current.currentTime<p.end)??prepared.timeline.at(-1);setActiveWord(part?.recordingUrl ? wordAt(optsRef.current.audioWordTimings?.[part.recordingUrl], (current.currentTime-part.start)*(part.rate??1)) : null);if(part){remember({index:part.index,chunk:part.chunk,half:part.half,fraction:(current.currentTime-part.start)/(part.end-part.start),complete:false});cursor.current=part.index;setActiveSentenceIndex(part.index);setActiveChunkIndex(part.chunk);setActiveHalf(part.half);}};
+          const currentPart=()=>prepared.timeline.find(p=>current.currentTime>=p.start&&current.currentTime<p.end)??prepared.timeline.at(-1);
+          let highlightedPart=first;
+          const updateWord=()=>{if(generation.current!==run||mediaOperation.current!==operation)return;const part=currentPart();if(part&&part!==highlightedPart){highlightedPart=part;cursor.current=part.index;setActiveSentenceIndex(part.index);setActiveChunkIndex(part.chunk);setActiveHalf(part.half);}setActiveWord(part?.recordingUrl ? wordAt(optsRef.current.audioWordTimings?.[part.recordingUrl], (current.currentTime-part.start)*(part.rate??1)) : null);};
+          current.ontimeupdate=()=>{if(generation.current!==run||mediaOperation.current!==operation)return;updateWord();const part=currentPart();if(part){remember({index:part.index,chunk:part.chunk,half:part.half,fraction:(current.currentTime-part.start)/(part.end-part.start),complete:false});cursor.current=part.index;setActiveSentenceIndex(part.index);setActiveChunkIndex(part.chunk);setActiveHalf(part.half);}};
           await new Promise<void>((resolve,reject)=>{
             const finish=(failure=false)=>{if(generation.current!==run||mediaOperation.current!==operation)return;current.onended=current.onerror=current.onplaying=current.onpause=current.ontimeupdate=current.onloadedmetadata=null;setActiveWord(null);nativeTrack.current=null;audio.current=null;releasePending.current=null;failure?reject(new Error('Whole-story playback was interrupted. Tap Play to try again.')):resolve();};
-            current.onended=()=>finish();current.onerror=()=>finish(true);current.onplaying=()=>{followWords(current);if(generation.current===run&&mediaOperation.current===operation)optsRef.current.onPlaybackStarted?.();};
+            current.onended=()=>finish();current.onerror=()=>finish(true);current.onplaying=()=>{followWords(current,updateWord);if(generation.current===run&&mediaOperation.current===operation)optsRef.current.onPlaybackStarted?.();};
             current.onpause=()=>{if(generation.current===run&&mediaOperation.current===operation&&!paused.current&&current.paused&&!current.ended){flushRef.current();paused.current=true;setState('paused');}};
             releasePending.current=resolve;requestMediaPlay(current,run,operation,()=>finish(true));
           });

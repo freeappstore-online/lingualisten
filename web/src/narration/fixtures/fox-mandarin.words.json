@@ -1,0 +1,280 @@
+[
+  {
+    "language": "zh",
+    "text": "一只饥肠辘辘的狐狸看见几串成熟的黑葡萄，挂在搭着架子的葡萄藤上。",
+    "artifact": {
+      "key": "s1-35443ca3af2c078bcef29f9f10ba1c490e0203404c61d3736f3eb600d87f8c3a",
+      "jobId": "f052ce50a1c11963de020d4c8503027884fcb2deb35adbf95364e8ffefcf6d2d",
+      "url": "https://api.freeappstore.online/v1/apps/lingualisten/generation/artifacts/f052ce50a1c11963de020d4c8503027884fcb2deb35adbf95364e8ffefcf6d2d?v=d2369240142e1814",
+      "metaUrl": "https://api.freeappstore.online/v1/apps/lingualisten/generation/artifacts/f052ce50a1c11963de020d4c8503027884fcb2deb35adbf95364e8ffefcf6d2d/meta?v=d2369240142e1814",
+      "bytes": 25015,
+      "contentType": "audio/mp4",
+      "durationMs": 5652,
+      "sha256": "d2369240142e181438cbb6dc82f8277cdf207ca124e9174e7a98b45ad164778f",
+      "model": "kokoro",
+      "modelVersion": "v1.0",
+      "acceptedAt": 1797551423209
+    },
+    "method": "MMS_FA CTC source-reference alignment + pypinyin0.53.0/jieba0.42.1",
+    "sourceMeanScore": 0.9581628523824608,
+    "negativeControlMeanScore": 0.23832150964400808,
+    "words": [
+      {
+        "from": 0,
+        "to": 2,
+        "start": 0.08017021276595745,
+        "end": 0.3206808510638298
+      },
+      {
+        "from": 2,
+        "to": 6,
+        "start": 0.3808085106382979,
+        "end": 0.9620425531914895
+      },
+      {
+        "from": 6,
+        "to": 7,
+        "start": 1.042212765957447,
+        "end": 1.102340425531915
+      },
+      {
+        "from": 7,
+        "to": 9,
+        "start": 1.162468085106383,
+        "end": 1.382936170212766
+      },
+      {
+        "from": 9,
+        "to": 11,
+        "start": 1.4631063829787236,
+        "end": 1.8038297872340427
+      },
+      {
+        "from": 11,
+        "to": 13,
+        "start": 1.8639574468085107,
+        "end": 2.1645957446808515
+      },
+      {
+        "from": 13,
+        "to": 15,
+        "start": 2.20468085106383,
+        "end": 2.5654468085106386
+      },
+      {
+        "from": 15,
+        "to": 16,
+        "start": 2.6255744680851065,
+        "end": 2.685702127659575
+      },
+      {
+        "from": 16,
+        "to": 17,
+        "start": 2.7257872340425533,
+        "end": 2.866085106382979
+      },
+      {
+        "from": 17,
+        "to": 19,
+        "start": 2.8861276595744685,
+        "end": 3.2268510638297876
+      },
+      {
+        "from": 20,
+        "to": 21,
+        "start": 3.5876170212765963,
+        "end": 3.687829787234043
+      },
+      {
+        "from": 21,
+        "to": 22,
+        "start": 3.7680000000000002,
+        "end": 3.908297872340426
+      },
+      {
+        "from": 22,
+        "to": 23,
+        "start": 3.9483829787234046,
+        "end": 4.028553191489362
+      },
+      {
+        "from": 23,
+        "to": 24,
+        "start": 4.168851063829788,
+        "end": 4.249021276595745
+      },
+      {
+        "from": 24,
+        "to": 26,
+        "start": 4.309148936170213,
+        "end": 4.649872340425532
+      },
+      {
+        "from": 26,
+        "to": 27,
+        "start": 4.689957446808511,
+        "end": 4.750085106382979
+      },
+      {
+        "from": 27,
+        "to": 30,
+        "start": 4.790170212765958,
+        "end": 5.251148936170213
+      },
+      {
+        "from": 30,
+        "to": 31,
+        "start": 5.291234042553192,
+        "end": 5.471617021276597
+      }
+    ]
+  },
+  {
+    "language": "zh",
+    "text": "最后，她转身离开，掩饰着失望，说道：“这些葡萄是酸的，并不像我以为的那样熟。”",
+    "artifact": {
+      "key": "s1-44b5ea90d99b82fe865ddc000f38cdbb525f01fc1f7d09fc1b5c00e828c2ffe0",
+      "jobId": "832abeda54946b2d265120e4a2babc9690088af42d405701392d16d92ce5a177",
+      "url": "https://api.freeappstore.online/v1/apps/lingualisten/generation/artifacts/832abeda54946b2d265120e4a2babc9690088af42d405701392d16d92ce5a177?v=11ab3675cd9d1a3a",
+      "metaUrl": "https://api.freeappstore.online/v1/apps/lingualisten/generation/artifacts/832abeda54946b2d265120e4a2babc9690088af42d405701392d16d92ce5a177/meta?v=11ab3675cd9d1a3a",
+      "bytes": 29677,
+      "contentType": "audio/mp4",
+      "durationMs": 6633,
+      "sha256": "11ab3675cd9d1a3abd0821b5291e4564c4631257c49d57c2a33a198909544d5b",
+      "model": "kokoro",
+      "modelVersion": "v1.0",
+      "acceptedAt": 1797551448571
+    },
+    "method": "MMS_FA CTC source-reference alignment + pypinyin0.53.0/jieba0.42.1",
+    "sourceMeanScore": 0.970431122306005,
+    "negativeControlMeanScore": 0.21948006642973023,
+    "words": [
+      {
+        "from": 0,
+        "to": 2,
+        "start": 0.0801608761329305,
+        "end": 0.4008043806646525
+      },
+      {
+        "from": 3,
+        "to": 4,
+        "start": 0.4408848187311178,
+        "end": 0.5210456948640483
+      },
+      {
+        "from": 4,
+        "to": 6,
+        "start": 0.641287009063444,
+        "end": 0.9819707326283987
+      },
+      {
+        "from": 6,
+        "to": 8,
+        "start": 1.0220511706948638,
+        "end": 1.3627348942598185
+      },
+      {
+        "from": 9,
+        "to": 11,
+        "start": 1.8036197129909364,
+        "end": 2.0641425604229604
+      },
+      {
+        "from": 11,
+        "to": 12,
+        "start": 2.1242632175226586,
+        "end": 2.1843838746223563
+      },
+      {
+        "from": 12,
+        "to": 14,
+        "start": 2.2645447507552867,
+        "end": 2.585188255287009
+      },
+      {
+        "from": 15,
+        "to": 17,
+        "start": 3.006032854984894,
+        "end": 3.3066361404833833
+      },
+      {
+        "from": 19,
+        "to": 21,
+        "start": 3.3467165785498487,
+        "end": 3.6272796450151055
+      },
+      {
+        "from": 21,
+        "to": 23,
+        "start": 3.687400302114803,
+        "end": 4.028084025679758
+      },
+      {
+        "from": 23,
+        "to": 24,
+        "start": 4.068164463746223,
+        "end": 4.148325339879154
+      },
+      {
+        "from": 24,
+        "to": 25,
+        "start": 4.208445996978852,
+        "end": 4.34872753021148
+      },
+      {
+        "from": 25,
+        "to": 26,
+        "start": 4.388807968277945,
+        "end": 4.468968844410876
+      },
+      {
+        "from": 27,
+        "to": 28,
+        "start": 4.829692787009063,
+        "end": 4.9699743202416915
+      },
+      {
+        "from": 28,
+        "to": 29,
+        "start": 4.990014539274924,
+        "end": 5.0501351963746215
+      },
+      {
+        "from": 29,
+        "to": 30,
+        "start": 5.11025585347432,
+        "end": 5.290617824773413
+      },
+      {
+        "from": 30,
+        "to": 31,
+        "start": 5.330698262839879,
+        "end": 5.390818919939576
+      },
+      {
+        "from": 31,
+        "to": 33,
+        "start": 5.470979796072507,
+        "end": 5.711462424471298
+      },
+      {
+        "from": 33,
+        "to": 34,
+        "start": 5.751542862537764,
+        "end": 5.811663519637461
+      },
+      {
+        "from": 34,
+        "to": 36,
+        "start": 5.87178417673716,
+        "end": 6.172387462235649
+      },
+      {
+        "from": 36,
+        "to": 37,
+        "start": 6.212467900302114,
+        "end": 6.33270921450151
+      }
+    ]
+  }
+]

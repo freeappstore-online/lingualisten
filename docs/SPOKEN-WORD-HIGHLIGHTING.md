@@ -11,6 +11,9 @@ batched and never delays Play. A private translation never requests public metad
 The prepared native track retains each clip URL and role tempo in its timeline.
 Highlighting maps its actual media time back to the source recording time. A visible
 animation frame follows native media time (timeupdate still works when available).
+Visible word frames update word/part visuals only; normal media events and explicit
+pause/close actions retain responsibility for saved progress. Late optional word
+metadata does not change the clip plan or recreate the prepared media resource.
 Pause retains the current word; gaps have no word; Stop, passage seek and stale
 callbacks cannot carry a highlight into another utterance. Missing timings retain
 normal passage highlighting. No equal-time-per-word simulation is used.
@@ -29,3 +32,18 @@ Existing recordings have sentence metadata, so word coverage must be backfilled
 with version-bound measured data. Until a recording has reliable word metadata,
 its words are not guessed. Mandarin requires a multilingual measured alignment;
 English-only Whisper must not be applied to Mandarin recordings.
+
+The manual `Measure story word alignment` workflow runs source-reference MMS CTC
+alignment against frozen, SHA-verified Mandarin Fox recordings. It preserves
+source word offsets, uses jieba and contextual pinyin, and reports per-word/token
+confidence plus an unrelated-reference negative control. The model weights are
+research-only CC-BY-NC4.0 and are never bundled with the app. Alignment output is
+reviewed separately; a forced path alone does not establish valid narration.
+
+The `fox-mandarin.words.json` regression fixture contains39 measured words from
+the first and third recordings. All source letters are covered; audio time and
+source ranges are monotonic. Mean acoustic confidence is0.958/0.970 versus unrelated
+reference0.238/0.219. The second recording is deliberately held: its final 够不着
+matches the wrong contextual pronunciation more strongly, tracked in issue55.
+This is usable measured timing for specific recording hashes, not a claim that
+every recording or every pronunciation has been certified.
