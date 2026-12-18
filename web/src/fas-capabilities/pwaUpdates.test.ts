@@ -1,6 +1,6 @@
 // @vitest-environment happy-dom
 import { afterEach, expect, it, vi } from 'vitest';
-import { startPwa } from '@freeappstore/sdk/pwa';
+import { startPwa, mountPwaUpdates, getPwaUpdateAvailable } from '@freeappstore/sdk/pwa';
 const cleanups: (() => void)[] = [];
 afterEach(() => {
   cleanups.splice(0).forEach(dispose => dispose());
@@ -18,6 +18,9 @@ async function setup(options: { waiting?: boolean; autoReload?: boolean } = {}) 
   const onError = vi.fn();
   const pwa = startPwa({ reloadOnActivate: options.autoReload ?? true, reload, onError });
   cleanups.push(pwa.dispose);
+  const settings = document.createElement("section");
+  document.body.append(settings);
+  cleanups.push(mountPwaUpdates(settings));
   await pwa.ready;
   const activate = () => {
     worker.state = 'activated';
@@ -115,4 +118,13 @@ it('clears a stale timeout when the worker later activates without an unsolicite
   expect(document.body.textContent).not.toContain('The update did not start');
   expect(document.querySelector('button')?.textContent).toBe('Reload app');
   expect(pwa.reload()).toBe(true);
+});
+
+it('keeps the update indicator active while controls are confined to Settings', async () => {
+  await setup();
+  expect(getPwaUpdateAvailable()).toBe(true);
+  expect(document.querySelector('section aside')).not.toBeNull();
+  document.querySelector('section')!.remove();
+  expect(document.querySelector('aside')).toBeNull();
+  expect(getPwaUpdateAvailable()).toBe(true);
 });

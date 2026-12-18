@@ -11,7 +11,7 @@
     "generate:pinyin": "node --experimental-strip-types scripts/generate-pinyin.mjs"
   },
   "dependencies": {
-    "@freeappstore/sdk": "^0.22.23",
+    "@freeappstore/sdk": "^0.22.24",
     "react": "^19",
     "react-dom": "^19",
     "pinyin-pro": "3.29.5",
