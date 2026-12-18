@@ -6,7 +6,7 @@ from torchaudio.pipelines import MMS_FA
 out=pathlib.Path('word-alignment-results');out.mkdir(exist_ok=True)
 rows=json.load(open('scripts/audio-alignment/fox-recordings.json'))
 torch.set_num_threads(2)
-model=MMS_FA.get_model().eval(); tokenizer=MMS_FA.get_tokenizer();aligner=MMS_FA.get_aligner();roman=uroman.Uroman()
+model=MMS_FA.get_model(dl_kwargs={'progress':False}).eval(); tokenizer=MMS_FA.get_tokenizer();aligner=MMS_FA.get_aligner();roman=uroman.Uroman()
 results=[]
 for i,row in enumerate(rows):
     if row['lang']!='zh':continue
