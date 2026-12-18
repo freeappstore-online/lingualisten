@@ -22,8 +22,8 @@ The active catalogue contains **606 standalone classic and familiar text entries
 311 Townsend Aesop fables, 259 British/European classics, 32 separately credited
 fairy-tale and Russian/English editions, Frost's *The Road Not Taken*, the existing
 *Tortoise and the Hare*, and two well-known bilingual proverbs. There are 593
-English, two each French/Spanish/German/Portuguese/Italian, 11 Russian and 13
-Chinese versions. Eleven entries have English–Chinese passage arrays; availability
+English, two each French/Spanish/German/Portuguese/Italian, 11 Russian and 16
+Chinese versions. Fourteen entries have English–Chinese passage arrays; availability
 is not semantic certification. Named historical Grimm translations remain separate
 Classical Chinese reading editions, not modern Mandarin learning pairs.
 
@@ -75,11 +75,11 @@ texts support offline use after the service worker finishes caching; generated
 audio is fetched online, with device speech available offline when the browser
 has an installed voice.
 
-English–Mandarin is the current P1 content pair. Seven fables now use direct-assistant Mandarin renditions with complete separate model review: **The Lion and the Mouse**, **The Fox and the Grapes** (Townsend), **The North Wind and the Sun**, **The Town Mouse and the Country Mouse**, **The Crow and the Pitcher**, **The Dog and the Shadow**, and **The Wolf and the Lamb**. See [the first three reviews](docs/DIRECT-MANDARIN-FABLES-REVIEW.md) and [the complete Town Mouse review and text](docs/TOWN-MOUSE-MANDARIN-REVIEW.md). The [paragraph-first three-story review](docs/PARAGRAPH-MANDARIN-REVIEW.md) records the new complete story translations, separate review and posthoc sentence maps. These are model-reviewed, not human-verified or guaranteed translations. The five original platform-generated works remain in their immutable manifest; Little Red-Cap still uses largely unreviewed model output. There is also one directly translated Tolstoy sample
+English–Mandarin is the current P1 content pair. Ten fables now use direct-assistant Mandarin renditions with complete separate model review: **The Lion and the Mouse**, **The Fox and the Grapes** (Townsend), **The North Wind and the Sun**, **The Town Mouse and the Country Mouse**, **The Crow and the Pitcher**, **The Dog and the Shadow**, **The Wolf and the Lamb**, **The Ants and the Grasshopper**, **The Fox and the Crow**, and **The Hen and the Golden Eggs**. See [the first three reviews](docs/DIRECT-MANDARIN-FABLES-REVIEW.md) and [the complete Town Mouse review and text](docs/TOWN-MOUSE-MANDARIN-REVIEW.md). The [paragraph-first three-story review](docs/PARAGRAPH-MANDARIN-REVIEW.md) records the new complete story translations, separate review and posthoc sentence maps. The [additional three-story review](docs/MORE-DIRECT-FABLES-REVIEW.md) covers Ants/Grasshopper, Fox/Crow and Hen/Golden Eggs. These are model-reviewed, not human-verified or guaranteed translations. The five original platform-generated works remain in their immutable manifest; Little Red-Cap still uses largely unreviewed model output. There is also one directly translated Tolstoy sample
 and two complete bilingual proverbs reused from the
 FAS public translation library with separate CC BY 2.0 FR source credits.
 [The translation backlog](docs/mandarin-translation-backlog.json) separately
-tracks the 582 English works still awaiting Mandarin translation, shortest first.
+tracks the 579 English works still awaiting Mandarin translation, shortest first.
 The five priority platform-generated works and one direct-assistant sample retain
 their generation and review provenance; see [generation](docs/mandarin-generation.md),
 [the sample review](docs/MANDARIN-SAMPLE-REVIEW.md) and

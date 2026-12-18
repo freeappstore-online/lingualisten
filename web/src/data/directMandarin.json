@@ -962,6 +962,380 @@
         "humanReviewed": false,
         "reviewDocument": "docs/PARAGRAPH-MANDARIN-REVIEW.md"
       }
+    },
+    "aesop-the-ants-and-the-grasshopper-3c67fb0a": {
+      "sourceSha256": "316534023592996587f38a4bdf963414a24d126fbc5a66ec3f565806c1bdb90a",
+      "sourcePassages": [
+        "THE ANTS were spending a fine winter’s day drying grain collected in the summertime.",
+        "A Grasshopper, perishing with famine, passed by and earnestly begged for a little food.",
+        "The Ants inquired of him, “Why did you not treasure up food during the summer?”",
+        "He replied, “I had not leisure enough.",
+        "I passed the days in singing.”",
+        "They then said in derision: “If you were foolish enough to sing all the summer, you must dance supperless to bed in the winter.”"
+      ],
+      "targetSha256": "cbd4246b0112ad50cdc38944628d9407dfaf4874054765188c04c0732c7387be",
+      "translations": [
+        "蚂蚁们趁着一个晴朗的冬日，把夏天收集的粮食拿出来晾晒。",
+        "一只蚱蜢饿得快要死了，从旁边经过，恳切地乞求一点食物。",
+        "蚂蚁们问他：“你夏天为什么不储存些食物呢？”",
+        "他回答：“我没有足够的空闲时间。",
+        "那些日子我都在唱歌。”",
+        "蚂蚁们便嘲笑他说：“你既然蠢到整个夏天都在唱歌，到了冬天，就只好饿着肚子跳着舞上床睡觉了。”"
+      ],
+      "passages": {
+        "0": {
+          "sourceText": "THE ANTS were spending a fine winter’s day drying grain collected in the summertime.",
+          "targetText": "蚂蚁们趁着一个晴朗的冬日，把夏天收集的粮食拿出来晾晒。",
+          "parts": [
+            {
+              "source": "THE ANTS were spending a fine winter’s day drying grain collected in the summertime.",
+              "target": "蚂蚁们趁着一个晴朗的冬日，把夏天收集的粮食拿出来晾晒。"
+            }
+          ],
+          "provenance": {
+            "origin": "assistant-direct",
+            "review": "model-reviewed by root GPT-6 agent; not independently human-reviewed",
+            "alignmentGranularity": "sentence-groups-v1",
+            "sourceSha256": "00f7c387fb9c55f7e3acd666b43abcf0c9353f0dc47766c71e05f527a29aed67",
+            "targetSha256": "a84d4eafc55af11aa258585b23563b8965c1bfe66acd12ffe7a876e8d37f99b2",
+            "translationMethod": "whole-paragraph with full-story context; posthoc semantic sentence mapping"
+          }
+        },
+        "1": {
+          "sourceText": "A Grasshopper, perishing with famine, passed by and earnestly begged for a little food.",
+          "targetText": "一只蚱蜢饿得快要死了，从旁边经过，恳切地乞求一点食物。",
+          "parts": [
+            {
+              "source": "A Grasshopper, perishing with famine, passed by and earnestly begged for a little food.",
+              "target": "一只蚱蜢饿得快要死了，从旁边经过，恳切地乞求一点食物。"
+            }
+          ],
+          "provenance": {
+            "origin": "assistant-direct",
+            "review": "model-reviewed by root GPT-6 agent; not independently human-reviewed",
+            "alignmentGranularity": "sentence-groups-v1",
+            "sourceSha256": "1dd8fbb8d15034fafd666c6902160b7aea5453dc07ecfd933876c2edda4f4fe0",
+            "targetSha256": "447de1271b88594a8774880e43c404d761c33ce382f5f3436915da4896e3f1b0",
+            "translationMethod": "whole-paragraph with full-story context; posthoc semantic sentence mapping"
+          }
+        },
+        "2": {
+          "sourceText": "The Ants inquired of him, “Why did you not treasure up food during the summer?”",
+          "targetText": "蚂蚁们问他：“你夏天为什么不储存些食物呢？”",
+          "parts": [
+            {
+              "source": "The Ants inquired of him, “Why did you not treasure up food during the summer?”",
+              "target": "蚂蚁们问他：“你夏天为什么不储存些食物呢？”"
+            }
+          ],
+          "provenance": {
+            "origin": "assistant-direct",
+            "review": "model-reviewed by root GPT-6 agent; not independently human-reviewed",
+            "alignmentGranularity": "sentence-groups-v1",
+            "sourceSha256": "6957e015e2d0f99d1a4ecc28354d68f17c4916458ad3704cc291c680afa65434",
+            "targetSha256": "a964b372811f00ab87bac3b62c6f6f17f1d0e0b14b9b1729f2770d0dbd36899a",
+            "translationMethod": "whole-paragraph with full-story context; posthoc semantic sentence mapping"
+          }
+        },
+        "3": {
+          "sourceText": "He replied, “I had not leisure enough.",
+          "targetText": "他回答：“我没有足够的空闲时间。",
+          "parts": [
+            {
+              "source": "He replied, “I had not leisure enough.",
+              "target": "他回答：“我没有足够的空闲时间。"
+            }
+          ],
+          "provenance": {
+            "origin": "assistant-direct",
+            "review": "model-reviewed by root GPT-6 agent; not independently human-reviewed",
+            "alignmentGranularity": "sentence-groups-v1",
+            "sourceSha256": "becda6939e60290a7b118b7cd30bbf46355b6aa0e77b1be444d40731917c3898",
+            "targetSha256": "db4cc4aa4f9bb227a0b88442b98eb78dd7d1921c4105eeea38386fabdd819c45",
+            "translationMethod": "whole-paragraph with full-story context; posthoc semantic sentence mapping"
+          }
+        },
+        "4": {
+          "sourceText": "I passed the days in singing.”",
+          "targetText": "那些日子我都在唱歌。”",
+          "parts": [
+            {
+              "source": "I passed the days in singing.”",
+              "target": "那些日子我都在唱歌。”"
+            }
+          ],
+          "provenance": {
+            "origin": "assistant-direct",
+            "review": "model-reviewed by root GPT-6 agent; not independently human-reviewed",
+            "alignmentGranularity": "sentence-groups-v1",
+            "sourceSha256": "9fa06d9bef4e1e2e11c6e714f63ecb78ade81be32b54324ea0343abd4bf96369",
+            "targetSha256": "fff2f791a202b5c4a1b1967049274563b4a2a7607fffa433888703aa1e4d397d",
+            "translationMethod": "whole-paragraph with full-story context; posthoc semantic sentence mapping"
+          }
+        },
+        "5": {
+          "sourceText": "They then said in derision: “If you were foolish enough to sing all the summer, you must dance supperless to bed in the winter.”",
+          "targetText": "蚂蚁们便嘲笑他说：“你既然蠢到整个夏天都在唱歌，到了冬天，就只好饿着肚子跳着舞上床睡觉了。”",
+          "parts": [
+            {
+              "source": "They then said in derision: “If you were foolish enough to sing all the summer, you must dance supperless to bed in the winter.”",
+              "target": "蚂蚁们便嘲笑他说：“你既然蠢到整个夏天都在唱歌，到了冬天，就只好饿着肚子跳着舞上床睡觉了。”"
+            }
+          ],
+          "provenance": {
+            "origin": "assistant-direct",
+            "review": "model-reviewed by root GPT-6 agent; not independently human-reviewed",
+            "alignmentGranularity": "sentence-groups-v1",
+            "sourceSha256": "61bf6f4fa8e1d9f36817ac1e3bb4266cce2b8a1c4e226d26263d3fcca3b3d2d8",
+            "targetSha256": "9d5dd18f63b997bd41aa8668c2ff9e0ab2684d491b5a0377172544fd2d34d967",
+            "translationMethod": "whole-paragraph with full-story context; posthoc semantic sentence mapping"
+          }
+        }
+      },
+      "provenance": {
+        "translator": "GPT-6 / OpenAI assistant",
+        "license": "CC0-1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "reviewStatus": "Separately model-reviewed by root GPT-6 agent after complete source/target and mapping comparison; not independently human-reviewed.",
+        "humanReviewed": false,
+        "reviewDocument": "docs/MORE-DIRECT-FABLES-REVIEW.md"
+      }
+    },
+    "aesop-the-fox-and-the-crow-3d804fd6": {
+      "sourceSha256": "85a14836e8fb21eb44fa5838c4da9cb24fa0bb7359c67a5b461362ab5b17faea",
+      "sourcePassages": [
+        "A CROW having stolen a bit of meat, perched in a tree and held it in her beak.",
+        "A Fox, seeing this, longed to possess the meat himself, and by a wily stratagem succeeded.",
+        "“How handsome is the Crow,” he exclaimed, “in the beauty of her shape and in the fairness of her complexion!",
+        "Oh, if her voice were only equal to her beauty, she would deservedly be considered the Queen of Birds!”",
+        "This he said deceitfully; but the Crow, anxious to refute the reflection cast upon her voice, set up a loud caw and dropped the flesh.",
+        "The Fox quickly picked it up, and thus addressed the Crow: “My good Crow, your voice is right enough, but your wit is wanting.”"
+      ],
+      "targetSha256": "95debe6850efbdb4df7f5d760ca6704f34fa8fe367994ace404683a0760ee6cd",
+      "translations": [
+        "一只乌鸦偷了一小块肉，栖在树上，用嘴叼着那块肉。",
+        "一只狐狸看见了，也想把那块肉据为己有，便使了个狡计，结果得逞了。",
+        "他赞叹道：“这只乌鸦体态优美，容貌秀丽，真是漂亮极了！",
+        "哎呀，要是她的嗓音也能像她的容貌一样美，她就当之无愧地称得上百鸟女王了！”",
+        "狐狸说这些话，是存心骗人；可是乌鸦急于反驳狐狸对她嗓音的暗讽，便大声呱呱叫起来，肉也掉了下去。",
+        "狐狸赶紧把肉捡了起来，对乌鸦说道：“好乌鸦，你的嗓音倒是没问题，可惜脑子不够聪明。”"
+      ],
+      "passages": {
+        "0": {
+          "sourceText": "A CROW having stolen a bit of meat, perched in a tree and held it in her beak.",
+          "targetText": "一只乌鸦偷了一小块肉，栖在树上，用嘴叼着那块肉。",
+          "parts": [
+            {
+              "source": "A CROW having stolen a bit of meat, perched in a tree and held it in her beak.",
+              "target": "一只乌鸦偷了一小块肉，栖在树上，用嘴叼着那块肉。"
+            }
+          ],
+          "provenance": {
+            "origin": "assistant-direct",
+            "review": "model-reviewed by root GPT-6 agent; not independently human-reviewed",
+            "alignmentGranularity": "sentence-groups-v1",
+            "sourceSha256": "d6ca2202921896dafe337e77f4498e62719fd0cf2c134cfab4645bfdae1f0b13",
+            "targetSha256": "ed96d0c7eb4f8e845d4a3c085a323f6060a4126684268f757308e3c653166cae",
+            "translationMethod": "whole-paragraph with full-story context; posthoc semantic sentence mapping"
+          }
+        },
+        "1": {
+          "sourceText": "A Fox, seeing this, longed to possess the meat himself, and by a wily stratagem succeeded.",
+          "targetText": "一只狐狸看见了，也想把那块肉据为己有，便使了个狡计，结果得逞了。",
+          "parts": [
+            {
+              "source": "A Fox, seeing this, longed to possess the meat himself, and by a wily stratagem succeeded.",
+              "target": "一只狐狸看见了，也想把那块肉据为己有，便使了个狡计，结果得逞了。"
+            }
+          ],
+          "provenance": {
+            "origin": "assistant-direct",
+            "review": "model-reviewed by root GPT-6 agent; not independently human-reviewed",
+            "alignmentGranularity": "sentence-groups-v1",
+            "sourceSha256": "9cfa93ec53a41b896ce46fb316ef5ff7236bfac6c2568bb88337edb654c12ee3",
+            "targetSha256": "b507940765308e039a58b2066e9cbdeffac7221bf99eb7ff89b569871fb44c94",
+            "translationMethod": "whole-paragraph with full-story context; posthoc semantic sentence mapping"
+          }
+        },
+        "2": {
+          "sourceText": "“How handsome is the Crow,” he exclaimed, “in the beauty of her shape and in the fairness of her complexion!",
+          "targetText": "他赞叹道：“这只乌鸦体态优美，容貌秀丽，真是漂亮极了！",
+          "parts": [
+            {
+              "source": "“How handsome is the Crow,” he exclaimed, “in the beauty of her shape and in the fairness of her complexion!",
+              "target": "他赞叹道：“这只乌鸦体态优美，容貌秀丽，真是漂亮极了！"
+            }
+          ],
+          "provenance": {
+            "origin": "assistant-direct",
+            "review": "model-reviewed by root GPT-6 agent; not independently human-reviewed",
+            "alignmentGranularity": "sentence-groups-v1",
+            "sourceSha256": "ce2edc80af62dbd4ecae18199862fbe4356e2fe4ae5e359713c67c1c1050fabd",
+            "targetSha256": "51bc060f9d3f8054b9f7c8182ae1c03787345425066147efe4811a072e59a468",
+            "translationMethod": "whole-paragraph with full-story context; posthoc semantic sentence mapping"
+          }
+        },
+        "3": {
+          "sourceText": "Oh, if her voice were only equal to her beauty, she would deservedly be considered the Queen of Birds!”",
+          "targetText": "哎呀，要是她的嗓音也能像她的容貌一样美，她就当之无愧地称得上百鸟女王了！”",
+          "parts": [
+            {
+              "source": "Oh, if her voice were only equal to her beauty, she would deservedly be considered the Queen of Birds!”",
+              "target": "哎呀，要是她的嗓音也能像她的容貌一样美，她就当之无愧地称得上百鸟女王了！”"
+            }
+          ],
+          "provenance": {
+            "origin": "assistant-direct",
+            "review": "model-reviewed by root GPT-6 agent; not independently human-reviewed",
+            "alignmentGranularity": "sentence-groups-v1",
+            "sourceSha256": "83a18e386d4f5a5b4107199b0d70891ffb928710a5c4d0c40ced1b678e4f6c20",
+            "targetSha256": "391f122823ceef4793ac5326bd434147d6bf8c831b86adab848bee1e033955f1",
+            "translationMethod": "whole-paragraph with full-story context; posthoc semantic sentence mapping"
+          }
+        },
+        "4": {
+          "sourceText": "This he said deceitfully; but the Crow, anxious to refute the reflection cast upon her voice, set up a loud caw and dropped the flesh.",
+          "targetText": "狐狸说这些话，是存心骗人；可是乌鸦急于反驳狐狸对她嗓音的暗讽，便大声呱呱叫起来，肉也掉了下去。",
+          "parts": [
+            {
+              "source": "This he said deceitfully; but the Crow, anxious to refute the reflection cast upon her voice, set up a loud caw and dropped the flesh.",
+              "target": "狐狸说这些话，是存心骗人；可是乌鸦急于反驳狐狸对她嗓音的暗讽，便大声呱呱叫起来，肉也掉了下去。"
+            }
+          ],
+          "provenance": {
+            "origin": "assistant-direct",
+            "review": "model-reviewed by root GPT-6 agent; not independently human-reviewed",
+            "alignmentGranularity": "sentence-groups-v1",
+            "sourceSha256": "bd793f71193dbbc134f5f948126310b259343ffd3e61d9b702302e5364c4ec4c",
+            "targetSha256": "2c676965b5a8f9efe2ec54fcb929c5cc30c16cb3f928c70bbbe2ff676a842080",
+            "translationMethod": "whole-paragraph with full-story context; posthoc semantic sentence mapping"
+          }
+        },
+        "5": {
+          "sourceText": "The Fox quickly picked it up, and thus addressed the Crow: “My good Crow, your voice is right enough, but your wit is wanting.”",
+          "targetText": "狐狸赶紧把肉捡了起来，对乌鸦说道：“好乌鸦，你的嗓音倒是没问题，可惜脑子不够聪明。”",
+          "parts": [
+            {
+              "source": "The Fox quickly picked it up, and thus addressed the Crow: “My good Crow, your voice is right enough, but your wit is wanting.”",
+              "target": "狐狸赶紧把肉捡了起来，对乌鸦说道：“好乌鸦，你的嗓音倒是没问题，可惜脑子不够聪明。”"
+            }
+          ],
+          "provenance": {
+            "origin": "assistant-direct",
+            "review": "model-reviewed by root GPT-6 agent; not independently human-reviewed",
+            "alignmentGranularity": "sentence-groups-v1",
+            "sourceSha256": "fdce93809fbd92ad10d8217e504de2ca9df0b37143b64b95c6eaf0b8ed988b07",
+            "targetSha256": "d5b9cc184278180c3b50cbf1a64448e332346ce00dd931e347615a12ff210dfb",
+            "translationMethod": "whole-paragraph with full-story context; posthoc semantic sentence mapping"
+          }
+        }
+      },
+      "provenance": {
+        "translator": "GPT-6 / OpenAI assistant",
+        "license": "CC0-1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "reviewStatus": "Separately model-reviewed by root GPT-6 agent after complete source/target and mapping comparison; not independently human-reviewed.",
+        "humanReviewed": false,
+        "reviewDocument": "docs/MORE-DIRECT-FABLES-REVIEW.md"
+      }
+    },
+    "aesop-the-hen-and-the-golden-eggs-b71383a4": {
+      "sourceSha256": "7130328d11faa79e208f240b90091fd0365347f6f08f3c8e4bac63ef7f92a103",
+      "sourcePassages": [
+        "A COTTAGER and his wife had a Hen that laid a golden egg every day.",
+        "They supposed that the Hen must contain a great lump of gold in its inside, and in order to get the gold they killed it.",
+        "Having done so, they found to their surprise that the Hen differed in no respect from their other hens.",
+        "The foolish pair, thus hoping to become rich all at once, deprived themselves of the gain of which they were assured day by day."
+      ],
+      "targetSha256": "3c75b160e20c95146b363bee9a1167999944e12025646ee231a52028e2e9c37a",
+      "translations": [
+        "一个住在乡间小屋里的人和他的妻子养着一只母鸡，每天都下一枚金蛋。",
+        "他们猜想，母鸡肚子里一定有一大块金子，为了把金子取出来，就把母鸡杀了。",
+        "杀了母鸡之后，他们惊讶地发现，这只母鸡和他们养的其他母鸡没有任何不同。",
+        "这对愚蠢的夫妇想一下子发财，结果却断送了自己原本每天都能稳稳得到的收益。"
+      ],
+      "passages": {
+        "0": {
+          "sourceText": "A COTTAGER and his wife had a Hen that laid a golden egg every day.",
+          "targetText": "一个住在乡间小屋里的人和他的妻子养着一只母鸡，每天都下一枚金蛋。",
+          "parts": [
+            {
+              "source": "A COTTAGER and his wife had a Hen that laid a golden egg every day.",
+              "target": "一个住在乡间小屋里的人和他的妻子养着一只母鸡，每天都下一枚金蛋。"
+            }
+          ],
+          "provenance": {
+            "origin": "assistant-direct",
+            "review": "model-reviewed by root GPT-6 agent; not independently human-reviewed",
+            "alignmentGranularity": "sentence-groups-v1",
+            "sourceSha256": "ae7cb510d2833ea0f3c39b2ec21ecb153421798ac775e2032399b21aa9f7d753",
+            "targetSha256": "6577d836a69f1b9dbd2e1578fd649bf967ae8b8c1cd7f1a7f5f2d39b058d74ed",
+            "translationMethod": "whole-paragraph with full-story context; posthoc semantic sentence mapping"
+          }
+        },
+        "1": {
+          "sourceText": "They supposed that the Hen must contain a great lump of gold in its inside, and in order to get the gold they killed it.",
+          "targetText": "他们猜想，母鸡肚子里一定有一大块金子，为了把金子取出来，就把母鸡杀了。",
+          "parts": [
+            {
+              "source": "They supposed that the Hen must contain a great lump of gold in its inside, and in order to get the gold they killed it.",
+              "target": "他们猜想，母鸡肚子里一定有一大块金子，为了把金子取出来，就把母鸡杀了。"
+            }
+          ],
+          "provenance": {
+            "origin": "assistant-direct",
+            "review": "model-reviewed by root GPT-6 agent; not independently human-reviewed",
+            "alignmentGranularity": "sentence-groups-v1",
+            "sourceSha256": "600b72c7ef297d702fd74c33595cbe977413469b7223877bf8220ecc75a96299",
+            "targetSha256": "79e7d871114ee062e612d4ce61559199d329f3d5eff981773560acd9c402a6ca",
+            "translationMethod": "whole-paragraph with full-story context; posthoc semantic sentence mapping"
+          }
+        },
+        "2": {
+          "sourceText": "Having done so, they found to their surprise that the Hen differed in no respect from their other hens.",
+          "targetText": "杀了母鸡之后，他们惊讶地发现，这只母鸡和他们养的其他母鸡没有任何不同。",
+          "parts": [
+            {
+              "source": "Having done so, they found to their surprise that the Hen differed in no respect from their other hens.",
+              "target": "杀了母鸡之后，他们惊讶地发现，这只母鸡和他们养的其他母鸡没有任何不同。"
+            }
+          ],
+          "provenance": {
+            "origin": "assistant-direct",
+            "review": "model-reviewed by root GPT-6 agent; not independently human-reviewed",
+            "alignmentGranularity": "sentence-groups-v1",
+            "sourceSha256": "45cd5a66ef3358def56ff6d63d7d5930450eb421a18a079321e4cefa7208e181",
+            "targetSha256": "bee2205deee7faefe9787463a61ce994a84e3eef1bd8d46faddee5941414b8d2",
+            "translationMethod": "whole-paragraph with full-story context; posthoc semantic sentence mapping"
+          }
+        },
+        "3": {
+          "sourceText": "The foolish pair, thus hoping to become rich all at once, deprived themselves of the gain of which they were assured day by day.",
+          "targetText": "这对愚蠢的夫妇想一下子发财，结果却断送了自己原本每天都能稳稳得到的收益。",
+          "parts": [
+            {
+              "source": "The foolish pair, thus hoping to become rich all at once, deprived themselves of the gain of which they were assured day by day.",
+              "target": "这对愚蠢的夫妇想一下子发财，结果却断送了自己原本每天都能稳稳得到的收益。"
+            }
+          ],
+          "provenance": {
+            "origin": "assistant-direct",
+            "review": "model-reviewed by root GPT-6 agent; not independently human-reviewed",
+            "alignmentGranularity": "sentence-groups-v1",
+            "sourceSha256": "8cc2351df7696081c7742c5a5f01aa8866c8f02e8afc54091942622d4337e13a",
+            "targetSha256": "d1cb7e1fb3d43a631adb5b4c5a966e2ed7635832d0471f645d20ccf78385d47e",
+            "translationMethod": "whole-paragraph with full-story context; posthoc semantic sentence mapping"
+          }
+        }
+      },
+      "provenance": {
+        "translator": "GPT-6 / OpenAI assistant",
+        "license": "CC0-1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "reviewStatus": "Separately model-reviewed by root GPT-6 agent after complete source/target and mapping comparison; not independently human-reviewed.",
+        "humanReviewed": false,
+        "reviewDocument": "docs/MORE-DIRECT-FABLES-REVIEW.md"
+      }
     }
   }
 }
