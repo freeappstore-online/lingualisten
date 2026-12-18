@@ -62,3 +62,11 @@ A clean Mac Intel research environment uses Python3.11, torch2.2.2,
 torchaudio2.2.2, numpy1.26.4, certifi and an installed ffmpeg. The Ubuntu manual
 workflow uses torch/torchaudio2.8 and reproduced the Mandarin timestamps exactly.
 Neither environment is an application runtime dependency.
+
+Publication verification: all328 default clips for the16 paired sample works are
+accepted (164 English +164 Mandarin). Version-bound public metadata validates
+1,677 measured word spans across63 recordings: every Red-Cap English unit, seven
+other repaired English units, and the first/third Mandarin Fox units. Other clips
+retain passage highlighting. The complete hash/version audit is
+`NARRATION-REPAIR-46-AUDIT.json`. Source-reference timing candidates are bound only
+to their exact WAVs; AAC correlation checks preserve the time origin.
