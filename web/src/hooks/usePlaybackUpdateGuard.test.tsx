@@ -10,13 +10,17 @@ it('blocks updates only during playing or paused playback and removes its guard 
   addBusyGuard.mockReturnValue(remove);
   const host = document.createElement('div');
   const root = createRoot(host);
-  const Subject = ({ state }: { state: string }) => { usePlaybackUpdateGuard(state); return null; };
+  const Subject = ({ state, preparing = false }: { state: string; preparing?: boolean }) => { usePlaybackUpdateGuard(state, preparing); return null; };
   try {
     for (const state of ['idle', 'playing', 'paused', 'done']) {
       await act(async () => root.render(<Subject state={state} />));
       expect(addBusyGuard).toHaveBeenCalledTimes(1);
       expect(addBusyGuard.mock.calls[0][0]()).toBe(state === 'playing' || state === 'paused');
     }
+    await act(async () => root.render(<Subject state="idle" preparing />));
+    expect(addBusyGuard.mock.calls[0][0]()).toBe(true);
+    await act(async () => root.render(<Subject state="idle" />));
+    expect(addBusyGuard.mock.calls[0][0]()).toBe(false);
   } finally {
     await act(async () => root.unmount());
     expect(remove).toHaveBeenCalledOnce();

@@ -180,7 +180,7 @@ export function PlayerScreen({
     passageLimits,
     onPlaybackStarted: () => { if (!localTranslation) recordPlayed(templateId); },
   });
-  usePlaybackUpdateGuard(session.state);
+  usePlaybackUpdateGuard(session.state, wholeStory.busy);
 
   useEffect(() => {
     if (!active && session.state === "playing") session.pause();
