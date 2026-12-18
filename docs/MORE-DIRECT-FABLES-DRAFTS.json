@@ -1,0 +1,82 @@
+{
+  "version": 1,
+  "works": [
+    {
+      "id": "aesop-the-ants-and-the-grasshopper-3c67fb0a",
+      "sourceSnapshot": "scripts/sources/aesop-pg21.txt",
+      "sourcePassages": [
+        "THE ANTS were spending a fine winter’s day drying grain collected in the summertime.",
+        "A Grasshopper, perishing with famine, passed by and earnestly begged for a little food.",
+        "The Ants inquired of him, “Why did you not treasure up food during the summer?”",
+        "He replied, “I had not leisure enough.",
+        "I passed the days in singing.”",
+        "They then said in derision: “If you were foolish enough to sing all the summer, you must dance supperless to bed in the winter.”"
+      ],
+      "sourceParagraphs": [
+        "THE ANTS were spending a fine winter’s day drying grain collected in the summertime. A Grasshopper, perishing with famine, passed by and earnestly begged for a little food. The Ants inquired of him, “Why did you not treasure up food during the summer?” He replied, “I had not leisure enough. I passed the days in singing.” They then said in derision: “If you were foolish enough to sing all the summer, you must dance supperless to bed in the winter.”"
+      ],
+      "paragraphTranslations": [
+        "蚂蚁们趁着一个晴朗的冬日，把夏天收集的粮食拿出来晾晒。一只蚱蜢饿得快要死了，从旁边经过，恳切地乞求一点食物。蚂蚁们问他：“你夏天为什么不储存些食物呢？”他回答：“我没有足够的空闲时间。那些日子我都在唱歌。”蚂蚁们便嘲笑他说：“你既然蠢到整个夏天都在唱歌，到了冬天，就只好饿着肚子跳着舞上床睡觉了。”"
+      ],
+      "translations": [
+        "蚂蚁们趁着一个晴朗的冬日，把夏天收集的粮食拿出来晾晒。",
+        "一只蚱蜢饿得快要死了，从旁边经过，恳切地乞求一点食物。",
+        "蚂蚁们问他：“你夏天为什么不储存些食物呢？”",
+        "他回答：“我没有足够的空闲时间。",
+        "那些日子我都在唱歌。”",
+        "蚂蚁们便嘲笑他说：“你既然蠢到整个夏天都在唱歌，到了冬天，就只好饿着肚子跳着舞上床睡觉了。”"
+      ],
+      "method": "Full exact story read from pinned Townsend source; complete paragraph translated first, then mapped to complete source sentence groups. Initial direct draft; independent model review pending; not human-reviewed."
+    },
+    {
+      "id": "aesop-the-fox-and-the-crow-3d804fd6",
+      "sourceSnapshot": "scripts/sources/aesop-pg21.txt",
+      "sourcePassages": [
+        "A CROW having stolen a bit of meat, perched in a tree and held it in her beak.",
+        "A Fox, seeing this, longed to possess the meat himself, and by a wily stratagem succeeded.",
+        "“How handsome is the Crow,” he exclaimed, “in the beauty of her shape and in the fairness of her complexion!",
+        "Oh, if her voice were only equal to her beauty, she would deservedly be considered the Queen of Birds!”",
+        "This he said deceitfully; but the Crow, anxious to refute the reflection cast upon her voice, set up a loud caw and dropped the flesh.",
+        "The Fox quickly picked it up, and thus addressed the Crow: “My good Crow, your voice is right enough, but your wit is wanting.”"
+      ],
+      "sourceParagraphs": [
+        "A CROW having stolen a bit of meat, perched in a tree and held it in her beak. A Fox, seeing this, longed to possess the meat himself, and by a wily stratagem succeeded. “How handsome is the Crow,” he exclaimed, “in the beauty of her shape and in the fairness of her complexion! Oh, if her voice were only equal to her beauty, she would deservedly be considered the Queen of Birds!” This he said deceitfully; but the Crow, anxious to refute the reflection cast upon her voice, set up a loud caw and dropped the flesh. The Fox quickly picked it up, and thus addressed the Crow: “My good Crow, your voice is right enough, but your wit is wanting.”"
+      ],
+      "paragraphTranslations": [
+        "一只乌鸦偷了一小块肉，栖在树上，用嘴叼着那块肉。一只狐狸看见了，也想把那块肉据为己有，便使了个狡计，结果得逞了。他赞叹道：“这只乌鸦体态优美，容貌秀丽，真是漂亮极了！哎呀，要是她的嗓音也能像她的容貌一样美，她就当之无愧地称得上百鸟女王了！”狐狸这些话都是骗人的；可是乌鸦急于反驳他对自己嗓音的暗讽，便大声呱呱叫起来，肉也掉了下去。狐狸赶紧把肉捡了起来，对乌鸦说道：“好乌鸦，你的嗓音倒是没问题，可惜脑子不够聪明。”"
+      ],
+      "translations": [
+        "一只乌鸦偷了一小块肉，栖在树上，用嘴叼着那块肉。",
+        "一只狐狸看见了，也想把那块肉据为己有，便使了个狡计，结果得逞了。",
+        "他赞叹道：“这只乌鸦体态优美，容貌秀丽，真是漂亮极了！",
+        "哎呀，要是她的嗓音也能像她的容貌一样美，她就当之无愧地称得上百鸟女王了！”",
+        "狐狸这些话都是骗人的；可是乌鸦急于反驳他对自己嗓音的暗讽，便大声呱呱叫起来，肉也掉了下去。",
+        "狐狸赶紧把肉捡了起来，对乌鸦说道：“好乌鸦，你的嗓音倒是没问题，可惜脑子不够聪明。”"
+      ],
+      "method": "Full exact story read from pinned Townsend source; complete paragraph translated first, then mapped to complete source sentence groups. Initial direct draft; independent model review pending; not human-reviewed."
+    },
+    {
+      "id": "aesop-the-hen-and-the-golden-eggs-b71383a4",
+      "sourceSnapshot": "scripts/sources/aesop-pg21.txt",
+      "sourcePassages": [
+        "A COTTAGER and his wife had a Hen that laid a golden egg every day.",
+        "They supposed that the Hen must contain a great lump of gold in its inside, and in order to get the gold they killed it.",
+        "Having done so, they found to their surprise that the Hen differed in no respect from their other hens.",
+        "The foolish pair, thus hoping to become rich all at once, deprived themselves of the gain of which they were assured day by day."
+      ],
+      "sourceParagraphs": [
+        "A COTTAGER and his wife had a Hen that laid a golden egg every day. They supposed that the Hen must contain a great lump of gold in its inside, and in order to get the gold they killed it. Having done so, they found to their surprise that the Hen differed in no respect from their other hens. The foolish pair, thus hoping to become rich all at once, deprived themselves of the gain of which they were assured day by day."
+      ],
+      "paragraphTranslations": [
+        "一个住在乡间小屋里的人和他的妻子养着一只母鸡，每天都下一枚金蛋。他们猜想，母鸡肚子里一定有一大块金子，为了把金子取出来，就把母鸡杀了。杀了母鸡之后，他们惊讶地发现，这只母鸡和他们养的其他母鸡没有任何不同。这对愚蠢的夫妇想一下子发财，结果却断送了自己原本每天都能稳稳得到的收益。"
+      ],
+      "translations": [
+        "一个住在乡间小屋里的人和他的妻子养着一只母鸡，每天都下一枚金蛋。",
+        "他们猜想，母鸡肚子里一定有一大块金子，为了把金子取出来，就把母鸡杀了。",
+        "杀了母鸡之后，他们惊讶地发现，这只母鸡和他们养的其他母鸡没有任何不同。",
+        "这对愚蠢的夫妇想一下子发财，结果却断送了自己原本每天都能稳稳得到的收益。"
+      ],
+      "method": "Full exact story read from pinned Townsend source; complete paragraph translated first, then mapped to complete source sentence groups. Initial direct draft; independent model review pending; not human-reviewed."
+    }
+  ]
+}
