@@ -41,12 +41,17 @@ does not explain their acceptance. The actual producer version and whether
 synthesis or export introduced the corruption remain unresolved. Punctuation
 causality has not been established.
 
-**Decision:** preserve the original versions and repair the 12 identified files,
-while separately tracing producer provenance and completing #1068's release.
-Prepare targeted source-pinned fixtures through the existing GitHub Actions
-curated-speech path. Validate every replacement before withdrawing an old file;
-queue creation or a rendered WAV is not publication. No replacement publication
-is claimed by this history audit.
+**Decision and delivery:** all 12 identified Rapunzel versions were subsequently
+replaced through the existing owner workflow, with original bytes retained.
+Targeted [GHA 50302326930](https://github.com/freeappstore-online/platform/actions/runs/50302326930)
+rendered only the twelve pinned Mandarin cases. Independent fresh public
+hash/size and native-rate signal checks found 12 accepted replacements, 40
+original versions unchanged and zero current failures among 52 default groups;
+see the [replacement receipt](RAPUNZEL-MANDARIN-REPLACEMENTS.json). This is
+published artifact repair, not human listening or pronunciation certification.
+Whole-story prebuilt rebuild/deployment remains a separate step. Producer-version
+tracing and #1068's preventive native release remain unresolved; repaired app
+artifacts do not imply that the new contributor guard has shipped.
 
 ## Bottom address strip and player clearance
 

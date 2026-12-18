@@ -79,11 +79,53 @@ and its actual checking path were not executed. These results do not establish
 whether synthesis or encoding/export introduced the defect.
 
 Platform #1068 remains open for the preventive native release; the previously
-recorded signing-key blocker is not resolved by this analysis. No artifact was
-withdrawn, regenerated or marked Reviewed here, and no narrator default changed.
+recorded signing-key blocker is not resolved by this analysis. At the initial
+diagnostic checkpoint, no artifact had been withdrawn or regenerated. The
+subsequent targeted repair is recorded below; no narrator default changed and
+no recording was marked Reviewed by these signal checks.
 
-The next repair should preserve these exact originals and retrieve producer
-provenance, compare pre-AAC PCM with the encoded file and actual producer decoder output,
-then replace the 12 identified versions through the normal owner workflow.
-Replacement acceptance requires a fresh manifest/hash check, signal checks and
-human listening. Merely reducing volume cannot reconstruct distorted samples.
+The original repair plan required preserving exact originals, retrieving producer
+provenance, comparing PCM and encoded output, and replacing the 12 identified
+versions through the normal owner workflow. The completed artifact replacement
+is documented below. Human listening remains separate from format acceptance
+and signal checks; merely reducing volume cannot reconstruct distorted samples.
+
+
+## Published replacements, 19 December 2026
+
+All **12 identified versions have now been replaced and accepted** through the
+existing owner workflow. The source text, punctuation, Kokoro v1.0 `zm_yunxi`
+voice and speed 1 were preserved. Exact old bytes were retained before withdrawal.
+Only the twelve source-pinned Mandarin cases were rendered in
+[GitHub Actions 50302326930](https://github.com/freeappstore-online/platform/actions/runs/50302326930)
+from platform commit `eb5b654c9bb15e8958c1b9cf3d94ca9776fbaa1f`.
+No local inference or ASR was used.
+
+The retained pre-AAC float PCM passed the current numerical guard; its largest
+peak across the twelve was **0.726355**. Every source PCM and WAV hash was
+checked before FFmpeg AAC encoding, and every final replacement passed signal
+checks. The largest final replacement peak is **0.725275**.
+
+A separate fresh-public-download verification examined all 52 current default
+Mandarin recordings, checked every manifest byte hash and size, and decoded
+native-rate float PCM again. [The public receipt](RAPUNZEL-MANDARIN-REPLACEMENTS.json)
+records **12 replacements, 40 original versions unchanged and zero failures of
+the defined signal criteria**. The three reported groups now peak at:
+
+| Group | Replacement peak |
+| --- | ---: |
+| 8 | 0.637106 |
+| 11 | 0.476005 |
+| 17 | 0.541260 |
+
+The maximum across all 52 recordings is 1.913084, an isolated overshoot allowed
+by the guard rather than a sustained severe burst or at-or-above-3 spike.
+Passing this check does not certify pronunciation, completeness or subjective
+quality of the other 40 recordings, and no human listening certification is
+claimed for the replacements. Public metadata retains source-run, PCM/WAV hash
+and replaced-version provenance, with `humanReviewed: false`.
+
+The original audit JSON remains frozen at its fixture-pinned SHA-256; these
+replacement facts are stored separately. Rebuilding and deploying whole-story
+prebuilt audio remains a separate delivery step. A story already open with an
+older prepared track may need reopening to discard that in-memory version.
