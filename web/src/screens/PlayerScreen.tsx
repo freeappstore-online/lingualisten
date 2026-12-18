@@ -393,14 +393,14 @@ export function PlayerScreen({
       </ol>
 
       {/* ── Sticky playback bar ───────────────────────────────────────────── */}
-      <div className="fixed bottom-0 left-0 right-0 z-30 flex justify-center border-t border-line bg-paper pl-[max(1rem,env(safe-area-inset-left,0px))] pr-[max(1rem,env(safe-area-inset-right,0px))] pb-[env(safe-area-inset-bottom,0px)]">
-        <div className="w-full max-w-3xl py-3 flex flex-wrap items-center gap-3">
+      <div className="fixed bottom-0 left-0 right-0 z-30 flex justify-center border-t border-line bg-paper pl-[max(16px,env(safe-area-inset-left,0px))] pr-[max(16px,env(safe-area-inset-right,0px))] pb-[env(safe-area-inset-bottom,0px)]">
+        <div className="w-full max-w-3xl py-3 flex flex-wrap items-center gap-[8px]">
           {/* Stop button */}
           {(isPlaying || isPaused || isDone) && (
             <button
               onClick={session.stop}
               aria-label="Stop playback"
-              className="flex items-center justify-center w-11 h-11 rounded-xl bg-[var(--panel)] border border-[var(--line)] text-[var(--ink)] hover:opacity-80 transition-opacity shrink-0"
+              className="flex items-center justify-center w-[44px] h-[44px] rounded-xl bg-[var(--panel)] border border-[var(--line)] text-[var(--ink)] hover:opacity-80 transition-opacity shrink-0"
             >
               <svg
                 aria-hidden="true"
@@ -413,7 +413,7 @@ export function PlayerScreen({
             </button>
           )}
 
-          <button type="button" onClick={session.previousPassage} disabled={!session.canPreviousPassage} aria-label="Previous passage" title="Previous passage" className="grid size-11 shrink-0 place-items-center rounded-xl border border-line text-ink disabled:opacity-35">
+          <button type="button" onClick={session.previousPassage} disabled={!session.canPreviousPassage} aria-label="Previous passage" title="Previous passage" className="grid size-[44px] shrink-0 place-items-center rounded-xl border border-line text-ink disabled:opacity-35">
             <svg aria-hidden="true" className="size-5" viewBox="0 0 24 24" fill="currentColor"><path d="M5 5h2v14H5zM19 5v14L8 12z" /></svg>
           </button>
           {/* Play / Pause / Resume */}
@@ -431,7 +431,7 @@ export function PlayerScreen({
                     ? "Play again"
                     : "Play"
             }
-            className="flex items-center justify-center w-12 h-12 rounded-xl bg-[var(--accent)] text-white hover:opacity-90 transition-opacity shadow shrink-0"
+            className="flex items-center justify-center w-[48px] h-[48px] rounded-xl bg-[var(--accent)] text-white hover:opacity-90 transition-opacity shadow shrink-0"
           >
             {isPlaying ? (
               <svg
@@ -455,7 +455,7 @@ export function PlayerScreen({
             )}
           </button>
 
-          <button type="button" onClick={session.nextPassage} disabled={!session.canNextPassage} aria-label="Next passage" title="Next passage" className="grid size-11 shrink-0 place-items-center rounded-xl border border-line text-ink disabled:opacity-35">
+          <button type="button" onClick={session.nextPassage} disabled={!session.canNextPassage} aria-label="Next passage" title="Next passage" className="grid size-[44px] shrink-0 place-items-center rounded-xl border border-line text-ink disabled:opacity-35">
             <svg aria-hidden="true" className="size-5" viewBox="0 0 24 24" fill="currentColor"><path d="M17 5h2v14h-2zM5 5l11 7-11 7z" /></svg>
           </button>
           {/* Status */}
