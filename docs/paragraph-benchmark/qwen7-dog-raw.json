@@ -1,0 +1,134 @@
+{
+  "model": "qwen2.5:7b",
+  "runtime": {
+    "version": "0.15.4"
+  },
+  "models": {
+    "models": [
+      {
+        "name": "qwen2.5:7b",
+        "model": "qwen2.5:7b",
+        "modified_at": "2026-12-18T12:48:50.449811097+11:00",
+        "size": 4683087332,
+        "digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+        "details": {
+          "parent_model": "",
+          "format": "gguf",
+          "family": "qwen2",
+          "families": [
+            "qwen2"
+          ],
+          "parameter_size": "7.6B",
+          "quantization_level": "Q4_K_M"
+        }
+      },
+      {
+        "name": "qwen2.5:1.5b",
+        "model": "qwen2.5:1.5b",
+        "modified_at": "2026-12-18T12:45:11.616391764+11:00",
+        "size": 986061892,
+        "digest": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+        "details": {
+          "parent_model": "",
+          "format": "gguf",
+          "family": "qwen2",
+          "families": [
+            "qwen2"
+          ],
+          "parameter_size": "1.5B",
+          "quantization_level": "Q4_K_M"
+        }
+      },
+      {
+        "name": "llama3.2:1b",
+        "model": "llama3.2:1b",
+        "modified_at": "2026-02-03T14:21:58.93370127+11:00",
+        "size": 1321098329,
+        "digest": "baf6a787fdffd633537aa2eb51cfd54cb93ff08e28040095462bb63daf552878",
+        "details": {
+          "parent_model": "",
+          "format": "gguf",
+          "family": "llama",
+          "families": [
+            "llama"
+          ],
+          "parameter_size": "1.2B",
+          "quantization_level": "Q8_0"
+        }
+      },
+      {
+        "name": "llama3.2:latest",
+        "model": "llama3.2:latest",
+        "modified_at": "2025-02-27T22:15:22.554701631+11:00",
+        "size": 2019393189,
+        "digest": "a80c4f17acd55265feec403c7aef86be0c25983ab279d83f3bcd3abbcb5b8b72",
+        "details": {
+          "parent_model": "",
+          "format": "gguf",
+          "family": "llama",
+          "families": [
+            "llama"
+          ],
+          "parameter_size": "3.2B",
+          "quantization_level": "Q4_K_M"
+        }
+      }
+    ]
+  },
+  "settings": {
+    "temperature": 0,
+    "seed": 37,
+    "num_ctx": 4096,
+    "num_predict": 600,
+    "num_thread": 6
+  },
+  "status": "completed",
+  "results": [
+    {
+      "workId": "aesop-the-dog-and-the-shadow-e24a05de",
+      "paragraphIndex": 0,
+      "source": "A DOG, crossing a bridge over a stream with a piece of flesh in his mouth, saw his own shadow in the water and took it for that of another Dog, with a piece of meat double his own in size. He immediately let go of his own, and fiercely attacked the other Dog to get his larger piece from him. He thus lost both: that which he grasped at in the water, because it was a shadow; and his own, because the stream swept it away.",
+      "sourceSha256": "e24a05de9571b48d12863b8b89aad1f94bb4fd9b6051033be0b0864f580f66a5",
+      "request": {
+        "model": "qwen2.5:7b",
+        "stream": true,
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are a careful English to Simplified Chinese literary translator. Read the whole story for context. Translate ONLY the requested complete paragraph faithfully into fluent modern Mandarin. Preserve all facts, dialogue, negation and causal relations. Do not summarize, explain, add a title or add any other text. Output only the Chinese paragraph."
+          },
+          {
+            "role": "user",
+            "content": "Translate this complete source story paragraph into Simplified Chinese:\nA DOG, crossing a bridge over a stream with a piece of flesh in his mouth, saw his own shadow in the water and took it for that of another Dog, with a piece of meat double his own in size. He immediately let go of his own, and fiercely attacked the other Dog to get his larger piece from him. He thus lost both: that which he grasped at in the water, because it was a shadow; and his own, because the stream swept it away."
+          }
+        ],
+        "options": {
+          "temperature": 0,
+          "seed": 37,
+          "num_ctx": 4096,
+          "num_predict": 600,
+          "num_thread": 6
+        },
+        "keep_alive": "10m"
+      },
+      "response": {
+        "model": "qwen2.5:7b",
+        "created_at": "2026-12-18T02:05:21.092485Z",
+        "message": {
+          "role": "assistant",
+          "content": "一只狗嘴里叼着一块肉过一座架在溪流上的桥，它看见水中的倒影以为是另一只狗，并且那块肉比自己叼的要大一倍。它立刻松开了自己的肉，猛烈地攻击影子中的狗想要得到更大的那一块。结果它什么也没得到：既失去了手中的那块肉，因为水流把它冲走了；又失去了影子里的那块肉，因为它只是个幻影。"
+        },
+        "done": true,
+        "done_reason": "stop",
+        "total_duration": 141799165448,
+        "load_duration": 4257521501,
+        "prompt_eval_count": 188,
+        "prompt_eval_duration": 80372962734,
+        "eval_count": 96,
+        "eval_duration": 56979643377
+      },
+      "elapsedSeconds": 141.8037588770021
+    }
+  ],
+  "expectedParagraphs": 1
+}

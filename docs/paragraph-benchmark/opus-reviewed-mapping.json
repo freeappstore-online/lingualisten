@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "method": "Manual model assessment of frozen OPUS paragraph outputs after deterministic segmentation. Attempted correspondences, NOT accepted learning units. Every source and target span covered exactly once without rewriting. Equal sentence counts do not imply mapping or meaning. Review pending independent root assessment; no human verification.",
+  "method": "Manual model assessment of frozen OPUS paragraph outputs after deterministic segmentation. Attempted correspondences, NOT accepted learning units. Every source and target span covered exactly once without rewriting. Equal sentence counts do not imply mapping or meaning. Independent root model assessment complete; no human verification.",
   "modelFile": "opus-raw.json",
   "works": [
     {
@@ -186,5 +186,6 @@
         }
       ]
     }
-  ]
+  ],
+  "reviewStatus": "Independent root model assessment completed for all full paragraphs and mapping groups; all reject decisions confirmed. Model review only; no human verification."
 }

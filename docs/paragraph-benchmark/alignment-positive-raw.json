@@ -1,0 +1,143 @@
+{
+  "method": "Local Qwen posthoc mapping; no translation rewriting; structural checks are NOT semantic approval.",
+  "paragraph": {
+    "workId": "aesop-the-dog-and-the-shadow-e24a05de",
+    "paragraphIndex": 0,
+    "source": "A DOG, crossing a bridge over a stream with a piece of flesh in his mouth, saw his own shadow in the water and took it for that of another Dog, with a piece of meat double his own in size. He immediately let go of his own, and fiercely attacked the other Dog to get his larger piece from him. He thus lost both: that which he grasped at in the water, because it was a shadow; and his own, because the stream swept it away.",
+    "target": "一只狗嘴里叼着一块肉，正从溪流上的一座桥走过。他看见水中自己的倒影，却以为那是另一只狗，嘴里的肉有自己这块的两倍大。他立刻松开了自己嘴里的肉，凶猛地扑向那只狗，想把那块更大的肉抢过来。结果，两块肉他都失去了：他想从水里抢来的那块，本来只是个倒影；而他自己的那块，则被溪水冲走了。",
+    "sourceSentences": [
+      {
+        "id": 0,
+        "start": 0,
+        "end": 189,
+        "text": "A DOG, crossing a bridge over a stream with a piece of flesh in his mouth, saw his own shadow in the water and took it for that of another Dog, with a piece of meat double his own in size. "
+      },
+      {
+        "id": 1,
+        "start": 189,
+        "end": 293,
+        "text": "He immediately let go of his own, and fiercely attacked the other Dog to get his larger piece from him. "
+      },
+      {
+        "id": 2,
+        "start": 293,
+        "end": 422,
+        "text": "He thus lost both: that which he grasped at in the water, because it was a shadow; and his own, because the stream swept it away."
+      }
+    ],
+    "targetSentences": [
+      {
+        "id": 0,
+        "start": 0,
+        "end": 23,
+        "text": "一只狗嘴里叼着一块肉，正从溪流上的一座桥走过。"
+      },
+      {
+        "id": 1,
+        "start": 23,
+        "end": 58,
+        "text": "他看见水中自己的倒影，却以为那是另一只狗，嘴里的肉有自己这块的两倍大。"
+      },
+      {
+        "id": 2,
+        "start": 58,
+        "end": 92,
+        "text": "他立刻松开了自己嘴里的肉，凶猛地扑向那只狗，想把那块更大的肉抢过来。"
+      },
+      {
+        "id": 3,
+        "start": 92,
+        "end": 139,
+        "text": "结果，两块肉他都失去了：他想从水里抢来的那块，本来只是个倒影；而他自己的那块，则被溪水冲走了。"
+      }
+    ],
+    "expectedGroups": [
+      {
+        "sourceIds": [
+          0
+        ],
+        "targetIds": [
+          0,
+          1
+        ]
+      },
+      {
+        "sourceIds": [
+          1
+        ],
+        "targetIds": [
+          2
+        ]
+      },
+      {
+        "sourceIds": [
+          2
+        ],
+        "targetIds": [
+          3
+        ]
+      }
+    ]
+  },
+  "request": {
+    "model": "qwen2.5:1.5b",
+    "stream": false,
+    "format": "json",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Align these fixed English and Chinese sentences by meaning. Never rewrite texts. Return ONLY JSON: {\"groups\":[{\"sourceIds\":[0],\"targetIds\":[0]}],\"unmatchedSourceIds\":[],\"unmatchedTargetIds\":[],\"semanticProblems\":[]}. Zero-based IDs; each must appear exactly once in groups or unmatched lists. Allow many-to-many groups. Do not assume matching counts imply matching meaning. Identify mistranslations in semanticProblems.\nEnglish:\n[{\"id\": 0, \"text\": \"A DOG, crossing a bridge over a stream with a piece of flesh in his mouth, saw his own shadow in the water and took it for that of another Dog, with a piece of meat double his own in size. \"}, {\"id\": 1, \"text\": \"He immediately let go of his own, and fiercely attacked the other Dog to get his larger piece from him. \"}, {\"id\": 2, \"text\": \"He thus lost both: that which he grasped at in the water, because it was a shadow; and his own, because the stream swept it away.\"}]\nChinese:\n[{\"id\": 0, \"text\": \"一只狗嘴里叼着一块肉，正从溪流上的一座桥走过。\"}, {\"id\": 1, \"text\": \"他看见水中自己的倒影，却以为那是另一只狗，嘴里的肉有自己这块的两倍大。\"}, {\"id\": 2, \"text\": \"他立刻松开了自己嘴里的肉，凶猛地扑向那只狗，想把那块更大的肉抢过来。\"}, {\"id\": 3, \"text\": \"结果，两块肉他都失去了：他想从水里抢来的那块，本来只是个倒影；而他自己的那块，则被溪水冲走了。\"}]"
+      }
+    ],
+    "options": {
+      "temperature": 0,
+      "seed": 37,
+      "num_ctx": 4096,
+      "num_predict": 700,
+      "num_thread": 6
+    },
+    "keep_alive": "0s"
+  },
+  "response": {
+    "model": "qwen2.5:1.5b",
+    "created_at": "2026-12-18T02:07:39.267204Z",
+    "message": {
+      "role": "assistant",
+      "content": "{\n    \"groups\": [\n        {\n            \"sourceIds\": [0],\n            \"targetIds\": [2]\n        },\n        {\n            \"sourceIds\": [1],\n            \"targetIds\": [3]\n        }\n    ],\n    \"unmatchedSourceIds\": [],\n    \"unmatchedTargetIds\": [],\n    \"semanticProblems\": []\n}"
+    },
+    "done": true,
+    "done_reason": "stop",
+    "total_duration": 57498296165,
+    "load_duration": 1217866468,
+    "prompt_eval_count": 409,
+    "prompt_eval_duration": 41350254872,
+    "eval_count": 73,
+    "eval_duration": 10909589288
+  },
+  "elapsedSeconds": 57.53869108600338,
+  "parsed": {
+    "groups": [
+      {
+        "sourceIds": [
+          0
+        ],
+        "targetIds": [
+          2
+        ]
+      },
+      {
+        "sourceIds": [
+          1
+        ],
+        "targetIds": [
+          3
+        ]
+      }
+    ],
+    "unmatchedSourceIds": [],
+    "unmatchedTargetIds": [],
+    "semanticProblems": []
+  },
+  "sourceExactlyOnceCoverage": false,
+  "targetExactlyOnceCoverage": false
+}

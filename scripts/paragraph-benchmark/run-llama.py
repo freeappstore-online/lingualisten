@@ -21,6 +21,7 @@ for work in inputs['works']:
         chunks=[];content='';resp=None
         partial={'workId':work['id'],'paragraphIndex':index,'request':req,'status':'running','chunks':chunks,'partialText':content}
         path=OUT/(filename.replace('-raw.json','-partial.json'))
+        path.write_text(json.dumps(partial,ensure_ascii=False,indent=2)+'\n')
         try:
             http=urllib.request.Request('http://127.0.0.1:11435/api/chat',data=json.dumps(req).encode(),headers={'Content-Type':'application/json'})
             with urllib.request.urlopen(http,timeout=900) as stream:
