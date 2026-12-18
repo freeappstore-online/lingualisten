@@ -245,7 +245,14 @@ export function PlayerScreen({
       "speechSynthesis" in window &&
       "SpeechSynthesisUtterance" in window));
 
-  const handlePlay = useCallback(() => session.play(), [session]);
+  // Keep the first native Play inside a fresh user gesture. Starting foreground
+  // speech while a complete recording is loading would strand that session on
+  // iOS when the screen locks; readiness must not auto-start playback later.
+  const playbackLoading = !localTranslation && (narration.loading ||
+    (!!wholeStoryPlan.segments && !wholeStory.prepared && !wholeStory.error));
+  const handlePlay = useCallback(() => {
+    if (!playbackLoading) session.play();
+  }, [session, playbackLoading]);
 
   const handleSentenceClick = useCallback(
     (index: number, half: "learn" | "known", chunkIndex?: number) => {
@@ -426,7 +433,8 @@ export function PlayerScreen({
           </button>
           {/* Play / Pause / Resume */}
           <button
-            disabled={!isPlaying && !isPaused && !ttsSupported && !wholeStory.prepared}
+            disabled={!isPlaying && !isPaused && (playbackLoading || (!ttsSupported && !wholeStory.prepared))}
+            aria-busy={!isPlaying && !isPaused && playbackLoading || undefined}
             onClick={
               isPlaying ? session.pause : isPaused ? session.resume : handlePlay
             }
@@ -441,7 +449,9 @@ export function PlayerScreen({
             }
             className="flex items-center justify-center w-[48px] h-[48px] rounded-xl bg-[var(--accent)] text-white hover:opacity-90 transition-opacity shadow shrink-0"
           >
-            {isPlaying ? (
+            {!isPlaying && !isPaused && playbackLoading ? (
+              <svg aria-hidden="true" className="size-5 animate-spin" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" strokeWidth="3" opacity="0.25" /><path d="M12 3a9 9 0 0 1 9 9" stroke="currentColor" strokeWidth="3" strokeLinecap="round" /></svg>
+            ) : isPlaying ? (
               <svg
                 aria-hidden="true"
                 className="w-6 h-6"
