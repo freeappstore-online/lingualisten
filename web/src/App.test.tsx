@@ -49,7 +49,7 @@ async function click(label: string) {
   await act(async () => element!.click());
 }
 
-it("keeps the mobile menu in the header and only the reader transport at the bottom", async () => {
+it("keeps direct mobile icon navigation in the header and only the reader transport at the bottom", async () => {
   const media = vi.spyOn(window, "matchMedia").mockReturnValue({
     matches: true, media: "(max-width: 1023.98px)", onchange: null,
     addEventListener: vi.fn(), removeEventListener: vi.fn(),
@@ -58,7 +58,18 @@ it("keeps the mobile menu in the header and only the reader transport at the bot
   try {
     await render();
     expect(host.querySelector("header nav[aria-label='Main']")).not.toBeNull();
-    expect(host.querySelector("header button[aria-label='Menu']")).not.toBeNull();
+    expect(host.querySelector("header button[aria-label='Menu']")).toBeNull();
+    for (const label of ['All', 'My favourites', 'History', 'Authors']) {
+      const link = host.querySelector(`header nav a[aria-label='${label}']`);
+      expect(link?.querySelector('svg')).not.toBeNull();
+    }
+    await click('My favourites');
+    expect(window.location.pathname).toBe('/favourites');
+    expect(host.querySelector("header a[aria-label='My favourites']")?.getAttribute('aria-current')).toBe('page');
+    expect(host.querySelector("header a[aria-label='All']")?.hasAttribute('aria-current')).toBe(false);
+    await click('Authors');
+    expect(window.location.pathname).toBe('/authors');
+    expect(host.querySelector("header a[aria-label='Authors']")?.getAttribute('aria-current')).toBe('page');
     expect(host.querySelector("[data-fas-bottom-nav]")).toBeNull();
     expect(host.querySelector("[data-fas-bottom-nav-frame]")).toBeNull();
     expect(host.querySelector("header a[href='/translations']")).toBeNull();

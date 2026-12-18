@@ -15,6 +15,7 @@ import {
 } from "@freeappstore/sdk/ui";
 import { SETTINGS } from "./settings";
 import { LanguageControl } from "./components/LanguageControl";
+import { LibraryNavbar } from "./components/LibraryNavbar";
 const ReaderNavbar = lazy(() => import("./components/ReaderNavbar").then(m => ({ default: m.ReaderNavbar })));
 
 const LocalTranslationsScreen = lazy(() =>
@@ -44,13 +45,16 @@ const AuthorsScreen = lazy(() =>
 // "lingualisten" is replaced by the CLI scaffold or deployment flow with this app's id.
 export const fas = initApp({ appId: "lingualisten" });
 
-// Text menu items keep Shell's compact phone menu; the library icon also gives All a full-size target.
+// Every primary destination has a direct icon target on mobile.
 const NAV: NavItem[] = [
   { label: "All", href: "/", title: "All stories — LinguaListen",
     icon: <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V2H6.5A2.5 2.5 0 0 0 4 4.5v15zM4 19.5A2.5 2.5 0 0 0 6.5 22H20" /></svg> },
-  { label: "My favourites", href: "/favourites", title: "My favourites — LinguaListen" },
-  { label: "History", href: "/history", title: "History — LinguaListen" },
-  { label: "Authors", href: "/authors", title: "Authors — LinguaListen" },
+  { label: "My favourites", href: "/favourites", title: "My favourites — LinguaListen",
+    icon: <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z" /></svg> },
+  { label: "History", href: "/history", title: "History — LinguaListen",
+    icon: <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></svg> },
+  { label: "Authors", href: "/authors", title: "Authors — LinguaListen",
+    icon: <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><circle cx="12" cy="7" r="4" /><path d="M4 21v-2a8 8 0 0 1 16 0v2" /></svg> },
 ];
 
 const ABOUT =
@@ -153,12 +157,12 @@ export default function App() {
       appName="LinguaListen"
       pinnedHeader
       nav={settingsArea ? [] : templateId ? [{ label: "Reader", href: returnPath }] : NAV}
-      renderNav={templateId && !settingsArea ? () => (
+      renderNav={settingsArea ? undefined : templateId ? () => (
         <Suspense fallback={<span className="min-w-0 flex-1" />}>
           <ReaderNavbar templateId={templateId} readingLanguage={readingLanguage}
             onBack={() => navigate(readerReturn.current)} />
         </Suspense>
-      ) : undefined}
+      ) : context => <LibraryNavbar {...context} />}
       navPlacement="top"
       onNavigate={(href) =>
         href === "/settings" ? openLanguages() : navigate(href)

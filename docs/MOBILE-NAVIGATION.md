@@ -1,13 +1,27 @@
 # Mobile navigation audit
 
 The owner's preference in #34 keeps Shell navigation at the top on every screen
-size. The supported responsive top menu includes Translate, All, My favourites,
-History and Authors; phones do not switch to bottom tabs. Reader titles and Back
+size. The primary top navigation includes All, My favourites, History and Authors;
+Local translations is optional under Settings. Phones use four direct icon links,
+not a hamburger menu, and do not switch to bottom tabs. Desktop links retain their
+visible labels. Reader titles and Back
 remain in the topbar, while only the reader's transport stays fixed at the bottom.
 Verification covered 12 Chromium/WebKit mobile scenarios at 320/390px portrait
 and 844px landscape, normal/Huge text: top-menu links, reader title bounds,
 bottom transport, search typing/reload, Settings return and favicon loading.
 These are browser checks, not physical-device certification.
+
+Issue #42 replaced the default responsive Shell menu with the app's supported
+`renderNav` slot for library/author routes. Each link has an SVG icon, a full
+accessible name, a title, a 44px minimum touch target and an active-page state.
+Modified clicks retain ordinary link behavior. Reader routes continue to use
+their Back/title navbar; Settings retains its own controls.
+
+Focused headless Chromium checks at 320px and 1280px verified direct link
+visibility, navigation to Favourites/Authors, active state, Settings return,
+reader title, no hamburger or bottom navigation, no sideways overflow and
+transport anchored to the bottom. At 320px the four links are 44×44px at
+x=8/56/104/152, y=2. These are browser checks, not physical iPhone certification.
 
 The reader now uses Shell's supported `renderNav` slot for its Back control and
 current reading-edition title (#33). The title stays in the existing pinned
